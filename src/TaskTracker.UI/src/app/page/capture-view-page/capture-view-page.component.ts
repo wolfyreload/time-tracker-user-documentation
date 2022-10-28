@@ -1,9 +1,9 @@
-import {Component, Inject, LOCALE_ID, OnInit} from '@angular/core';
-import {CaptureViewService} from "../../../modules/client-api/services/capture-view.service";
-import {CaptureViewListModel} from "../../../modules/client-api/models/capture-view-list-model";
-import {ActivatedRoute} from "@angular/router";
-import {formatDate} from '@angular/common';
-import {interval} from "rxjs";
+import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
+import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
+import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
+import { ActivatedRoute } from '@angular/router';
+import { formatDate } from '@angular/common';
+import { interval } from 'rxjs';
 
 @Component({
   selector: 'app-capture-view-page-page',
@@ -17,24 +17,29 @@ export class CaptureViewPageComponent implements OnInit {
   selectedEndTask: CaptureViewListModel | undefined;
   totalActivityLength: string = '';
 
-  constructor(@Inject(LOCALE_ID) private locale: string, private _captureViewService: CaptureViewService, private _route: ActivatedRoute) {
-  }
+  constructor(
+    @Inject(LOCALE_ID) private locale: string,
+    private _captureViewService: CaptureViewService,
+    private _route: ActivatedRoute
+  ) {}
 
   ngOnInit(): void {
-    let date = this._route.snapshot.params["date"];
+    let date = this._route.snapshot.params['date'];
     if (date === undefined) {
       date = formatDate(Date.now(), 'yyyy-MM-dd', this.locale);
     }
     this.refreshTasks(date);
     interval(60 * 1000).subscribe(() => {
       this.refreshTasks(date);
-    })
+    });
   }
 
   private refreshTasks(date: string) {
-    this._captureViewService.apiCaptureViewGetCaptureListGet$Json({date: date}).subscribe(list => {
-      this.taskList = list;
-    });
+    this._captureViewService
+      .apiCaptureViewGetCaptureListGet$Json({ date: date })
+      .subscribe((list) => {
+        this.taskList = list;
+      });
   }
 
   onHoverTaskHandler(task: CaptureViewListModel) {
@@ -65,8 +70,8 @@ export class CaptureViewPageComponent implements OnInit {
       let hoursPart = Math.floor(lengthInMinutes / 60);
       let minutesPart = lengthInMinutes % 60;
 
-      totalLength = hoursPart + ':' + minutesPart.toString().padStart(2, "0");
+      totalLength = hoursPart + ':' + minutesPart.toString().padStart(2, '0');
     }
-      this.totalActivityLength = totalLength;
+    this.totalActivityLength = totalLength;
   }
 }

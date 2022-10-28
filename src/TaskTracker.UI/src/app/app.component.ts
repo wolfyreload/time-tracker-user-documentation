@@ -1,5 +1,5 @@
-import {Component, OnInit} from '@angular/core';
-import {CaptureViewService} from "../modules/client-api/services/capture-view.service";
+import { Component, OnInit } from '@angular/core';
+import { CaptureViewService } from '../modules/client-api/services/capture-view.service';
 
 @Component({
   selector: 'app-root',
@@ -9,13 +9,7 @@ import {CaptureViewService} from "../modules/client-api/services/capture-view.se
 export class AppComponent implements OnInit {
   title = 'TaskTracker.UI';
 
-  constructor() {
+  constructor() {}
 
-  }
-
-  ngOnInit(): void {
-
-  }
-
-
+  ngOnInit(): void {}
 }

@@ -20,9 +20,9 @@
 </div>
 
 <app-capture-preview-component
-  *ngIf="hoverTask"
-  [task]="hoverTask"
-  (mouseenter)="onHoverLeaveTaskHandler()">
+                               *ngIf="hoverTask"
+                               [task]="hoverTask"
+                               (mouseenter)="onHoverLeaveTaskHandler()">
 </app-capture-preview-component>
 
 <div *ngIf="totalActivityLength !== ''">
@@ -30,18 +30,11 @@
 </div>
 
 <app-capture-task-view-component
-  *ngIf="selectedStartTask"
-  [task]="selectedStartTask">
+                                 *ngIf="selectedStartTask"
+                                 [task]="selectedStartTask">
 </app-capture-task-view-component>
 
 <app-capture-task-view-component
-  *ngIf="selectedEndTask"
-  [task]="selectedEndTask">
+                                 *ngIf="selectedEndTask"
+                                 [task]="selectedEndTask">
 </app-capture-task-view-component>
-
-
-
-
-
-
-

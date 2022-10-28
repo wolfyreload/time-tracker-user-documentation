@@ -1,6 +1,6 @@
-import {Component, Input, OnChanges, OnInit, SimpleChanges} from '@angular/core';
-import {CaptureViewListModel} from "../../../modules/client-api/models/capture-view-list-model";
-import {CaptureViewService} from "../../../modules/client-api/services/capture-view.service";
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
+import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
 
 @Component({
   selector: 'app-capture-preview-component',
@@ -8,7 +8,7 @@ import {CaptureViewService} from "../../../modules/client-api/services/capture-v
   styleUrls: ['./capture-preview-component.component.css']
 })
 export class CapturePreviewComponentComponent implements OnInit, OnChanges {
-  @Input() task!: CaptureViewListModel | undefined
+  @Input() task!: CaptureViewListModel | undefined;
   screenshot: string | undefined;
 
   constructor(private _captureViewService: CaptureViewService) {}
