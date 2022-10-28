@@ -1,5 +1,6 @@
 ﻿using System.Runtime.InteropServices;
 using System.Text;
+using TaskTracker.Business.Model;
 
 namespace TaskTracker.Business;
 
@@ -30,7 +31,8 @@ public class WindowsWindowTracker
         [DllImport("psapi.dll")]
         private static extern uint GetModuleFileNameEx(IntPtr hWnd, IntPtr hModule, StringBuilder lpFileName, int nSize);
 
-        public static string GetTopWindowText()
+        
+        private static string GetTopWindowTitle()
         {
             IntPtr hWnd = GetForegroundWindow();
             int length = GetWindowTextLength(hWnd);
@@ -39,7 +41,7 @@ public class WindowsWindowTracker
             return text.ToString();
         }
 
-        public static string GetTopWindowName()
+        private static string GetTopWindowApplicationPath()
         {
             IntPtr hWnd = GetForegroundWindow();
             uint lpdwProcessId;
@@ -55,5 +57,14 @@ public class WindowsWindowTracker
 
             return text.ToString();
         }
-    
+        
+        public static WindowInformationModel? GetWindowInformation()
+        {
+            var model = new WindowInformationModel()
+            {
+                WindowTitle = GetTopWindowTitle(),
+                ApplicationPath = GetTopWindowApplicationPath()
+            };
+            return model;
+        }
 }
