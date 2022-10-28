@@ -50,8 +50,21 @@ public class Watcher
             {
                 if (newWindowInformation != null)
                     Log.Debug($"New window title detected: {newWindowInformation.WindowTitle}");
-                captureID = 0;
+              
                 startTime = DateTime.Now;
+                var endTime = DateTime.Now;
+                if (newWindowInformation != null)
+                {
+                    var captureModel = new TimeCaptureModel()
+                    {
+                        TimeCaptureID = captureID, 
+                        StartTime = startTime, 
+                        EndTime = endTime,
+                        WindowInformation = newWindowInformation
+                    };
+
+                    captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
+                }
             }
             else
             {
