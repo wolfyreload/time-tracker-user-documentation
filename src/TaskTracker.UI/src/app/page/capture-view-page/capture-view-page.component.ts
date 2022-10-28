@@ -3,6 +3,7 @@ import {CaptureViewService} from "../../../modules/client-api/services/capture-v
 import {CaptureViewListModel} from "../../../modules/client-api/models/capture-view-list-model";
 import {ActivatedRoute} from "@angular/router";
 import {formatDate} from '@angular/common';
+import {interval} from "rxjs";
 
 @Component({
   selector: 'app-capture-view-page-page',
@@ -24,6 +25,13 @@ export class CaptureViewPageComponent implements OnInit {
     if (date === undefined) {
       date = formatDate(Date.now(), 'yyyy-MM-dd', this.locale);
     }
+    this.refreshTasks(date);
+    interval(60 * 1000).subscribe(() => {
+      this.refreshTasks(date);
+    })
+  }
+
+  private refreshTasks(date: string) {
     this._captureViewService.apiCaptureViewGetCaptureListGet$Json({date: date}).subscribe(list => {
       this.taskList = list;
     });
