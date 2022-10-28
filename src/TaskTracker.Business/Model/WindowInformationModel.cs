@@ -1,9 +1,12 @@
-﻿namespace TaskTracker.Business.Model;
+﻿using System.Drawing;
+
+namespace TaskTracker.Business.Model;
 
 public class WindowInformationModel
 {
     public string WindowTitle { get; set; }
     public string ApplicationPath { get; set; }
+    public Bitmap Screenshot { get; set; }
 
     public override string ToString()
     {

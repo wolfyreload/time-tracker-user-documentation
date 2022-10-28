@@ -1,4 +1,5 @@
-﻿using System.Runtime.InteropServices;
+﻿using System.Drawing;
+using System.Runtime.InteropServices;
 using System.Text;
 using TaskTracker.Business.Model;
 
@@ -31,8 +32,19 @@ public class WindowsWindowTracker
         [DllImport("psapi.dll")]
         private static extern uint GetModuleFileNameEx(IntPtr hWnd, IntPtr hModule, StringBuilder lpFileName, int nSize);
 
+        [DllImport("user32.dll")]
+        private static extern IntPtr GetWindowRect(IntPtr hWnd, ref Rect rect);
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct Rect
+        {
+            public int Left;
+            public int Top;
+            public int Right;
+            public int Bottom;
+        }
         
-        private static string GetTopWindowTitle()
+        private static string getTopWindowTitle()
         {
             IntPtr hWnd = GetForegroundWindow();
             int length = GetWindowTextLength(hWnd);
@@ -41,7 +53,7 @@ public class WindowsWindowTracker
             return text.ToString();
         }
 
-        private static string GetTopWindowApplicationPath()
+        private static string getTopWindowApplicationPath()
         {
             IntPtr hWnd = GetForegroundWindow();
             uint lpdwProcessId;
@@ -58,12 +70,28 @@ public class WindowsWindowTracker
             return text.ToString();
         }
         
+        private static Bitmap getScreenshot()
+        {
+            var rect = new Rect();
+            var foregroundWindowsHandle = GetForegroundWindow();
+            GetWindowRect(foregroundWindowsHandle, ref rect);
+            var bounds = new Rectangle(rect.Left, rect.Top, rect.Right - rect.Left, rect.Bottom - rect.Top);
+            
+            var result = new Bitmap(bounds.Width, bounds.Height);
+
+            using var g = Graphics.FromImage(result);
+            g.CopyFromScreen(new Point(bounds.Left, bounds.Top), Point.Empty, bounds.Size);
+
+            return result;
+        }
+        
         public static WindowInformationModel? GetWindowInformation()
         {
             var model = new WindowInformationModel()
             {
-                WindowTitle = GetTopWindowTitle(),
-                ApplicationPath = GetTopWindowApplicationPath()
+                WindowTitle = getTopWindowTitle(),
+                ApplicationPath = getTopWindowApplicationPath(),
+                Screenshot = getScreenshot()
             };
             return model;
         }

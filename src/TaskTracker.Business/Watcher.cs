@@ -40,7 +40,7 @@ public class Watcher
 
                     startTime = DateTime.Now;
                 }
-                Thread.Sleep(60 * 1000);
+                Thread.Sleep(1 * 1000);
                 oldWindowInformation = newWindowInformation;
             }
     

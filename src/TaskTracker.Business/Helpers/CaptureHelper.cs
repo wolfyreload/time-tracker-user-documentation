@@ -1,4 +1,5 @@
-﻿using System.Security.Cryptography;
+﻿using System.Drawing.Imaging;
+using System.Security.Cryptography;
 using System.Text;
 using TaskTracker.Business.Model;
 using TaskTracker.Database;
@@ -12,13 +13,16 @@ public class CaptureHelper
     {
         var dbApplication = GetDBApplication(dbContext, captureModel);
         var dbWindow = GetDBWindow(dbContext, captureModel);
+        var screenshotPath = getScreenshotPath(captureModel);
+
 
         var dbCaptureModel = new TimeCaptureDatabaseModel()
         {
             StartTime = captureModel.StartTime,
             EndTime = captureModel.EndTime,
             WindowInformationNavigation = dbWindow,
-            ApplicationInformationNavigation = dbApplication
+            ApplicationInformationNavigation = dbApplication,
+            ScreenshotPath = screenshotPath
         };
         dbContext.TimeCapture.Add(dbCaptureModel);
         dbContext.SaveChanges();
@@ -58,6 +62,18 @@ public class CaptureHelper
         dbContext.WindowInformation.Add(dbWindow);
 
         return dbWindow;
+    }
+    
+    private static string getScreenshotPath(TimeCaptureModel captureModel)
+    {
+        var screenshotPath = $"Screenshots/{DateTime.Now.ToString("yyyy-MM-dd")}/{DateTime.Now.ToString("hh-mm-ss")}.jpeg";
+        var directoryInfo = new FileInfo(screenshotPath).Directory;
+        if (!directoryInfo.Exists)
+        {
+            directoryInfo.Create();
+        }
+        captureModel.WindowInformation.Screenshot.Save(screenshotPath, ImageFormat.Jpeg);
+        return screenshotPath;
     }
 
     private static string getHash(string input)
