@@ -26,6 +26,7 @@ public class Watcher
         var startTime = DateTime.Now;
         var oldWindowInformation = WindowsWindowTracker.GetWindowInformation();
         long captureID = 0;
+        var wasIdle = false;
         while (true)
         {
             var isUserIdle = IdleTracker.IsUserIdle();
@@ -33,14 +34,25 @@ public class Watcher
             using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
             if (isUserIdle)
             {
+                if (!wasIdle)
+                {
+                    captureID = 0;
+                    startTime = DateTime.Now;
+                }
                 captureID = captureIdleTime(captureID, startTime, dbContext);
+                Log.Debug($"Captured ID: {captureID} Updated");
+                oldWindowInformation = null;
                 Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
+                wasIdle = true;
                 continue;
             }
+
+            wasIdle = false;
             
             if (oldWindowInformation != null)
             {
                 captureID = captureWindowInfo(captureID, startTime, oldWindowInformation, dbContext);
+                Log.Debug($"Captured ID: {captureID} Updated");
             }
 
             var newWindowInformation = WindowsWindowTracker.GetWindowInformation();
@@ -50,7 +62,9 @@ public class Watcher
                     Log.Debug($"New application focus detected: {newWindowInformation.ApplicationPath}");
 
                 startTime = DateTime.Now;
+                captureID = 0;
                 captureID = captureWindowInfo(captureID, startTime, newWindowInformation, dbContext);
+                Log.Debug($"New Captured ID: {captureID}");
             }
             else
             {

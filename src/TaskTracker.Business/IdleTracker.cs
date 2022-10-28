@@ -23,9 +23,13 @@ public class IdleTracker
         GetLastInputInfo(ref lastInPut);
         var idleTimeSeconds = ((uint)Environment.TickCount - lastInPut.dwTime)/1000;
         if (idleTimeSeconds > 0)
-            Log.Debug($"User idle for: {idleTimeSeconds} seconds");
+            Log.Debug($"User idle for {idleTimeSeconds} seconds");
             
         var userIsIdle = idleTimeSeconds > GlobalConfigurationSettings.IdleTimeThresholdSeconds;
+        if (userIsIdle)
+        {
+            Log.Debug("User detected as idle");
+        }
         return userIsIdle;
     }
 }
