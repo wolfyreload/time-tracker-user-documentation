@@ -5,5 +5,6 @@ export interface CaptureViewListModel {
   endTime?: string;
   startTime?: string;
   timeCaptureID?: number;
+  timeInMinutes?: number;
   windowName?: null | string;
 }

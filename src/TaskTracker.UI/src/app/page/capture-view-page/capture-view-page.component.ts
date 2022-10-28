@@ -11,8 +11,10 @@ import {formatDate} from '@angular/common';
 })
 export class CaptureViewPageComponent implements OnInit {
   taskList: Array<CaptureViewListModel> = [];
-  selectedTask: CaptureViewListModel | undefined;
+  hoverTask: CaptureViewListModel | undefined;
   screenshot: string | undefined;
+  selectedStartTask: CaptureViewListModel | undefined;
+  selectedEndTask: CaptureViewListModel | undefined;
 
   constructor(@Inject(LOCALE_ID) private locale: string, private _captureViewService: CaptureViewService, private _route: ActivatedRoute) {
   }
@@ -29,9 +31,15 @@ export class CaptureViewPageComponent implements OnInit {
 
 
   onHoverTaskHandler(task: CaptureViewListModel) {
-    this.selectedTask = task;
-    this._captureViewService.apiCaptureViewGetScreenshotTimeCaptureIdGet$Json({timeCaptureID: task.timeCaptureID!}).subscribe(screenshot => {
-      this.screenshot = "data:image/jpeg;base64," + screenshot.screenshotData;
-    })
+    this.hoverTask = task;
+  }
+
+  onStartGridClickHandler(task: CaptureViewListModel) {
+    this.selectedStartTask = task;
+  }
+
+  onEndGridClickHandler(task: CaptureViewListModel) {
+    this.selectedEndTask = task;
+
   }
 }

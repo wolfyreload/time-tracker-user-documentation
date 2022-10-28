@@ -1,27 +1,27 @@
-<ng-container *ngFor="let task of taskList">
-  <div class="task-block" (mouseenter)="onHoverTaskHandler(task)"></div>
+<div>
+  <ng-container *ngFor="let task of taskList">
+    <div class="task-block"
+         [style.width]="task.timeInMinutes + 'px'"
+         [class.selected]="task === selectedStartTask"
+         (mouseenter)="onHoverTaskHandler(task)"
+         (click)="onStartGridClickHandler(task)">
+    </div>
+  </ng-container>
+</div>
+<div>
+  <ng-container *ngFor="let task of taskList">
+    <div class="task-block"
+         [style.width]="task.timeInMinutes + 'px'"
+         [class.selected]="task === selectedEndTask"
+         (mouseenter)="onHoverTaskHandler(task)"
+         (click)="onEndGridClickHandler(task)">
+    </div>
+  </ng-container>
+</div>
 
-</ng-container>
+<app-capture-preview-component *ngIf="hoverTask" [task]="hoverTask"></app-capture-preview-component>
 
-<ng-container *ngIf="selectedTask">
-  <div>
-    {{selectedTask.startTime | date : 'yyyy-MM-dd HH:mm'}}
-  </div>
-  <div>
-    {{selectedTask.endTime | date : 'yyyy-MM-dd HH:mm'}}
-  </div>
-  <div>
-    {{selectedTask.windowName}}
-  </div>
-  <div>
-    {{selectedTask.applicationName}}
-  </div>
 
-  <img
-      *ngIf="screenshot !== undefined"
-      class="screenshot"
-       [src]="screenshot" />
-</ng-container>
 
 
 

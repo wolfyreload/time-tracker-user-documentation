@@ -1,0 +1,12 @@
+.hover {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  width: 50%;
+  height: 50%;
+}
+
+.screenshot {
+  width: 99%;
+  height: auto;
+}

@@ -1,0 +1,25 @@
+<ng-container *ngIf="task && screenshot">
+  <div class="hover">
+    <div>
+      Start Time: {{task.startTime | date : 'HH:mm'}}
+    </div>
+    <div>
+      End Time: {{task.endTime | date : 'HH:mm'}}
+    </div>
+    <div>
+      Activity Length: {{ task.timeInMinutes }} Minutes
+    </div>
+    <div>
+      Window Name: {{task.windowName}}
+    </div>
+    <div>
+      Application Name: {{task.applicationName}}
+    </div>
+
+    Screenshot:
+    <img
+      class="screenshot"
+      [src]="screenshot" />
+  </div>
+
+</ng-container>

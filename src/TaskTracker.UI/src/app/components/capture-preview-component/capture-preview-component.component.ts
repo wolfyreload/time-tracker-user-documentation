@@ -1,0 +1,30 @@
+import {Component, Input, OnChanges, OnInit, SimpleChanges} from '@angular/core';
+import {CaptureViewListModel} from "../../../modules/client-api/models/capture-view-list-model";
+import {CaptureViewService} from "../../../modules/client-api/services/capture-view.service";
+
+@Component({
+  selector: 'app-capture-preview-component',
+  templateUrl: './capture-preview-component.component.html',
+  styleUrls: ['./capture-preview-component.component.css']
+})
+export class CapturePreviewComponentComponent implements OnInit, OnChanges {
+  @Input() task!: CaptureViewListModel | undefined
+  screenshot: string | undefined;
+
+  constructor(private _captureViewService: CaptureViewService) {}
+
+  ngOnChanges(changes: SimpleChanges) {
+    this.getScreenshot();
+  }
+
+  ngOnInit(): void {
+    this.getScreenshot();
+  }
+
+  private getScreenshot() {
+    if (this.task === undefined) return;
+    this._captureViewService.apiCaptureViewGetScreenshotTimeCaptureIdGet$Json({timeCaptureID: this.task.timeCaptureID!}).subscribe(screenshot => {
+      this.screenshot = "data:image/jpeg;base64," + screenshot.screenshotData;
+    })
+  }
+}
