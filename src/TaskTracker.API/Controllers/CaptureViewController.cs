@@ -15,6 +15,7 @@ public class CaptureViewController : ControllerBase
         _service = service;
     }
     
+    [HttpGet]
     public CaptureViewListModel[] GetCaptureList(string? date = null)
     {
         var startDate = DateTime.Parse(date ?? DateTime.Now.ToString("yyyy-MM-dd"));
@@ -22,6 +23,7 @@ public class CaptureViewController : ControllerBase
         return list;
     }
     
+    [HttpGet]
     [Route("{timeCaptureID}")]
     public FileStreamResult GetScreenshot(long timeCaptureID)
     {
