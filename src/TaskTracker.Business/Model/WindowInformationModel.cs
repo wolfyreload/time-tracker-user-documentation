@@ -16,11 +16,11 @@ public class WindowInformationModel
     public override bool Equals(object? other)
     {
         if (other is not WindowInformationModel) return false;
-        return WindowTitle == ((WindowInformationModel)other).WindowTitle;
+        return ApplicationPath == ((WindowInformationModel)other).ApplicationPath;
     }
 
     public override int GetHashCode()
     {
-        return WindowTitle.GetHashCode();
+        return ApplicationPath.GetHashCode();
     }
 }

@@ -49,7 +49,7 @@ public class Watcher
             if (!Equals(newWindowInformation, oldWindowInformation))
             {
                 if (newWindowInformation != null)
-                    Log.Debug($"New window title detected: {newWindowInformation.WindowTitle}");
+                    Log.Debug($"New application focus detected: {newWindowInformation.ApplicationPath}");
               
                 startTime = DateTime.Now;
                 var endTime = DateTime.Now;
@@ -69,7 +69,7 @@ public class Watcher
             else
             {
                 if (oldWindowInformation != null)
-                    Log.Debug($"Window title hasn't changed: {oldWindowInformation.WindowTitle}");
+                    Log.Debug($"Application focus hasn't changed: {oldWindowInformation.ApplicationPath}");
             }
 
             Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
