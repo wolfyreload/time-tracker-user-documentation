@@ -1,0 +1,77 @@
+﻿using System.Security.Cryptography;
+using System.Text;
+using TaskTracker.Business.Model;
+using TaskTracker.Database;
+using TaskTracker.Database.Model;
+
+namespace TaskTracker.Business.Helpers;
+
+public class CaptureHelper
+{
+    public static void CaptureTime(TrackerDBContext dbContext, TimeCaptureModel captureModel)
+    {
+        var dbApplication = GetDBApplication(dbContext, captureModel);
+        var dbWindow = GetDBWindow(dbContext, captureModel);
+
+        var dbCaptureModel = new TimeCaptureDatabaseModel()
+        {
+            StartTime = captureModel.StartTime,
+            EndTime = captureModel.EndTime,
+            WindowInformationNavigation = dbWindow,
+            ApplicationInformationNavigation = dbApplication
+        };
+        dbContext.TimeCapture.Add(dbCaptureModel);
+        dbContext.SaveChanges();
+    }
+
+    private static ApplicationInformationDatabaseModel GetDBApplication(TrackerDBContext dbContext, TimeCaptureModel captureModel)
+    {
+        var applicationPath = captureModel.WindowInformation.ApplicationPath;
+        var fileName = new FileInfo(applicationPath).Name;
+        var applicationHash = getHash(applicationPath);
+
+        var dbApplication = dbContext.ApplicationInformation.FirstOrDefault(a => a.Hash == applicationHash);
+        if (dbApplication != null) return dbApplication;
+        dbApplication = new ApplicationInformationDatabaseModel()
+        {
+            Hash = applicationHash,
+            ApplicationName = fileName,
+            ApplicationPath = applicationPath
+        };
+        dbContext.ApplicationInformation.Add(dbApplication);
+
+        return dbApplication;
+    }
+    
+    private static WindowInformationDatabaseModel GetDBWindow(TrackerDBContext dbContext, TimeCaptureModel captureModel)
+    {
+        var windowTitle = captureModel.WindowInformation.WindowTitle;
+        var titleHash = getHash(windowTitle);
+
+        var dbWindow = dbContext.WindowInformation.FirstOrDefault(a => a.Hash == titleHash);
+        if (dbWindow != null) return dbWindow;
+        dbWindow = new WindowInformationDatabaseModel()
+        {
+            Hash = titleHash,
+            WindowName = windowTitle
+        };
+        dbContext.WindowInformation.Add(dbWindow);
+
+        return dbWindow;
+    }
+
+    private static string getHash(string input)
+    {
+        using var sha1 = SHA1.Create();
+        var hash = sha1.ComputeHash(Encoding.UTF8.GetBytes(input));
+        var sb = new StringBuilder(hash.Length * 2);
+
+        foreach (var b in hash)
+        {
+            // can be "x2" if you want lowercase
+            sb.Append(b.ToString("X2"));
+        }
+
+        return sb.ToString();
+    }
+}
