@@ -1,0 +1,49 @@
+﻿using TaskTracker.Business.Model.CaptureView;
+using TaskTracker.Database;
+
+namespace TaskTracker.Business;
+
+public class CaptureViewService
+{
+    private readonly TrackerDBContext _dbContext;
+
+    public CaptureViewService(TrackerDBContext dbContext)
+    {
+        _dbContext = dbContext;
+    }
+
+    public CaptureViewListModel[] GetCaptureList(DateTime startDate)
+    {
+        var endDate = startDate.AddDays(1);
+        var list = _dbContext.TimeCapture
+            .Where(t => startDate <= t.StartTime && t.EndTime <= endDate)
+            .Select(t => new CaptureViewListModel()
+            {
+                TimeCaptureID = t.TimeCaptureID,
+                StartTime = t.StartTime,
+                EndTime = t.EndTime,
+                ApplicationName = t.ApplicationInformationNavigation.ApplicationName,
+                WindowName = t.WindowInformationNavigation.WindowName,
+            }).ToArray();
+
+        return list;
+    }
+
+    public ScreenshotModel GetScreenshot(long timeCaptureID)
+    {
+        var dbCaptureTime = _dbContext.TimeCapture.FirstOrDefault(t => t.TimeCaptureID == timeCaptureID);
+        if (dbCaptureTime == null) throw new InvalidProgramException();
+
+        var fileInfo = new FileInfo(dbCaptureTime.ScreenshotPath);
+        if (!fileInfo.Exists) throw new InvalidProgramException();
+
+        var model = new ScreenshotModel()
+        {
+            ScreenshotFileStream = fileInfo.OpenRead(),
+            ScreenshotName = dbCaptureTime.ScreenshotPath
+        };
+
+        return model;
+    }
+    
+}

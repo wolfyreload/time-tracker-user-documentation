@@ -64,10 +64,11 @@ public class CaptureHelper
         return dbWindow;
     }
     
-    private static string getScreenshotPath(TimeCaptureModel captureModel)
+    private static string? getScreenshotPath(TimeCaptureModel captureModel)
     {
+        if (captureModel.WindowInformation.Screenshot == null) return null;
         var screenshotPath = $"Screenshots/{DateTime.Now.ToString("yyyy-MM-dd")}/{DateTime.Now.ToString("hh-mm-ss")}.jpeg";
-        var directoryInfo = new FileInfo(screenshotPath).Directory;
+        var directoryInfo = new FileInfo(screenshotPath).Directory!;
         if (!directoryInfo.Exists)
         {
             directoryInfo.Create();

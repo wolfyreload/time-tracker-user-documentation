@@ -76,7 +76,9 @@ public class WindowsWindowTracker
             var foregroundWindowsHandle = GetForegroundWindow();
             GetWindowRect(foregroundWindowsHandle, ref rect);
             var bounds = new Rectangle(rect.Left, rect.Top, rect.Right - rect.Left, rect.Bottom - rect.Top);
-            
+
+            if (bounds.Width == 0 || bounds.Height == 0) return null;
+
             var result = new Bitmap(bounds.Width, bounds.Height);
 
             using var g = Graphics.FromImage(result);
