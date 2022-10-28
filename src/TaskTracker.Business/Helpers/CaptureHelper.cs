@@ -9,23 +9,32 @@ namespace TaskTracker.Business.Helpers;
 
 public class CaptureHelper
 {
-    public static void CaptureTime(TrackerDBContext dbContext, TimeCaptureModel captureModel)
+    public static long CaptureTime(TrackerDBContext dbContext, TimeCaptureModel captureModel)
     {
-        var dbApplication = GetDBApplication(dbContext, captureModel);
-        var dbWindow = GetDBWindow(dbContext, captureModel);
-        var screenshotPath = getScreenshotPath(captureModel);
-
-
-        var dbCaptureModel = new TimeCaptureDatabaseModel()
+        
+        var dbCaptureModel = dbContext.TimeCapture.FirstOrDefault(c => c.TimeCaptureID == captureModel.TimeCaptureID);
+        if (dbCaptureModel == null)
         {
-            StartTime = captureModel.StartTime,
-            EndTime = captureModel.EndTime,
-            WindowInformationNavigation = dbWindow,
-            ApplicationInformationNavigation = dbApplication,
-            ScreenshotPath = screenshotPath
-        };
-        dbContext.TimeCapture.Add(dbCaptureModel);
+            var dbApplication = GetDBApplication(dbContext, captureModel);
+            var dbWindow = GetDBWindow(dbContext, captureModel);
+            var screenshotPath = getScreenshotPath(captureModel);
+            dbCaptureModel = new TimeCaptureDatabaseModel()
+            {
+                StartTime = captureModel.StartTime,
+                EndTime = captureModel.EndTime,
+                WindowInformationNavigation = dbWindow,
+                ApplicationInformationNavigation = dbApplication,
+                ScreenshotPath = screenshotPath
+            };
+            dbContext.TimeCapture.Add(dbCaptureModel);    
+        }
+        else
+        {
+            dbCaptureModel.EndTime = captureModel.EndTime;
+        }
+        
         dbContext.SaveChanges();
+        return dbCaptureModel.TimeCaptureID;
     }
 
     private static ApplicationInformationDatabaseModel GetDBApplication(TrackerDBContext dbContext, TimeCaptureModel captureModel)

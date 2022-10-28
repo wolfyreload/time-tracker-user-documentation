@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using System.Diagnostics;
+using Microsoft.Extensions.DependencyInjection;
 using Serilog;
 using TaskTracker.Business.Helpers;
 using TaskTracker.Business.Model;
@@ -23,23 +24,39 @@ public class Watcher
     {
         Log.Information("Starting window monitor");
         var startTime = DateTime.Now;
-        WindowInformationModel? oldWindowInformation = null;
+        var oldWindowInformation = WindowsWindowTracker.GetWindowInformation();
+        long captureID = 0;
         while (true)
         {
-            var newWindowInformation = WindowsWindowTracker.GetWindowInformation();
-            if (oldWindowInformation != null && !Equals(newWindowInformation, oldWindowInformation))
+            using var scope = _scopeFactory.CreateScope();
+            using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
+            
+            if (oldWindowInformation != null)
             {
-                Log.Debug($"New window title: {newWindowInformation.WindowTitle}");
                 var endTime = DateTime.Now;
+                var captureModel = new TimeCaptureModel()
+                {
+                    TimeCaptureID = captureID, 
+                    StartTime = startTime, 
+                    EndTime = endTime,
+                    WindowInformation = oldWindowInformation
+                };
 
-                using var scope = _scopeFactory.CreateScope();
-                using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
+                captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
+            }
 
-                var captureModel = new TimeCaptureModel() { StartTime = startTime, EndTime = endTime, WindowInformation = oldWindowInformation };
-
-                CaptureHelper.CaptureTime(dbContext, captureModel);
-
+            var newWindowInformation = WindowsWindowTracker.GetWindowInformation();
+            if (!Equals(newWindowInformation, oldWindowInformation))
+            {
+                if (newWindowInformation != null)
+                    Log.Debug($"New window title detected: {newWindowInformation.WindowTitle}");
+                captureID = 0;
                 startTime = DateTime.Now;
+            }
+            else
+            {
+                if (oldWindowInformation != null)
+                    Log.Debug($"Window title hasn't changed: {oldWindowInformation.WindowTitle}");
             }
 
             Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
