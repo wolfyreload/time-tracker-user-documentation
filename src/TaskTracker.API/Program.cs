@@ -40,6 +40,7 @@ builder.Services.AddSpaStaticFiles(configuration =>
 });
 
 GlobalConfigurationSettings.ScreenPollIntervalInSeconds = int.Parse(builder.Configuration["ScreenPollIntervalInSeconds"]);
+GlobalConfigurationSettings.IdleTimeThresholdSeconds = int.Parse(builder.Configuration["IdleTimeThresholdSeconds"]);
 
 var app = builder.Build();
 
