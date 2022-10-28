@@ -39,7 +39,7 @@ public class Watcher
                 startTime = DateTime.Now;
             }
 
-            Thread.Sleep(60 * 1000);
+            Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
             oldWindowInformation = newWindowInformation;
         }
     }

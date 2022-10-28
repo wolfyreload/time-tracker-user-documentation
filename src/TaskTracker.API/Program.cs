@@ -29,6 +29,8 @@ builder.Services.AddSpaStaticFiles(configuration =>
     configuration.RootPath = "ClientApp";
 });
 
+GlobalConfigurationSettings.ScreenPollIntervalInSeconds = int.Parse(builder.Configuration["ScreenPollIntervalInSeconds"]);
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
