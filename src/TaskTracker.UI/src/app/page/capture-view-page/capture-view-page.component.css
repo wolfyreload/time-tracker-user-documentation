@@ -1,0 +1,6 @@
+.task-block {
+  display: inline-block;
+  border: 1px black solid;
+  width: 1px;
+  height: 20px;
+}

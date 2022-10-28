@@ -1,0 +1,23 @@
+<ng-container *ngFor="let task of taskList">
+  <div class="task-block" (mouseenter)="onHoverTaskHandler(task)"></div>
+
+</ng-container>
+
+<ng-container *ngIf="selectedTask">
+  <div>
+    {{selectedTask.startTime}}
+  </div>
+  <div>
+    {{selectedTask.endTime}}
+  </div>
+  <div>
+    {{selectedTask.windowName}}
+  </div>
+  <div>
+    {{selectedTask.applicationName}}
+  </div>
+</ng-container>
+
+
+
+

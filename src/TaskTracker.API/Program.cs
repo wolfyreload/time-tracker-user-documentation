@@ -34,6 +34,10 @@ dbContext.Database.Migrate();
 var watcherService = app.Services.GetService<Watcher>()!;
 watcherService.Start();
 
+app.UseCors(x => x.AllowAnyHeader()
+    .AllowAnyMethod()
+    .WithOrigins("http://localhost:4200"));
+
 app.MapControllers();
 
 app.Run();
