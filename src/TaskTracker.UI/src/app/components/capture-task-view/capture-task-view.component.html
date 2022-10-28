@@ -1,4 +1,4 @@
-<ng-container *ngIf="task && screenshot">
+<ng-container *ngIf="task">
   <div class="view">
     <div>
       Start Time: {{task.startTime | date : 'HH:mm'}}
@@ -17,9 +17,9 @@
     </div>
 
     Screenshot:
-    <img
-      class="screenshot"
-      [src]="screenshot" />
+    <img *ngIf="screenshot"
+         class="screenshot"
+         [src]="screenshot" />
   </div>
 
 </ng-container>

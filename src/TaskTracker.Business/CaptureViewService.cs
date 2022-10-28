@@ -30,11 +30,15 @@ public class CaptureViewService
         return list;
     }
 
-    public ScreenshotModel GetScreenshot(long timeCaptureID)
+    public ScreenshotModel? GetScreenshot(long timeCaptureID)
     {
         var dbCaptureTime = _dbContext.TimeCapture.FirstOrDefault(t => t.TimeCaptureID == timeCaptureID);
-        if (dbCaptureTime == null) throw new InvalidProgramException();
 
+        if (dbCaptureTime?.ScreenshotPath == null)
+        {
+            return null;
+        }
+        
         var fileInfo = new FileInfo(dbCaptureTime.ScreenshotPath);
         if (!fileInfo.Exists) throw new InvalidProgramException();
 
@@ -45,6 +49,7 @@ public class CaptureViewService
         };
 
         return model;
+
     }
-    
+
 }

@@ -23,8 +23,13 @@ export class CapturePreviewComponentComponent implements OnInit, OnChanges {
 
   private getScreenshot() {
     if (this.task === undefined) return;
-    this._captureViewService.apiCaptureViewGetScreenshotTimeCaptureIdGet$Json({timeCaptureID: this.task.timeCaptureID!}).subscribe(screenshot => {
-      this.screenshot = "data:image/jpeg;base64," + screenshot.screenshotData;
-    })
+    this.screenshot = undefined;
+    this._captureViewService
+      .apiCaptureViewGetScreenshotTimeCaptureIdGet$Json({ timeCaptureID: this.task.timeCaptureID! })
+      .subscribe((screenshot) => {
+        if (screenshot !== null) {
+          this.screenshot = 'data:image/jpeg;base64,' + screenshot.screenshotData;
+        }
+      });
   }
 }

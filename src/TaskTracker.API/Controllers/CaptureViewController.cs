@@ -25,7 +25,7 @@ public class CaptureViewController : ControllerBase
     
     [HttpGet]
     [Route("{timeCaptureID}")]
-    public ScreenshotModel GetScreenshot(long timeCaptureID)
+    public ScreenshotModel? GetScreenshot(long timeCaptureID)
     {
         var model = _service.GetScreenshot(timeCaptureID);
         return model;
