@@ -2,6 +2,6 @@
 
 public class ScreenshotModel
 {
-    public FileStream ScreenshotFileStream { get; set; }
+    public byte[] ScreenshotData { get; set; }
     public string ScreenshotName { get; set; }
 }

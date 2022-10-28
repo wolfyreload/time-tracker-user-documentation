@@ -39,7 +39,7 @@ public class CaptureViewService
 
         var model = new ScreenshotModel()
         {
-            ScreenshotFileStream = fileInfo.OpenRead(),
+            ScreenshotData = File.ReadAllBytes(fileInfo.FullName),
             ScreenshotName = dbCaptureTime.ScreenshotPath
         };
 

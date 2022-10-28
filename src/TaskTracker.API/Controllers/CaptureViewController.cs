@@ -25,13 +25,9 @@ public class CaptureViewController : ControllerBase
     
     [HttpGet]
     [Route("{timeCaptureID}")]
-    public FileStreamResult GetScreenshot(long timeCaptureID)
+    public ScreenshotModel GetScreenshot(long timeCaptureID)
     {
-        var mimeType = "image/jpeg";
         var model = _service.GetScreenshot(timeCaptureID);
-        return new FileStreamResult(model.ScreenshotFileStream, mimeType)
-        {
-            FileDownloadName = model.ScreenshotName
-        };
+        return model;
     }
 }

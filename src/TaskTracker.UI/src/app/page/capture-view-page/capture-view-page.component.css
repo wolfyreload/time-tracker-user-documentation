@@ -4,3 +4,8 @@
   width: 1px;
   height: 20px;
 }
+
+.screenshot {
+  width: 80vw;
+  height: auto;
+}

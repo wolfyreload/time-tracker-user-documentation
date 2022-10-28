@@ -10,6 +10,7 @@ import { Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
 
 import { CaptureViewListModel } from '../models/capture-view-list-model';
+import { ScreenshotModel } from '../models/screenshot-model';
 
 @Injectable({
   providedIn: 'root',
@@ -126,15 +127,15 @@ export class CaptureViewService extends BaseService {
 
   /**
    * This method provides access to the full `HttpResponse`, allowing access to response headers.
-   * To access only the response body, use `apiCaptureViewGetScreenshotTimeCaptureIdGet()` instead.
+   * To access only the response body, use `apiCaptureViewGetScreenshotTimeCaptureIdGet$Plain()` instead.
    *
    * This method doesn't expect any request body.
    */
-  apiCaptureViewGetScreenshotTimeCaptureIdGet$Response(params: {
+  apiCaptureViewGetScreenshotTimeCaptureIdGet$Plain$Response(params: {
     timeCaptureID: number;
     context?: HttpContext
   }
-): Observable<StrictHttpResponse<void>> {
+): Observable<StrictHttpResponse<ScreenshotModel>> {
 
     const rb = new RequestBuilder(this.rootUrl, CaptureViewService.ApiCaptureViewGetScreenshotTimeCaptureIdGetPath, 'get');
     if (params) {
@@ -143,30 +144,76 @@ export class CaptureViewService extends BaseService {
 
     return this.http.request(rb.build({
       responseType: 'text',
-      accept: '*/*',
+      accept: 'text/plain',
       context: params?.context
     })).pipe(
       filter((r: any) => r instanceof HttpResponse),
       map((r: HttpResponse<any>) => {
-        return (r as HttpResponse<any>).clone({ body: undefined }) as StrictHttpResponse<void>;
+        return r as StrictHttpResponse<ScreenshotModel>;
       })
     );
   }
 
   /**
    * This method provides access to only to the response body.
-   * To access the full response (for headers, for example), `apiCaptureViewGetScreenshotTimeCaptureIdGet$Response()` instead.
+   * To access the full response (for headers, for example), `apiCaptureViewGetScreenshotTimeCaptureIdGet$Plain$Response()` instead.
    *
    * This method doesn't expect any request body.
    */
-  apiCaptureViewGetScreenshotTimeCaptureIdGet(params: {
+  apiCaptureViewGetScreenshotTimeCaptureIdGet$Plain(params: {
     timeCaptureID: number;
     context?: HttpContext
   }
-): Observable<void> {
+): Observable<ScreenshotModel> {
 
-    return this.apiCaptureViewGetScreenshotTimeCaptureIdGet$Response(params).pipe(
-      map((r: StrictHttpResponse<void>) => r.body as void)
+    return this.apiCaptureViewGetScreenshotTimeCaptureIdGet$Plain$Response(params).pipe(
+      map((r: StrictHttpResponse<ScreenshotModel>) => r.body as ScreenshotModel)
+    );
+  }
+
+  /**
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `apiCaptureViewGetScreenshotTimeCaptureIdGet$Json()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  apiCaptureViewGetScreenshotTimeCaptureIdGet$Json$Response(params: {
+    timeCaptureID: number;
+    context?: HttpContext
+  }
+): Observable<StrictHttpResponse<ScreenshotModel>> {
+
+    const rb = new RequestBuilder(this.rootUrl, CaptureViewService.ApiCaptureViewGetScreenshotTimeCaptureIdGetPath, 'get');
+    if (params) {
+      rb.path('timeCaptureID', params.timeCaptureID, {});
+    }
+
+    return this.http.request(rb.build({
+      responseType: 'json',
+      accept: 'text/json',
+      context: params?.context
+    })).pipe(
+      filter((r: any) => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<ScreenshotModel>;
+      })
+    );
+  }
+
+  /**
+   * This method provides access to only to the response body.
+   * To access the full response (for headers, for example), `apiCaptureViewGetScreenshotTimeCaptureIdGet$Json$Response()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  apiCaptureViewGetScreenshotTimeCaptureIdGet$Json(params: {
+    timeCaptureID: number;
+    context?: HttpContext
+  }
+): Observable<ScreenshotModel> {
+
+    return this.apiCaptureViewGetScreenshotTimeCaptureIdGet$Json$Response(params).pipe(
+      map((r: StrictHttpResponse<ScreenshotModel>) => r.body as ScreenshotModel)
     );
   }
 

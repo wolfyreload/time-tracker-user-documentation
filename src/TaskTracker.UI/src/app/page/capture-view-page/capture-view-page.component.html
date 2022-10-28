@@ -5,10 +5,10 @@
 
 <ng-container *ngIf="selectedTask">
   <div>
-    {{selectedTask.startTime}}
+    {{selectedTask.startTime | date : 'yyyy-MM-dd HH:mm'}}
   </div>
   <div>
-    {{selectedTask.endTime}}
+    {{selectedTask.endTime | date : 'yyyy-MM-dd HH:mm'}}
   </div>
   <div>
     {{selectedTask.windowName}}
@@ -16,6 +16,11 @@
   <div>
     {{selectedTask.applicationName}}
   </div>
+
+  <img
+      *ngIf="screenshot !== undefined"
+      class="screenshot"
+       [src]="screenshot" />
 </ng-container>
 
 
