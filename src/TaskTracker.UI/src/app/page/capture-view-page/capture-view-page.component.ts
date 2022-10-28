@@ -12,9 +12,9 @@ import {formatDate} from '@angular/common';
 export class CaptureViewPageComponent implements OnInit {
   taskList: Array<CaptureViewListModel> = [];
   hoverTask: CaptureViewListModel | undefined;
-  screenshot: string | undefined;
   selectedStartTask: CaptureViewListModel | undefined;
   selectedEndTask: CaptureViewListModel | undefined;
+  totalActivityLength: string = '';
 
   constructor(@Inject(LOCALE_ID) private locale: string, private _captureViewService: CaptureViewService, private _route: ActivatedRoute) {
   }
@@ -29,17 +29,36 @@ export class CaptureViewPageComponent implements OnInit {
     });
   }
 
-
   onHoverTaskHandler(task: CaptureViewListModel) {
     this.hoverTask = task;
   }
 
+  onHoverLeaveTaskHandler() {
+    this.hoverTask = undefined;
+  }
+
   onStartGridClickHandler(task: CaptureViewListModel) {
     this.selectedStartTask = task;
+    this.calculateActivityLength();
   }
 
   onEndGridClickHandler(task: CaptureViewListModel) {
     this.selectedEndTask = task;
+    this.calculateActivityLength();
+  }
 
+  private calculateActivityLength() {
+    let totalLength = '';
+    if (this.selectedStartTask !== undefined && this.selectedEndTask !== undefined) {
+      let dateStart = new Date(this.selectedStartTask.startTime!);
+      let dateEnd = new Date(this.selectedEndTask.endTime!);
+
+      let lengthInMinutes = Math.floor((dateEnd.getTime() - dateStart.getTime()) / 1000 / 60);
+      let hoursPart = Math.floor(lengthInMinutes / 60);
+      let minutesPart = lengthInMinutes % 60;
+
+      totalLength = hoursPart + ':' + minutesPart.toString().padStart(2, "0");
+    }
+      this.totalActivityLength = totalLength;
   }
 }

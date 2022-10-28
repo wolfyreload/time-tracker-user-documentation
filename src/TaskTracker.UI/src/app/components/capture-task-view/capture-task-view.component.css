@@ -1,0 +1,9 @@
+.screenshot {
+  width: 99%;
+  height: auto;
+}
+
+.view {
+  width: 45vw;
+  display: inline-block;
+}

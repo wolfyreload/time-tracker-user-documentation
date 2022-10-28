@@ -4,6 +4,7 @@
          [style.width]="task.timeInMinutes + 'px'"
          [class.selected]="task === selectedStartTask"
          (mouseenter)="onHoverTaskHandler(task)"
+         (mouseleave)="onHoverLeaveTaskHandler()"
          (click)="onStartGridClickHandler(task)">
     </div>
   </ng-container>
@@ -14,6 +15,7 @@
          [style.width]="task.timeInMinutes + 'px'"
          [class.selected]="task === selectedEndTask"
          (mouseenter)="onHoverTaskHandler(task)"
+         (mouseleave)="onHoverLeaveTaskHandler()"
          (click)="onEndGridClickHandler(task)">
     </div>
   </ng-container>
@@ -21,6 +23,11 @@
 
 <app-capture-preview-component *ngIf="hoverTask" [task]="hoverTask"></app-capture-preview-component>
 
+<app-capture-task-view-component *ngIf="selectedStartTask" [task]="selectedStartTask"></app-capture-task-view-component>
+<app-capture-task-view-component *ngIf="selectedEndTask" [task]="selectedEndTask"></app-capture-task-view-component>
+<div *ngIf="totalActivityLength !== ''">
+  Total Activity Length: {{ totalActivityLength }} Hours
+</div>
 
 
 
