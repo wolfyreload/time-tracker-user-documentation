@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:prod": "ng build --configuration production",
     "format:prettier": "prettier --config .prettierrc src/**/*.{ts,js,json,scss,css} --write",
     "format:html": "glob-run html-beautify -r src/**/*.html",
     "format": "npm run format:prettier && npm run format:html",
