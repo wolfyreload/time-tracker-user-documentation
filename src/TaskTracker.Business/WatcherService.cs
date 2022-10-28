@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Serilog;
 using TaskTracker.Business.Helpers;
 using TaskTracker.Business.Model;
 using TaskTracker.Database;
@@ -20,6 +21,7 @@ public class Watcher
 
     private void monitorWindowChanges()
     {
+        Log.Information("Starting window monitor");
         var startTime = DateTime.Now;
         WindowInformationModel? oldWindowInformation = null;
         while (true)
@@ -27,6 +29,7 @@ public class Watcher
             var newWindowInformation = WindowsWindowTracker.GetWindowInformation();
             if (oldWindowInformation != null && !Equals(newWindowInformation, oldWindowInformation))
             {
+                Log.Debug($"New window title: {newWindowInformation.WindowTitle}");
                 var endTime = DateTime.Now;
 
                 using var scope = _scopeFactory.CreateScope();
