@@ -15,35 +15,32 @@ public class Watcher
     }
     public void Start()
     {
-        Task.Run(() =>
+        Task.Run(monitorWindowChanges);
+    }
+
+    private void monitorWindowChanges()
+    {
+        var startTime = DateTime.Now;
+        WindowInformationModel? oldWindowInformation = null;
+        while (true)
         {
-            var startTime = DateTime.Now;
-            WindowInformationModel? oldWindowInformation = null;
-            while (true)
+            var newWindowInformation = WindowsWindowTracker.GetWindowInformation();
+            if (oldWindowInformation != null && !Equals(newWindowInformation, oldWindowInformation))
             {
-                var newWindowInformation = WindowsWindowTracker.GetWindowInformation();
-                if (oldWindowInformation != null && !Equals(newWindowInformation, oldWindowInformation))
-                {
-                    var endTime = DateTime.Now;
-                    
-                    using var scope = _scopeFactory.CreateScope();
-                    using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
+                var endTime = DateTime.Now;
 
-                    var captureModel = new TimeCaptureModel()
-                    {
-                        StartTime = startTime,
-                        EndTime = endTime,
-                        WindowInformation = oldWindowInformation
-                    };
+                using var scope = _scopeFactory.CreateScope();
+                using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
 
-                    CaptureHelper.CaptureTime(dbContext, captureModel);
+                var captureModel = new TimeCaptureModel() { StartTime = startTime, EndTime = endTime, WindowInformation = oldWindowInformation };
 
-                    startTime = DateTime.Now;
-                }
-                Thread.Sleep(1 * 1000);
-                oldWindowInformation = newWindowInformation;
+                CaptureHelper.CaptureTime(dbContext, captureModel);
+
+                startTime = DateTime.Now;
             }
-    
-        });
+
+            Thread.Sleep(1 * 1000);
+            oldWindowInformation = newWindowInformation;
+        }
     }
 }
