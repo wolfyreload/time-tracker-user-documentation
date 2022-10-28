@@ -28,21 +28,19 @@ public class Watcher
         long captureID = 0;
         while (true)
         {
+            var isUserIdle = IdleTracker.IsUserIdle();
             using var scope = _scopeFactory.CreateScope();
             using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
+            if (isUserIdle)
+            {
+                captureID = captureIdleTime(captureID, startTime, dbContext);
+                Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
+                continue;
+            }
             
             if (oldWindowInformation != null)
             {
-                var endTime = DateTime.Now;
-                var captureModel = new TimeCaptureModel()
-                {
-                    TimeCaptureID = captureID, 
-                    StartTime = startTime, 
-                    EndTime = endTime,
-                    WindowInformation = oldWindowInformation
-                };
-
-                captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
+                captureID = captureWindowInfo(captureID, startTime, oldWindowInformation, dbContext);
             }
 
             var newWindowInformation = WindowsWindowTracker.GetWindowInformation();
@@ -50,21 +48,9 @@ public class Watcher
             {
                 if (newWindowInformation != null)
                     Log.Debug($"New application focus detected: {newWindowInformation.ApplicationPath}");
-              
-                startTime = DateTime.Now;
-                var endTime = DateTime.Now;
-                if (newWindowInformation != null)
-                {
-                    var captureModel = new TimeCaptureModel()
-                    {
-                        TimeCaptureID = captureID, 
-                        StartTime = startTime, 
-                        EndTime = endTime,
-                        WindowInformation = newWindowInformation
-                    };
 
-                    captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
-                }
+                startTime = DateTime.Now;
+                captureID = captureWindowInfo(captureID, startTime, newWindowInformation, dbContext);
             }
             else
             {
@@ -75,5 +61,43 @@ public class Watcher
             Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
             oldWindowInformation = newWindowInformation;
         }
+    }
+
+    private static long captureWindowInfo(long captureID, DateTime startTime,
+        WindowInformationModel? oldWindowInformation, TrackerDBContext dbContext)
+    {
+        var endTime = DateTime.Now;
+        if (oldWindowInformation == null) return captureID;
+        var captureModel = new TimeCaptureModel()
+        {
+            TimeCaptureID = captureID,
+            StartTime = startTime,
+            EndTime = endTime,
+            WindowInformation = oldWindowInformation
+        };
+
+        captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
+
+        return captureID;
+    }
+
+    private static long captureIdleTime(long captureID, DateTime startTime, TrackerDBContext dbContext)
+    {
+        var endTime = DateTime.Now;
+        var captureModel = new TimeCaptureModel()
+        {
+            TimeCaptureID = captureID,
+            StartTime = startTime,
+            EndTime = endTime,
+            WindowInformation = new WindowInformationModel()
+            {
+                Screenshot = null,
+                ApplicationPath = "IDLE",
+                WindowTitle = "IDLE"
+            }
+        };
+
+        captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
+        return captureID;
     }
 }
