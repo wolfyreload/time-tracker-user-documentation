@@ -1,10 +1,19 @@
-﻿using TaskTracker.Business.Model;
+﻿using Microsoft.Extensions.DependencyInjection;
+using TaskTracker.Business.Helpers;
+using TaskTracker.Business.Model;
+using TaskTracker.Database;
 
 namespace TaskTracker.Business;
 
-public static class Watcher
+public class Watcher
 {
-    public static void Start()
+    private readonly IServiceScopeFactory _scopeFactory;
+
+    public Watcher(IServiceScopeFactory scopeFactory)
+    {
+        _scopeFactory = scopeFactory;
+    }
+    public void Start()
     {
         Task.Run(() =>
         {
@@ -13,11 +22,25 @@ public static class Watcher
             while (true)
             {
                 var newWindowInformation = WindowsWindowTracker.GetWindowInformation();
-                if (!Equals(newWindowInformation, oldWindowInformation))
+                if (oldWindowInformation != null && !Equals(newWindowInformation, oldWindowInformation))
                 {
                     var endTime = DateTime.Now;
+                    
+                    using var scope = _scopeFactory.CreateScope();
+                    using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
+
+                    var captureModel = new TimeCaptureModel()
+                    {
+                        StartTime = startTime,
+                        EndTime = endTime,
+                        WindowInformation = oldWindowInformation
+                    };
+
+                    CaptureHelper.CaptureTime(dbContext, captureModel);
+
+                    startTime = DateTime.Now;
                 }
-                Thread.Sleep(60 * 1000);
+                Thread.Sleep(1 * 1000);
                 oldWindowInformation = newWindowInformation;
             }
     
