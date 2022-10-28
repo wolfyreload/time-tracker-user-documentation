@@ -1,0 +1,24 @@
+{
+  "semi": true,
+  "printWidth": 100,
+  "useTabs": false,
+  "endOfLine": "crlf",
+  "overrides": [
+    {
+      "files": ["*.ts"],
+      "options": {
+        "tabWidth": 2,
+        "bracketSpacing": true,
+        "singleQuote": true,
+        "trailingComma": "none",
+        "arrowParens": "always"
+      }
+    },
+    {
+      "files": ["*.css", "*.scss"],
+      "options": {
+        "tabWidth": 2
+      }
+    }
+  ]
+}
