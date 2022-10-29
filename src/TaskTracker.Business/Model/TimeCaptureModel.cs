@@ -1,11 +1,9 @@
-﻿using TaskTracker.Database.Model;
-
-namespace TaskTracker.Business.Model;
+﻿namespace TaskTracker.Business.Model;
 
 public class TimeCaptureModel
 {
     public long TimeCaptureID;
-    public WindowInformationModel WindowInformation { get; set; }
-    public DateTime StartTime { get; set; }
-    public DateTime EndTime { get; set; }
+    public WindowInformationModel WindowInformation { get; init; } = null!;
+    public DateTime StartTime { get; init; }
+    public DateTime EndTime { get; init; }
 }

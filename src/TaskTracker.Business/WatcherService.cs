@@ -1,5 +1,4 @@
-﻿using System.Diagnostics;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using Serilog;
 using TaskTracker.Business.Helpers;
 using TaskTracker.Business.Model;
@@ -17,7 +16,7 @@ public class Watcher
     }
     public void Start()
     {
-        Task.Run(monitorWindowChanges);
+        Task.Run(() => monitorWindowChanges());
     }
 
     private void monitorWindowChanges()
@@ -61,8 +60,8 @@ public class Watcher
             var newWindowInformation = WindowsWindowTracker.GetWindowInformation();
             if (!Equals(newWindowInformation, oldWindowInformation))
             {
-                if (newWindowInformation != null)
-                    Log.Debug($"New application focus detected: {newWindowInformation.ApplicationPath}");
+
+                Log.Debug($"New application focus detected: {newWindowInformation.ApplicationPath}");
 
                 startTime = DateTime.Now;
                 captureID = 0;
@@ -71,13 +70,14 @@ public class Watcher
             }
             else
             {
-                if (oldWindowInformation != null)
-                    Log.Debug($"Application focus hasn't changed: {oldWindowInformation.ApplicationPath}");
+                Log.Debug($"Application focus hasn't changed: {oldWindowInformation.ApplicationPath}");
             }
 
             Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
             oldWindowInformation = newWindowInformation;
         }
+        
+        // ReSharper disable once FunctionNeverReturns
     }
 
 

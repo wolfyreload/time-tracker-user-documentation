@@ -4,9 +4,9 @@ namespace TaskTracker.Business.Model;
 
 public class WindowInformationModel
 {
-    public string WindowTitle { get; set; }
-    public string ApplicationPath { get; set; }
-    public Bitmap? Screenshot { get; set; }
+    public string WindowTitle { get; init; } = null!;
+    public string ApplicationPath { get; init; } = null!;
+    public Bitmap? Screenshot { get; init; }
 
     public override string ToString()
     {
@@ -15,8 +15,9 @@ public class WindowInformationModel
 
     public override bool Equals(object? other)
     {
-        if (other is not WindowInformationModel) return false;
-        return ApplicationPath == ((WindowInformationModel)other).ApplicationPath;
+        var model = other as WindowInformationModel;
+        if (model == null) return false;
+        return ApplicationPath == model.ApplicationPath;
     }
 
     public override int GetHashCode()

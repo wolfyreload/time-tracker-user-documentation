@@ -7,7 +7,7 @@ using TaskTracker.Database.Model;
 
 namespace TaskTracker.Business.Helpers;
 
-public class CaptureHelper
+public static class CaptureHelper
 {
     public static long CaptureTime(TrackerDBContext dbContext, TimeCaptureModel captureModel)
     {

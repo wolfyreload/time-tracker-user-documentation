@@ -6,18 +6,20 @@ namespace TaskTracker.Database.Model;
 
 [Table("TimeCapture")]
 [Index(nameof(StartTime))]
-public class TimeCaptureDatabaseModel
+public sealed class TimeCaptureDatabaseModel
 {
     [Key]
-    public long TimeCaptureID { get; set; }
-    public DateTime StartTime { get; set; }
+    // ReSharper disable once UnusedAutoPropertyAccessor.Global
+    public long TimeCaptureID { get; init; }
+    public DateTime StartTime { get; init; }
     public DateTime EndTime { get; set; }
     public long WindowTitleInformationID { get; set; }
     public long ApplicationInformationID { get; set; }
-    public string? ScreenshotPath { get; set; }
+    public string? ScreenshotPath { get; init; }
 
     [ForeignKey(nameof(WindowTitleInformationID))]
-    public virtual WindowInformationDatabaseModel WindowInformationNavigation { get; set; }
+    public WindowInformationDatabaseModel WindowInformationNavigation { get; init; } = null!;
+
     [ForeignKey(nameof(ApplicationInformationID))]
-    public virtual ApplicationInformationDatabaseModel ApplicationInformationNavigation { get; set; }
+    public ApplicationInformationDatabaseModel ApplicationInformationNavigation { get; init; } = null!;
 }

@@ -13,11 +13,12 @@ public class ApplicationInformationDatabaseModel
     [StringLength(32)]
     [Column(TypeName = "varchar(32)")]
     [Required]
-    public string Hash { get; set; } = null!;
+    public string Hash { get; init; } = null!;
 
     [Required]
-    public string ApplicationName { get; set; } = null!;
+    public string ApplicationName { get; init; } = null!;
 
     [Required]
-    public string ApplicationPath { get; set; } = null!;
+    // ReSharper disable once UnusedAutoPropertyAccessor.Global
+    public string ApplicationPath { get; init; } = null!;
 }

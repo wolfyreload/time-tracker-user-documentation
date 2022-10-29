@@ -3,13 +3,13 @@ using Serilog;
 
 namespace TaskTracker.Business;
 
-public class IdleTracker
+public static class IdleTracker
 {
     [DllImport("User32.dll")]
     private static extern bool 
         GetLastInputInfo(ref LASTINPUTINFO plii);
 
-    internal struct LASTINPUTINFO 
+    private struct LASTINPUTINFO 
     {
         public uint cbSize;
 
@@ -18,7 +18,7 @@ public class IdleTracker
 
     public static bool IsUserIdle()
     {
-        LASTINPUTINFO lastInPut = new LASTINPUTINFO();
+        var lastInPut = new LASTINPUTINFO();
         lastInPut.cbSize = (uint)Marshal.SizeOf(lastInPut);
         GetLastInputInfo(ref lastInPut);
         var idleTimeSeconds = ((uint)Environment.TickCount - lastInPut.dwTime)/1000;

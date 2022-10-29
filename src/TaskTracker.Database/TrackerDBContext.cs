@@ -1,14 +1,15 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using TaskTracker.Database.Model;
+// ReSharper disable UnusedAutoPropertyAccessor.Global
 
 namespace TaskTracker.Database;
 
 public class TrackerDBContext: DbContext
 {
-   public DbSet<TimeCaptureDatabaseModel> TimeCapture { get; set; }
-   public DbSet<WindowInformationDatabaseModel> WindowInformation { get; set; }
-   public DbSet<ApplicationInformationDatabaseModel> ApplicationInformation { get; set; }
-   
+   public DbSet<TimeCaptureDatabaseModel> TimeCapture { get; set; } = null!;
+   public DbSet<WindowInformationDatabaseModel> WindowInformation { get; set; } = null!;
+   public DbSet<ApplicationInformationDatabaseModel> ApplicationInformation { get; set; } = null!;
+
    public TrackerDBContext(DbContextOptions<TrackerDBContext> options)
       : base(options)
    {

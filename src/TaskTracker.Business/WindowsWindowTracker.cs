@@ -5,7 +5,7 @@ using TaskTracker.Business.Model;
 
 namespace TaskTracker.Business;
 
-public class WindowsWindowTracker
+public static class WindowsWindowTracker
 {
          [DllImport("user32.dll")]
         private static extern IntPtr GetForegroundWindow();
@@ -24,10 +24,6 @@ public class WindowsWindowTracker
 
         [DllImport("kernel32.dll")]
         private static extern bool CloseHandle(IntPtr handle);
-        
-        [DllImport("psapi.dll")]
-        private static extern uint GetModuleBaseName(IntPtr hWnd, IntPtr hModule, StringBuilder lpFileName, int nSize);
-
 
         [DllImport("psapi.dll")]
         private static extern uint GetModuleFileNameEx(IntPtr hWnd, IntPtr hModule, StringBuilder lpFileName, int nSize);
@@ -70,7 +66,7 @@ public class WindowsWindowTracker
             return text.ToString();
         }
         
-        private static Bitmap getScreenshot()
+        private static Bitmap? getScreenshot()
         {
             var rect = new Rect();
             var foregroundWindowsHandle = GetForegroundWindow();
@@ -87,7 +83,7 @@ public class WindowsWindowTracker
             return result;
         }
         
-        public static WindowInformationModel? GetWindowInformation()
+        public static WindowInformationModel GetWindowInformation()
         {
             var model = new WindowInformationModel()
             {
