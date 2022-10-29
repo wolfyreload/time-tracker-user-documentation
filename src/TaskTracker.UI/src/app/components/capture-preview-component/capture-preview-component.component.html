@@ -1,27 +1,27 @@
 <p-card header="Preview">
-<ng-container *ngIf="task">
-  <div class="hover">
-    <div>
-      Start Time: {{task.startTime | date : 'HH:mm'}}
-    </div>
-    <div>
-      End Time: {{task.endTime | date : 'HH:mm'}}
-    </div>
-    <div>
-      Activity Length: {{ task.timeInMinutes }} Minutes
-    </div>
-    <div>
-      Window Name: {{task.windowName}}
-    </div>
-    <div>
-      Application Name: {{task.applicationName}}
+  <ng-container *ngIf="task">
+    <div class="hover">
+      <div>
+        Start Time: {{task.startTime | date : 'HH:mm'}}
+      </div>
+      <div>
+        End Time: {{task.endTime | date : 'HH:mm'}}
+      </div>
+      <div>
+        Activity Length: {{ task.timeInMinutes }} Minutes
+      </div>
+      <div>
+        Window Name: {{task.windowName}}
+      </div>
+      <div>
+        Application Name: {{task.applicationName}}
+      </div>
+
+      Screenshot:
+      <img *ngIf="screenshot"
+           class="screenshot"
+           [src]="screenshot" />
     </div>
 
-    Screenshot:
-    <img *ngIf="screenshot"
-         class="screenshot"
-         [src]="screenshot" />
-  </div>
-
-</ng-container>
+  </ng-container>
 </p-card>
