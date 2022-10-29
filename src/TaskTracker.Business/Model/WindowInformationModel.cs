@@ -16,7 +16,8 @@ public class WindowInformationModel
     public override bool Equals(object? other)
     {
         var model = other as WindowInformationModel;
-        if (model == null) return false;
+        if (model == null)
+            return false;
         return ApplicationPath == model.ApplicationPath;
     }
 

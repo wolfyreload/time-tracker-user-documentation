@@ -14,6 +14,7 @@ public class Watcher
     {
         _scopeFactory = scopeFactory;
     }
+
     public void Start()
     {
         Task.Run(() => monitorWindowChanges());
@@ -22,10 +23,10 @@ public class Watcher
     private void monitorWindowChanges()
     {
         Log.Information("Starting window monitor");
-        
+
         Log.Information("Filling in no activity time");
         captureNoActivityTime();
-        
+
         var startTime = DateTime.Now;
         var oldWindowInformation = WindowsWindowTracker.GetWindowInformation();
         long captureID = 0;
@@ -50,7 +51,7 @@ public class Watcher
             }
 
             wasIdle = false;
-            
+
             if (oldWindowInformation != null)
             {
                 captureID = captureWindowInfo(captureID, startTime, oldWindowInformation);
@@ -60,8 +61,9 @@ public class Watcher
             var newWindowInformation = WindowsWindowTracker.GetWindowInformation();
             if (!Equals(newWindowInformation, oldWindowInformation))
             {
-
-                Log.Debug($"New application focus detected: {newWindowInformation.ApplicationPath}");
+                Log.Debug(
+                    $"New application focus detected: {newWindowInformation.ApplicationPath}"
+                );
 
                 startTime = DateTime.Now;
                 captureID = 0;
@@ -70,24 +72,29 @@ public class Watcher
             }
             else
             {
-                Log.Debug($"Application focus hasn't changed: {oldWindowInformation.ApplicationPath}");
+                Log.Debug(
+                    $"Application focus hasn't changed: {oldWindowInformation.ApplicationPath}"
+                );
             }
 
             Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
             oldWindowInformation = newWindowInformation;
         }
-        
+
         // ReSharper disable once FunctionNeverReturns
     }
 
-
-    private long captureWindowInfo(long captureID, DateTime startTime,
-        WindowInformationModel? oldWindowInformation)
+    private long captureWindowInfo(
+        long captureID,
+        DateTime startTime,
+        WindowInformationModel? oldWindowInformation
+    )
     {
         using var scope = _scopeFactory.CreateScope();
         using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
         var endTime = DateTime.Now;
-        if (oldWindowInformation == null) return captureID;
+        if (oldWindowInformation == null)
+            return captureID;
         var captureModel = new TimeCaptureModel()
         {
             TimeCaptureID = captureID,
@@ -122,7 +129,7 @@ public class Watcher
         captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
         return captureID;
     }
-    
+
     private void captureNoActivityTime()
     {
         using var scope = _scopeFactory.CreateScope();
@@ -133,7 +140,7 @@ public class Watcher
         startTime = getMaxLastEndTimeForToday(dbContext, startTime, endTime);
         Log.Debug($"No activity start time: {startTime}");
         Log.Debug($"No activity end time: {endTime}");
-        
+
         var captureModel = new TimeCaptureModel()
         {
             TimeCaptureID = 0,
@@ -150,14 +157,19 @@ public class Watcher
         CaptureHelper.CaptureTime(dbContext, captureModel);
     }
 
-    private static DateTime getMaxLastEndTimeForToday(TrackerDBContext dbContext, DateTime startTime, DateTime endTime)
+    private static DateTime getMaxLastEndTimeForToday(
+        TrackerDBContext dbContext,
+        DateTime startTime,
+        DateTime endTime
+    )
     {
         var itemsCapturedToday = dbContext.TimeCapture
             .Where(t => startTime <= t.StartTime && t.StartTime <= endTime)
             .Select(s => s.EndTime);
 
-        if (!itemsCapturedToday.Any()) return startTime;
-        
+        if (!itemsCapturedToday.Any())
+            return startTime;
+
         var maxEndTimeForToday = itemsCapturedToday.Max();
         return maxEndTimeForToday;
     }

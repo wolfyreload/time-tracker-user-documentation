@@ -9,21 +9,28 @@ using TaskTracker.Database;
 var path = new FileInfo(Assembly.GetEntryAssembly()?.Location!).DirectoryName;
 Directory.SetCurrentDirectory(path!);
 
-Log.Logger = new LoggerConfiguration()
-    .MinimumLevel.Debug()
+Log.Logger = new LoggerConfiguration().MinimumLevel
+    .Debug()
     .WriteTo.Console()
-    .WriteTo.File("logs/log.txt", outputTemplate: "{Timestamp:HH:mm:ss.fff} [{Level:u3}] {Message:lj}{NewLine}{Exception}", rollingInterval: RollingInterval.Day)
+    .WriteTo.File(
+        "logs/log.txt",
+        outputTemplate: "{Timestamp:HH:mm:ss.fff} [{Level:u3}] {Message:lj}{NewLine}{Exception}",
+        rollingInterval: RollingInterval.Day
+    )
     .CreateLogger();
 
 Log.Information("Starting Task Tracker");
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddDbContext<TrackerDBContext>(options => options.UseSqlite("Data Source=time-tracker.db"));
+builder.Services.AddDbContext<TrackerDBContext>(
+    options => options.UseSqlite("Data Source=time-tracker.db")
+);
 builder.Services.AddScoped<CaptureViewService>();
 builder.Services.AddSingleton<Watcher>();
 
 builder.Services.AddControllers();
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -38,8 +45,12 @@ builder.Services.AddSpaStaticFiles(configuration =>
     configuration.RootPath = "ClientApp";
 });
 
-GlobalConfigurationSettings.ScreenPollIntervalInSeconds = int.Parse(builder.Configuration["ScreenPollIntervalInSeconds"]);
-GlobalConfigurationSettings.IdleTimeThresholdSeconds = int.Parse(builder.Configuration["IdleTimeThresholdSeconds"]);
+GlobalConfigurationSettings.ScreenPollIntervalInSeconds = int.Parse(
+    builder.Configuration["ScreenPollIntervalInSeconds"]
+);
+GlobalConfigurationSettings.IdleTimeThresholdSeconds = int.Parse(
+    builder.Configuration["IdleTimeThresholdSeconds"]
+);
 
 var app = builder.Build();
 
@@ -48,10 +59,8 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
-    
-    app.UseCors(x => x.AllowAnyHeader()
-        .AllowAnyMethod()
-        .WithOrigins("http://localhost:4200"));
+
+    app.UseCors(x => x.AllowAnyHeader().AllowAnyMethod().WithOrigins("http://localhost:4200"));
 }
 
 using var scope = app.Services.CreateScope();
@@ -97,10 +106,7 @@ app.Use(
     }
 );
 
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller}/{action=Index}/{id?}");
-
+app.MapControllerRoute(name: "default", pattern: "{controller}/{action=Index}/{id?}");
 
 app.UseSpa(spa =>
 {

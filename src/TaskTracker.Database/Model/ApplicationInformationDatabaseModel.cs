@@ -10,6 +10,7 @@ public class ApplicationInformationDatabaseModel
 {
     [Key]
     public long ApplicationInformationID { get; set; }
+
     [StringLength(32)]
     [Column(TypeName = "varchar(32)")]
     [Required]

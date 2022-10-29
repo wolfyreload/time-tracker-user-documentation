@@ -17,30 +17,37 @@ public class CaptureViewService
         var endDate = startDate.AddDays(1);
         var list = _dbContext.TimeCapture
             .Where(t => startDate <= t.StartTime && t.EndTime <= endDate)
-            .Select(t => new CaptureViewListModel()
-            {
-                TimeCaptureID = t.TimeCaptureID,
-                StartTime = t.StartTime,
-                EndTime = t.EndTime,
-                TimeInMinutes = (long)(t.EndTime - t.StartTime).TotalMinutes,
-                ApplicationName = t.ApplicationInformationNavigation.ApplicationName,
-                WindowName = t.WindowInformationNavigation.WindowName,
-            }).ToArray();
+            .Select(
+                t =>
+                    new CaptureViewListModel()
+                    {
+                        TimeCaptureID = t.TimeCaptureID,
+                        StartTime = t.StartTime,
+                        EndTime = t.EndTime,
+                        TimeInMinutes = (long)(t.EndTime - t.StartTime).TotalMinutes,
+                        ApplicationName = t.ApplicationInformationNavigation.ApplicationName,
+                        WindowName = t.WindowInformationNavigation.WindowName,
+                    }
+            )
+            .ToArray();
 
         return list;
     }
 
     public ScreenshotModel? GetScreenshot(long timeCaptureID)
     {
-        var dbCaptureTime = _dbContext.TimeCapture.FirstOrDefault(t => t.TimeCaptureID == timeCaptureID);
+        var dbCaptureTime = _dbContext.TimeCapture.FirstOrDefault(
+            t => t.TimeCaptureID == timeCaptureID
+        );
 
         if (dbCaptureTime?.ScreenshotPath == null)
         {
             return null;
         }
-        
+
         var fileInfo = new FileInfo(dbCaptureTime.ScreenshotPath);
-        if (!fileInfo.Exists) throw new InvalidProgramException();
+        if (!fileInfo.Exists)
+            throw new InvalidProgramException();
 
         var model = new ScreenshotModel()
         {
@@ -49,7 +56,5 @@ public class CaptureViewService
         };
 
         return model;
-
     }
-
 }

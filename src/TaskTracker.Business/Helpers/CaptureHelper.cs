@@ -11,8 +11,9 @@ public static class CaptureHelper
 {
     public static long CaptureTime(TrackerDBContext dbContext, TimeCaptureModel captureModel)
     {
-        
-        var dbCaptureModel = dbContext.TimeCapture.FirstOrDefault(c => c.TimeCaptureID == captureModel.TimeCaptureID);
+        var dbCaptureModel = dbContext.TimeCapture.FirstOrDefault(
+            c => c.TimeCaptureID == captureModel.TimeCaptureID
+        );
         if (dbCaptureModel == null)
         {
             var dbApplication = GetDBApplication(dbContext, captureModel);
@@ -26,25 +27,31 @@ public static class CaptureHelper
                 ApplicationInformationNavigation = dbApplication,
                 ScreenshotPath = screenshotPath
             };
-            dbContext.TimeCapture.Add(dbCaptureModel);    
+            dbContext.TimeCapture.Add(dbCaptureModel);
         }
         else
         {
             dbCaptureModel.EndTime = captureModel.EndTime;
         }
-        
+
         dbContext.SaveChanges();
         return dbCaptureModel.TimeCaptureID;
     }
 
-    private static ApplicationInformationDatabaseModel GetDBApplication(TrackerDBContext dbContext, TimeCaptureModel captureModel)
+    private static ApplicationInformationDatabaseModel GetDBApplication(
+        TrackerDBContext dbContext,
+        TimeCaptureModel captureModel
+    )
     {
         var applicationPath = captureModel.WindowInformation.ApplicationPath;
         var fileName = new FileInfo(applicationPath).Name;
         var applicationHash = getHash(applicationPath);
 
-        var dbApplication = dbContext.ApplicationInformation.FirstOrDefault(a => a.Hash == applicationHash);
-        if (dbApplication != null) return dbApplication;
+        var dbApplication = dbContext.ApplicationInformation.FirstOrDefault(
+            a => a.Hash == applicationHash
+        );
+        if (dbApplication != null)
+            return dbApplication;
         dbApplication = new ApplicationInformationDatabaseModel()
         {
             Hash = applicationHash,
@@ -55,14 +62,18 @@ public static class CaptureHelper
 
         return dbApplication;
     }
-    
-    private static WindowInformationDatabaseModel GetDBWindow(TrackerDBContext dbContext, TimeCaptureModel captureModel)
+
+    private static WindowInformationDatabaseModel GetDBWindow(
+        TrackerDBContext dbContext,
+        TimeCaptureModel captureModel
+    )
     {
         var windowTitle = captureModel.WindowInformation.WindowTitle;
         var titleHash = getHash(windowTitle);
 
         var dbWindow = dbContext.WindowInformation.FirstOrDefault(a => a.Hash == titleHash);
-        if (dbWindow != null) return dbWindow;
+        if (dbWindow != null)
+            return dbWindow;
         dbWindow = new WindowInformationDatabaseModel()
         {
             Hash = titleHash,
@@ -72,11 +83,13 @@ public static class CaptureHelper
 
         return dbWindow;
     }
-    
+
     private static string? getScreenshotPath(TimeCaptureModel captureModel)
     {
-        if (captureModel.WindowInformation.Screenshot == null) return null;
-        var screenshotPath = $"Screenshots/{DateTime.Now.ToString("yyyy-MM-dd")}/{DateTime.Now.ToString("HH-mm-ss")}.jpeg";
+        if (captureModel.WindowInformation.Screenshot == null)
+            return null;
+        var screenshotPath =
+            $"Screenshots/{DateTime.Now.ToString("yyyy-MM-dd")}/{DateTime.Now.ToString("HH-mm-ss")}.jpeg";
         var directoryInfo = new FileInfo(screenshotPath).Directory!;
         if (!directoryInfo.Exists)
         {

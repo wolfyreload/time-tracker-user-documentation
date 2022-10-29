@@ -21,5 +21,6 @@ public sealed class TimeCaptureDatabaseModel
     public WindowInformationDatabaseModel WindowInformationNavigation { get; init; } = null!;
 
     [ForeignKey(nameof(ApplicationInformationID))]
-    public ApplicationInformationDatabaseModel ApplicationInformationNavigation { get; init; } = null!;
+    public ApplicationInformationDatabaseModel ApplicationInformationNavigation { get; init; } =
+        null!;
 }

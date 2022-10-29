@@ -14,7 +14,7 @@ public class CaptureViewController : ControllerBase
     {
         _service = service;
     }
-    
+
     [HttpGet]
     public CaptureViewListModel[] GetCaptureList(string? date = null)
     {
@@ -22,7 +22,7 @@ public class CaptureViewController : ControllerBase
         var list = _service.GetCaptureList(startDate);
         return list;
     }
-    
+
     [HttpGet]
     [Route("{timeCaptureID}")]
     public ScreenshotModel? GetScreenshot(long timeCaptureID)
