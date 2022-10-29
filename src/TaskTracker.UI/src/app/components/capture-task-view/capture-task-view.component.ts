@@ -9,6 +9,7 @@ import { CaptureViewService } from '../../../modules/client-api/services/capture
 })
 export class CaptureTaskViewComponent implements OnInit, OnChanges {
   @Input() task!: CaptureViewListModel | undefined;
+  @Input() header: string = '';
   screenshot: string | undefined;
 
   constructor(private _captureViewService: CaptureViewService) {}

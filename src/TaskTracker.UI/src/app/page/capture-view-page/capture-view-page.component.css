@@ -1,23 +1,25 @@
 .task-block {
   display: inline-block;
-  border: 1px black solid;
+  border: 1px #6abd6e solid;
+  background-color: #6abd6e;
   height: 20px;
 }
 
 .task-block:hover {
-  border: 3px black solid;
+  border: 1px black solid;
 }
 
 .no-activity {
-  background-color: #ff8585;
-  border-color: #ff8585;
+  background-color: #f16c98;
+  border-color: #f16c98;
 }
 
 .idle {
-  background-color: #c9ffc3;
-  border-color: #c9ffc3;
+  background-color: #ffd65c;
+  border-color: #ffd65c;
 }
 
 .selected {
-  background-color: blue;
+  background-color: #69838f;
+  border-color: #69838f;
 }

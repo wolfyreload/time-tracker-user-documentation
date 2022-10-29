@@ -34,11 +34,13 @@
 </div>
 
 <app-capture-task-view-component
-                                 *ngIf="selectedStartTask"
+                                 *ngIf="selectedStartTask && !hoverTask"
+                                 [header]="'Start Time'"
                                  [task]="selectedStartTask">
 </app-capture-task-view-component>
 
 <app-capture-task-view-component
-                                 *ngIf="selectedEndTask"
+                                 *ngIf="selectedEndTask && !hoverTask"
+                                 [header]="'End Time'"
                                  [task]="selectedEndTask">
 </app-capture-task-view-component>

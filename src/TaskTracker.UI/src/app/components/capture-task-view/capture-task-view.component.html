@@ -1,5 +1,5 @@
+<p-card [header]="header">
 <ng-container *ngIf="task">
-  <div class="view">
     <div>
       Start Time: {{task.startTime | date : 'HH:mm'}}
     </div>
@@ -20,6 +20,6 @@
     <img *ngIf="screenshot"
          class="screenshot"
          [src]="screenshot" />
-  </div>
 
 </ng-container>
+</p-card>
