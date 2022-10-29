@@ -32,4 +32,8 @@
       </Content>
     </ItemGroup>
 
+    <Target Name="PreBuild" BeforeTargets="BeforeBuild">
+        <Exec Command="pushd &quot;$(ProjectDir)&quot;&#xD;&#xA;dotnet tool restore&#xD;&#xA;dotnet csharpier ../" />
+    </Target>
+
 </Project>
