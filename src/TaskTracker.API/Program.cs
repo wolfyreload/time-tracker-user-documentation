@@ -3,7 +3,6 @@ using System.Reflection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Net.Http.Headers;
 using Serilog;
-using Serilog.Events;
 using TaskTracker.Business;
 using TaskTracker.Database;
 
@@ -49,6 +48,10 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
+    
+    app.UseCors(x => x.AllowAnyHeader()
+        .AllowAnyMethod()
+        .WithOrigins("http://localhost:4200"));
 }
 
 using var scope = app.Services.CreateScope();
@@ -60,10 +63,6 @@ Log.Information("Database migration complete");
 
 var watcherService = app.Services.GetService<Watcher>()!;
 watcherService.Start();
-
-app.UseCors(x => x.AllowAnyHeader()
-    .AllowAnyMethod()
-    .WithOrigins("http://localhost:4200"));
 
 app.UseResponseCompression();
 
