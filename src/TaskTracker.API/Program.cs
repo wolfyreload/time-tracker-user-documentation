@@ -51,6 +51,9 @@ GlobalConfigurationSettings.ScreenPollIntervalInSeconds = int.Parse(
 GlobalConfigurationSettings.IdleTimeThresholdSeconds = int.Parse(
     builder.Configuration["IdleTimeThresholdSeconds"]
 );
+GlobalConfigurationSettings.NoActivityThresholdInSeconds = int.Parse(
+    builder.Configuration["NoActivityThresholdInSeconds"]
+);
 
 var app = builder.Build();
 

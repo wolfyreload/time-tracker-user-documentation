@@ -24,15 +24,14 @@ public class Watcher
     {
         Log.Information("Starting window monitor");
 
-        Log.Information("Filling in no activity time");
-        captureNoActivityTime();
-
         var startTime = DateTime.Now;
         var oldWindowInformation = WindowsWindowTracker.GetWindowInformation();
         long captureID = 0;
         var wasIdle = false;
         while (true)
         {
+            capturePowerOffOrSleepActivityTime(ref captureID);
+
             var isUserIdle = IdleTracker.IsUserIdle();
 
             if (isUserIdle)
@@ -43,7 +42,7 @@ public class Watcher
                     startTime = DateTime.Now;
                 }
                 captureID = captureIdleTime(captureID, startTime);
-                Log.Debug($"Captured ID: {captureID} Updated");
+                Log.Debug($"Captured ID: {captureID} Updated IDLE time");
                 oldWindowInformation = null;
                 Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
                 wasIdle = true;
@@ -55,7 +54,9 @@ public class Watcher
             if (oldWindowInformation != null)
             {
                 captureID = captureWindowInfo(captureID, startTime, oldWindowInformation);
-                Log.Debug($"Captured ID: {captureID} Updated");
+                Log.Debug(
+                    $"Captured ID: {captureID} Updated {oldWindowInformation.ApplicationPath}"
+                );
             }
 
             var newWindowInformation = WindowsWindowTracker.GetWindowInformation();
@@ -130,7 +131,7 @@ public class Watcher
         return captureID;
     }
 
-    private void captureNoActivityTime()
+    private void capturePowerOffOrSleepActivityTime(ref long captureId)
     {
         using var scope = _scopeFactory.CreateScope();
         using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
@@ -138,6 +139,14 @@ public class Watcher
         var startTime = endTime.Date;
 
         startTime = getMaxLastEndTimeForToday(dbContext, startTime, endTime);
+
+        var noActivitySeconds = (long)(endTime - startTime).TotalSeconds;
+        var sleepTimeDetected =
+            noActivitySeconds > GlobalConfigurationSettings.NoActivityThresholdInSeconds;
+
+        if (!sleepTimeDetected)
+            return;
+
         Log.Debug($"No activity start time: {startTime}");
         Log.Debug($"No activity end time: {endTime}");
 
@@ -155,6 +164,7 @@ public class Watcher
         };
 
         CaptureHelper.CaptureTime(dbContext, captureModel);
+        captureId = 0;
     }
 
     private static DateTime getMaxLastEndTimeForToday(
