@@ -22,7 +22,7 @@ public class CaptureViewService
                 TimeCaptureID = t.TimeCaptureID,
                 StartTime = t.StartTime,
                 EndTime = t.EndTime,
-                TimeInMinutes = (t.EndTime - t.StartTime).Minutes,
+                TimeInMinutes = (long)(t.EndTime - t.StartTime).TotalMinutes,
                 ApplicationName = t.ApplicationInformationNavigation.ApplicationName,
                 WindowName = t.WindowInformationNavigation.WindowName,
             }).ToArray();

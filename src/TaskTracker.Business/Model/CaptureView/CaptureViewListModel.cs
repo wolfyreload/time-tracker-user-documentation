@@ -7,5 +7,5 @@ public class CaptureViewListModel
     public DateTime EndTime { get; set; }
     public string ApplicationName { get; set; }
     public string WindowName { get; set; }
-    public int TimeInMinutes { get; set; }
+    public long TimeInMinutes { get; set; }
 }
