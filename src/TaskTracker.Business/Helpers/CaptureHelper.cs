@@ -82,7 +82,7 @@ public static class CaptureHelper
         {
             directoryInfo.Create();
         }
-        captureModel.WindowInformation.Screenshot.Save(screenshotPath, ImageFormat.Jpeg);
+        File.WriteAllBytes(screenshotPath, captureModel.WindowInformation.Screenshot);
         return screenshotPath;
     }
 

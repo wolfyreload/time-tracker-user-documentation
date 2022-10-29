@@ -6,7 +6,7 @@ public class WindowInformationModel
 {
     public string WindowTitle { get; init; } = null!;
     public string ApplicationPath { get; init; } = null!;
-    public Bitmap? Screenshot { get; init; }
+    public byte[]? Screenshot { get; init; }
 
     public override string ToString()
     {

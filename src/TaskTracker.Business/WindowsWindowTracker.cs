@@ -1,4 +1,6 @@
-﻿using System.Drawing;
+﻿using System.Diagnostics.CodeAnalysis;
+using System.Drawing;
+using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 using System.Text;
 using TaskTracker.Business.Model;
@@ -7,13 +9,13 @@ namespace TaskTracker.Business;
 
 public static class WindowsWindowTracker
 {
-         [DllImport("user32.dll")]
+        [DllImport("user32.dll")]
         private static extern IntPtr GetForegroundWindow();
 
         [DllImport("user32.dll")]
         static extern int GetWindowTextLength(IntPtr hWnd);
         
-        [DllImport("user32.dll")]
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         private static extern int GetWindowText(IntPtr hWnd, StringBuilder lpString, int nMaxCount);
         
         [DllImport("user32.dll")]
@@ -34,30 +36,30 @@ public static class WindowsWindowTracker
         [StructLayout(LayoutKind.Sequential)]
         private struct Rect
         {
-            public int Left;
-            public int Top;
-            public int Right;
-            public int Bottom;
+            public readonly int Left;
+            public readonly int Top;
+            public readonly int Right;
+            public readonly int Bottom;
         }
         
         private static string getTopWindowTitle()
         {
-            IntPtr hWnd = GetForegroundWindow();
-            int length = GetWindowTextLength(hWnd);
-            StringBuilder text = new StringBuilder(length + 1);
+            var hWnd = GetForegroundWindow();
+            var length = GetWindowTextLength(hWnd);
+            var text = new StringBuilder(length + 1);
             GetWindowText(hWnd, text, text.Capacity);
             return text.ToString();
         }
 
         private static string getTopWindowApplicationPath()
         {
-            IntPtr hWnd = GetForegroundWindow();
+            var hWnd = GetForegroundWindow();
             uint lpdwProcessId;
             GetWindowThreadProcessId(hWnd, out lpdwProcessId);
 
-            IntPtr hProcess = OpenProcess(0x0410, false, lpdwProcessId);
+            var hProcess = OpenProcess(0x0410, false, lpdwProcessId);
 
-            StringBuilder text = new StringBuilder(1000);
+            var text = new StringBuilder(1000);
 
             GetModuleFileNameEx(hProcess, IntPtr.Zero, text, text.Capacity);
 
@@ -66,7 +68,8 @@ public static class WindowsWindowTracker
             return text.ToString();
         }
         
-        private static Bitmap? getScreenshot()
+        [SuppressMessage("Interoperability", "CA1416:Validate platform compatibility")]
+        private static byte[]? getScreenshot()
         {
             var rect = new Rect();
             var foregroundWindowsHandle = GetForegroundWindow();
@@ -75,12 +78,15 @@ public static class WindowsWindowTracker
 
             if (bounds.Width == 0 || bounds.Height == 0) return null;
 
-            var result = new Bitmap(bounds.Width, bounds.Height);
+            var screenshot = new Bitmap(bounds.Width, bounds.Height);
 
-            using var g = Graphics.FromImage(result);
+            using var g = Graphics.FromImage(screenshot);
             g.CopyFromScreen(new Point(bounds.Left, bounds.Top), Point.Empty, bounds.Size);
-
-            return result;
+            using var memoryStream = new MemoryStream();
+            screenshot.Save(memoryStream, ImageFormat.Jpeg);
+            var resultsAsBytes = memoryStream.ToArray();            
+            
+            return resultsAsBytes;
         }
         
         public static WindowInformationModel GetWindowInformation()
