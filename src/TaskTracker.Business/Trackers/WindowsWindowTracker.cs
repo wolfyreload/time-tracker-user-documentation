@@ -5,9 +5,9 @@ using System.Runtime.InteropServices;
 using System.Text;
 using TaskTracker.Business.Model;
 
-namespace TaskTracker.Business;
+namespace TaskTracker.Business.Trackers;
 
-public static class WindowsWindowTracker
+public class WindowsWindowTracker : IWindowTracker
 {
     [DllImport("user32.dll")]
     private static extern IntPtr GetForegroundWindow();
@@ -104,7 +104,7 @@ public static class WindowsWindowTracker
         return resultsAsBytes;
     }
 
-    public static WindowInformationModel GetWindowInformation()
+    public WindowInformationModel GetWindowInformation()
     {
         var model = new WindowInformationModel()
         {

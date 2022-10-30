@@ -1,9 +1,11 @@
 using System.Globalization;
 using System.Reflection;
+using System.Runtime.InteropServices;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Net.Http.Headers;
 using Serilog;
 using TaskTracker.Business;
+using TaskTracker.Business.Trackers;
 using TaskTracker.Database;
 
 var path = new FileInfo(Assembly.GetEntryAssembly()?.Location!).DirectoryName;
@@ -26,6 +28,18 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<TrackerDBContext>(
     options => options.UseSqlite("Data Source=time-tracker.db")
 );
+
+if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+{
+    builder.Services.AddScoped<IIdleTracker, LinuxIdleTracker>();
+    builder.Services.AddScoped<IWindowTracker, LinuxWindowTracker>();
+}
+else
+{
+    builder.Services.AddScoped<IIdleTracker, WindowsIdleTracker>();
+    builder.Services.AddScoped<IWindowTracker, WindowsWindowTracker>();
+}
+
 builder.Services.AddScoped<CaptureViewService>();
 builder.Services.AddSingleton<Watcher>();
 

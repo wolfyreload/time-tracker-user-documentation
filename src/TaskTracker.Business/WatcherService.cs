@@ -2,6 +2,7 @@
 using Serilog;
 using TaskTracker.Business.Helpers;
 using TaskTracker.Business.Model;
+using TaskTracker.Business.Trackers;
 using TaskTracker.Database;
 
 namespace TaskTracker.Business;
@@ -17,22 +18,28 @@ public class Watcher
 
     public void Start()
     {
-        Task.Run(() => monitorWindowChanges());
+        Task.Run(() =>
+        {
+            using var scope = _scopeFactory.CreateScope();
+            var idleTracker = scope.ServiceProvider.GetService<IIdleTracker>()!;
+            var windowTracker = scope.ServiceProvider.GetService<IWindowTracker>()!;
+            monitorWindowChanges(idleTracker, windowTracker);
+        });
     }
 
-    private void monitorWindowChanges()
+    private void monitorWindowChanges(IIdleTracker idleTracker, IWindowTracker windowTracker)
     {
         Log.Information("Starting window monitor");
 
         var startTime = DateTime.Now;
-        var oldWindowInformation = WindowsWindowTracker.GetWindowInformation();
+        var oldWindowInformation = windowTracker.GetWindowInformation();
         long captureID = 0;
         var wasIdle = false;
         while (true)
         {
             capturePowerOffOrSleepActivityTime(ref captureID);
 
-            var isUserIdle = IdleTracker.IsUserIdle();
+            var isUserIdle = idleTracker.IsUserIdle();
 
             if (isUserIdle)
             {
@@ -59,7 +66,7 @@ public class Watcher
                 );
             }
 
-            var newWindowInformation = WindowsWindowTracker.GetWindowInformation();
+            var newWindowInformation = windowTracker.GetWindowInformation();
             if (!Equals(newWindowInformation, oldWindowInformation))
             {
                 Log.Debug(

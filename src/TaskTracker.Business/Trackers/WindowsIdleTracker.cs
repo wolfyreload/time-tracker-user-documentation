@@ -1,9 +1,9 @@
 ﻿using System.Runtime.InteropServices;
 using Serilog;
 
-namespace TaskTracker.Business;
+namespace TaskTracker.Business.Trackers;
 
-public static class IdleTracker
+public class WindowsIdleTracker : IIdleTracker
 {
     [DllImport("User32.dll")]
     private static extern bool GetLastInputInfo(ref LASTINPUTINFO plii);
@@ -15,7 +15,7 @@ public static class IdleTracker
         public uint dwTime;
     }
 
-    public static bool IsUserIdle()
+    public bool IsUserIdle()
     {
         var lastInPut = new LASTINPUTINFO();
         lastInPut.cbSize = (uint)Marshal.SizeOf(lastInPut);
