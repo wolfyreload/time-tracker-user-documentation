@@ -16,21 +16,23 @@ export class CaptureViewPageComponent implements OnInit {
   selectedStartTask: CaptureViewListModel | undefined;
   selectedEndTask: CaptureViewListModel | undefined;
   totalActivityLength: string = '';
+  private selectedDate: string;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
     private _captureViewService: CaptureViewService,
     private _route: ActivatedRoute
-  ) {}
+  ) {
+    this.selectedDate = this._route.snapshot.params['date'];
+    if (this.selectedDate === undefined) {
+      this.selectedDate = formatDate(Date.now(), 'yyyy-MM-dd', this.locale);
+    }
+  }
 
   ngOnInit(): void {
-    let date = this._route.snapshot.params['date'];
-    if (date === undefined) {
-      date = formatDate(Date.now(), 'yyyy-MM-dd', this.locale);
-    }
-    this.refreshTasks(date);
+    this.refreshTasks(this.selectedDate);
     interval(60 * 1000).subscribe(() => {
-      this.refreshTasks(date);
+      this.refreshTasks(this.selectedDate);
     });
   }
 
@@ -78,5 +80,6 @@ export class CaptureViewPageComponent implements OnInit {
   updatedCaptureTimeHandler() {
     this.selectedStartTask = undefined;
     this.selectedEndTask = undefined;
+    this.refreshTasks(this.selectedDate);
   }
 }

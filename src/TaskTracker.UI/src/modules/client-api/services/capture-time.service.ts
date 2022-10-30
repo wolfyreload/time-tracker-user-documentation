@@ -12,10 +12,13 @@ import { map, filter } from 'rxjs/operators';
 import { TimeCaptureEditModel } from '../models/time-capture-edit-model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class CaptureTimeService extends BaseService {
-  constructor(config: ApiConfiguration, http: HttpClient) {
+  constructor(
+    config: ApiConfiguration,
+    http: HttpClient
+  ) {
     super(config, http);
   }
 
@@ -31,32 +34,26 @@ export class CaptureTimeService extends BaseService {
    * This method sends `application/*+json` and handles request body of type `application/*+json`.
    */
   apiCaptureTimeUpdateTimeCapturePost$Response(params?: {
-    context?: HttpContext;
-    body?: TimeCaptureEditModel;
-  }): Observable<StrictHttpResponse<void>> {
-    const rb = new RequestBuilder(
-      this.rootUrl,
-      CaptureTimeService.ApiCaptureTimeUpdateTimeCapturePostPath,
-      'post'
-    );
+    context?: HttpContext
+    body?: TimeCaptureEditModel
+  }
+): Observable<StrictHttpResponse<void>> {
+
+    const rb = new RequestBuilder(this.rootUrl, CaptureTimeService.ApiCaptureTimeUpdateTimeCapturePostPath, 'post');
     if (params) {
       rb.body(params.body, 'application/*+json');
     }
 
-    return this.http
-      .request(
-        rb.build({
-          responseType: 'text',
-          accept: '*/*',
-          context: params?.context
-        })
-      )
-      .pipe(
-        filter((r: any) => r instanceof HttpResponse),
-        map((r: HttpResponse<any>) => {
-          return (r as HttpResponse<any>).clone({ body: undefined }) as StrictHttpResponse<void>;
-        })
-      );
+    return this.http.request(rb.build({
+      responseType: 'text',
+      accept: '*/*',
+      context: params?.context
+    })).pipe(
+      filter((r: any) => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return (r as HttpResponse<any>).clone({ body: undefined }) as StrictHttpResponse<void>;
+      })
+    );
   }
 
   /**
@@ -66,11 +63,14 @@ export class CaptureTimeService extends BaseService {
    * This method sends `application/*+json` and handles request body of type `application/*+json`.
    */
   apiCaptureTimeUpdateTimeCapturePost(params?: {
-    context?: HttpContext;
-    body?: TimeCaptureEditModel;
-  }): Observable<void> {
+    context?: HttpContext
+    body?: TimeCaptureEditModel
+  }
+): Observable<void> {
+
     return this.apiCaptureTimeUpdateTimeCapturePost$Response(params).pipe(
       map((r: StrictHttpResponse<void>) => r.body as void)
     );
   }
+
 }

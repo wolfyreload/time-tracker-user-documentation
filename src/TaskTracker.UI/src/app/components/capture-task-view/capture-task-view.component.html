@@ -15,11 +15,26 @@
     <div>
       Application Name: {{task.applicationName}}
     </div>
+    <div *ngIf="task.clientName">
+      Client Name: {{task.clientName}}
+    </div>
+    <div *ngIf="task.projectName">
+      Project Name: {{task.projectName}}
+    </div>
+    <div *ngIf="task.ticketNumber">
+      Ticket Number: {{task.ticketNumber}}
+    </div>
+    <div *ngIf="task.description">
+      Task Description: {{task.description}}
+    </div>
 
-    Screenshot:
-    <img *ngIf="screenshot"
-         class="screenshot"
-         [src]="screenshot" />
+    <div *ngIf="screenshot">
+      Screenshot:
+      <img
+           class="screenshot"
+           [src]="screenshot" />
+
+    </div>
 
   </ng-container>
 </p-card>

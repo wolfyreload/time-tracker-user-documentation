@@ -9,4 +9,8 @@ public class CaptureViewListModel
     public string ApplicationName { get; init; } = null!;
     public string WindowName { get; init; } = null!;
     public long TimeInMinutes { get; set; }
+    public string? ClientName { get; set; }
+    public string? ProjectName { get; set; }
+    public string? TicketNumber { get; set; }
+    public string? Description { get; set; }
 }
