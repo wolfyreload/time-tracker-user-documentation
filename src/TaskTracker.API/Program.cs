@@ -25,8 +25,19 @@ Log.Information("Starting Task Tracker");
 
 var builder = WebApplication.CreateBuilder(args);
 
+GlobalConfigurationSettings.ScreenPollIntervalInSeconds = int.Parse(
+    builder.Configuration["ScreenPollIntervalInSeconds"]
+);
+GlobalConfigurationSettings.IdleTimeThresholdSeconds = int.Parse(
+    builder.Configuration["IdleTimeThresholdSeconds"]
+);
+GlobalConfigurationSettings.NoActivityThresholdInSeconds = int.Parse(
+    builder.Configuration["NoActivityThresholdInSeconds"]
+);
+GlobalConfigurationSettings.ConnectionString = "Data Source=time-tracker.db";
+
 builder.Services.AddDbContext<TrackerDBContext>(
-    options => options.UseSqlite("Data Source=time-tracker.db")
+    options => options.UseSqlite(GlobalConfigurationSettings.ConnectionString)
 );
 
 if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
@@ -42,6 +53,7 @@ else
 
 builder.Services.AddScoped<CaptureTimeService>();
 builder.Services.AddScoped<CaptureViewService>();
+builder.Services.AddScoped<TimeExporterService>();
 builder.Services.AddSingleton<Watcher>();
 
 builder.Services.AddControllers();
@@ -59,16 +71,6 @@ builder.Services.AddSpaStaticFiles(configuration =>
 {
     configuration.RootPath = "ClientApp";
 });
-
-GlobalConfigurationSettings.ScreenPollIntervalInSeconds = int.Parse(
-    builder.Configuration["ScreenPollIntervalInSeconds"]
-);
-GlobalConfigurationSettings.IdleTimeThresholdSeconds = int.Parse(
-    builder.Configuration["IdleTimeThresholdSeconds"]
-);
-GlobalConfigurationSettings.NoActivityThresholdInSeconds = int.Parse(
-    builder.Configuration["NoActivityThresholdInSeconds"]
-);
 
 var app = builder.Build();
 

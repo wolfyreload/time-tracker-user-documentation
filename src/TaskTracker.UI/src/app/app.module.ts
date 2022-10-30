@@ -16,6 +16,8 @@ import { InputTextModule } from 'primeng/inputtext';
 import { InputTextareaModule } from 'primeng/inputtextarea';
 import { ButtonModule } from 'primeng/button';
 import { DropdownModule } from 'primeng/dropdown';
+import { ExportTimePageComponent } from './page/export-time-page/export-time-page.component';
+import { TableModule } from 'primeng/table';
 
 @NgModule({
   declarations: [
@@ -23,7 +25,8 @@ import { DropdownModule } from 'primeng/dropdown';
     CaptureViewPageComponent,
     CapturePreviewComponentComponent,
     CaptureTaskViewComponent,
-    CaptureTimeComponent
+    CaptureTimeComponent,
+    ExportTimePageComponent
   ],
   imports: [
     BrowserModule,
@@ -36,7 +39,8 @@ import { DropdownModule } from 'primeng/dropdown';
     InputTextModule,
     InputTextareaModule,
     ButtonModule,
-    DropdownModule
+    DropdownModule,
+    TableModule
   ],
   providers: [],
   bootstrap: [AppComponent]

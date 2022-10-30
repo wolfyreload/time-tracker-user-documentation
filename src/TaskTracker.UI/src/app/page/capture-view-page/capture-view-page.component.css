@@ -29,3 +29,12 @@
   border-color: #69838f;
   border-width: 2px;
 }
+
+.task-bar {
+  display: inline-block;
+}
+
+.export-button {
+  display: inline-block;
+  margin-left: 5px;
+}

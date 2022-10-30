@@ -6,6 +6,7 @@ import { ApiConfiguration, ApiConfigurationParams } from './api-configuration';
 
 import { CaptureTimeService } from './services/capture-time.service';
 import { CaptureViewService } from './services/capture-view.service';
+import { TimeExporterService } from './services/time-exporter.service';
 
 /**
  * Module that provides all services and configuration.
@@ -14,7 +15,7 @@ import { CaptureViewService } from './services/capture-view.service';
   imports: [],
   exports: [],
   declarations: [],
-  providers: [CaptureTimeService, CaptureViewService, ApiConfiguration]
+  providers: [CaptureTimeService, CaptureViewService, TimeExporterService, ApiConfiguration]
 })
 export class ApiModule {
   static forRoot(params: ApiConfigurationParams): ModuleWithProviders<ApiModule> {

@@ -21,9 +21,9 @@ export class CaptureViewPageComponent implements OnInit {
   constructor(
     @Inject(LOCALE_ID) private locale: string,
     private _captureViewService: CaptureViewService,
-    private _route: ActivatedRoute
+    private _activatedRoute: ActivatedRoute
   ) {
-    this.selectedDate = this._route.snapshot.params['date'];
+    this.selectedDate = this._activatedRoute.snapshot.params['date'];
     if (this.selectedDate === undefined) {
       this.selectedDate = formatDate(Date.now(), 'yyyy-MM-dd', this.locale);
     }
@@ -82,5 +82,9 @@ export class CaptureViewPageComponent implements OnInit {
     this.selectedEndTask = undefined;
     this.refreshTasks(this.selectedDate);
     this.totalActivityLength = '';
+  }
+
+  exportClickEventHandler() {
+    window.open('/export/' + this.selectedDate, '_blank');
   }
 }
