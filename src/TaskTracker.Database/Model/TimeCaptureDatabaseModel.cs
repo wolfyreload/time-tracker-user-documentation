@@ -15,7 +15,7 @@ public sealed class TimeCaptureDatabaseModel
     public DateTime EndTime { get; set; }
     public long WindowTitleInformationID { get; set; }
     public long ApplicationInformationID { get; set; }
-    public int? ProjectID { get; set; }
+    public int? ActivityID { get; set; }
     public string? TicketNumber { get; set; }
     public string? TaskDescription { get; set; }
     public string? ScreenshotPath { get; init; }
@@ -27,6 +27,6 @@ public sealed class TimeCaptureDatabaseModel
     public ApplicationInformationDatabaseModel ApplicationInformationNavigation { get; init; } =
         null!;
 
-    [ForeignKey(nameof(ProjectID))]
-    public ProjectDatabaseModel? ProjectNavigation { get; set; }
+    [ForeignKey(nameof(ActivityID))]
+    public ActivityDatabaseModel? ActivityNavigation { get; set; }
 }

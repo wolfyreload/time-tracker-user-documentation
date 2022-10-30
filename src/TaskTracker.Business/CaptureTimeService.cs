@@ -15,17 +15,19 @@ public class CaptureTimeService
 
     public List<ProjectInformationList> GetProjectInformationList()
     {
-        var list = _dbContext.Project
+        var list = _dbContext.Activity
             .Select(
                 p =>
                     new ProjectInformationList()
                     {
-                        ClientName = p.ClientNavigation.ClientName,
-                        ProjectName = p.ProjectName
+                        ClientName = p.ProjectNavigation.ClientNavigation.ClientName,
+                        ProjectName = p.ProjectNavigation.ProjectName,
+                        ActivityName = p.ActivityName
                     }
             )
             .OrderBy(a => a.ClientName)
             .ThenBy(b => b.ProjectName)
+            .ThenBy(b => b.ActivityName)
             .ToList();
 
         return list;
@@ -35,6 +37,7 @@ public class CaptureTimeService
     {
         var dbClient = getClient(model);
         var dbProject = getProject(dbClient, model);
+        var dbActivity = getActivity(dbProject, model);
 
         var timeEntryList = _dbContext.TimeCapture
             .Where(
@@ -46,9 +49,9 @@ public class CaptureTimeService
 
         foreach (var timeEntry in timeEntryList)
         {
-            timeEntry.ProjectNavigation = dbProject;
             timeEntry.TicketNumber = model.TicketNumber;
             timeEntry.TaskDescription = model.Description;
+            timeEntry.ActivityNavigation = dbActivity;
         }
 
         _dbContext.SaveChanges();
@@ -83,5 +86,25 @@ public class CaptureTimeService
         _dbContext.Project.Add(dbProject);
 
         return dbProject;
+    }
+
+    private ActivityDatabaseModel getActivity(
+        ProjectDatabaseModel dbProject,
+        TimeCaptureEditModel model
+    )
+    {
+        var dbActivity = dbProject.ActivityNavigationList.FirstOrDefault(
+            a => a.ActivityName == model.ActivityName
+        );
+        if (dbActivity != null)
+            return dbActivity;
+        dbActivity = new ActivityDatabaseModel()
+        {
+            ActivityName = model.ActivityName,
+            ProjectNavigation = dbProject
+        };
+        _dbContext.Activity.Add(dbActivity);
+
+        return dbActivity;
     }
 }

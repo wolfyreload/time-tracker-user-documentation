@@ -13,4 +13,5 @@ public class CaptureViewListModel
     public string? ProjectName { get; set; }
     public string? TicketNumber { get; set; }
     public string? Description { get; set; }
+    public string? ActivityName { get; set; }
 }

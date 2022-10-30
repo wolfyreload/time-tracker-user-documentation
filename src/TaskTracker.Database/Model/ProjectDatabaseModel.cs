@@ -8,6 +8,11 @@ namespace TaskTracker.Database.Model;
 [Index(nameof(ProjectName))]
 public class ProjectDatabaseModel
 {
+    public ProjectDatabaseModel()
+    {
+        ActivityNavigationList = new HashSet<ActivityDatabaseModel>();
+    }
+
     [Key]
     public int ProjectID { get; set; }
     public int ClientID { get; set; }
@@ -15,4 +20,6 @@ public class ProjectDatabaseModel
 
     [ForeignKey((nameof(ClientID)))]
     public virtual ClientDatabaseModel ClientNavigation { get; set; } = null!;
+
+    public HashSet<ActivityDatabaseModel> ActivityNavigationList { get; set; }
 }

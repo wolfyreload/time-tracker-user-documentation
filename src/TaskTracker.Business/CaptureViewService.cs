@@ -27,8 +27,12 @@ public class CaptureViewService
                         TimeInMinutes = (long)(t.EndTime - t.StartTime).TotalMinutes,
                         ApplicationName = t.ApplicationInformationNavigation.ApplicationName,
                         WindowName = t.WindowInformationNavigation.WindowName,
-                        ClientName = t.ProjectNavigation.ClientNavigation.ClientName,
-                        ProjectName = t.ProjectNavigation.ProjectName,
+                        ClientName = t.ActivityNavigation
+                            .ProjectNavigation
+                            .ClientNavigation
+                            .ClientName,
+                        ProjectName = t.ActivityNavigation.ProjectNavigation.ProjectName,
+                        ActivityName = t.ActivityNavigation.ActivityName,
                         TicketNumber = t.TicketNumber,
                         Description = t.TaskDescription,
                     }

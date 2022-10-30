@@ -17,10 +17,12 @@ export class CaptureTimeComponent implements OnInit {
 
   clientList: any[] = [];
   projectList: any[] = [];
+  activityList: any[] = [];
 
   formGroup: FormGroup = new FormGroup<any>({
     clientName: new FormControl('', [Validators.required]),
     projectName: new FormControl('', [Validators.required]),
+    activityName: new FormControl('', [Validators.required]),
     ticketNumber: new FormControl('', [Validators.nullValidator]),
     description: new FormControl('', [Validators.required])
   });
@@ -50,6 +52,18 @@ export class CaptureTimeComponent implements OnInit {
 
     for (let project of projectItems) {
       this.projectList.push({ value: project, label: project });
+    }
+  }
+
+  onProjectChangeHandler(event: any) {
+    let projectName = event.value;
+    let duplicateActivityNames = this.projectInformation
+      .filter((c) => c.projectName == projectName)
+      .map((p) => p.activityName);
+    let ActivityItems = [...new Set(duplicateActivityNames)];
+
+    for (let activity of ActivityItems) {
+      this.activityList.push({ value: activity, label: activity });
     }
   }
 

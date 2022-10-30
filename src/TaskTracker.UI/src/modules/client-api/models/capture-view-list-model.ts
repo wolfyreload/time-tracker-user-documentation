@@ -1,6 +1,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export interface CaptureViewListModel {
+  activityName?: null | string;
   applicationName?: null | string;
   clientName?: null | string;
   description?: null | string;

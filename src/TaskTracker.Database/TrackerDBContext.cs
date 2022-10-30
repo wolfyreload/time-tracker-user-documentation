@@ -12,6 +12,7 @@ public class TrackerDBContext : DbContext
     public DbSet<ApplicationInformationDatabaseModel> ApplicationInformation { get; set; } = null!;
     public DbSet<ProjectDatabaseModel> Project { get; set; }
     public DbSet<ClientDatabaseModel> Client { get; set; }
+    public DbSet<ActivityDatabaseModel> Activity { get; set; }
 
     public TrackerDBContext(DbContextOptions<TrackerDBContext> options) : base(options) { }
 
