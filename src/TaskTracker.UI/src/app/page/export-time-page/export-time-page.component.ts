@@ -29,7 +29,7 @@ export class ExportTimePageComponent implements OnInit {
       { field: 'projectName', header: 'Project' },
       { field: 'activityName', header: 'Activity' },
       { field: 'ticketNumber', header: 'Ticket Number' },
-      { field: 'TaskDescription', header: 'Description' },
+      { field: 'taskDescription', header: 'Description' },
       { field: 'timeTakenInHoursFormat', header: 'Time' }
     ];
 
