@@ -74,4 +74,9 @@ export class CaptureViewPageComponent implements OnInit {
     }
     this.totalActivityLength = totalLength;
   }
+
+  updatedCaptureTimeHandler() {
+    this.selectedStartTask = undefined;
+    this.selectedEndTask = undefined;
+  }
 }

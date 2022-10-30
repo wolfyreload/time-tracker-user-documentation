@@ -10,13 +10,19 @@ import { CapturePreviewComponentComponent } from './components/capture-preview-c
 import { CaptureTaskViewComponent } from './components/capture-task-view/capture-task-view.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CardModule } from 'primeng/card';
+import { CaptureTimeComponent } from './components/capture-time/capture-time.component';
+import { ReactiveFormsModule } from '@angular/forms';
+import { InputTextModule } from 'primeng/inputtext';
+import { InputTextareaModule } from 'primeng/inputtextarea';
+import { ButtonModule } from 'primeng/button';
 
 @NgModule({
   declarations: [
     AppComponent,
     CaptureViewPageComponent,
     CapturePreviewComponentComponent,
-    CaptureTaskViewComponent
+    CaptureTaskViewComponent,
+    CaptureTimeComponent
   ],
   imports: [
     BrowserModule,
@@ -24,7 +30,11 @@ import { CardModule } from 'primeng/card';
     AppRoutingModule,
     ApiModule.forRoot({ rootUrl: environment.baseUrl }),
     HttpClientModule,
-    CardModule
+    CardModule,
+    ReactiveFormsModule,
+    InputTextModule,
+    InputTextareaModule,
+    ButtonModule
   ],
   providers: [],
   bootstrap: [AppComponent]

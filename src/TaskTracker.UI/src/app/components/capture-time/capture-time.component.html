@@ -1,0 +1,7 @@
+<form [formGroup]="formGroup">
+  <input pInputText placeholder="Client" formControlName="clientName">
+  <input pInputText placeholder="Project" formControlName="projectName">
+  <input pInputText placeholder="Ticket Number" formControlName="ticketNumber">
+  <input pInputText placeholder="Description" formControlName="description">
+  <p-button label="Save" type="submit" (click)="onSaveClickHandler()"></p-button>
+</form>

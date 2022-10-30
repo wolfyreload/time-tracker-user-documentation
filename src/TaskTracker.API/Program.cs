@@ -40,6 +40,7 @@ else
     builder.Services.AddScoped<IWindowTracker, WindowsWindowTracker>();
 }
 
+builder.Services.AddScoped<CaptureTimeService>();
 builder.Services.AddScoped<CaptureViewService>();
 builder.Services.AddSingleton<Watcher>();
 

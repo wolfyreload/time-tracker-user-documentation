@@ -23,6 +23,12 @@
   </ng-container>
 </div>
 
+<app-capture-time
+                  *ngIf="selectedStartTask && selectedEndTask"
+                  [startTask]="selectedStartTask"
+                  [endTask]="selectedEndTask"
+                  (updated)="updatedCaptureTimeHandler()"></app-capture-time>
+
 <app-capture-preview-component
                                *ngIf="hoverTask"
                                [task]="hoverTask"

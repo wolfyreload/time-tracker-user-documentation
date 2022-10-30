@@ -4,6 +4,7 @@ import { NgModule, ModuleWithProviders, SkipSelf, Optional } from '@angular/core
 import { HttpClient } from '@angular/common/http';
 import { ApiConfiguration, ApiConfigurationParams } from './api-configuration';
 
+import { CaptureTimeService } from './services/capture-time.service';
 import { CaptureViewService } from './services/capture-view.service';
 
 /**
@@ -13,7 +14,7 @@ import { CaptureViewService } from './services/capture-view.service';
   imports: [],
   exports: [],
   declarations: [],
-  providers: [CaptureViewService, ApiConfiguration]
+  providers: [CaptureTimeService, CaptureViewService, ApiConfiguration]
 })
 export class ApiModule {
   static forRoot(params: ApiConfigurationParams): ModuleWithProviders<ApiModule> {
