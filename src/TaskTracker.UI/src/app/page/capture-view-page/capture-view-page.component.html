@@ -5,6 +5,7 @@
          [class.selected]="task === selectedStartTask"
          [class.no-activity]="task.applicationName === 'NO ACTIVITY'"
          [class.idle]="task.applicationName === 'IDLE'"
+         [class.captured]="task.projectName"
          (mouseenter)="onHoverTaskHandler(task)"
          (click)="onStartGridClickHandler(task)">
     </div>
@@ -17,6 +18,7 @@
          [class.selected]="task === selectedEndTask"
          [class.no-activity]="task.applicationName === 'NO ACTIVITY'"
          [class.idle]="task.applicationName === 'IDLE'"
+         [class.captured]="task.projectName"
          (mouseenter)="onHoverTaskHandler(task)"
          (click)="onEndGridClickHandler(task)">
     </div>

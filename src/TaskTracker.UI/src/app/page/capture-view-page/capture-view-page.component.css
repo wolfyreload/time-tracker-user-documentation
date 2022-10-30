@@ -19,7 +19,13 @@
   border-color: #ffd65c;
 }
 
+.captured {
+  background-color: #0044f6;
+  border-color: #0044f6;
+}
+
 .selected {
   background-color: #69838f;
   border-color: #69838f;
+  border-width: 2px
 }
