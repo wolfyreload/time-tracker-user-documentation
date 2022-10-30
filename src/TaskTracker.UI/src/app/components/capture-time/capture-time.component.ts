@@ -3,6 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
 import { CaptureTimeService } from '../../../modules/client-api/services/capture-time.service';
 import { TimeCaptureEditModel } from '../../../modules/client-api/models/time-capture-edit-model';
+import { ProjectInformationList } from '../../../modules/client-api/models/project-information-list';
 
 @Component({
   selector: 'app-capture-time',
@@ -14,16 +15,43 @@ export class CaptureTimeComponent implements OnInit {
   @Input() endTask!: CaptureViewListModel;
   @Output() updated = new EventEmitter<void>();
 
+  clientList: any[] = [];
+  projectList: any[] = [];
+
   formGroup: FormGroup = new FormGroup<any>({
     clientName: new FormControl('', [Validators.required]),
     projectName: new FormControl('', [Validators.required]),
     ticketNumber: new FormControl('', [Validators.nullValidator]),
     description: new FormControl('', [Validators.required])
   });
+  private projectInformation: ProjectInformationList[] = [];
 
   constructor(private _captureTimeService: CaptureTimeService) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this._captureTimeService
+      .apiCaptureTimeGetProjectInformationListGet$Json()
+      .subscribe((projectInformation) => {
+        this.projectInformation = projectInformation;
+        let clientItems = [...new Set(this.projectInformation.map((p) => p.clientName))];
+
+        for (let client of clientItems) {
+          this.clientList.push({ value: client, label: client });
+        }
+      });
+  }
+
+  onClientChangeHandler(event: any) {
+    let clientName = event.value;
+    let duplicateProjectNames = this.projectInformation
+      .filter((c) => c.clientName == clientName)
+      .map((p) => p.projectName);
+    let projectItems = [...new Set(duplicateProjectNames)];
+
+    for (let project of projectItems) {
+      this.projectList.push({ value: project, label: project });
+    }
+  }
 
   onSaveClickHandler() {
     let model: TimeCaptureEditModel = this.formGroup.value;

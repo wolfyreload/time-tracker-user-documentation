@@ -13,6 +13,24 @@ public class CaptureTimeService
         _dbContext = dbContext;
     }
 
+    public List<ProjectInformationList> GetProjectInformationList()
+    {
+        var list = _dbContext.Project
+            .Select(
+                p =>
+                    new ProjectInformationList()
+                    {
+                        ClientName = p.ClientNavigation.ClientName,
+                        ProjectName = p.ProjectName
+                    }
+            )
+            .OrderBy(a => a.ClientName)
+            .ThenBy(b => b.ProjectName)
+            .ToList();
+
+        return list;
+    }
+
     public void UpdateTimeCapture(TimeCaptureEditModel model)
     {
         var dbClient = getClient(model);

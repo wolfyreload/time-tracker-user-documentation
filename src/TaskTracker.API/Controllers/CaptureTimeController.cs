@@ -15,6 +15,13 @@ public class CaptureTimeController : ControllerBase
         _service = service;
     }
 
+    [HttpGet]
+    public List<ProjectInformationList> GetProjectInformationList()
+    {
+        var list = _service.GetProjectInformationList();
+        return list;
+    }
+
     [HttpPost]
     public void UpdateTimeCapture([FromBody] TimeCaptureEditModel model)
     {

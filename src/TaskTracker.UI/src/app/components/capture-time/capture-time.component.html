@@ -1,6 +1,23 @@
 <form [formGroup]="formGroup">
-  <input pInputText placeholder="Client" formControlName="clientName">
-  <input pInputText placeholder="Project" formControlName="projectName">
+  <p-dropdown
+          [options]="clientList"
+          formControlName="clientName"
+          placeholder="Client"
+          [editable]="true"
+  [filter]="true"
+  [optionValue]="'value'"
+  [optionLabel]="'label'"
+  (onChange)="onClientChangeHandler($event)">
+  </p-dropdown>
+  <p-dropdown
+            [options]="projectList"
+            formControlName="projectName"
+            placeholder="Project"
+            [editable]="true"
+            [filter]="true"
+            [optionValue]="'value'"
+            [optionLabel]="'label'">
+  </p-dropdown>
   <input pInputText placeholder="Ticket Number" formControlName="ticketNumber">
   <input pInputText placeholder="Description" formControlName="description">
   <p-button label="Save" type="submit" (click)="onSaveClickHandler()"></p-button>

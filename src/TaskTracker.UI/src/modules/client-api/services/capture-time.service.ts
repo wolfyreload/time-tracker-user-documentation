@@ -9,6 +9,7 @@ import { RequestBuilder } from '../request-builder';
 import { Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
 
+import { ProjectInformationList } from '../models/project-information-list';
 import { TimeCaptureEditModel } from '../models/time-capture-edit-model';
 
 @Injectable({
@@ -20,6 +21,97 @@ export class CaptureTimeService extends BaseService {
     http: HttpClient
   ) {
     super(config, http);
+  }
+
+  /**
+   * Path part for operation apiCaptureTimeGetProjectInformationListGet
+   */
+  static readonly ApiCaptureTimeGetProjectInformationListGetPath = '/api/CaptureTime/GetProjectInformationList';
+
+  /**
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `apiCaptureTimeGetProjectInformationListGet$Plain()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  apiCaptureTimeGetProjectInformationListGet$Plain$Response(params?: {
+    context?: HttpContext
+  }
+): Observable<StrictHttpResponse<Array<ProjectInformationList>>> {
+
+    const rb = new RequestBuilder(this.rootUrl, CaptureTimeService.ApiCaptureTimeGetProjectInformationListGetPath, 'get');
+    if (params) {
+    }
+
+    return this.http.request(rb.build({
+      responseType: 'text',
+      accept: 'text/plain',
+      context: params?.context
+    })).pipe(
+      filter((r: any) => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<Array<ProjectInformationList>>;
+      })
+    );
+  }
+
+  /**
+   * This method provides access to only to the response body.
+   * To access the full response (for headers, for example), `apiCaptureTimeGetProjectInformationListGet$Plain$Response()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  apiCaptureTimeGetProjectInformationListGet$Plain(params?: {
+    context?: HttpContext
+  }
+): Observable<Array<ProjectInformationList>> {
+
+    return this.apiCaptureTimeGetProjectInformationListGet$Plain$Response(params).pipe(
+      map((r: StrictHttpResponse<Array<ProjectInformationList>>) => r.body as Array<ProjectInformationList>)
+    );
+  }
+
+  /**
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `apiCaptureTimeGetProjectInformationListGet$Json()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  apiCaptureTimeGetProjectInformationListGet$Json$Response(params?: {
+    context?: HttpContext
+  }
+): Observable<StrictHttpResponse<Array<ProjectInformationList>>> {
+
+    const rb = new RequestBuilder(this.rootUrl, CaptureTimeService.ApiCaptureTimeGetProjectInformationListGetPath, 'get');
+    if (params) {
+    }
+
+    return this.http.request(rb.build({
+      responseType: 'json',
+      accept: 'text/json',
+      context: params?.context
+    })).pipe(
+      filter((r: any) => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<Array<ProjectInformationList>>;
+      })
+    );
+  }
+
+  /**
+   * This method provides access to only to the response body.
+   * To access the full response (for headers, for example), `apiCaptureTimeGetProjectInformationListGet$Json$Response()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  apiCaptureTimeGetProjectInformationListGet$Json(params?: {
+    context?: HttpContext
+  }
+): Observable<Array<ProjectInformationList>> {
+
+    return this.apiCaptureTimeGetProjectInformationListGet$Json$Response(params).pipe(
+      map((r: StrictHttpResponse<Array<ProjectInformationList>>) => r.body as Array<ProjectInformationList>)
+    );
   }
 
   /**
