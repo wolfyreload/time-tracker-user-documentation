@@ -2,7 +2,7 @@
 
 public class ProjectInformationList
 {
-    public string ClientName { get; set; }
-    public string ProjectName { get; set; }
-    public string ActivityName { get; set; }
+    public string ClientName { get; set; } = null!;
+    public string ProjectName { get; set; } = null!;
+    public string ActivityName { get; set; } = null!;
 }
