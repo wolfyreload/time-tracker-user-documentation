@@ -1,4 +1,5 @@
 using Serilog;
+using TaskTracker.Business.Helpers;
 
 namespace TaskTracker.Business.Trackers;
 
@@ -8,30 +9,12 @@ public class LinuxIdleTracker : IIdleTracker
     {
         var executable = "xprintidle";
         var arguments = "";
-        var output = runTerminalAndGetOutput(executable, arguments);
-        var idleTimeSeconds  = int.Parse(output) / 1000;
-        
+        var output = TerminalHelper.RunTerminalAndGetOutput(executable, arguments);
+        var idleTimeSeconds = int.Parse(output) / 1000;
+
         return idleTimeSeconds;
     }
-    private static string runTerminalAndGetOutput(string executable, string arguments)
-    {
-        var process = new System.Diagnostics.Process();
-        process.StartInfo = new System.Diagnostics.ProcessStartInfo()
-        {
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden,
-            FileName = executable,
-            Arguments = arguments,
-            RedirectStandardError = true,
-            RedirectStandardOutput = true
-        };
-        process.Start();
-        var output = process.StandardOutput.ReadToEnd().Trim();
-        process.WaitForExit();
-        return output;
-    }
-    
+
     public bool IsUserIdle()
     {
         var idleTimeSeconds = getIdleTimeSeconds();
