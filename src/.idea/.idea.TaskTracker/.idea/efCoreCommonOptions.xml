@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="EfCoreCommonOptions">
+    <option name="solutionLevelOptions">
+      <map>
+        <entry key="migrationsProject" value="977758fe-de5c-425a-959b-3b733bc95cad" />
+        <entry key="startupProject" value="0ef36f7f-3e20-42e3-a696-156da4f01502" />
+      </map>
+    </option>
+  </component>
+</project>

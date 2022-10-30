@@ -43,6 +43,45 @@ namespace TaskTracker.Database.Migrations
                     b.ToTable("ApplicationInformation");
                 });
 
+            modelBuilder.Entity("TaskTracker.Database.Model.ClientDatabaseModel", b =>
+                {
+                    b.Property<int>("ClientID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ClientName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("ClientID");
+
+                    b.HasIndex("ClientName");
+
+                    b.ToTable("Client");
+                });
+
+            modelBuilder.Entity("TaskTracker.Database.Model.ProjectDatabaseModel", b =>
+                {
+                    b.Property<int>("ProjectID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ClientID")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ProjectName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("ProjectID");
+
+                    b.HasIndex("ClientID");
+
+                    b.HasIndex("ProjectName");
+
+                    b.ToTable("Project");
+                });
+
             modelBuilder.Entity("TaskTracker.Database.Model.TimeCaptureDatabaseModel", b =>
                 {
                     b.Property<long>("TimeCaptureID")
@@ -55,10 +94,19 @@ namespace TaskTracker.Database.Migrations
                     b.Property<DateTime>("EndTime")
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("ProjectID")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("ScreenshotPath")
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime>("StartTime")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TaskDescription")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TicketNumber")
                         .HasColumnType("TEXT");
 
                     b.Property<long>("WindowTitleInformationID")
@@ -67,6 +115,8 @@ namespace TaskTracker.Database.Migrations
                     b.HasKey("TimeCaptureID");
 
                     b.HasIndex("ApplicationInformationID");
+
+                    b.HasIndex("ProjectID");
 
                     b.HasIndex("StartTime");
 
@@ -97,6 +147,17 @@ namespace TaskTracker.Database.Migrations
                     b.ToTable("WindowInformation");
                 });
 
+            modelBuilder.Entity("TaskTracker.Database.Model.ProjectDatabaseModel", b =>
+                {
+                    b.HasOne("TaskTracker.Database.Model.ClientDatabaseModel", "ClientNavigation")
+                        .WithMany("ProjectNavigationList")
+                        .HasForeignKey("ClientID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ClientNavigation");
+                });
+
             modelBuilder.Entity("TaskTracker.Database.Model.TimeCaptureDatabaseModel", b =>
                 {
                     b.HasOne("TaskTracker.Database.Model.ApplicationInformationDatabaseModel", "ApplicationInformationNavigation")
@@ -104,6 +165,10 @@ namespace TaskTracker.Database.Migrations
                         .HasForeignKey("ApplicationInformationID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("TaskTracker.Database.Model.ProjectDatabaseModel", "ProjectNavigation")
+                        .WithMany()
+                        .HasForeignKey("ProjectID");
 
                     b.HasOne("TaskTracker.Database.Model.WindowInformationDatabaseModel", "WindowInformationNavigation")
                         .WithMany()
@@ -113,7 +178,14 @@ namespace TaskTracker.Database.Migrations
 
                     b.Navigation("ApplicationInformationNavigation");
 
+                    b.Navigation("ProjectNavigation");
+
                     b.Navigation("WindowInformationNavigation");
+                });
+
+            modelBuilder.Entity("TaskTracker.Database.Model.ClientDatabaseModel", b =>
+                {
+                    b.Navigation("ProjectNavigationList");
                 });
 #pragma warning restore 612, 618
         }

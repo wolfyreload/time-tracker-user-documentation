@@ -10,6 +10,8 @@ public class TrackerDBContext : DbContext
     public DbSet<TimeCaptureDatabaseModel> TimeCapture { get; set; } = null!;
     public DbSet<WindowInformationDatabaseModel> WindowInformation { get; set; } = null!;
     public DbSet<ApplicationInformationDatabaseModel> ApplicationInformation { get; set; } = null!;
+    public DbSet<ProjectDatabaseModel> Project { get; set; }
+    public DbSet<ClientDatabaseModel> Client { get; set; }
 
     public TrackerDBContext(DbContextOptions<TrackerDBContext> options) : base(options) { }
 
