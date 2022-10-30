@@ -26,14 +26,23 @@ public class LinuxWindowTracker : IWindowTracker
 
         return fullPath ?? "UNKNOWN";
     }
-    
+
+    private byte[] getScreenshot()
+    {
+        var executable = "gnome-screenshot";
+        var arguments = "-f temp.jpeg";
+        TerminalHelper.RunTerminalAndGetOutput(executable, arguments);
+        var fileBytes = File.ReadAllBytes("temp.jpeg");
+        return fileBytes;
+    }
+
     public WindowInformationModel GetWindowInformation()
     {
         var model = new WindowInformationModel()
         {
             ApplicationPath = getApplicationPath(),
             WindowTitle = getWindowTitle(),
-            Screenshot = null
+            Screenshot = getScreenshot()
         };
 
         return model;
