@@ -31,7 +31,7 @@
 </div>
 
 <app-capture-time
-                  *ngIf="selectedStartTask && selectedEndTask"
+                  [hidden]="!selectedStartTask || !selectedEndTask"
                   [startTask]="selectedStartTask"
                   [endTask]="selectedEndTask"
                   (updated)="updatedCaptureTimeHandler()"></app-capture-time>

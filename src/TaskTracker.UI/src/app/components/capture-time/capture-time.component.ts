@@ -11,8 +11,8 @@ import { ProjectInformationList } from '../../../modules/client-api/models/proje
   styleUrls: ['./capture-time.component.css']
 })
 export class CaptureTimeComponent implements OnInit {
-  @Input() startTask!: CaptureViewListModel;
-  @Input() endTask!: CaptureViewListModel;
+  @Input() startTask: CaptureViewListModel | undefined;
+  @Input() endTask: CaptureViewListModel | undefined;
   @Output() updated = new EventEmitter<void>();
 
   clientList: any[] = [];
@@ -68,6 +68,8 @@ export class CaptureTimeComponent implements OnInit {
   }
 
   onSaveClickHandler() {
+    if (this.startTask == undefined) return;
+    if (this.endTask == undefined) return;
     let model: TimeCaptureEditModel = this.formGroup.value;
     model.startTimeCaptureID = this.startTask.timeCaptureID;
     model.endTimeCaptureID = this.endTask.timeCaptureID;
