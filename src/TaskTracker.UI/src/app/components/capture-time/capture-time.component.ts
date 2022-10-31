@@ -77,4 +77,21 @@ export class CaptureTimeComponent implements OnInit {
       this.updated.emit();
     });
   }
+
+  onDeleteClickHandler() {
+    if (this.startTask == undefined) return;
+    if (this.endTask == undefined) return;
+    let model: TimeCaptureEditModel = {
+      startTimeCaptureID: this.startTask.timeCaptureID,
+      endTimeCaptureID: this.endTask.timeCaptureID,
+      clientName: '',
+      projectName: '',
+      activityName: '',
+      ticketNumber: '',
+      description: ''
+    };
+    this._captureTimeService.apiCaptureTimeUpdateTimeCapturePost({ body: model }).subscribe(() => {
+      this.updated.emit();
+    });
+  }
 }
