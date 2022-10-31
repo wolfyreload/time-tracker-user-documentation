@@ -29,8 +29,8 @@ public class LinuxWindowTracker : IWindowTracker
 
     private byte[] getScreenshot()
     {
-        var executable = "gnome-screenshot";
-        var arguments = "-f temp.jpeg";
+        var executable = "scrot";
+        var arguments = "-F temp.jpeg --quality 40 --overwrite";
         TerminalHelper.RunTerminalAndGetOutput(executable, arguments);
         var fileBytes = File.ReadAllBytes("temp.jpeg");
         return fileBytes;
