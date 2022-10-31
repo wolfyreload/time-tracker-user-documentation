@@ -13,15 +13,16 @@ export class ExportTimePageComponent implements OnInit {
   items!: TimeExporterListModel[];
 
   cols!: any[];
+  selectedDate: string;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
     private _timeExporterService: TimeExporterService,
     private _route: ActivatedRoute
   ) {
-    let selectedDate = this._route.snapshot.params['date'];
-    if (selectedDate === undefined) {
-      selectedDate = formatDate(Date.now(), 'yyyy-MM-dd', this.locale);
+    this.selectedDate = this._route.snapshot.params['date'];
+    if (this.selectedDate === undefined) {
+      this.selectedDate = formatDate(Date.now(), 'yyyy-MM-dd', this.locale);
     }
 
     this.cols = [
@@ -32,12 +33,19 @@ export class ExportTimePageComponent implements OnInit {
       { field: 'taskDescription', header: 'Description' },
       { field: 'timeTakenInHoursFormat', header: 'Time' }
     ];
+    this.refreshTasks();
+  }
 
+  private refreshTasks() {
     this._timeExporterService
-      .apiTimeExporterGetTimeExportListGet$Json({ date: selectedDate })
+      .apiTimeExporterGetTimeExportListGet$Json({ date: this.selectedDate })
       .subscribe((exportData) => {
         this.items = exportData;
       });
+  }
+
+  calendarChangeEventHandler() {
+    this.refreshTasks();
   }
 
   ngOnInit(): void {}

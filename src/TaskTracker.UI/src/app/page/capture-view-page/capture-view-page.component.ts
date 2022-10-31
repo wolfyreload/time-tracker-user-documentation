@@ -16,7 +16,7 @@ export class CaptureViewPageComponent implements OnInit {
   selectedStartTask: CaptureViewListModel | undefined;
   selectedEndTask: CaptureViewListModel | undefined;
   totalActivityLength: string = '';
-  private selectedDate: string;
+  selectedDate: string;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
@@ -34,6 +34,11 @@ export class CaptureViewPageComponent implements OnInit {
     interval(60 * 1000).subscribe(() => {
       this.refreshTasks(this.selectedDate);
     });
+  }
+
+  calendarChangeEventHandler() {
+    console.log(this.selectedDate);
+    this.refreshTasks(this.selectedDate);
   }
 
   private refreshTasks(date: string) {

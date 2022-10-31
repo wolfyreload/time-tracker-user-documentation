@@ -1,3 +1,10 @@
+<p-calendar
+            [(ngModel)]="selectedDate"
+            dateFormat="yy-mm-dd"
+            dataType="string"
+            (onClose)="calendarChangeEventHandler()">
+</p-calendar>
+
 <p-table [columns]="cols" [value]="items" responsiveLayout="scroll">
   <ng-template pTemplate="header" let-columns>
     <tr>

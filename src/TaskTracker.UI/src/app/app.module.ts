@@ -11,13 +11,14 @@ import { CaptureTaskViewComponent } from './components/capture-task-view/capture
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CardModule } from 'primeng/card';
 import { CaptureTimeComponent } from './components/capture-time/capture-time.component';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { InputTextareaModule } from 'primeng/inputtextarea';
 import { ButtonModule } from 'primeng/button';
 import { DropdownModule } from 'primeng/dropdown';
 import { ExportTimePageComponent } from './page/export-time-page/export-time-page.component';
 import { TableModule } from 'primeng/table';
+import { CalendarModule } from 'primeng/calendar';
 
 @NgModule({
   declarations: [
@@ -40,7 +41,9 @@ import { TableModule } from 'primeng/table';
     InputTextareaModule,
     ButtonModule,
     DropdownModule,
-    TableModule
+    TableModule,
+    CalendarModule,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

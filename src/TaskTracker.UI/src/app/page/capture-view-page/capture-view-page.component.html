@@ -1,3 +1,11 @@
+<p-calendar
+            [(ngModel)]="selectedDate"
+            dateFormat="yy-mm-dd"
+            dataType="string"
+            (onClose)="calendarChangeEventHandler()">
+</p-calendar>
+<br>
+
 <div class="task-bar">
   <div>
     <ng-container *ngFor="let task of taskList">
