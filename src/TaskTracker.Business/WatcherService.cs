@@ -44,7 +44,6 @@ public class WatcherService
                     windowTracker,
                     captureID,
                     ref wasIdle,
-                    ref startTime,
                     ref oldWindowInformation
                 );
             }
@@ -64,7 +63,6 @@ public class WatcherService
         IWindowTracker windowTracker,
         long captureID,
         ref bool wasIdle,
-        ref DateTime startTime,
         ref WindowInformationModel? oldWindowInformation
     )
     {
@@ -76,12 +74,7 @@ public class WatcherService
 
         if (idleTracker.IsUserIdle())
         {
-            captureID = captureIdleTime(
-                captureID,
-                ref wasIdle,
-                ref startTime,
-                out oldWindowInformation
-            );
+            captureID = captureIdleTime(captureID, ref wasIdle, out oldWindowInformation);
             oldWindowInformation = null;
             return captureID;
         }
@@ -90,8 +83,7 @@ public class WatcherService
 
         if (oldWindowInformation != null)
         {
-            captureID = captureWindowInfo(captureID, startTime, oldWindowInformation);
-            startTime = DateTime.Now;
+            captureID = captureWindowInfo(captureID, oldWindowInformation);
             Log.Debug($"Captured ID: {captureID} Updated {oldWindowInformation.ApplicationPath}");
         }
 
@@ -100,7 +92,7 @@ public class WatcherService
         {
             Log.Debug($"New application focus detected: {newWindowInformation.ApplicationPath}");
 
-            captureID = captureNewWindowInfo(newWindowInformation, ref startTime);
+            captureID = captureNewWindowInfo(newWindowInformation);
             Log.Debug($"New Captured ID: {captureID}");
         }
         else
@@ -112,11 +104,10 @@ public class WatcherService
         oldWindowInformation = newWindowInformation;
         return captureID;
     }
-    
+
     private long captureIdleTime(
         long captureID,
         ref bool wasIdle,
-        ref DateTime startTime,
         out WindowInformationModel? oldWindowInformation
     )
     {
@@ -125,7 +116,7 @@ public class WatcherService
             captureID = 0;
         }
 
-        captureID = captureIdleTime(captureID, startTime);
+        captureID = captureIdleTime(captureID);
         Log.Debug($"Captured ID: {captureID} Updated IDLE time");
         oldWindowInformation = null;
         Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
@@ -133,11 +124,7 @@ public class WatcherService
         return captureID;
     }
 
-    private long captureWindowInfo(
-        long captureID,
-        DateTime startTime,
-        WindowInformationModel? oldWindowInformation
-    )
+    private long captureWindowInfo(long captureID, WindowInformationModel? oldWindowInformation)
     {
         using var scope = _scopeFactory.CreateScope();
         using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
@@ -147,7 +134,7 @@ public class WatcherService
         var captureModel = new TimeCaptureModel()
         {
             TimeCaptureID = captureID,
-            StartTime = startTime,
+            StartTime = getMaxLastEndTimeForToday(dbContext),
             EndTime = endTime,
             WindowInformation = oldWindowInformation
         };
@@ -155,18 +142,17 @@ public class WatcherService
         captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
         return captureID;
     }
-    
-    private long captureNewWindowInfo(WindowInformationModel newWindowInformation, ref DateTime startTime)
+
+    private long captureNewWindowInfo(WindowInformationModel newWindowInformation)
     {
         using var scope = _scopeFactory.CreateScope();
         using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
-        startTime = DateTime.Now;
         var endTime = DateTime.Now;
 
         var captureModel = new TimeCaptureModel()
         {
             TimeCaptureID = 0,
-            StartTime = startTime,
+            StartTime = getMaxLastEndTimeForToday(dbContext),
             EndTime = endTime,
             WindowInformation = newWindowInformation
         };
@@ -175,8 +161,7 @@ public class WatcherService
         return captureID;
     }
 
-
-    private long captureIdleTime(long captureID, DateTime startTime)
+    private long captureIdleTime(long captureID)
     {
         using var scope = _scopeFactory.CreateScope();
         using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
@@ -184,7 +169,7 @@ public class WatcherService
         var captureModel = new TimeCaptureModel()
         {
             TimeCaptureID = captureID,
-            StartTime = startTime,
+            StartTime = getMaxLastEndTimeForToday(dbContext),
             EndTime = endTime,
             WindowInformation = new WindowInformationModel()
             {
@@ -203,9 +188,7 @@ public class WatcherService
         using var scope = _scopeFactory.CreateScope();
         using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
         var endTime = DateTime.Now;
-        var startTime = endTime.Date;
-
-        startTime = getMaxLastEndTimeForToday(dbContext, startTime, endTime);
+        var startTime = getMaxLastEndTimeForToday(dbContext);
 
         var noActivitySeconds = (long)(endTime - startTime).TotalSeconds;
         var sleepTimeDetected =
@@ -237,20 +220,11 @@ public class WatcherService
         return true;
     }
 
-    private static DateTime getMaxLastEndTimeForToday(
-        TrackerDBContext dbContext,
-        DateTime startTime,
-        DateTime endTime
-    )
+    private static DateTime getMaxLastEndTimeForToday(TrackerDBContext dbContext)
     {
-        var itemsCapturedToday = dbContext.TimeCapture
-            .Where(t => startTime <= t.StartTime && t.StartTime <= endTime)
-            .Select(s => s.EndTime);
-
-        if (!itemsCapturedToday.Any())
-            return startTime;
-
-        var maxEndTimeForToday = itemsCapturedToday.Max();
-        return maxEndTimeForToday;
+        var lastCapturedValue = dbContext.TimeCapture
+            .OrderByDescending(t => t.TimeCaptureID)
+            .FirstOrDefault();
+        return lastCapturedValue == null ? DateTime.Now : lastCapturedValue.EndTime;
     }
 }
