@@ -17,6 +17,7 @@ export class CaptureViewPageComponent implements OnInit {
   selectedEndTask: CaptureViewListModel | undefined;
   totalActivityLength: string = '';
   selectedDate: string;
+  capturedTime: CaptureViewListModel[] = [];
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
@@ -46,6 +47,41 @@ export class CaptureViewPageComponent implements OnInit {
       .apiCaptureViewGetCaptureListGet$Json({ date: date })
       .subscribe((list) => {
         this.taskList = list;
+
+        let listCopy = JSON.parse(JSON.stringify(list));
+        let capturedTime: CaptureViewListModel[] = [];
+        for (let i = 0; i < listCopy.length; i++) {
+          let currentTask = listCopy[i];
+          let previousTask = capturedTime[capturedTime.length - 1];
+          if (previousTask === undefined) {
+            currentTask.applicationName = undefined;
+            currentTask.windowName = undefined;
+            capturedTime.push(currentTask);
+            continue;
+          }
+
+          let matchesWithPrevious =
+            currentTask.projectName === previousTask.projectName &&
+            currentTask.clientName === previousTask.clientName &&
+            currentTask.activityName === previousTask.activityName &&
+            currentTask.description === previousTask.description &&
+            currentTask.ticketNumber === previousTask.ticketNumber;
+
+          if (matchesWithPrevious) {
+            previousTask.endTime = currentTask.endTime;
+            previousTask.timeInMinutes = Math.floor(
+              (new Date(previousTask.endTime!).getTime() -
+                new Date(previousTask.startTime!).getTime()) /
+                60000
+            );
+          } else {
+            currentTask.applicationName = undefined;
+            currentTask.windowName = undefined;
+            capturedTime.push(currentTask);
+          }
+        }
+
+        this.capturedTime = capturedTime;
       });
   }
 

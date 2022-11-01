@@ -2,6 +2,9 @@
   <ng-container *ngIf="task">
     <div class="hover">
       <div>
+        CaptureID: {{ task.timeCaptureID }}
+      </div>
+      <div>
         Start Time: {{task.startTime | date : 'HH:mm'}}
       </div>
       <div>
@@ -10,10 +13,10 @@
       <div>
         Activity Length: {{ task.timeInMinutes }} Minutes
       </div>
-      <div>
+      <div *ngIf="task.windowName">
         Window Name: {{task.windowName}}
       </div>
-      <div>
+      <div *ngIf="task.applicationName">
         Application Name: {{task.applicationName}}
       </div>
       <div *ngIf="task.clientName">

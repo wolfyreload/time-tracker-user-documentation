@@ -1,6 +1,9 @@
 <p-card [header]="header">
   <ng-container *ngIf="task">
     <div>
+      CaptureID: {{ task.timeCaptureID }}
+    </div>
+    <div>
       Start Time: {{task.startTime | date : 'HH:mm'}}
     </div>
     <div>
