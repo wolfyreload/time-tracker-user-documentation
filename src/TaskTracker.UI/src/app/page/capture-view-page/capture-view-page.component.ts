@@ -18,6 +18,7 @@ export class CaptureViewPageComponent implements OnInit {
   totalActivityLength: string = '';
   selectedDate: string;
   capturedTime: CaptureViewListModel[] = [];
+  formData: CaptureViewListModel | undefined;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
@@ -127,5 +128,9 @@ export class CaptureViewPageComponent implements OnInit {
 
   exportClickEventHandler() {
     window.open('/export/' + this.selectedDate, '_blank');
+  }
+
+  onCapturedClickHandler(task: CaptureViewListModel) {
+    this.formData = task;
   }
 }

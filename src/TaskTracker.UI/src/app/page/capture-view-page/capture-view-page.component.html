@@ -14,7 +14,7 @@
            [class.captured]="task.projectName"
            [class.uncaptured]="!task.projectName"
            (mouseenter)="onHoverTaskHandler(task)"
-           (click)="onStartGridClickHandler(task)">
+           (click)="onCapturedClickHandler(task)">
       </div>
     </ng-container>
   </div>
@@ -51,6 +51,7 @@
                   [hidden]="!selectedStartTask || !selectedEndTask"
                   [startTask]="selectedStartTask"
                   [endTask]="selectedEndTask"
+                  [formData]="formData"
                   (updated)="updatedCaptureTimeHandler()"></app-capture-time>
 
 <app-capture-preview-component

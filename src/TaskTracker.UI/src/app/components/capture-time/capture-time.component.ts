@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
 import { CaptureTimeService } from '../../../modules/client-api/services/capture-time.service';
@@ -13,6 +13,7 @@ import { ProjectInformationList } from '../../../modules/client-api/models/proje
 export class CaptureTimeComponent implements OnInit {
   @Input() startTask: CaptureViewListModel | undefined;
   @Input() endTask: CaptureViewListModel | undefined;
+  @Input() formData: CaptureViewListModel | undefined;
   @Output() updated = new EventEmitter<void>();
 
   clientList: any[] = [];
@@ -27,6 +28,20 @@ export class CaptureTimeComponent implements OnInit {
     description: new FormControl('', [Validators.required])
   });
   private projectInformation: ProjectInformationList[] = [];
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (
+      changes['formData'] &&
+      changes['formData'].currentValue != changes['formData'].previousValue
+    ) {
+      let newData: CaptureViewListModel = changes['formData'].currentValue;
+      this.formGroup.controls['clientName'].setValue(newData.clientName);
+      this.formGroup.controls['projectName'].setValue(newData.projectName);
+      this.formGroup.controls['activityName'].setValue(newData.activityName);
+      this.formGroup.controls['ticketNumber'].setValue(newData.ticketNumber);
+      this.formGroup.controls['description'].setValue(newData.description);
+    }
+  }
 
   constructor(private _captureTimeService: CaptureTimeService) {}
 
