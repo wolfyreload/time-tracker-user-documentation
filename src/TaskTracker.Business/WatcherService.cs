@@ -68,23 +68,21 @@ public class WatcherService
         ref WindowInformationModel? oldWindowInformation
     )
     {
-        capturePowerOffOrSleepActivityTime(ref captureID);
-
-        var isUserIdle = idleTracker.IsUserIdle();
-
-        if (isUserIdle)
+        if (capturePowerOffOrSleepActivityTime(ref captureID))
         {
-            if (!wasIdle)
-            {
-                captureID = 0;
-                startTime = DateTime.Now;
-            }
-
-            captureID = captureIdleTime(captureID, startTime);
-            Log.Debug($"Captured ID: {captureID} Updated IDLE time");
             oldWindowInformation = null;
-            Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
-            wasIdle = true;
+            return captureID;
+        }
+
+        if (idleTracker.IsUserIdle())
+        {
+            captureID = captureIdleTime(
+                captureID,
+                ref wasIdle,
+                ref startTime,
+                out oldWindowInformation
+            );
+            oldWindowInformation = null;
             return captureID;
         }
 
@@ -113,6 +111,27 @@ public class WatcherService
 
         Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
         oldWindowInformation = newWindowInformation;
+        return captureID;
+    }
+
+    private long captureIdleTime(
+        long captureID,
+        ref bool wasIdle,
+        ref DateTime startTime,
+        out WindowInformationModel? oldWindowInformation
+    )
+    {
+        if (!wasIdle)
+        {
+            captureID = 0;
+            startTime = DateTime.Now;
+        }
+
+        captureID = captureIdleTime(captureID, startTime);
+        Log.Debug($"Captured ID: {captureID} Updated IDLE time");
+        oldWindowInformation = null;
+        Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
+        wasIdle = true;
         return captureID;
     }
 
@@ -162,7 +181,7 @@ public class WatcherService
         return captureID;
     }
 
-    private void capturePowerOffOrSleepActivityTime(ref long captureId)
+    private bool capturePowerOffOrSleepActivityTime(ref long captureId)
     {
         using var scope = _scopeFactory.CreateScope();
         using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
@@ -176,7 +195,7 @@ public class WatcherService
             noActivitySeconds > GlobalConfigurationSettings.NoActivityThresholdInSeconds;
 
         if (!sleepTimeDetected)
-            return;
+            return false;
 
         Log.Debug($"No activity start time: {startTime}");
         Log.Debug($"No activity end time: {endTime}");
@@ -194,8 +213,11 @@ public class WatcherService
             }
         };
 
-        CaptureHelper.CaptureTime(dbContext, captureModel);
+        var noActivityCaptureID = CaptureHelper.CaptureTime(dbContext, captureModel);
+        Log.Debug($"No Activity Captured ID: {noActivityCaptureID}");
         captureId = 0;
+
+        return true;
     }
 
     private static DateTime getMaxLastEndTimeForToday(
