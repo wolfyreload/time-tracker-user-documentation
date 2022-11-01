@@ -91,6 +91,7 @@ public class WatcherService
         if (oldWindowInformation != null)
         {
             captureID = captureWindowInfo(captureID, startTime, oldWindowInformation);
+            startTime = DateTime.Now;
             Log.Debug($"Captured ID: {captureID} Updated {oldWindowInformation.ApplicationPath}");
         }
 
@@ -99,9 +100,7 @@ public class WatcherService
         {
             Log.Debug($"New application focus detected: {newWindowInformation.ApplicationPath}");
 
-            startTime = DateTime.Now;
-            captureID = 0;
-            captureID = captureWindowInfo(captureID, startTime, newWindowInformation);
+            captureID = captureNewWindowInfo(newWindowInformation, ref startTime);
             Log.Debug($"New Captured ID: {captureID}");
         }
         else
@@ -113,7 +112,7 @@ public class WatcherService
         oldWindowInformation = newWindowInformation;
         return captureID;
     }
-
+    
     private long captureIdleTime(
         long captureID,
         ref bool wasIdle,
@@ -124,7 +123,6 @@ public class WatcherService
         if (!wasIdle)
         {
             captureID = 0;
-            startTime = DateTime.Now;
         }
 
         captureID = captureIdleTime(captureID, startTime);
@@ -155,9 +153,28 @@ public class WatcherService
         };
 
         captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
-
         return captureID;
     }
+    
+    private long captureNewWindowInfo(WindowInformationModel newWindowInformation, ref DateTime startTime)
+    {
+        using var scope = _scopeFactory.CreateScope();
+        using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
+        startTime = DateTime.Now;
+        var endTime = DateTime.Now;
+
+        var captureModel = new TimeCaptureModel()
+        {
+            TimeCaptureID = 0,
+            StartTime = startTime,
+            EndTime = endTime,
+            WindowInformation = newWindowInformation
+        };
+
+        var captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
+        return captureID;
+    }
+
 
     private long captureIdleTime(long captureID, DateTime startTime)
     {
