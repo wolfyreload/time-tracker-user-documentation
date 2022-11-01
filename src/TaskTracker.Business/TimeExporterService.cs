@@ -44,6 +44,7 @@ public class TimeExporterService
             )
             .ToList();
 
+        long totalMinutes = 0;
         foreach (var item in list)
         {
             // Here we want to always have the data rounded off but we still want to bill for
@@ -51,11 +52,22 @@ public class TimeExporterService
             // to ensure that we rounding up correctly. Same applies for if we do 50 minutes of work
             // it needs to get rounded up to 1 hour rather than being rounded down to 45 minutes
             item.TimeTakenInMinutes = (item.TimeTakenInMinutes + 10) / 15 * 15;
+            totalMinutes += item.TimeTakenInMinutes;
 
             var hoursPart = (item.TimeTakenInMinutes / 60).ToString().PadLeft(2, '0');
             var minutesPart = (item.TimeTakenInMinutes % 60).ToString().PadLeft(2, '0');
             item.TimeTakenInHoursFormat = $"{hoursPart}:{minutesPart}";
         }
+
+        var hoursPartTotal = (totalMinutes / 60).ToString().PadLeft(2, '0');
+        var minutesPartTotal = (totalMinutes % 60).ToString().PadLeft(2, '0');
+        list.Add(
+            new TimeExporterListModel()
+            {
+                TaskDescription = "Total",
+                TimeTakenInHoursFormat = $"{hoursPartTotal}:{minutesPartTotal}"
+            }
+        );
 
         return list;
     }
