@@ -55,7 +55,7 @@ public class CaptureViewService
 
         var fileInfo = new FileInfo(dbCaptureTime.ScreenshotPath);
         if (!fileInfo.Exists)
-            throw new InvalidProgramException();
+            return null;
 
         var model = new ScreenshotModel()
         {
