@@ -7,11 +7,11 @@ using TaskTracker.Database;
 
 namespace TaskTracker.Business;
 
-public class Watcher
+public class WatcherService
 {
     private readonly IServiceScopeFactory _scopeFactory;
 
-    public Watcher(IServiceScopeFactory scopeFactory)
+    public WatcherService(IServiceScopeFactory scopeFactory)
     {
         _scopeFactory = scopeFactory;
     }
@@ -37,59 +37,83 @@ public class Watcher
         var wasIdle = false;
         while (true)
         {
-            capturePowerOffOrSleepActivityTime(ref captureID);
-
-            var isUserIdle = idleTracker.IsUserIdle();
-
-            if (isUserIdle)
+            try
             {
-                if (!wasIdle)
-                {
-                    captureID = 0;
-                    startTime = DateTime.Now;
-                }
-                captureID = captureIdleTime(captureID, startTime);
-                Log.Debug($"Captured ID: {captureID} Updated IDLE time");
-                oldWindowInformation = null;
-                Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
-                wasIdle = true;
-                continue;
-            }
-
-            wasIdle = false;
-
-            if (oldWindowInformation != null)
-            {
-                captureID = captureWindowInfo(captureID, startTime, oldWindowInformation);
-                Log.Debug(
-                    $"Captured ID: {captureID} Updated {oldWindowInformation.ApplicationPath}"
+                captureID = monitorWindowChangesInternal(
+                    idleTracker,
+                    windowTracker,
+                    captureID,
+                    ref wasIdle,
+                    ref startTime,
+                    ref oldWindowInformation
                 );
             }
-
-            var newWindowInformation = windowTracker.GetWindowInformation();
-            if (!Equals(newWindowInformation, oldWindowInformation))
+            catch (Exception ex)
             {
-                Log.Debug(
-                    $"New application focus detected: {newWindowInformation.ApplicationPath}"
-                );
-
-                startTime = DateTime.Now;
-                captureID = 0;
-                captureID = captureWindowInfo(captureID, startTime, newWindowInformation);
-                Log.Debug($"New Captured ID: {captureID}");
+                Log.Error(ex, "Exception while monitoring changes");
+                // wait 10 seconds before trying again
+                Thread.Sleep(10 * 1000);
             }
-            else
-            {
-                Log.Debug(
-                    $"Application focus hasn't changed: {oldWindowInformation.ApplicationPath}"
-                );
-            }
-
-            Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
-            oldWindowInformation = newWindowInformation;
         }
 
         // ReSharper disable once FunctionNeverReturns
+    }
+
+    private long monitorWindowChangesInternal(
+        IIdleTracker idleTracker,
+        IWindowTracker windowTracker,
+        long captureID,
+        ref bool wasIdle,
+        ref DateTime startTime,
+        ref WindowInformationModel? oldWindowInformation
+    )
+    {
+        capturePowerOffOrSleepActivityTime(ref captureID);
+
+        var isUserIdle = idleTracker.IsUserIdle();
+
+        if (isUserIdle)
+        {
+            if (!wasIdle)
+            {
+                captureID = 0;
+                startTime = DateTime.Now;
+            }
+
+            captureID = captureIdleTime(captureID, startTime);
+            Log.Debug($"Captured ID: {captureID} Updated IDLE time");
+            oldWindowInformation = null;
+            Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
+            wasIdle = true;
+            return captureID;
+        }
+
+        wasIdle = false;
+
+        if (oldWindowInformation != null)
+        {
+            captureID = captureWindowInfo(captureID, startTime, oldWindowInformation);
+            Log.Debug($"Captured ID: {captureID} Updated {oldWindowInformation.ApplicationPath}");
+        }
+
+        var newWindowInformation = windowTracker.GetWindowInformation();
+        if (!Equals(newWindowInformation, oldWindowInformation))
+        {
+            Log.Debug($"New application focus detected: {newWindowInformation.ApplicationPath}");
+
+            startTime = DateTime.Now;
+            captureID = 0;
+            captureID = captureWindowInfo(captureID, startTime, newWindowInformation);
+            Log.Debug($"New Captured ID: {captureID}");
+        }
+        else
+        {
+            Log.Debug($"Application focus hasn't changed: {oldWindowInformation.ApplicationPath}");
+        }
+
+        Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
+        oldWindowInformation = newWindowInformation;
+        return captureID;
     }
 
     private long captureWindowInfo(

@@ -54,7 +54,7 @@ else
 builder.Services.AddScoped<CaptureTimeService>();
 builder.Services.AddScoped<CaptureViewService>();
 builder.Services.AddScoped<TimeExporterService>();
-builder.Services.AddSingleton<Watcher>();
+builder.Services.AddSingleton<WatcherService>();
 
 builder.Services.AddControllers();
 
@@ -90,7 +90,7 @@ Log.Information("Migrate database to latest version");
 dbContext.Database.Migrate();
 Log.Information("Database migration complete");
 
-var watcherService = app.Services.GetService<Watcher>()!;
+var watcherService = app.Services.GetService<WatcherService>()!;
 watcherService.Start();
 
 app.UseResponseCompression();
