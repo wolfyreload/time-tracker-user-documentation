@@ -1,6 +1,7 @@
 .screenshot {
   width: 99%;
   height: auto;
+  cursor: pointer;
 }
 
 :host ::ng-deep .p-card {

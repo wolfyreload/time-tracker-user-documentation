@@ -15,7 +15,21 @@
         <div *ngIf="task.description">Task Description: {{ task.description }}</div>
 
         <div *ngIf="screenshot">
-            <img alt="screenshot" class="screenshot" [src]="screenshot" />
+            <img
+                alt="screenshot"
+                class="screenshot"
+                [src]="screenshot"
+                (click)="showImageDialogHandler()"
+            />
         </div>
     </ng-container>
 </p-card>
+
+<p-dialog [modal]="true" [(visible)]="showImageDialog" [closeOnEscape]="true">
+    <img
+        alt="screenshot"
+        class="screenshot"
+        [src]="screenshot"
+        (click)="closeImageDialogHandler()"
+    />
+</p-dialog>

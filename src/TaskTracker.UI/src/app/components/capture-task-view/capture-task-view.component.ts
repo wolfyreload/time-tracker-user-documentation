@@ -17,6 +17,7 @@ export class CaptureTaskViewComponent implements OnInit, OnChanges {
   @Input() componentStyle: string = 'half-width';
   screenshot: string | undefined;
   activityTimeInHours: string = '';
+  showImageDialog: boolean = false;
 
   constructor(private _captureViewService: CaptureViewService) {}
 
@@ -41,5 +42,13 @@ export class CaptureTaskViewComponent implements OnInit, OnChanges {
           this.screenshot = 'data:image/jpeg;base64,' + screenshot.screenshotData;
         }
       });
+  }
+
+  showImageDialogHandler() {
+    this.showImageDialog = true;
+  }
+
+  closeImageDialogHandler() {
+    this.showImageDialog = false;
   }
 }
