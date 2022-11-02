@@ -1,47 +1,21 @@
 <p-card header="Preview">
-  <ng-container *ngIf="task">
-    <div class="hover">
-      <div>
-        CaptureID: {{ task.timeCaptureID }}
-      </div>
-      <div>
-        Start Time: {{task.startTime | date : 'HH:mm'}}
-      </div>
-      <div>
-        End Time: {{task.endTime | date : 'HH:mm'}}
-      </div>
-      <div>
-        Activity Length: {{ activityTimeInHours }} Hours
-      </div>
-      <div *ngIf="task.windowName">
-        Window Name: {{task.windowName}}
-      </div>
-      <div *ngIf="task.applicationName">
-        Application Name: {{task.applicationName}}
-      </div>
-      <div *ngIf="task.clientName">
-        Client Name: {{task.clientName}}
-      </div>
-      <div *ngIf="task.projectName">
-        Project Name: {{task.projectName}}
-      </div>
-      <div *ngIf="task.activityName">
-        Activity Name: {{task.activityName}}
-      </div>
-      <div *ngIf="task.ticketNumber">
-        Ticket Number: {{task.ticketNumber}}
-      </div>
-      <div *ngIf="task.description">
-        Task Description: {{task.description}}
-      </div>
+    <ng-container *ngIf="task">
+        <div class="hover">
+            <div>CaptureID: {{ task.timeCaptureID }}</div>
+            <div>Start Time: {{ task.startTime | date: "HH:mm" }}</div>
+            <div>End Time: {{ task.endTime | date: "HH:mm" }}</div>
+            <div>Activity Length: {{ activityTimeInHours }} Hours</div>
+            <div *ngIf="task.windowName">Window Name: {{ task.windowName }}</div>
+            <div *ngIf="task.applicationName">Application Name: {{ task.applicationName }}</div>
+            <div *ngIf="task.clientName">Client Name: {{ task.clientName }}</div>
+            <div *ngIf="task.projectName">Project Name: {{ task.projectName }}</div>
+            <div *ngIf="task.activityName">Activity Name: {{ task.activityName }}</div>
+            <div *ngIf="task.ticketNumber">Ticket Number: {{ task.ticketNumber }}</div>
+            <div *ngIf="task.description">Task Description: {{ task.description }}</div>
 
-      <div *ngIf="screenshot">
-        <img alt="screenshot"
-             class="screenshot"
-             [src]="screenshot" />
-
-      </div>
-    </div>
-
-  </ng-container>
+            <div *ngIf="screenshot">
+                <img alt="screenshot" class="screenshot" [src]="screenshot" />
+            </div>
+        </div>
+    </ng-container>
 </p-card>

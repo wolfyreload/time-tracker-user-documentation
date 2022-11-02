@@ -1,91 +1,104 @@
 <p-toolbar>
-  <div class="p-toolbar-group-left">
-    <p-calendar
-                [(ngModel)]="selectedDate"
-                dateFormat="yy-mm-dd"
-                dataType="string"
-                (onClose)="calendarChangeEventHandler()">
-    </p-calendar>
+    <div class="p-toolbar-group-left">
+        <p-calendar
+            [(ngModel)]="selectedDate"
+            dateFormat="yy-mm-dd"
+            dataType="string"
+            (onClose)="calendarChangeEventHandler()"
+        >
+        </p-calendar>
 
-    <p-button label="-" (onClick)="zoomOut()"></p-button>
-    <p-button label="+" (onClick)="zoomIn()"></p-button>
-    <p-button label="Export" (onClick)="exportClickEventHandler()"></p-button>
-  </div>
+        <p-button label="-" (onClick)="zoomOut()"></p-button>
+        <p-button label="+" (onClick)="zoomIn()"></p-button>
+        <p-button label="Export" (onClick)="exportClickEventHandler()"></p-button>
+    </div>
 
-  <div class="p-toolbar-group-right">
-    <input pInputText placeholder="Search" [(ngModel)]="searchField" (keyup)="onSearchChange()" />
-  </div>
+    <div class="p-toolbar-group-right">
+        <input
+            pInputText
+            placeholder="Search"
+            [(ngModel)]="searchField"
+            (keyup)="onSearchChange()"
+        />
+    </div>
 </p-toolbar>
-<br>
+<br />
 
 <div class="task-bar">
-  <div>
-    <div class="grid-label">Captured</div>
-    <ng-container *ngFor="let task of capturedTime">
-      <div class="task-block"
-           [style.width]="(task.timeInMinutes! * zoom) + 'px'"
-           [class.captured]="task.projectName"
-           [class.uncaptured]="!task.projectName"
-           [class.search-matches]="task.searchMatches"
-           (mouseenter)="onHoverTaskHandler(task)"
-           (click)="onCapturedClickHandler(task)">
-      </div>
-    </ng-container>
-  </div>
-  <div>
-    <div class="grid-label">Start</div>
-    <ng-container *ngFor="let task of taskList">
-      <div class="task-block"
-           [style.width]="(task.timeInMinutes! * zoom) + 'px'"
-           [class.selected]="task === selectedStartTask"
-           [class.no-activity]="task.applicationName === 'NO ACTIVITY'"
-           [class.idle]="task.applicationName === 'IDLE'"
-           [class.search-matches]="task.searchMatches"
-           (mouseenter)="onHoverTaskHandler(task)"
-           (click)="onStartGridClickHandler(task)">
-      </div>
-    </ng-container>
-  </div>
-  <div>
-    <div class="grid-label">End</div>
-    <ng-container *ngFor="let task of taskList">
-      <div class="task-block"
-           [style.width]="(task.timeInMinutes! * zoom) + 'px'"
-           [class.selected]="task === selectedEndTask"
-           [class.no-activity]="task.applicationName === 'NO ACTIVITY'"
-           [class.idle]="task.applicationName === 'IDLE'"
-           [class.search-matches]="task.searchMatches"
-           (mouseenter)="onHoverTaskHandler(task)"
-           (click)="onEndGridClickHandler(task)">
-      </div>
-    </ng-container>
-  </div>
+    <div>
+        <div class="grid-label">Captured</div>
+        <ng-container *ngFor="let task of capturedTime">
+            <div
+                class="task-block"
+                [style.width]="task.timeInMinutes! * zoom + 'px'"
+                [class.captured]="task.projectName"
+                [class.uncaptured]="!task.projectName"
+                [class.search-matches]="task.searchMatches"
+                (mouseenter)="onHoverTaskHandler(task)"
+                (click)="onCapturedClickHandler(task)"
+            ></div>
+        </ng-container>
+    </div>
+    <div>
+        <div class="grid-label">Start</div>
+        <ng-container *ngFor="let task of taskList">
+            <div
+                class="task-block"
+                [style.width]="task.timeInMinutes! * zoom + 'px'"
+                [class.selected]="task === selectedStartTask"
+                [class.no-activity]="task.applicationName === 'NO ACTIVITY'"
+                [class.idle]="task.applicationName === 'IDLE'"
+                [class.search-matches]="task.searchMatches"
+                (mouseenter)="onHoverTaskHandler(task)"
+                (click)="onStartGridClickHandler(task)"
+            ></div>
+        </ng-container>
+    </div>
+    <div>
+        <div class="grid-label">End</div>
+        <ng-container *ngFor="let task of taskList">
+            <div
+                class="task-block"
+                [style.width]="task.timeInMinutes! * zoom + 'px'"
+                [class.selected]="task === selectedEndTask"
+                [class.no-activity]="task.applicationName === 'NO ACTIVITY'"
+                [class.idle]="task.applicationName === 'IDLE'"
+                [class.search-matches]="task.searchMatches"
+                (mouseenter)="onHoverTaskHandler(task)"
+                (click)="onEndGridClickHandler(task)"
+            ></div>
+        </ng-container>
+    </div>
 </div>
 
 <app-capture-time
-                  [hidden]="!selectedStartTask || !selectedEndTask"
-                  [startTask]="selectedStartTask"
-                  [endTask]="selectedEndTask"
-                  [formData]="formData"
-                  (updated)="updatedCaptureTimeHandler()"></app-capture-time>
+    [hidden]="!selectedStartTask || !selectedEndTask"
+    [startTask]="selectedStartTask"
+    [endTask]="selectedEndTask"
+    [formData]="formData"
+    (updated)="updatedCaptureTimeHandler()"
+></app-capture-time>
 
 <app-capture-preview-component
-                               *ngIf="hoverTask"
-                               [task]="hoverTask"
-                               (mouseenter)="onHoverLeaveTaskHandler()">
+    *ngIf="hoverTask"
+    [task]="hoverTask"
+    (mouseenter)="onHoverLeaveTaskHandler()"
+>
 </app-capture-preview-component>
 
 <app-capture-task-view-component
-                                 *ngIf="selectedStartTask && !hoverTask"
-                                 [header]="'Start Time'"
-                                 [task]="selectedStartTask">
+    *ngIf="selectedStartTask && !hoverTask"
+    [header]="'Start Time'"
+    [task]="selectedStartTask"
+>
 </app-capture-task-view-component>
 
 <app-capture-task-view-component
-                                 *ngIf="selectedEndTask && !hoverTask"
-                                 [header]="'End Time'"
-                                 [task]="selectedEndTask">
-  <div *ngIf="totalActivityLength !== ''">
-    Total Activity Length: {{ totalActivityLength }} Hours
-  </div>
+    *ngIf="selectedEndTask && !hoverTask"
+    [header]="'End Time'"
+    [task]="selectedEndTask"
+>
+    <div *ngIf="totalActivityLength !== ''">
+        Total Activity Length: {{ totalActivityLength }} Hours
+    </div>
 </app-capture-task-view-component>
