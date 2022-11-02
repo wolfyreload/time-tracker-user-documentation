@@ -1,4 +1,5 @@
-﻿using TaskTracker.Business.Model.TimeCapture;
+﻿using Microsoft.EntityFrameworkCore;
+using TaskTracker.Business.Model.TimeCapture;
 using TaskTracker.Database;
 using TaskTracker.Database.Model;
 
@@ -37,7 +38,7 @@ public class CaptureTimeService
     {
         var dbClient = getClient(model);
         var dbProject = getProject(dbClient, model);
-        var dbActivity = getActivity(dbProject, model);
+        var dbActivity = getActivity(dbClient, dbProject, model);
 
         var timeEntryList = _dbContext.TimeCapture
             .Where(
@@ -59,12 +60,14 @@ public class CaptureTimeService
 
     private ClientDatabaseModel getClient(TimeCaptureEditModel model)
     {
-        var dbClient = _dbContext.Client.FirstOrDefault(c => c.ClientName == model.ClientName);
+        var dbClient = _dbContext.Client
+            .Include(p => p.ProjectNavigationList)
+            .ThenInclude(p => p.ActivityNavigationList)
+            .FirstOrDefault(c => c.ClientName == model.ClientName);
         if (dbClient != null)
             return dbClient;
         dbClient = new ClientDatabaseModel() { ClientName = model.ClientName };
         _dbContext.Client.Add(dbClient);
-
         return dbClient;
     }
 
@@ -74,7 +77,7 @@ public class CaptureTimeService
     )
     {
         var dbProject = dbClient.ProjectNavigationList.FirstOrDefault(
-            p => p.ProjectName == model.ProjectName
+            p => p.ProjectName == model.ProjectName && p.ClientNavigation == dbClient
         );
         if (dbProject != null)
             return dbProject;
@@ -84,17 +87,20 @@ public class CaptureTimeService
             ClientNavigation = dbClient
         };
         _dbContext.Project.Add(dbProject);
-
         return dbProject;
     }
 
     private ActivityDatabaseModel getActivity(
+        ClientDatabaseModel dbClient,
         ProjectDatabaseModel dbProject,
         TimeCaptureEditModel model
     )
     {
         var dbActivity = dbProject.ActivityNavigationList.FirstOrDefault(
-            a => a.ActivityName == model.ActivityName
+            a =>
+                a.ActivityName == model.ActivityName
+                && a.ProjectNavigation == dbProject
+                && a.ProjectNavigation.ClientNavigation == dbClient
         );
         if (dbActivity != null)
             return dbActivity;
@@ -104,7 +110,6 @@ public class CaptureTimeService
             ProjectNavigation = dbProject
         };
         _dbContext.Activity.Add(dbActivity);
-
         return dbActivity;
     }
 }
