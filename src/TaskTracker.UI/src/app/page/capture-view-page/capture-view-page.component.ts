@@ -48,7 +48,6 @@ export class CaptureViewPageComponent implements OnInit {
   }
 
   calendarChangeEventHandler() {
-    console.log(this.selectedDate);
     this.refreshTasks(this.selectedDate);
   }
 
