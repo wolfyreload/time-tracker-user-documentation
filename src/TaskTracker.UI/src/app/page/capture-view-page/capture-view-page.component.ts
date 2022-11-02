@@ -135,12 +135,12 @@ export class CaptureViewPageComponent implements OnInit {
   }
 
   zoomOut() {
-    this.zoom = this.zoom - 1;
-    if (this.zoom <= 0) this.zoom = 1;
+    this.zoom = this.zoom - 0.25;
+    if (this.zoom <= 1) this.zoom = 1;
   }
 
   zoomIn() {
-    this.zoom = this.zoom + 1;
+    this.zoom = this.zoom + 0.25;
   }
 
   onSearchChange(event: any) {
