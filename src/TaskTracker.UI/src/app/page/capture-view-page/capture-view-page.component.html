@@ -14,6 +14,11 @@
     </div>
 
     <div class="p-toolbar-group-right">
+        <p-button
+            *ngIf="showAllocateTimeButton"
+            label="Allocate Time"
+            (onClick)="showCaptureDialog = true"
+        ></p-button>
         <input
             pInputText
             placeholder="Search"
@@ -72,11 +77,12 @@
 </div>
 
 <app-capture-time
-    [hidden]="!selectedStartTask || !selectedEndTask"
+    [showDialog]="showCaptureDialog"
     [startTask]="selectedStartTask"
     [endTask]="selectedEndTask"
     [formData]="formData"
     (updated)="updatedCaptureTimeHandler()"
+    (closed)="closedCaptureTimeHandler()"
 ></app-capture-time>
 
 <app-capture-task-view-component

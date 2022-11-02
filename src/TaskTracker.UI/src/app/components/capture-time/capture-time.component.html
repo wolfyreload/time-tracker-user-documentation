@@ -1,38 +1,45 @@
-<form [formGroup]="formGroup">
-    <p-dropdown
-        [options]="clientList"
-        formControlName="clientName"
-        placeholder="Client"
-        [editable]="true"
-        [filter]="true"
-        [optionValue]="'value'"
-        [optionLabel]="'label'"
-        (onChange)="onClientChangeHandler($event)"
-    >
-    </p-dropdown>
-    <p-dropdown
-        [options]="projectList"
-        formControlName="projectName"
-        placeholder="Project"
-        [editable]="true"
-        [filter]="true"
-        [optionValue]="'value'"
-        [optionLabel]="'label'"
-        (onChange)="onProjectChangeHandler($event)"
-    >
-    </p-dropdown>
-    <p-dropdown
-        [options]="activityList"
-        formControlName="activityName"
-        placeholder="Activity"
-        [editable]="true"
-        [filter]="true"
-        [optionValue]="'value'"
-        [optionLabel]="'label'"
-    >
-    </p-dropdown>
-    <input pInputText placeholder="Ticket Number" formControlName="ticketNumber" />
-    <input pInputText class="description" placeholder="Description" formControlName="description" />
-    <p-button label="Save" type="submit" (click)="onSaveClickHandler()"></p-button>
-    <p-button label="Delete" type="button" (click)="onDeleteClickHandler()"></p-button>
-</form>
+<p-dialog [header]="'Allocate Time'" [(visible)]="showDialog" (onHide)="onHideHandler()">
+    <form [formGroup]="formGroup">
+        <p-dropdown
+            [options]="clientList"
+            formControlName="clientName"
+            placeholder="Client"
+            [editable]="true"
+            [filter]="true"
+            [optionValue]="'value'"
+            [optionLabel]="'label'"
+            (onChange)="onClientChangeHandler($event)"
+        >
+        </p-dropdown>
+        <p-dropdown
+            [options]="projectList"
+            formControlName="projectName"
+            placeholder="Project"
+            [editable]="true"
+            [filter]="true"
+            [optionValue]="'value'"
+            [optionLabel]="'label'"
+            (onChange)="onProjectChangeHandler($event)"
+        >
+        </p-dropdown>
+        <p-dropdown
+            [options]="activityList"
+            formControlName="activityName"
+            placeholder="Activity"
+            [editable]="true"
+            [filter]="true"
+            [optionValue]="'value'"
+            [optionLabel]="'label'"
+        >
+        </p-dropdown>
+        <input pInputText placeholder="Ticket Number" formControlName="ticketNumber" />
+        <input
+            pInputText
+            class="description"
+            placeholder="Description"
+            formControlName="description"
+        />
+        <p-button label="Save" type="submit" (click)="onSaveClickHandler()"></p-button>
+        <p-button label="Delete" type="button" (click)="onDeleteClickHandler()"></p-button>
+    </form>
+</p-dialog>

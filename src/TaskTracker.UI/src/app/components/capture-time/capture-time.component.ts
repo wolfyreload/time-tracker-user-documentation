@@ -11,10 +11,12 @@ import { ProjectInformationList } from '../../../modules/client-api/models/proje
   styleUrls: ['./capture-time.component.css']
 })
 export class CaptureTimeComponent implements OnInit {
+  @Input() showDialog: boolean = true;
   @Input() startTask: CaptureViewListModel | undefined;
   @Input() endTask: CaptureViewListModel | undefined;
   @Input() formData: CaptureViewListModel | undefined;
   @Output() updated = new EventEmitter<void>();
+  @Output() closed = new EventEmitter<void>();
 
   clientList: any[] = [];
   projectList: any[] = [];
@@ -108,5 +110,9 @@ export class CaptureTimeComponent implements OnInit {
     this._captureTimeService.apiCaptureTimeUpdateTimeCapturePost({ body: model }).subscribe(() => {
       this.updated.emit();
     });
+  }
+
+  onHideHandler() {
+    this.closed.emit();
   }
 }

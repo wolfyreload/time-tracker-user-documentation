@@ -20,6 +20,8 @@ export class CaptureViewPageComponent implements OnInit {
   selectedDate: string;
   capturedTime: CaptureViewListModel[] = [];
   formData: CaptureViewListModel | undefined;
+  showCaptureDialog: boolean = false;
+  showAllocateTimeButton: boolean = false;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
@@ -122,11 +124,17 @@ export class CaptureViewPageComponent implements OnInit {
 
   onStartGridClickHandler(task: CaptureViewListModel) {
     this.selectedStartTask = task;
+    if (this.selectedStartTask !== undefined && this.selectedEndTask !== undefined) {
+      this.showAllocateTimeButton = true;
+    }
     this.calculateActivityLength();
   }
 
   onEndGridClickHandler(task: CaptureViewListModel) {
     this.selectedEndTask = task;
+    if (this.selectedStartTask !== undefined && this.selectedEndTask !== undefined) {
+      this.showAllocateTimeButton = true;
+    }
     this.calculateActivityLength();
   }
 
@@ -147,6 +155,12 @@ export class CaptureViewPageComponent implements OnInit {
     this.selectedEndTask = undefined;
     this.refreshTasks(this.selectedDate);
     this.totalActivityLength = '';
+    this.showCaptureDialog = false;
+    this.showAllocateTimeButton = false;
+  }
+
+  closedCaptureTimeHandler() {
+    this.showCaptureDialog = false;
   }
 
   zoomOut() {
