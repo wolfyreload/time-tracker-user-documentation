@@ -105,7 +105,7 @@
     [task]="selectedEndTask"
     [showEndTime]="true"
 >
-    <div *ngIf="totalActivityLength !== ''">
-        Total Activity Length: {{ totalActivityLength }} Hours
-    </div>
+    <span *ngIf="totalActivityLength !== ''">
+        (Total Activity Length: {{ totalActivityLength }} Hours)
+    </span>
 </app-capture-task-view-component>
