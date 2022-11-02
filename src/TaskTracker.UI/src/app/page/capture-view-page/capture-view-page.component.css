@@ -40,11 +40,15 @@
   display: inline-block;
 }
 
-.export-button {
-  display: inline-block;
+:host ::ng-deep .p-toolbar .p-button {
   margin-left: 5px;
 }
 
 :host ::ng-deep .export-button .p-button{
   margin: 5px;
+}
+
+.grid-label {
+  width: 65px;
+  display: inline-block;
 }

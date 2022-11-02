@@ -19,6 +19,7 @@ import { DropdownModule } from 'primeng/dropdown';
 import { ExportTimePageComponent } from './page/export-time-page/export-time-page.component';
 import { TableModule } from 'primeng/table';
 import { CalendarModule } from 'primeng/calendar';
+import { ToolbarModule } from 'primeng/toolbar';
 
 @NgModule({
   declarations: [
@@ -43,7 +44,8 @@ import { CalendarModule } from 'primeng/calendar';
     DropdownModule,
     TableModule,
     CalendarModule,
-    FormsModule
+    FormsModule,
+    ToolbarModule
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -1,13 +1,26 @@
-<p-calendar
-            [(ngModel)]="selectedDate"
-            dateFormat="yy-mm-dd"
-            dataType="string"
-            (onClose)="calendarChangeEventHandler()">
-</p-calendar>
+<p-toolbar>
+  <div class="p-toolbar-group-left">
+    <p-calendar
+                [(ngModel)]="selectedDate"
+                dateFormat="yy-mm-dd"
+                dataType="string"
+                (onClose)="calendarChangeEventHandler()">
+    </p-calendar>
+
+    <p-button label="-" (onClick)="zoomOut()"></p-button>
+    <p-button label="+" (onClick)="zoomIn()"></p-button>
+    <p-button label="Export" (onClick)="exportClickEventHandler()"></p-button>
+  </div>
+
+  <div class="p-toolbar-group-right">
+    <input pInputText placeholder="Search" (keyup)="onSearchChange($event)" />
+  </div>
+</p-toolbar>
 <br>
 
 <div class="task-bar">
   <div>
+    <div class="grid-label">Captured</div>
     <ng-container *ngFor="let task of capturedTime">
       <div class="task-block"
            [style.width]="(task.timeInMinutes! * zoom) + 'px'"
@@ -20,6 +33,7 @@
     </ng-container>
   </div>
   <div>
+    <div class="grid-label">Start</div>
     <ng-container *ngFor="let task of taskList">
       <div class="task-block"
            [style.width]="(task.timeInMinutes! * zoom) + 'px'"
@@ -33,6 +47,7 @@
     </ng-container>
   </div>
   <div>
+    <div class="grid-label">End</div>
     <ng-container *ngFor="let task of taskList">
       <div class="task-block"
            [style.width]="(task.timeInMinutes! * zoom) + 'px'"
@@ -45,13 +60,6 @@
       </div>
     </ng-container>
   </div>
-</div>
-<div class="export-button">
-  <p-button label="-" (onClick)="zoomOut()"></p-button>
-  <p-button label="+" (onClick)="zoomIn()"></p-button>
-  <input pInputText placeholder="Search" (keyup)="onSearchChange($event)" />
-  <br>
-  <p-button label="Export" (onClick)="exportClickEventHandler()"></p-button>
 </div>
 
 <app-capture-time
