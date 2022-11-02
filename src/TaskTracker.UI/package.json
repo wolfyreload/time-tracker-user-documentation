@@ -6,9 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "build:prod": "ng build --configuration production",
-    "format:prettier": "prettier --config .prettierrc src/**/*.{ts,js,json,scss,css} --write",
-    "format:html": "glob-run html-beautify -r src/**/*.html",
-    "format": "npm run format:prettier && npm run format:html",
+    "format": "prettier --config .prettierrc src/**/*.{ts,js,json,scss,css,html} --write",
     "ng-openapi-gen": "ng-openapi-gen",
     "format:api-prettier": "prettier --config .prettierrc src/modules/client-api/*.ts --write",
     "generate-api": "npm run ng-openapi-gen && npm run format:api-prettier"
@@ -33,8 +31,6 @@
     "@angular-devkit/build-angular": "^14.2.3",
     "@angular/cli": "~14.2.3",
     "@angular/compiler-cli": "^14.2.0",
-    "glob-run": "0.1.7",
-    "js-beautify": "1.13.5",
     "ng-openapi-gen": "^0.23.0",
     "prettier": "2.2.1",
     "typescript": "~4.7.2"
