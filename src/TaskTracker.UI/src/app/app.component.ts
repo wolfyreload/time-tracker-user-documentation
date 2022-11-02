@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { CaptureViewService } from '../modules/client-api/services/capture-view.service';
 
 @Component({
   selector: 'app-root',
