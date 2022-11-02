@@ -40,6 +40,17 @@ export class CaptureViewPageComponent implements OnInit {
     localStorage.setItem('zoom', value.toString());
   }
 
+  get searchField(): string {
+    let sessionValue = localStorage.getItem('search-field');
+    if (sessionValue === null) {
+      localStorage.setItem('search-field', '');
+    }
+    return localStorage.getItem('search-field') as string;
+  }
+  set searchField(value: string) {
+    localStorage.setItem('search-field', value.toString());
+  }
+
   ngOnInit(): void {
     this.refreshTasks(this.selectedDate);
     interval(5 * 60 * 1000).subscribe(() => {
@@ -57,41 +68,47 @@ export class CaptureViewPageComponent implements OnInit {
       .subscribe((list) => {
         this.taskList = list;
 
-        let listCopy = JSON.parse(JSON.stringify(list));
-        let capturedTime: CaptureViewListModel[] = [];
-        for (let i = 0; i < listCopy.length; i++) {
-          let currentTask = listCopy[i];
-          let previousTask = capturedTime[capturedTime.length - 1];
-          if (previousTask === undefined) {
-            currentTask.applicationName = undefined;
-            currentTask.windowName = undefined;
-            capturedTime.push(currentTask);
-            continue;
-          }
+        this.calculateCapturedTimeGrid(list);
 
-          let matchesWithPrevious =
-            currentTask.projectName === previousTask.projectName &&
-            currentTask.clientName === previousTask.clientName &&
-            currentTask.activityName === previousTask.activityName &&
-            currentTask.description === previousTask.description &&
-            currentTask.ticketNumber === previousTask.ticketNumber;
-
-          if (matchesWithPrevious) {
-            previousTask.endTime = currentTask.endTime;
-            previousTask.timeInMinutes = Math.floor(
-              (new Date(previousTask.endTime!).getTime() -
-                new Date(previousTask.startTime!).getTime()) /
-                60000
-            );
-          } else {
-            currentTask.applicationName = undefined;
-            currentTask.windowName = undefined;
-            capturedTime.push(currentTask);
-          }
-        }
-
-        this.capturedTime = capturedTime;
+        this.onSearchChange();
       });
+  }
+
+  private calculateCapturedTimeGrid(list: Array<CaptureViewListModel>) {
+    let listCopy = JSON.parse(JSON.stringify(list));
+    let capturedTime: CaptureViewListModel[] = [];
+    for (let i = 0; i < listCopy.length; i++) {
+      let currentTask = listCopy[i];
+      let previousTask = capturedTime[capturedTime.length - 1];
+      if (previousTask === undefined) {
+        currentTask.applicationName = undefined;
+        currentTask.windowName = undefined;
+        capturedTime.push(currentTask);
+        continue;
+      }
+
+      let matchesWithPrevious =
+        currentTask.projectName === previousTask.projectName &&
+        currentTask.clientName === previousTask.clientName &&
+        currentTask.activityName === previousTask.activityName &&
+        currentTask.description === previousTask.description &&
+        currentTask.ticketNumber === previousTask.ticketNumber;
+
+      if (matchesWithPrevious) {
+        previousTask.endTime = currentTask.endTime;
+        previousTask.timeInMinutes = Math.floor(
+          (new Date(previousTask.endTime!).getTime() -
+            new Date(previousTask.startTime!).getTime()) /
+            60000
+        );
+      } else {
+        currentTask.applicationName = undefined;
+        currentTask.windowName = undefined;
+        capturedTime.push(currentTask);
+      }
+    }
+
+    this.capturedTime = capturedTime;
   }
 
   onHoverTaskHandler(task: CaptureViewListModel) {
@@ -143,8 +160,8 @@ export class CaptureViewPageComponent implements OnInit {
     this.zoom = this.zoom + 0.25;
   }
 
-  onSearchChange(event: any) {
-    let searchValue: string = event.target.value;
+  onSearchChange() {
+    let searchValue: string = this.searchField;
     if (searchValue === undefined || searchValue.length <= 2) {
       for (let task of this.taskList) {
         task.searchMatches = false;
