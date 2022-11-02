@@ -19,7 +19,6 @@ export class CaptureViewPageComponent implements OnInit {
   selectedDate: string;
   capturedTime: CaptureViewListModel[] = [];
   formData: CaptureViewListModel | undefined;
-  zoom: number = 1;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
@@ -30,6 +29,15 @@ export class CaptureViewPageComponent implements OnInit {
     if (this.selectedDate === undefined) {
       this.selectedDate = formatDate(Date.now(), 'yyyy-MM-dd', this.locale);
     }
+  }
+
+  get zoom(): number {
+    let sessionValue = localStorage.getItem('zoom');
+    if (sessionValue === null) return 1;
+    return Number.parseFloat(sessionValue);
+  }
+  set zoom(value: number) {
+    localStorage.setItem('zoom', value.toString());
   }
 
   ngOnInit(): void {
