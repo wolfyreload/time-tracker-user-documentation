@@ -19,6 +19,7 @@ export class CaptureViewPageComponent implements OnInit {
   selectedDate: string;
   capturedTime: CaptureViewListModel[] = [];
   formData: CaptureViewListModel | undefined;
+  zoom: number = 1;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
@@ -124,6 +125,15 @@ export class CaptureViewPageComponent implements OnInit {
     this.selectedEndTask = undefined;
     this.refreshTasks(this.selectedDate);
     this.totalActivityLength = '';
+  }
+
+  zoomOut() {
+    this.zoom = this.zoom - 1;
+    if (this.zoom <= 0) this.zoom = 1;
+  }
+
+  zoomIn() {
+    this.zoom = this.zoom + 1;
   }
 
   exportClickEventHandler() {

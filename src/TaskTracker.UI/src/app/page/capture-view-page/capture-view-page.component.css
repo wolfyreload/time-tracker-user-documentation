@@ -40,3 +40,7 @@
   display: inline-block;
   margin-left: 5px;
 }
+
+:host ::ng-deep .export-button .p-button{
+  margin: 5px;
+}
