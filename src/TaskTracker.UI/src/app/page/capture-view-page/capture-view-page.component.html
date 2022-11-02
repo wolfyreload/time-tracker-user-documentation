@@ -75,10 +75,6 @@
                                (mouseenter)="onHoverLeaveTaskHandler()">
 </app-capture-preview-component>
 
-<div *ngIf="totalActivityLength !== ''">
-  Total Activity Length: {{ totalActivityLength }} Hours
-</div>
-
 <app-capture-task-view-component
                                  *ngIf="selectedStartTask && !hoverTask"
                                  [header]="'Start Time'"
@@ -89,4 +85,7 @@
                                  *ngIf="selectedEndTask && !hoverTask"
                                  [header]="'End Time'"
                                  [task]="selectedEndTask">
+  <div *ngIf="totalActivityLength !== ''">
+    Total Activity Length: {{ totalActivityLength }} Hours
+  </div>
 </app-capture-task-view-component>
