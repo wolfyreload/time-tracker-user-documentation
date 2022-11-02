@@ -13,10 +13,13 @@ import { CaptureViewListModel } from '../models/capture-view-list-model';
 import { ScreenshotModel } from '../models/screenshot-model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class CaptureViewService extends BaseService {
-  constructor(config: ApiConfiguration, http: HttpClient) {
+  constructor(
+    config: ApiConfiguration,
+    http: HttpClient
+  ) {
     super(config, http);
   }
 
@@ -33,31 +36,25 @@ export class CaptureViewService extends BaseService {
    */
   apiCaptureViewGetCaptureListGet$Plain$Response(params?: {
     date?: string;
-    context?: HttpContext;
-  }): Observable<StrictHttpResponse<Array<CaptureViewListModel>>> {
-    const rb = new RequestBuilder(
-      this.rootUrl,
-      CaptureViewService.ApiCaptureViewGetCaptureListGetPath,
-      'get'
-    );
+    context?: HttpContext
+  }
+): Observable<StrictHttpResponse<Array<CaptureViewListModel>>> {
+
+    const rb = new RequestBuilder(this.rootUrl, CaptureViewService.ApiCaptureViewGetCaptureListGetPath, 'get');
     if (params) {
       rb.query('date', params.date, {});
     }
 
-    return this.http
-      .request(
-        rb.build({
-          responseType: 'text',
-          accept: 'text/plain',
-          context: params?.context
-        })
-      )
-      .pipe(
-        filter((r: any) => r instanceof HttpResponse),
-        map((r: HttpResponse<any>) => {
-          return r as StrictHttpResponse<Array<CaptureViewListModel>>;
-        })
-      );
+    return this.http.request(rb.build({
+      responseType: 'text',
+      accept: 'text/plain',
+      context: params?.context
+    })).pipe(
+      filter((r: any) => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<Array<CaptureViewListModel>>;
+      })
+    );
   }
 
   /**
@@ -68,13 +65,12 @@ export class CaptureViewService extends BaseService {
    */
   apiCaptureViewGetCaptureListGet$Plain(params?: {
     date?: string;
-    context?: HttpContext;
-  }): Observable<Array<CaptureViewListModel>> {
+    context?: HttpContext
+  }
+): Observable<Array<CaptureViewListModel>> {
+
     return this.apiCaptureViewGetCaptureListGet$Plain$Response(params).pipe(
-      map(
-        (r: StrictHttpResponse<Array<CaptureViewListModel>>) =>
-          r.body as Array<CaptureViewListModel>
-      )
+      map((r: StrictHttpResponse<Array<CaptureViewListModel>>) => r.body as Array<CaptureViewListModel>)
     );
   }
 
@@ -86,31 +82,25 @@ export class CaptureViewService extends BaseService {
    */
   apiCaptureViewGetCaptureListGet$Json$Response(params?: {
     date?: string;
-    context?: HttpContext;
-  }): Observable<StrictHttpResponse<Array<CaptureViewListModel>>> {
-    const rb = new RequestBuilder(
-      this.rootUrl,
-      CaptureViewService.ApiCaptureViewGetCaptureListGetPath,
-      'get'
-    );
+    context?: HttpContext
+  }
+): Observable<StrictHttpResponse<Array<CaptureViewListModel>>> {
+
+    const rb = new RequestBuilder(this.rootUrl, CaptureViewService.ApiCaptureViewGetCaptureListGetPath, 'get');
     if (params) {
       rb.query('date', params.date, {});
     }
 
-    return this.http
-      .request(
-        rb.build({
-          responseType: 'json',
-          accept: 'text/json',
-          context: params?.context
-        })
-      )
-      .pipe(
-        filter((r: any) => r instanceof HttpResponse),
-        map((r: HttpResponse<any>) => {
-          return r as StrictHttpResponse<Array<CaptureViewListModel>>;
-        })
-      );
+    return this.http.request(rb.build({
+      responseType: 'json',
+      accept: 'text/json',
+      context: params?.context
+    })).pipe(
+      filter((r: any) => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<Array<CaptureViewListModel>>;
+      })
+    );
   }
 
   /**
@@ -121,21 +111,19 @@ export class CaptureViewService extends BaseService {
    */
   apiCaptureViewGetCaptureListGet$Json(params?: {
     date?: string;
-    context?: HttpContext;
-  }): Observable<Array<CaptureViewListModel>> {
+    context?: HttpContext
+  }
+): Observable<Array<CaptureViewListModel>> {
+
     return this.apiCaptureViewGetCaptureListGet$Json$Response(params).pipe(
-      map(
-        (r: StrictHttpResponse<Array<CaptureViewListModel>>) =>
-          r.body as Array<CaptureViewListModel>
-      )
+      map((r: StrictHttpResponse<Array<CaptureViewListModel>>) => r.body as Array<CaptureViewListModel>)
     );
   }
 
   /**
    * Path part for operation apiCaptureViewGetScreenshotTimeCaptureIdGet
    */
-  static readonly ApiCaptureViewGetScreenshotTimeCaptureIdGetPath =
-    '/api/CaptureView/GetScreenshot/{timeCaptureID}';
+  static readonly ApiCaptureViewGetScreenshotTimeCaptureIdGetPath = '/api/CaptureView/GetScreenshot/{timeCaptureID}';
 
   /**
    * This method provides access to the full `HttpResponse`, allowing access to response headers.
@@ -145,31 +133,25 @@ export class CaptureViewService extends BaseService {
    */
   apiCaptureViewGetScreenshotTimeCaptureIdGet$Plain$Response(params: {
     timeCaptureID: number;
-    context?: HttpContext;
-  }): Observable<StrictHttpResponse<ScreenshotModel>> {
-    const rb = new RequestBuilder(
-      this.rootUrl,
-      CaptureViewService.ApiCaptureViewGetScreenshotTimeCaptureIdGetPath,
-      'get'
-    );
+    context?: HttpContext
+  }
+): Observable<StrictHttpResponse<ScreenshotModel>> {
+
+    const rb = new RequestBuilder(this.rootUrl, CaptureViewService.ApiCaptureViewGetScreenshotTimeCaptureIdGetPath, 'get');
     if (params) {
       rb.path('timeCaptureID', params.timeCaptureID, {});
     }
 
-    return this.http
-      .request(
-        rb.build({
-          responseType: 'text',
-          accept: 'text/plain',
-          context: params?.context
-        })
-      )
-      .pipe(
-        filter((r: any) => r instanceof HttpResponse),
-        map((r: HttpResponse<any>) => {
-          return r as StrictHttpResponse<ScreenshotModel>;
-        })
-      );
+    return this.http.request(rb.build({
+      responseType: 'text',
+      accept: 'text/plain',
+      context: params?.context
+    })).pipe(
+      filter((r: any) => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<ScreenshotModel>;
+      })
+    );
   }
 
   /**
@@ -180,8 +162,10 @@ export class CaptureViewService extends BaseService {
    */
   apiCaptureViewGetScreenshotTimeCaptureIdGet$Plain(params: {
     timeCaptureID: number;
-    context?: HttpContext;
-  }): Observable<ScreenshotModel> {
+    context?: HttpContext
+  }
+): Observable<ScreenshotModel> {
+
     return this.apiCaptureViewGetScreenshotTimeCaptureIdGet$Plain$Response(params).pipe(
       map((r: StrictHttpResponse<ScreenshotModel>) => r.body as ScreenshotModel)
     );
@@ -195,31 +179,25 @@ export class CaptureViewService extends BaseService {
    */
   apiCaptureViewGetScreenshotTimeCaptureIdGet$Json$Response(params: {
     timeCaptureID: number;
-    context?: HttpContext;
-  }): Observable<StrictHttpResponse<ScreenshotModel>> {
-    const rb = new RequestBuilder(
-      this.rootUrl,
-      CaptureViewService.ApiCaptureViewGetScreenshotTimeCaptureIdGetPath,
-      'get'
-    );
+    context?: HttpContext
+  }
+): Observable<StrictHttpResponse<ScreenshotModel>> {
+
+    const rb = new RequestBuilder(this.rootUrl, CaptureViewService.ApiCaptureViewGetScreenshotTimeCaptureIdGetPath, 'get');
     if (params) {
       rb.path('timeCaptureID', params.timeCaptureID, {});
     }
 
-    return this.http
-      .request(
-        rb.build({
-          responseType: 'json',
-          accept: 'text/json',
-          context: params?.context
-        })
-      )
-      .pipe(
-        filter((r: any) => r instanceof HttpResponse),
-        map((r: HttpResponse<any>) => {
-          return r as StrictHttpResponse<ScreenshotModel>;
-        })
-      );
+    return this.http.request(rb.build({
+      responseType: 'json',
+      accept: 'text/json',
+      context: params?.context
+    })).pipe(
+      filter((r: any) => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<ScreenshotModel>;
+      })
+    );
   }
 
   /**
@@ -230,10 +208,13 @@ export class CaptureViewService extends BaseService {
    */
   apiCaptureViewGetScreenshotTimeCaptureIdGet$Json(params: {
     timeCaptureID: number;
-    context?: HttpContext;
-  }): Observable<ScreenshotModel> {
+    context?: HttpContext
+  }
+): Observable<ScreenshotModel> {
+
     return this.apiCaptureViewGetScreenshotTimeCaptureIdGet$Json$Response(params).pipe(
       map((r: StrictHttpResponse<ScreenshotModel>) => r.body as ScreenshotModel)
     );
   }
+
 }

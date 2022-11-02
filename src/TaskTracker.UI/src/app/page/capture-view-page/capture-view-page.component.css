@@ -26,6 +26,10 @@
   background-color: grey;
 }
 
+.search-matches {
+  background-color: white;
+}
+
 .selected {
   background-color: #69838f;
   border-color: #69838f;

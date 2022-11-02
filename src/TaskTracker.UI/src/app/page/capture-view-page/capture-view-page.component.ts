@@ -42,7 +42,7 @@ export class CaptureViewPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.refreshTasks(this.selectedDate);
-    interval(60 * 1000).subscribe(() => {
+    interval(5 * 60 * 1000).subscribe(() => {
       this.refreshTasks(this.selectedDate);
     });
   }
@@ -141,6 +141,51 @@ export class CaptureViewPageComponent implements OnInit {
 
   zoomIn() {
     this.zoom = this.zoom + 1;
+  }
+
+  onSearchChange(event: any) {
+    let searchValue: string = event.target.value;
+    if (searchValue === undefined || searchValue.length <= 2) {
+      for (let task of this.taskList) {
+        task.searchMatches = false;
+      }
+      for (let task of this.capturedTime) {
+        task.searchMatches = false;
+      }
+      return;
+    }
+    searchValue = searchValue.toUpperCase();
+
+    for (let task of this.taskList) {
+      this.checkForSearchMatchesTasks(task, searchValue);
+    }
+
+    for (let task of this.capturedTime) {
+      this.checkForSearchMatchesCapturedTime(task, searchValue);
+    }
+  }
+
+  private checkForSearchMatchesTasks(task: CaptureViewListModel, searchValue: string) {
+    let windowName = (task.windowName ?? '').toUpperCase();
+    let applicationName = (task.applicationName ?? '').toUpperCase();
+
+    task.searchMatches =
+      windowName.indexOf(searchValue) > -1 || applicationName.indexOf(searchValue) > -1;
+  }
+
+  private checkForSearchMatchesCapturedTime(task: CaptureViewListModel, searchValue: string) {
+    let clientName = (task.clientName ?? '').toUpperCase();
+    let projectName = (task.projectName ?? '').toUpperCase();
+    let activityName = (task.activityName ?? '').toUpperCase();
+    let ticketNumber = (task.ticketNumber ?? '').toUpperCase();
+    let description = (task.description ?? '').toUpperCase();
+
+    task.searchMatches =
+      clientName.indexOf(searchValue) > -1 ||
+      projectName.indexOf(searchValue) > -1 ||
+      activityName.indexOf(searchValue) > -1 ||
+      ticketNumber.indexOf(searchValue) > -1 ||
+      description.indexOf(searchValue) > -1;
   }
 
   exportClickEventHandler() {

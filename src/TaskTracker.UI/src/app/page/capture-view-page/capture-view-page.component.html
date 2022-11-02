@@ -13,6 +13,7 @@
            [style.width]="(task.timeInMinutes! * zoom) + 'px'"
            [class.captured]="task.projectName"
            [class.uncaptured]="!task.projectName"
+           [class.search-matches]="task.searchMatches"
            (mouseenter)="onHoverTaskHandler(task)"
            (click)="onCapturedClickHandler(task)">
       </div>
@@ -25,6 +26,7 @@
            [class.selected]="task === selectedStartTask"
            [class.no-activity]="task.applicationName === 'NO ACTIVITY'"
            [class.idle]="task.applicationName === 'IDLE'"
+           [class.search-matches]="task.searchMatches"
            (mouseenter)="onHoverTaskHandler(task)"
            (click)="onStartGridClickHandler(task)">
       </div>
@@ -37,6 +39,7 @@
            [class.selected]="task === selectedEndTask"
            [class.no-activity]="task.applicationName === 'NO ACTIVITY'"
            [class.idle]="task.applicationName === 'IDLE'"
+           [class.search-matches]="task.searchMatches"
            (mouseenter)="onHoverTaskHandler(task)"
            (click)="onEndGridClickHandler(task)">
       </div>
@@ -45,7 +48,9 @@
 </div>
 <div class="export-button">
   <p-button label="-" (onClick)="zoomOut()"></p-button>
-  <p-button label="+" (onClick)="zoomIn()"></p-button><br>
+  <p-button label="+" (onClick)="zoomIn()"></p-button>
+  <input pInputText placeholder="Search" (keyup)="onSearchChange($event)" />
+  <br>
   <p-button label="Export" (onClick)="exportClickEventHandler()"></p-button>
 </div>
 

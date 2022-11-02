@@ -14,4 +14,5 @@ public class CaptureViewListModel
     public string? TicketNumber { get; set; }
     public string? Description { get; set; }
     public string? ActivityName { get; set; }
+    public bool SearchMatches { get; set; }
 }

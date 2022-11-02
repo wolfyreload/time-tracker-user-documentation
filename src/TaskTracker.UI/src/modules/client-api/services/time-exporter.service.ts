@@ -12,10 +12,13 @@ import { map, filter } from 'rxjs/operators';
 import { TimeExporterListModel } from '../models/time-exporter-list-model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class TimeExporterService extends BaseService {
-  constructor(config: ApiConfiguration, http: HttpClient) {
+  constructor(
+    config: ApiConfiguration,
+    http: HttpClient
+  ) {
     super(config, http);
   }
 
@@ -32,31 +35,25 @@ export class TimeExporterService extends BaseService {
    */
   apiTimeExporterGetTimeExportListGet$Plain$Response(params?: {
     date?: string;
-    context?: HttpContext;
-  }): Observable<StrictHttpResponse<Array<TimeExporterListModel>>> {
-    const rb = new RequestBuilder(
-      this.rootUrl,
-      TimeExporterService.ApiTimeExporterGetTimeExportListGetPath,
-      'get'
-    );
+    context?: HttpContext
+  }
+): Observable<StrictHttpResponse<Array<TimeExporterListModel>>> {
+
+    const rb = new RequestBuilder(this.rootUrl, TimeExporterService.ApiTimeExporterGetTimeExportListGetPath, 'get');
     if (params) {
       rb.query('date', params.date, {});
     }
 
-    return this.http
-      .request(
-        rb.build({
-          responseType: 'text',
-          accept: 'text/plain',
-          context: params?.context
-        })
-      )
-      .pipe(
-        filter((r: any) => r instanceof HttpResponse),
-        map((r: HttpResponse<any>) => {
-          return r as StrictHttpResponse<Array<TimeExporterListModel>>;
-        })
-      );
+    return this.http.request(rb.build({
+      responseType: 'text',
+      accept: 'text/plain',
+      context: params?.context
+    })).pipe(
+      filter((r: any) => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<Array<TimeExporterListModel>>;
+      })
+    );
   }
 
   /**
@@ -67,13 +64,12 @@ export class TimeExporterService extends BaseService {
    */
   apiTimeExporterGetTimeExportListGet$Plain(params?: {
     date?: string;
-    context?: HttpContext;
-  }): Observable<Array<TimeExporterListModel>> {
+    context?: HttpContext
+  }
+): Observable<Array<TimeExporterListModel>> {
+
     return this.apiTimeExporterGetTimeExportListGet$Plain$Response(params).pipe(
-      map(
-        (r: StrictHttpResponse<Array<TimeExporterListModel>>) =>
-          r.body as Array<TimeExporterListModel>
-      )
+      map((r: StrictHttpResponse<Array<TimeExporterListModel>>) => r.body as Array<TimeExporterListModel>)
     );
   }
 
@@ -85,31 +81,25 @@ export class TimeExporterService extends BaseService {
    */
   apiTimeExporterGetTimeExportListGet$Json$Response(params?: {
     date?: string;
-    context?: HttpContext;
-  }): Observable<StrictHttpResponse<Array<TimeExporterListModel>>> {
-    const rb = new RequestBuilder(
-      this.rootUrl,
-      TimeExporterService.ApiTimeExporterGetTimeExportListGetPath,
-      'get'
-    );
+    context?: HttpContext
+  }
+): Observable<StrictHttpResponse<Array<TimeExporterListModel>>> {
+
+    const rb = new RequestBuilder(this.rootUrl, TimeExporterService.ApiTimeExporterGetTimeExportListGetPath, 'get');
     if (params) {
       rb.query('date', params.date, {});
     }
 
-    return this.http
-      .request(
-        rb.build({
-          responseType: 'json',
-          accept: 'text/json',
-          context: params?.context
-        })
-      )
-      .pipe(
-        filter((r: any) => r instanceof HttpResponse),
-        map((r: HttpResponse<any>) => {
-          return r as StrictHttpResponse<Array<TimeExporterListModel>>;
-        })
-      );
+    return this.http.request(rb.build({
+      responseType: 'json',
+      accept: 'text/json',
+      context: params?.context
+    })).pipe(
+      filter((r: any) => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<Array<TimeExporterListModel>>;
+      })
+    );
   }
 
   /**
@@ -120,13 +110,13 @@ export class TimeExporterService extends BaseService {
    */
   apiTimeExporterGetTimeExportListGet$Json(params?: {
     date?: string;
-    context?: HttpContext;
-  }): Observable<Array<TimeExporterListModel>> {
+    context?: HttpContext
+  }
+): Observable<Array<TimeExporterListModel>> {
+
     return this.apiTimeExporterGetTimeExportListGet$Json$Response(params).pipe(
-      map(
-        (r: StrictHttpResponse<Array<TimeExporterListModel>>) =>
-          r.body as Array<TimeExporterListModel>
-      )
+      map((r: StrictHttpResponse<Array<TimeExporterListModel>>) => r.body as Array<TimeExporterListModel>)
     );
   }
+
 }

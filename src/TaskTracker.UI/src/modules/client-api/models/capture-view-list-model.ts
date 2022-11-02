@@ -7,6 +7,7 @@ export interface CaptureViewListModel {
   description?: null | string;
   endTime?: string;
   projectName?: null | string;
+  searchMatches?: boolean;
   startTime?: string;
   ticketNumber?: null | string;
   timeCaptureID?: number;
