@@ -79,24 +79,31 @@
     (updated)="updatedCaptureTimeHandler()"
 ></app-capture-time>
 
-<app-capture-preview-component
+<app-capture-task-view-component
     *ngIf="hoverTask"
+    [header]="'Preview'"
     [task]="hoverTask"
     (mouseenter)="onHoverLeaveTaskHandler()"
+    [showStartTime]="true"
+    [showEndTime]="true"
+    [showActivityLength]="true"
+    [componentStyle]="'full-width'"
 >
-</app-capture-preview-component>
+</app-capture-task-view-component>
 
 <app-capture-task-view-component
     *ngIf="selectedStartTask && !hoverTask"
-    [header]="'Start Time'"
+    [header]="'Start'"
     [task]="selectedStartTask"
+    [showStartTime]="true"
 >
 </app-capture-task-view-component>
 
 <app-capture-task-view-component
     *ngIf="selectedEndTask && !hoverTask"
-    [header]="'End Time'"
+    [header]="'End'"
     [task]="selectedEndTask"
+    [showEndTime]="true"
 >
     <div *ngIf="totalActivityLength !== ''">
         Total Activity Length: {{ totalActivityLength }} Hours

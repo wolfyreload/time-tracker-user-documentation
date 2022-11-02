@@ -1,6 +1,7 @@
 import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
 import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
+import { DateHelpers } from '../../../helpers/date-helpers';
 
 @Component({
   selector: 'app-capture-task-view-component',
@@ -10,12 +11,19 @@ import { CaptureViewService } from '../../../modules/client-api/services/capture
 export class CaptureTaskViewComponent implements OnInit, OnChanges {
   @Input() task!: CaptureViewListModel | undefined;
   @Input() header: string = '';
+  @Input() showStartTime: boolean = false;
+  @Input() showEndTime: boolean = false;
+  @Input() showActivityLength: boolean = false;
+  @Input() componentStyle: string = 'half-width';
   screenshot: string | undefined;
+  activityTimeInHours: string = '';
 
   constructor(private _captureViewService: CaptureViewService) {}
 
   ngOnChanges(changes: SimpleChanges) {
     this.getScreenshot();
+    let timeInMinutes = this.task?.timeInMinutes ?? 0;
+    this.activityTimeInHours = DateHelpers.ConvertMinutesToHoursFormat(timeInMinutes);
   }
 
   ngOnInit(): void {

@@ -6,7 +6,6 @@ import { ApiModule } from '../modules/client-api/api.module';
 import { environment } from '../environments/environment';
 import { CaptureViewPageComponent } from './page/capture-view-page/capture-view-page.component';
 import { HttpClientModule } from '@angular/common/http';
-import { CapturePreviewComponentComponent } from './components/capture-preview-component/capture-preview-component.component';
 import { CaptureTaskViewComponent } from './components/capture-task-view/capture-task-view.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { CardModule } from 'primeng/card';
@@ -25,7 +24,6 @@ import { ToolbarModule } from 'primeng/toolbar';
   declarations: [
     AppComponent,
     CaptureViewPageComponent,
-    CapturePreviewComponentComponent,
     CaptureTaskViewComponent,
     CaptureTimeComponent,
     ExportTimePageComponent
