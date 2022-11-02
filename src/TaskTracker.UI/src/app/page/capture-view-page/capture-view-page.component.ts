@@ -4,6 +4,7 @@ import { CaptureViewListModel } from '../../../modules/client-api/models/capture
 import { ActivatedRoute } from '@angular/router';
 import { formatDate } from '@angular/common';
 import { interval } from 'rxjs';
+import { DateHelpers } from '../../../helpers/date-helpers';
 
 @Component({
   selector: 'app-capture-view-page-page',
@@ -130,18 +131,15 @@ export class CaptureViewPageComponent implements OnInit {
   }
 
   private calculateActivityLength() {
-    let totalLength = '';
+    let totalLengthInHours = '';
     if (this.selectedStartTask !== undefined && this.selectedEndTask !== undefined) {
       let dateStart = new Date(this.selectedStartTask.startTime!);
       let dateEnd = new Date(this.selectedEndTask.endTime!);
 
       let lengthInMinutes = Math.floor((dateEnd.getTime() - dateStart.getTime()) / 1000 / 60);
-      let hoursPart = Math.floor(lengthInMinutes / 60);
-      let minutesPart = lengthInMinutes % 60;
-
-      totalLength = hoursPart + ':' + minutesPart.toString().padStart(2, '0');
+      totalLengthInHours = DateHelpers.ConvertMinutesToHoursFormat(lengthInMinutes);
     }
-    this.totalActivityLength = totalLength;
+    this.totalActivityLength = totalLengthInHours;
   }
 
   updatedCaptureTimeHandler() {

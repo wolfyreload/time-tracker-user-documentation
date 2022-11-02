@@ -11,7 +11,7 @@
         End Time: {{task.endTime | date : 'HH:mm'}}
       </div>
       <div>
-        Activity Length: {{ task.timeInMinutes }} Minutes
+        Activity Length: {{ activityTimeInHours }} Hours
       </div>
       <div *ngIf="task.windowName">
         Window Name: {{task.windowName}}
