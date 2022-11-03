@@ -1,12 +1,28 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { CaptureViewPageComponent } from './page/capture-view-page/capture-view-page.component';
-import { ExportTimePageComponent } from './page/export-time-page/export-time-page.component';
 
 const routes: Routes = [
-  { path: 'capture', component: CaptureViewPageComponent },
-  { path: 'capture/:date', component: CaptureViewPageComponent },
-  { path: 'export/:date', component: ExportTimePageComponent },
+  {
+    path: 'capture',
+    loadComponent: () =>
+      import('./page/capture-view-page/capture-view-page.component').then(
+        (x) => x.CaptureViewPageComponent
+      )
+  },
+  {
+    path: 'capture/:date',
+    loadComponent: () =>
+      import('./page/capture-view-page/capture-view-page.component').then(
+        (x) => x.CaptureViewPageComponent
+      )
+  },
+  {
+    path: 'export/:date',
+    loadComponent: () =>
+      import('./page/export-time-page/export-time-page.component').then(
+        (x) => x.ExportTimePageComponent
+      )
+  },
   { path: '', redirectTo: '/capture', pathMatch: 'full' }
 ];
 
