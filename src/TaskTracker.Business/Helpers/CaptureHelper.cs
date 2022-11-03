@@ -1,7 +1,4 @@
-﻿using System.Drawing.Imaging;
-using System.Security.Cryptography;
-using System.Text;
-using TaskTracker.Business.Model;
+﻿using TaskTracker.Business.Model;
 using TaskTracker.Database;
 using TaskTracker.Database.Model;
 
@@ -46,7 +43,7 @@ public static class CaptureHelper
     {
         var applicationPath = captureModel.WindowInformation.ApplicationPath;
         var fileName = new FileInfo(applicationPath).Name;
-        var applicationHash = GetHash(applicationPath);
+        var applicationHash = HashHelper.GetStringHash(applicationPath);
 
         var dbApplication = dbContext.ApplicationInformation.FirstOrDefault(
             a => a.Hash == applicationHash
@@ -70,7 +67,7 @@ public static class CaptureHelper
     )
     {
         var windowTitle = captureModel.WindowInformation.WindowTitle;
-        var titleHash = GetHash(windowTitle);
+        var titleHash = HashHelper.GetStringHash(windowTitle);
 
         var dbWindow = dbContext.WindowInformation.FirstOrDefault(a => a.Hash == titleHash);
         if (dbWindow != null)
@@ -98,20 +95,5 @@ public static class CaptureHelper
         }
         File.WriteAllBytes(screenshotPath, captureModel.WindowInformation.Screenshot);
         return screenshotPath;
-    }
-
-    public static string GetHash(string input)
-    {
-        using var sha1 = SHA1.Create();
-        var hash = sha1.ComputeHash(Encoding.UTF8.GetBytes(input));
-        var sb = new StringBuilder(hash.Length * 2);
-
-        foreach (var b in hash)
-        {
-            // can be "x2" if you want lowercase
-            sb.Append(b.ToString("X2"));
-        }
-
-        return sb.ToString();
     }
 }

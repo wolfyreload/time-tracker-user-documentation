@@ -119,7 +119,7 @@ public class CaptureTimeService
 
     private TaskDescriptionDatabaseModel getDescription(TimeCaptureEditModel model)
     {
-        var hash = CaptureHelper.GetHash(model.Description);
+        var hash = HashHelper.GetStringHash(model.Description);
         var dbDescription = _dbContext.TaskDescription.FirstOrDefault(t => t.Hash == hash);
         if (dbDescription != null)
             return dbDescription;
