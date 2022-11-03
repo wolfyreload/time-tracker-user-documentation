@@ -3,3 +3,8 @@
 .p-button {
   padding: 0.25rem 0.5rem;
 }
+
+/*remove scrollbars from app*/
+body {
+  overflow: hidden;
+}
