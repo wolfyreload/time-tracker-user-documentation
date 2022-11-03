@@ -40,12 +40,10 @@ export class ExportTimePageComponent implements OnInit {
   }
 
   private refreshTasks() {
-    this._timeExporterService
-      .apiTimeExporterGetTimeExportItemGet$Json({ date: this.selectedDate })
-      .subscribe((exportData) => {
-        this.items = exportData.itemList!;
-        this.totalHours = exportData.totalHours as string;
-      });
+    this._timeExporterService.GetTimeExportItem(this.selectedDate).subscribe((exportData) => {
+      this.items = exportData.itemList!;
+      this.totalHours = exportData.totalHours as string;
+    });
   }
 
   calendarChangeEventHandler() {

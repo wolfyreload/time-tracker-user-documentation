@@ -48,16 +48,14 @@ export class CaptureTimeComponent implements OnInit {
   constructor(private _captureTimeService: CaptureTimeService) {}
 
   ngOnInit(): void {
-    this._captureTimeService
-      .apiCaptureTimeGetProjectInformationListGet$Json()
-      .subscribe((projectInformation) => {
-        this.projectInformation = projectInformation;
-        let clientItems = [...new Set(this.projectInformation.map((p) => p.clientName))];
+    this._captureTimeService.GetProjectInformationList().subscribe((projectInformation) => {
+      this.projectInformation = projectInformation;
+      let clientItems = [...new Set(this.projectInformation.map((p) => p.clientName))];
 
-        for (let client of clientItems) {
-          this.clientList.push({ value: client, label: client });
-        }
-      });
+      for (let client of clientItems) {
+        this.clientList.push({ value: client, label: client });
+      }
+    });
   }
 
   onClientChangeHandler(event: any) {
@@ -90,7 +88,7 @@ export class CaptureTimeComponent implements OnInit {
     let model: TimeCaptureEditModel = this.formGroup.value;
     model.startTimeCaptureID = this.startTask.timeCaptureID;
     model.endTimeCaptureID = this.endTask.timeCaptureID;
-    this._captureTimeService.apiCaptureTimeUpdateTimeCapturePost({ body: model }).subscribe(() => {
+    this._captureTimeService.UpdateTimeCapture(model).subscribe(() => {
       this.updated.emit();
     });
   }
@@ -107,7 +105,7 @@ export class CaptureTimeComponent implements OnInit {
       ticketNumber: '',
       description: ''
     };
-    this._captureTimeService.apiCaptureTimeUpdateTimeCapturePost({ body: model }).subscribe(() => {
+    this._captureTimeService.UpdateTimeCapture(model).subscribe(() => {
       this.updated.emit();
     });
   }

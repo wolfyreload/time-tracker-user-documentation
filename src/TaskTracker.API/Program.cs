@@ -4,6 +4,7 @@ using System.Runtime.InteropServices;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Net.Http.Headers;
 using Serilog;
+using TaskTracker.API.Middleware;
 using TaskTracker.Business;
 using TaskTracker.Business.Trackers;
 using TaskTracker.Database;
@@ -58,9 +59,13 @@ builder.Services.AddSingleton<WatcherService>();
 
 builder.Services.AddControllers();
 
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+// Register the Swagger services
+builder.Services.AddSwaggerDocument(options =>
+{
+    options.Title = "Task Tracker API";
+    options.Version = "v1";
+    options.OperationProcessors.Add(new CustomNSwagOperationProcessor());
+});
 
 builder.Services.AddResponseCompression(options =>
 {
@@ -77,8 +82,9 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    // Register the Swagger generator and the Swagger UI middlewares
+    app.UseOpenApi();
+    app.UseSwaggerUi3();
 
     app.UseCors(x => x.AllowAnyHeader().AllowAnyMethod().WithOrigins("http://localhost:4200"));
 }

@@ -1,20 +1,16 @@
 /* tslint:disable */
-/* eslint-disable */
 import { Injectable } from '@angular/core';
 
 /**
- * Global configuration
+ * Global configuration for Api services
  */
 @Injectable({
   providedIn: 'root'
 })
 export class ApiConfiguration {
-  rootUrl: string = '';
+  rootUrl: string = 'http://localhost:5000';
 }
 
-/**
- * Parameters for `ApiModule.forRoot()`
- */
-export interface ApiConfigurationParams {
+export interface ApiConfigurationInterface {
   rootUrl?: string;
 }

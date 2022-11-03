@@ -1,11 +1,10 @@
 /* tslint:disable */
-/* eslint-disable */
 export interface TimeCaptureEditModel {
-  activityName?: null | string;
-  clientName?: null | string;
-  description?: null | string;
-  endTimeCaptureID?: number;
-  projectName?: null | string;
-  startTimeCaptureID?: number;
-  ticketNumber?: null | string;
+  activityName: string;
+  clientName: string;
+  description: string;
+  endTimeCaptureID: number;
+  projectName: string;
+  startTimeCaptureID: number;
+  ticketNumber: string;
 }

@@ -67,15 +67,13 @@ export class CaptureViewPageComponent implements OnInit {
   }
 
   private refreshTasks(date: string) {
-    this._captureViewService
-      .apiCaptureViewGetCaptureListGet$Json({ date: date })
-      .subscribe((list) => {
-        this.taskList = list;
+    this._captureViewService.GetCaptureList(date).subscribe((list) => {
+      this.taskList = list;
 
-        this.calculateCapturedTimeGrid(list);
+      this.calculateCapturedTimeGrid(list);
 
-        this.onSearchChange();
-      });
+      this.onSearchChange();
+    });
   }
 
   private calculateCapturedTimeGrid(list: Array<CaptureViewListModel>) {
