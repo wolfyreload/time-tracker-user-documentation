@@ -222,5 +222,8 @@ export class CaptureViewPageComponent implements OnInit {
 
   onCapturedClickHandler(task: CaptureViewListModel) {
     this.formData = task;
+    if (this.showAllocateTimeButton) {
+      this.showCaptureDialog = true;
+    }
   }
 }
