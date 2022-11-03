@@ -1,5 +1,7 @@
 ﻿#!/bin/bash
 
+START="$(date +%s)"
+
 # Cleanup
 rm -R Release
 
@@ -13,3 +15,6 @@ pnpm i
 npm run build:prod
 cp -R ./dist/* ../Release/ClientApp/
 popd
+
+DURATION=$[ $(date +%s) - ${START} ]
+echo Total build time: ${DURATION} seconds
