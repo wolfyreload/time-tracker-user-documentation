@@ -10,10 +10,10 @@
 
         <p-button label="-" (onClick)="zoomOut()"></p-button>
         <p-button label="+" (onClick)="zoomIn()"></p-button>
-        <p-button label="Export" (onClick)="exportClickEventHandler()"></p-button>
     </div>
 
     <div class="p-toolbar-group-right">
+        <p-button label="Export" (onClick)="exportClickEventHandler()"></p-button>
         <p-button
             *ngIf="showAllocateTimeButton"
             label="Allocate Time"

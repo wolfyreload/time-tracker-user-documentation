@@ -41,7 +41,7 @@
 }
 
 :host ::ng-deep .p-toolbar .p-button {
-  margin-left: 5px;
+  margin: 5px;
 }
 
 :host ::ng-deep .export-button .p-button {
