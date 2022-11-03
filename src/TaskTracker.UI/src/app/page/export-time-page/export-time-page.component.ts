@@ -1,5 +1,5 @@
 import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TimeExporterService } from '../../../modules/client-api/services/time-exporter.service';
 import { formatDate } from '@angular/common';
 import { TimeExporterListModel } from '../../../modules/client-api/models/time-exporter-list-model';
@@ -18,9 +18,10 @@ export class ExportTimePageComponent implements OnInit {
   constructor(
     @Inject(LOCALE_ID) private locale: string,
     private _timeExporterService: TimeExporterService,
-    private _route: ActivatedRoute
+    private _activatedRoute: ActivatedRoute,
+    private _router: Router
   ) {
-    this.selectedDate = this._route.snapshot.params['date'];
+    this.selectedDate = this._activatedRoute.snapshot.params['date'];
     if (this.selectedDate === undefined) {
       this.selectedDate = formatDate(Date.now(), 'yyyy-MM-dd', this.locale);
     }
@@ -49,4 +50,8 @@ export class ExportTimePageComponent implements OnInit {
   }
 
   ngOnInit(): void {}
+
+  backEventHandler() {
+    this._router.navigateByUrl('/capture/' + this.selectedDate);
+  }
 }

@@ -1,7 +1,7 @@
 import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
 import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { formatDate } from '@angular/common';
 import { interval } from 'rxjs';
 import { DateHelpers } from '../../../helpers/date-helpers';
@@ -26,7 +26,8 @@ export class CaptureViewPageComponent implements OnInit {
   constructor(
     @Inject(LOCALE_ID) private locale: string,
     private _captureViewService: CaptureViewService,
-    private _activatedRoute: ActivatedRoute
+    private _activatedRoute: ActivatedRoute,
+    private _router: Router
   ) {
     this.selectedDate = this._activatedRoute.snapshot.params['date'];
     if (this.selectedDate === undefined) {
@@ -218,7 +219,7 @@ export class CaptureViewPageComponent implements OnInit {
   }
 
   exportClickEventHandler() {
-    window.open('/export/' + this.selectedDate, '_blank');
+    this._router.navigateByUrl('/export/' + this.selectedDate);
   }
 
   onCapturedClickHandler(task: CaptureViewListModel) {
