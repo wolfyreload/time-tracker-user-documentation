@@ -8,3 +8,8 @@
 body {
   overflow: hidden;
 }
+
+/*make table entries much smaller*/
+.p-datatable .p-datatable-tbody > tr > td {
+  padding: 0.3rem 1rem;
+}
