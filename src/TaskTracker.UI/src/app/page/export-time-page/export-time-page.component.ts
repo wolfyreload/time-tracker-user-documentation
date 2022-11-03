@@ -53,6 +53,20 @@ export class ExportTimePageComponent implements OnInit {
     });
   }
 
+  onBackClick() {
+    let date = new Date(this.selectedDate);
+    date.setDate(date.getDate() - 1);
+    this.selectedDate = formatDate(date, 'yyyy-MM-dd', this.locale);
+    this.refreshTasks();
+  }
+
+  onForwardClick() {
+    let date = new Date(this.selectedDate);
+    date.setDate(date.getDate() + 1);
+    this.selectedDate = formatDate(date, 'yyyy-MM-dd', this.locale);
+    this.refreshTasks();
+  }
+
   calendarChangeEventHandler() {
     this.refreshTasks();
   }

@@ -52,6 +52,20 @@ export class CaptureViewPageComponent implements OnInit {
     }
   }
 
+  onBackClick() {
+    let date = new Date(this.selectedDate);
+    date.setDate(date.getDate() - 1);
+    this.selectedDate = formatDate(date, 'yyyy-MM-dd', this.locale);
+    this.refreshTasks(this.selectedDate);
+  }
+
+  onForwardClick() {
+    let date = new Date(this.selectedDate);
+    date.setDate(date.getDate() + 1);
+    this.selectedDate = formatDate(date, 'yyyy-MM-dd', this.locale);
+    this.refreshTasks(this.selectedDate);
+  }
+
   get zoom(): number {
     let sessionValue = localStorage.getItem('zoom');
     if (sessionValue === null) return 1;
