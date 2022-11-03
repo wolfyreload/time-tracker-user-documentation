@@ -25,7 +25,8 @@ public static class CaptureHelper
                 EndTime = captureModel.EndTime,
                 WindowInformationNavigation = dbWindow,
                 ApplicationInformationNavigation = dbApplication,
-                ScreenshotPath = screenshotPath
+                ScreenshotPath = screenshotPath,
+                DescriptionID = 1
             };
             dbContext.TimeCapture.Add(dbCaptureModel);
         }
