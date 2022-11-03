@@ -16,10 +16,10 @@ public class TimeExporterController : ControllerBase
     }
 
     [HttpGet]
-    public List<TimeExporterListModel> GetTimeExportList(string? date = null)
+    public TimeExporterItemModel GetTimeExportItem(string? date = null)
     {
         var startDate = DateTime.Parse(date ?? DateTime.Now.ToString("yyyy-MM-dd"));
-        var list = _service.GetTimeExportList(startDate);
-        return list;
+        var model = _service.GetTimeExportItem(startDate);
+        return model;
     }
 }

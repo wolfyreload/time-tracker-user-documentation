@@ -9,7 +9,7 @@ import { RequestBuilder } from '../request-builder';
 import { Observable } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
 
-import { TimeExporterListModel } from '../models/time-exporter-list-model';
+import { TimeExporterItemModel } from '../models/time-exporter-item-model';
 
 @Injectable({
   providedIn: 'root'
@@ -20,23 +20,23 @@ export class TimeExporterService extends BaseService {
   }
 
   /**
-   * Path part for operation apiTimeExporterGetTimeExportListGet
+   * Path part for operation apiTimeExporterGetTimeExportItemGet
    */
-  static readonly ApiTimeExporterGetTimeExportListGetPath = '/api/TimeExporter/GetTimeExportList';
+  static readonly ApiTimeExporterGetTimeExportItemGetPath = '/api/TimeExporter/GetTimeExportItem';
 
   /**
    * This method provides access to the full `HttpResponse`, allowing access to response headers.
-   * To access only the response body, use `apiTimeExporterGetTimeExportListGet$Plain()` instead.
+   * To access only the response body, use `apiTimeExporterGetTimeExportItemGet$Plain()` instead.
    *
    * This method doesn't expect any request body.
    */
-  apiTimeExporterGetTimeExportListGet$Plain$Response(params?: {
+  apiTimeExporterGetTimeExportItemGet$Plain$Response(params?: {
     date?: string;
     context?: HttpContext;
-  }): Observable<StrictHttpResponse<Array<TimeExporterListModel>>> {
+  }): Observable<StrictHttpResponse<TimeExporterItemModel>> {
     const rb = new RequestBuilder(
       this.rootUrl,
-      TimeExporterService.ApiTimeExporterGetTimeExportListGetPath,
+      TimeExporterService.ApiTimeExporterGetTimeExportItemGetPath,
       'get'
     );
     if (params) {
@@ -54,42 +54,39 @@ export class TimeExporterService extends BaseService {
       .pipe(
         filter((r: any) => r instanceof HttpResponse),
         map((r: HttpResponse<any>) => {
-          return r as StrictHttpResponse<Array<TimeExporterListModel>>;
+          return r as StrictHttpResponse<TimeExporterItemModel>;
         })
       );
   }
 
   /**
    * This method provides access to only to the response body.
-   * To access the full response (for headers, for example), `apiTimeExporterGetTimeExportListGet$Plain$Response()` instead.
+   * To access the full response (for headers, for example), `apiTimeExporterGetTimeExportItemGet$Plain$Response()` instead.
    *
    * This method doesn't expect any request body.
    */
-  apiTimeExporterGetTimeExportListGet$Plain(params?: {
+  apiTimeExporterGetTimeExportItemGet$Plain(params?: {
     date?: string;
     context?: HttpContext;
-  }): Observable<Array<TimeExporterListModel>> {
-    return this.apiTimeExporterGetTimeExportListGet$Plain$Response(params).pipe(
-      map(
-        (r: StrictHttpResponse<Array<TimeExporterListModel>>) =>
-          r.body as Array<TimeExporterListModel>
-      )
+  }): Observable<TimeExporterItemModel> {
+    return this.apiTimeExporterGetTimeExportItemGet$Plain$Response(params).pipe(
+      map((r: StrictHttpResponse<TimeExporterItemModel>) => r.body as TimeExporterItemModel)
     );
   }
 
   /**
    * This method provides access to the full `HttpResponse`, allowing access to response headers.
-   * To access only the response body, use `apiTimeExporterGetTimeExportListGet$Json()` instead.
+   * To access only the response body, use `apiTimeExporterGetTimeExportItemGet$Json()` instead.
    *
    * This method doesn't expect any request body.
    */
-  apiTimeExporterGetTimeExportListGet$Json$Response(params?: {
+  apiTimeExporterGetTimeExportItemGet$Json$Response(params?: {
     date?: string;
     context?: HttpContext;
-  }): Observable<StrictHttpResponse<Array<TimeExporterListModel>>> {
+  }): Observable<StrictHttpResponse<TimeExporterItemModel>> {
     const rb = new RequestBuilder(
       this.rootUrl,
-      TimeExporterService.ApiTimeExporterGetTimeExportListGetPath,
+      TimeExporterService.ApiTimeExporterGetTimeExportItemGetPath,
       'get'
     );
     if (params) {
@@ -107,26 +104,23 @@ export class TimeExporterService extends BaseService {
       .pipe(
         filter((r: any) => r instanceof HttpResponse),
         map((r: HttpResponse<any>) => {
-          return r as StrictHttpResponse<Array<TimeExporterListModel>>;
+          return r as StrictHttpResponse<TimeExporterItemModel>;
         })
       );
   }
 
   /**
    * This method provides access to only to the response body.
-   * To access the full response (for headers, for example), `apiTimeExporterGetTimeExportListGet$Json$Response()` instead.
+   * To access the full response (for headers, for example), `apiTimeExporterGetTimeExportItemGet$Json$Response()` instead.
    *
    * This method doesn't expect any request body.
    */
-  apiTimeExporterGetTimeExportListGet$Json(params?: {
+  apiTimeExporterGetTimeExportItemGet$Json(params?: {
     date?: string;
     context?: HttpContext;
-  }): Observable<Array<TimeExporterListModel>> {
-    return this.apiTimeExporterGetTimeExportListGet$Json$Response(params).pipe(
-      map(
-        (r: StrictHttpResponse<Array<TimeExporterListModel>>) =>
-          r.body as Array<TimeExporterListModel>
-      )
+  }): Observable<TimeExporterItemModel> {
+    return this.apiTimeExporterGetTimeExportItemGet$Json$Response(params).pipe(
+      map((r: StrictHttpResponse<TimeExporterItemModel>) => r.body as TimeExporterItemModel)
     );
   }
 }

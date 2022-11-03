@@ -14,6 +14,7 @@ export class ExportTimePageComponent implements OnInit {
 
   cols!: any[];
   selectedDate: string;
+  totalHours!: string;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
@@ -27,21 +28,23 @@ export class ExportTimePageComponent implements OnInit {
     }
 
     this.cols = [
+      { field: 'startTime', header: 'Time Started' },
       { field: 'clientName', header: 'Client' },
       { field: 'projectName', header: 'Project' },
       { field: 'activityName', header: 'Activity' },
       { field: 'ticketNumber', header: 'Ticket Number' },
       { field: 'taskDescription', header: 'Description' },
-      { field: 'timeTakenInHoursFormat', header: 'Time' }
+      { field: 'timeTakenInHoursFormat', header: 'Time Taken' }
     ];
     this.refreshTasks();
   }
 
   private refreshTasks() {
     this._timeExporterService
-      .apiTimeExporterGetTimeExportListGet$Json({ date: this.selectedDate })
+      .apiTimeExporterGetTimeExportItemGet$Json({ date: this.selectedDate })
       .subscribe((exportData) => {
-        this.items = exportData;
+        this.items = exportData.itemList!;
+        this.totalHours = exportData.totalHours as string;
       });
   }
 
