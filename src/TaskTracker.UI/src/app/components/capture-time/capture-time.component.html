@@ -9,6 +9,7 @@
             [optionValue]="'value'"
             [optionLabel]="'label'"
             (onChange)="onClientChangeHandler($event)"
+            appendTo="body"
         >
         </p-dropdown>
         <p-dropdown
@@ -20,6 +21,7 @@
             [optionValue]="'value'"
             [optionLabel]="'label'"
             (onChange)="onProjectChangeHandler($event)"
+            appendTo="body"
         >
         </p-dropdown>
         <p-dropdown
@@ -30,6 +32,7 @@
             [filter]="true"
             [optionValue]="'value'"
             [optionLabel]="'label'"
+            appendTo="body"
         >
         </p-dropdown>
         <input pInputText placeholder="Ticket Number" formControlName="ticketNumber" />
