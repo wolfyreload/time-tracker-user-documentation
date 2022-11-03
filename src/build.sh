@@ -7,7 +7,7 @@ rm -R Release
 
 # Publish backend
 dotnet clean
-dotnet publish --configuration Release --output ./Release
+dotnet publish --configuration Release --output ./Release --runtime win-x64 --no-self-contained
 
 # Build frontend and copy assets
 pushd TaskTracker.UI
