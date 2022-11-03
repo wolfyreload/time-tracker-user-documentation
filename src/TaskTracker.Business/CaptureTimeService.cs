@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using TaskTracker.Business.Helpers;
 using TaskTracker.Business.Model.TimeCapture;
 using TaskTracker.Database;
 using TaskTracker.Database.Model;
@@ -36,9 +37,12 @@ public class CaptureTimeService
 
     public void UpdateTimeCapture(TimeCaptureEditModel model)
     {
+        model.Description ??= "";
+
         var dbClient = getClient(model);
         var dbProject = getProject(dbClient, model);
         var dbActivity = getActivity(dbClient, dbProject, model);
+        var dbDescription = getDescription(model);
 
         var timeEntryList = _dbContext.TimeCapture
             .Where(
@@ -51,7 +55,7 @@ public class CaptureTimeService
         foreach (var timeEntry in timeEntryList)
         {
             timeEntry.TicketNumber = model.TicketNumber;
-            timeEntry.TaskDescription = model.Description;
+            timeEntry.DescriptionNavigation = dbDescription;
             timeEntry.ActivityNavigation = dbActivity;
         }
 
@@ -111,5 +115,19 @@ public class CaptureTimeService
         };
         _dbContext.Activity.Add(dbActivity);
         return dbActivity;
+    }
+
+    private TaskDescriptionDatabaseModel getDescription(TimeCaptureEditModel model)
+    {
+        var hash = CaptureHelper.GetHash(model.Description);
+        var dbDescription = _dbContext.TaskDescription.FirstOrDefault(t => t.Hash == hash);
+        if (dbDescription != null)
+            return dbDescription;
+        dbDescription = new TaskDescriptionDatabaseModel()
+        {
+            TaskDescription = model.Description,
+            Hash = hash
+        };
+        return dbDescription;
     }
 }

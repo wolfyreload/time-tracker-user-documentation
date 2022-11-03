@@ -45,7 +45,7 @@ public static class CaptureHelper
     {
         var applicationPath = captureModel.WindowInformation.ApplicationPath;
         var fileName = new FileInfo(applicationPath).Name;
-        var applicationHash = getHash(applicationPath);
+        var applicationHash = GetHash(applicationPath);
 
         var dbApplication = dbContext.ApplicationInformation.FirstOrDefault(
             a => a.Hash == applicationHash
@@ -69,7 +69,7 @@ public static class CaptureHelper
     )
     {
         var windowTitle = captureModel.WindowInformation.WindowTitle;
-        var titleHash = getHash(windowTitle);
+        var titleHash = GetHash(windowTitle);
 
         var dbWindow = dbContext.WindowInformation.FirstOrDefault(a => a.Hash == titleHash);
         if (dbWindow != null)
@@ -99,7 +99,7 @@ public static class CaptureHelper
         return screenshotPath;
     }
 
-    private static string getHash(string input)
+    public static string GetHash(string input)
     {
         using var sha1 = SHA1.Create();
         var hash = sha1.ComputeHash(Encoding.UTF8.GetBytes(input));

@@ -104,6 +104,28 @@ namespace TaskTracker.Database.Migrations
                     b.ToTable("Project");
                 });
 
+            modelBuilder.Entity("TaskTracker.Database.Model.TaskDescriptionDatabaseModel", b =>
+                {
+                    b.Property<int>("DescriptionID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Hash")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("varchar(32)");
+
+                    b.Property<string>("TaskDescription")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("DescriptionID");
+
+                    b.HasIndex("Hash");
+
+                    b.ToTable("TaskDescription");
+                });
+
             modelBuilder.Entity("TaskTracker.Database.Model.TimeCaptureDatabaseModel", b =>
                 {
                     b.Property<long>("TimeCaptureID")
@@ -114,6 +136,9 @@ namespace TaskTracker.Database.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<long>("ApplicationInformationID")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("DescriptionID")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("EndTime")
@@ -139,6 +164,8 @@ namespace TaskTracker.Database.Migrations
                     b.HasIndex("ActivityID");
 
                     b.HasIndex("ApplicationInformationID");
+
+                    b.HasIndex("DescriptionID");
 
                     b.HasIndex("StartTime");
 
@@ -203,6 +230,12 @@ namespace TaskTracker.Database.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("TaskTracker.Database.Model.TaskDescriptionDatabaseModel", "DescriptionNavigation")
+                        .WithMany()
+                        .HasForeignKey("DescriptionID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("TaskTracker.Database.Model.WindowInformationDatabaseModel", "WindowInformationNavigation")
                         .WithMany()
                         .HasForeignKey("WindowTitleInformationID")
@@ -212,6 +245,8 @@ namespace TaskTracker.Database.Migrations
                     b.Navigation("ActivityNavigation");
 
                     b.Navigation("ApplicationInformationNavigation");
+
+                    b.Navigation("DescriptionNavigation");
 
                     b.Navigation("WindowInformationNavigation");
                 });

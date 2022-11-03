@@ -34,7 +34,7 @@ public class CaptureViewService
                         ProjectName = t.ActivityNavigation.ProjectNavigation.ProjectName,
                         ActivityName = t.ActivityNavigation.ActivityName,
                         TicketNumber = t.TicketNumber,
-                        Description = t.TaskDescription,
+                        Description = t.DescriptionNavigation.TaskDescription,
                     }
             )
             .ToArray();
