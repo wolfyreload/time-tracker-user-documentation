@@ -56,7 +56,7 @@ public class TimeExporterService
             // to ensure that we rounding up correctly. Same applies for if we do 50 minutes of work
             // it needs to get rounded up to 1 hour rather than being rounded down to 45 minutes
             var timeTakenInMinutes = (item.TimeTakenInMinutes + 10) / 15 * 15;
-            totalMinutes += item.TimeTakenInMinutes;
+            totalMinutes += timeTakenInMinutes;
 
             var hoursPart = (timeTakenInMinutes / 60).ToString().PadLeft(2, '0');
             var minutesPart = (timeTakenInMinutes % 60).ToString().PadLeft(2, '0');
