@@ -5,7 +5,6 @@ rm -R Release
 
 # Publish backend
 dotnet clean
-dotnet restore
 dotnet publish --configuration Release --output ./Release
 
 # Build frontend and copy assets
