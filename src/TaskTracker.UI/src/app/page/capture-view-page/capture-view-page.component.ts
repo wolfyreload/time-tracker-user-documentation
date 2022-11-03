@@ -115,9 +115,8 @@ export class CaptureViewPageComponent implements OnInit {
 
       if (matchesWithPrevious) {
         previousTask.endTime = currentTask.endTime;
-        previousTask.timeInMinutes = Math.floor(
-          (new Date(previousTask.endTime!).getTime() -
-            new Date(previousTask.startTime!).getTime()) /
+        previousTask.timeInMinutes += Math.floor(
+          (new Date(currentTask.endTime!).getTime() - new Date(currentTask.startTime!).getTime()) /
             60000
         );
       } else {
