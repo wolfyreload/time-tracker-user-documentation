@@ -1,3 +1,7 @@
 :host ::ng-deep .p-toolbar .p-button {
   margin: 5px;
 }
+
+:host ::ng-deep tr th {
+  white-space: nowrap;
+}

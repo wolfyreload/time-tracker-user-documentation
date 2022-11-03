@@ -19,9 +19,36 @@
     <p-table [columns]="cols" [value]="items" responsiveLayout="scroll">
         <ng-template pTemplate="header" let-columns>
             <tr>
-                <th *ngFor="let col of columns">
-                    {{ col.header }}
+                <th pSortableColumn="startTime">
+                    Start Time <p-sortIcon field="startTime"></p-sortIcon>
                 </th>
+                <th pSortableColumn="clientName">
+                    Client Name <p-sortIcon field="clientName"></p-sortIcon>
+                </th>
+                <th pSortableColumn="projectName">
+                    Project Name <p-sortIcon field="projectName"></p-sortIcon>
+                </th>
+                <th pSortableColumn="activityName">
+                    Activity Name <p-sortIcon field="activityName"></p-sortIcon>
+                </th>
+                <th pSortableColumn="ticketNumber">
+                    Ticket Number <p-sortIcon field="ticketNumber"></p-sortIcon>
+                </th>
+                <th pSortableColumn="taskDescription">
+                    Description <p-sortIcon field="taskDescription"></p-sortIcon>
+                </th>
+                <th pSortableColumn="timeTakenInHoursFormat">
+                    Time Taken <p-sortIcon field="timeTakenInHoursFormat"></p-sortIcon>
+                </th>
+            </tr>
+            <tr>
+                <th></th>
+                <th><p-columnFilter type="text" field="clientName"></p-columnFilter></th>
+                <th><p-columnFilter type="text" field="projectName"></p-columnFilter></th>
+                <th><p-columnFilter type="text" field="activityName"></p-columnFilter></th>
+                <th><p-columnFilter type="text" field="ticketNumber"></p-columnFilter></th>
+                <th><p-columnFilter type="text" field="taskDescription"></p-columnFilter></th>
+                <th></th>
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-rowData let-columns="columns">
