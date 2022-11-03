@@ -9,7 +9,7 @@ dotnet publish --configuration Release --output ./Release
 
 # Build frontend and copy assets
 pushd TaskTracker.UI
-npm i
+pnpm i
 npm run build:prod
 cp -R ./dist/* ../Release/ClientApp/
 popd
