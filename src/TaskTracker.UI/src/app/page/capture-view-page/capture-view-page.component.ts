@@ -2,14 +2,31 @@ import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
 import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
 import { ActivatedRoute, Router } from '@angular/router';
-import { formatDate } from '@angular/common';
+import { formatDate, NgForOf, NgIf } from '@angular/common';
 import { interval } from 'rxjs';
 import { DateHelpers } from '../../../helpers/date-helpers';
+import { ToolbarModule } from 'primeng/toolbar';
+import { CalendarModule } from 'primeng/calendar';
+import { FormsModule } from '@angular/forms';
+import { InputTextModule } from 'primeng/inputtext';
+import { CaptureTimeComponent } from '../../components/capture-time/capture-time.component';
+import { CaptureTaskViewComponent } from '../../components/capture-task-view/capture-task-view.component';
 
 @Component({
   selector: 'app-capture-view-page-page',
   templateUrl: './capture-view-page.component.html',
-  styleUrls: ['./capture-view-page.component.css']
+  styleUrls: ['./capture-view-page.component.css'],
+  imports: [
+    ToolbarModule,
+    CalendarModule,
+    FormsModule,
+    NgIf,
+    InputTextModule,
+    NgForOf,
+    CaptureTimeComponent,
+    CaptureTaskViewComponent
+  ],
+  standalone: true
 })
 export class CaptureViewPageComponent implements OnInit {
   taskList: Array<CaptureViewListModel> = [];

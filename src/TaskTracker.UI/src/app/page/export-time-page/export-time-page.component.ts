@@ -1,13 +1,20 @@
 import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TimeExporterService } from '../../../modules/client-api/services/time-exporter.service';
-import { formatDate } from '@angular/common';
+import { formatDate, NgForOf } from '@angular/common';
 import { TimeExporterListModel } from '../../../modules/client-api/models/time-exporter-list-model';
+import { ToolbarModule } from 'primeng/toolbar';
+import { CalendarModule } from 'primeng/calendar';
+import { FormsModule } from '@angular/forms';
+import { CardModule } from 'primeng/card';
+import { TableModule } from 'primeng/table';
 
 @Component({
   selector: 'app-export-time-page',
   templateUrl: './export-time-page.component.html',
-  styleUrls: ['./export-time-page.component.css']
+  styleUrls: ['./export-time-page.component.css'],
+  imports: [ToolbarModule, CalendarModule, FormsModule, CardModule, TableModule, NgForOf],
+  standalone: true
 })
 export class ExportTimePageComponent implements OnInit {
   items!: TimeExporterListModel[];

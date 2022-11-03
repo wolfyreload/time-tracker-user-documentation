@@ -2,11 +2,16 @@ import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/cor
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
 import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
 import { DateHelpers } from '../../../helpers/date-helpers';
+import { CardModule } from 'primeng/card';
+import { DatePipe, NgIf } from '@angular/common';
+import { DialogModule } from 'primeng/dialog';
 
 @Component({
   selector: 'app-capture-task-view-component',
   templateUrl: './capture-task-view.component.html',
-  styleUrls: ['./capture-task-view.component.css']
+  styleUrls: ['./capture-task-view.component.css'],
+  imports: [CardModule, NgIf, DialogModule, DatePipe],
+  standalone: true
 })
 export class CaptureTaskViewComponent implements OnInit, OnChanges {
   @Input() task!: CaptureViewListModel | undefined;

@@ -1,14 +1,20 @@
 import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
 import { CaptureTimeService } from '../../../modules/client-api/services/capture-time.service';
 import { TimeCaptureEditModel } from '../../../modules/client-api/models/time-capture-edit-model';
 import { ProjectInformationList } from '../../../modules/client-api/models/project-information-list';
+import { DialogModule } from 'primeng/dialog';
+import { DropdownModule } from 'primeng/dropdown';
+import { InputTextModule } from 'primeng/inputtext';
+import { ButtonModule } from 'primeng/button';
 
 @Component({
   selector: 'app-capture-time',
   templateUrl: './capture-time.component.html',
-  styleUrls: ['./capture-time.component.css']
+  styleUrls: ['./capture-time.component.css'],
+  imports: [DialogModule, DropdownModule, ReactiveFormsModule, InputTextModule, ButtonModule],
+  standalone: true
 })
 export class CaptureTimeComponent implements OnInit {
   @Input() showDialog: boolean = true;
