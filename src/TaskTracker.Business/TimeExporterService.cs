@@ -25,7 +25,6 @@ public class TimeExporterService
                        p.ProjectName,
                        a.ActivityName,
                        t.TicketNumber,
-                       t.TaskDescription,
                        td.TaskDescription,
                        CAST((JulianDay(t.EndTime) - JulianDay(t.StartTime)) * 24 * 60 AS INTEGER) AS TimeTakenInMinutes
                 FROM TimeCapture t
