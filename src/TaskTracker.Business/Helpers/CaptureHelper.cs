@@ -1,4 +1,6 @@
-﻿using TaskTracker.Business.Model;
+﻿using Dapper;
+using Microsoft.Data.Sqlite;
+using TaskTracker.Business.Model;
 using TaskTracker.Database;
 using TaskTracker.Database.Model;
 
@@ -95,5 +97,16 @@ public static class CaptureHelper
         }
         File.WriteAllBytes(screenshotPath, captureModel.WindowInformation.Screenshot);
         return screenshotPath;
+    }
+
+    public static void RemoveCapturesTooShort()
+    {
+        var query =
+            $@"
+                DELETE FROM TimeCapture
+                WHERE (JulianDay(EndTime) - JulianDay(StartTime)) * 24 * 60 * 60  < {GlobalConfigurationSettings.ScreenPollIntervalInSeconds}
+            ";
+        var conn = new SqliteConnection(GlobalConfigurationSettings.ConnectionString);
+        conn.Execute(query);
     }
 }

@@ -18,6 +18,9 @@ public class WatcherService
 
     public void Start()
     {
+        Log.Information("Removing any captured entries that have ");
+        CaptureHelper.RemoveCapturesTooShort();
+
         Task.Run(() =>
         {
             using var scope = _scopeFactory.CreateScope();
