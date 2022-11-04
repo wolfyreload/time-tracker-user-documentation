@@ -112,10 +112,17 @@ export class CaptureViewPageComponent implements OnInit {
     let capturedTime: CaptureViewListModel[] = [];
     for (let i = 0; i < listCopy.length; i++) {
       let currentTask = listCopy[i];
+
+      currentTask.applicationName = undefined;
+      currentTask.windowName = undefined;
+      currentTask.clientName = currentTask.clientName ?? '';
+      currentTask.projectName = currentTask.projectName ?? '';
+      currentTask.activityName = currentTask.activityName ?? '';
+      currentTask.ticketNumber = currentTask.ticketNumber ?? '';
+      currentTask.description = currentTask.description ?? '';
+
       let previousTask = capturedTime[capturedTime.length - 1];
       if (previousTask === undefined) {
-        currentTask.applicationName = undefined;
-        currentTask.windowName = undefined;
         capturedTime.push(currentTask);
         continue;
       }
@@ -134,8 +141,6 @@ export class CaptureViewPageComponent implements OnInit {
             60000
         );
       } else {
-        currentTask.applicationName = undefined;
-        currentTask.windowName = undefined;
         capturedTime.push(currentTask);
       }
     }
