@@ -18,8 +18,6 @@ public sealed class TimeCaptureDatabaseModel
     public int? ActivityID { get; set; }
     public int TicketNumberID { get; set; }
     public int DescriptionID { get; set; }
-    public string? TicketNumber { get; set; }
-    public string? TaskDescription { get; set; }
     public string? ScreenshotPath { get; init; }
 
     [ForeignKey(nameof(WindowTitleInformationID))]

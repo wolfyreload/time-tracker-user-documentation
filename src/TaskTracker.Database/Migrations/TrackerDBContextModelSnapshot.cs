@@ -167,12 +167,6 @@ namespace TaskTracker.Database.Migrations
                     b.Property<DateTime>("StartTime")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("TaskDescription")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("TicketNumber")
-                        .HasColumnType("TEXT");
-
                     b.Property<int>("TicketNumberID")
                         .HasColumnType("INTEGER");
 
