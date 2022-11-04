@@ -1,48 +1,85 @@
 <p-dialog [header]="'Allocate Time'" [(visible)]="showDialog" (onHide)="onHideHandler()">
     <form [formGroup]="formGroup">
-        <p-dropdown
-            [options]="clientList"
-            formControlName="clientName"
-            placeholder="Client"
-            [editable]="true"
-            [filter]="true"
-            [optionValue]="'value'"
-            [optionLabel]="'label'"
-            (onChange)="onClientChangeHandler($event)"
-            appendTo="body"
-        >
-        </p-dropdown>
-        <p-dropdown
-            [options]="projectList"
-            formControlName="projectName"
-            placeholder="Project"
-            [editable]="true"
-            [filter]="true"
-            [optionValue]="'value'"
-            [optionLabel]="'label'"
-            (onChange)="onProjectChangeHandler($event)"
-            appendTo="body"
-        >
-        </p-dropdown>
-        <p-dropdown
-            [options]="activityList"
-            formControlName="activityName"
-            placeholder="Activity"
-            [editable]="true"
-            [filter]="true"
-            [optionValue]="'value'"
-            [optionLabel]="'label'"
-            appendTo="body"
-        >
-        </p-dropdown>
-        <input pInputText placeholder="Ticket Number" formControlName="ticketNumber" />
-        <input
-            pInputText
-            class="description"
-            placeholder="Description"
-            formControlName="description"
-        />
-        <p-button label="Save" type="submit" (click)="onSaveClickHandler()"></p-button>
-        <p-button label="Delete" type="button" (click)="onDeleteClickHandler()"></p-button>
+        <h5>Basic Information</h5>
+        <div class="grid p-fluid">
+            <div class="col-12 md:col-4">
+                <div class="p-inputgroup">
+                    <span class="p-inputgroup-addon"><i class="pi pi-user"></i></span>
+                    <p-dropdown
+                        [options]="clientList"
+                        formControlName="clientName"
+                        placeholder="Client"
+                        [editable]="true"
+                        [filter]="true"
+                        [optionValue]="'value'"
+                        [optionLabel]="'label'"
+                        (onChange)="onClientChangeHandler($event)"
+                        appendTo="body"
+                    ></p-dropdown>
+                </div>
+            </div>
+
+            <div class="col-12 md:col-4">
+                <div class="p-inputgroup">
+                    <span class="p-inputgroup-addon"><i class="pi pi-wrench"></i></span>
+                    <p-dropdown
+                        [options]="projectList"
+                        formControlName="projectName"
+                        placeholder="Project"
+                        [editable]="true"
+                        [filter]="true"
+                        [optionValue]="'value'"
+                        [optionLabel]="'label'"
+                        (onChange)="onProjectChangeHandler($event)"
+                        appendTo="body"
+                    >
+                    </p-dropdown>
+                </div>
+            </div>
+
+            <div class="col-12 md:col-4">
+                <div class="p-inputgroup">
+                    <span class="p-inputgroup-addon"><i class="pi pi-stopwatch"></i></span>
+                    <p-dropdown
+                        [options]="activityList"
+                        formControlName="activityName"
+                        placeholder="Activity"
+                        [editable]="true"
+                        [filter]="true"
+                        [optionValue]="'value'"
+                        [optionLabel]="'label'"
+                        appendTo="body"
+                    >
+                    </p-dropdown>
+                </div>
+            </div>
+        </div>
+
+        <h5>Details</h5>
+        <div class="grid">
+            <div class="col-12">
+                <div class="p-inputgroup">
+                    <input pInputText placeholder="Ticket Number" formControlName="ticketNumber" />
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="p-inputgroup">
+                    <textarea
+                        pInputTextarea
+                        rows="5"
+                        class="description"
+                        placeholder="Description"
+                        formControlName="description"
+                    ></textarea>
+                </div>
+            </div>
+        </div>
+
+        <p-toolbar>
+            <div class="p-toolbar-group-left">
+                <p-button label="Save" type="submit" (click)="onSaveClickHandler()"></p-button>
+                <p-button label="Delete" type="button" (click)="onDeleteClickHandler()"></p-button>
+            </div>
+        </p-toolbar>
     </form>
 </p-dialog>

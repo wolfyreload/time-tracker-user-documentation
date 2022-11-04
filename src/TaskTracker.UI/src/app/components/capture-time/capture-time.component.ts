@@ -8,12 +8,22 @@ import { DialogModule } from 'primeng/dialog';
 import { DropdownModule } from 'primeng/dropdown';
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
+import { InputTextareaModule } from 'primeng/inputtextarea';
+import { ToolbarModule } from 'primeng/toolbar';
 
 @Component({
   selector: 'app-capture-time',
   templateUrl: './capture-time.component.html',
   styleUrls: ['./capture-time.component.css'],
-  imports: [DialogModule, DropdownModule, ReactiveFormsModule, InputTextModule, ButtonModule],
+  imports: [
+    DialogModule,
+    DropdownModule,
+    ReactiveFormsModule,
+    InputTextModule,
+    ButtonModule,
+    InputTextareaModule,
+    ToolbarModule
+  ],
   standalone: true
 })
 export class CaptureTimeComponent implements OnInit {

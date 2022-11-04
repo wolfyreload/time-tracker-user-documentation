@@ -14,6 +14,7 @@ specifiers:
   '@angular/router': ^14.2.0
   ng-swagger-gen: ^2.3.1
   prettier: 2.7.1
+  primeflex: ^3.2.1
   primeicons: ^6.0.1
   primeng: ^14.1.2
   rxjs: ~7.5.0
@@ -30,6 +31,7 @@ dependencies:
   '@angular/platform-browser': 14.2.8_lzw7pg3sd5rn6c2lvhx6enwxrq
   '@angular/platform-browser-dynamic': 14.2.8_iywgoyehgskqliodutdrtqowny
   '@angular/router': 14.2.8_hsyve4xtwcwpaazpewcxlz4zle
+  primeflex: 3.2.1
   primeicons: 6.0.1
   primeng: 14.1.2_twxzmqwytag4r52we4rjwui6ki
   rxjs: 7.5.7
@@ -5587,6 +5589,10 @@ packages:
     resolution: {integrity: sha512-FFw039TmrBqFK8ma/7OL3sDz/VytdtJr044/QUJtH0wK9lb9jLq9tJyIxUwtQJHwar2BqtiA4iCWSwo9JLkzFg==}
     engines: {node: '>=6'}
     dev: true
+
+  /primeflex/3.2.1:
+    resolution: {integrity: sha512-sGDJ4mh2fG19xa1yc4IPGSQ8MUMyu5nU+tYnl27AFuFHhX8XwEA7fWCtWyBbclclVhXtre+Kf9WobWPnfxWAEQ==}
+    dev: false
 
   /primeicons/6.0.1:
     resolution: {integrity: sha512-KDeO94CbWI4pKsPnYpA1FPjo79EsY9I+M8ywoPBSf9XMXoe/0crjbUK7jcQEDHuc0ZMRIZsxH3TYLv4TUtHmAA==}
