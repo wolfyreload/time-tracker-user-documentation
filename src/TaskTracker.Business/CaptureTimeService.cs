@@ -71,7 +71,7 @@ public class CaptureTimeService
             .FirstOrDefault(c => c.ClientName == model.ClientName);
         if (dbClient != null)
             return dbClient;
-        dbClient = new ClientDatabaseModel() { ClientName = model.ClientName };
+        dbClient = new ClientDatabaseModel() { ClientName = model.ClientName ?? "" };
         _dbContext.Client.Add(dbClient);
         return dbClient;
     }
@@ -88,7 +88,7 @@ public class CaptureTimeService
             return dbProject;
         dbProject = new ProjectDatabaseModel()
         {
-            ProjectName = model.ProjectName,
+            ProjectName = model.ProjectName ?? "",
             ClientNavigation = dbClient
         };
         _dbContext.Project.Add(dbProject);
@@ -111,7 +111,7 @@ public class CaptureTimeService
             return dbActivity;
         dbActivity = new ActivityDatabaseModel()
         {
-            ActivityName = model.ActivityName,
+            ActivityName = model.ActivityName ?? "",
             ProjectNavigation = dbProject
         };
         _dbContext.Activity.Add(dbActivity);
@@ -120,13 +120,13 @@ public class CaptureTimeService
 
     private TaskDescriptionDatabaseModel getDescription(TimeCaptureEditModel model)
     {
-        var hash = HashHelper.GetStringHash(model.Description);
+        var hash = HashHelper.GetStringHash(model.Description ?? "");
         var dbDescription = _dbContext.TaskDescription.FirstOrDefault(t => t.Hash == hash);
         if (dbDescription != null)
             return dbDescription;
         dbDescription = new TaskDescriptionDatabaseModel()
         {
-            TaskDescription = model.Description,
+            TaskDescription = model.Description ?? "",
             Hash = hash
         };
         return dbDescription;
@@ -139,7 +139,10 @@ public class CaptureTimeService
         );
         if (dbTicketNumber != null)
             return dbTicketNumber;
-        dbTicketNumber = new TicketNumberDatabaseModel() { TicketNumber = model.TicketNumber, };
+        dbTicketNumber = new TicketNumberDatabaseModel()
+        {
+            TicketNumber = model.TicketNumber ?? "",
+        };
         return dbTicketNumber;
     }
 }
