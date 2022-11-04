@@ -37,7 +37,17 @@ public class CaptureTimeService
 
     public void UpdateTimeCapture(TimeCaptureEditModel model)
     {
+        model.ClientName ??= "";
+        model.ProjectName ??= "";
+        model.ActivityName ??= "";
+        model.TicketNumber ??= "";
         model.Description ??= "";
+
+        model.ClientName = model.ClientName.Trim();
+        model.ProjectName = model.ProjectName.Trim();
+        model.ActivityName = model.ActivityName.Trim();
+        model.TicketNumber = model.TicketNumber.Trim();
+        model.Description = model.Description.Trim();
 
         var dbClient = getClient(model);
         var dbProject = getProject(dbClient, model);
