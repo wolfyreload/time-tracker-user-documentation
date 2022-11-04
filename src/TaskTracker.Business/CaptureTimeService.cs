@@ -43,6 +43,7 @@ public class CaptureTimeService
         var dbProject = getProject(dbClient, model);
         var dbActivity = getActivity(dbClient, dbProject, model);
         var dbDescription = getDescription(model);
+        var dbTicketNumber = getTicketNumber(model);
 
         var timeEntryList = _dbContext.TimeCapture
             .Where(
@@ -54,7 +55,7 @@ public class CaptureTimeService
 
         foreach (var timeEntry in timeEntryList)
         {
-            timeEntry.TicketNumber = model.TicketNumber;
+            timeEntry.TicketNumberNavigation = dbTicketNumber;
             timeEntry.DescriptionNavigation = dbDescription;
             timeEntry.ActivityNavigation = dbActivity;
         }
@@ -129,5 +130,16 @@ public class CaptureTimeService
             Hash = hash
         };
         return dbDescription;
+    }
+
+    private TicketNumberDatabaseModel getTicketNumber(TimeCaptureEditModel model)
+    {
+        var dbTicketNumber = _dbContext.TicketNumber.FirstOrDefault(
+            t => t.TicketNumber == model.TicketNumber
+        );
+        if (dbTicketNumber != null)
+            return dbTicketNumber;
+        dbTicketNumber = new TicketNumberDatabaseModel() { TicketNumber = model.TicketNumber, };
+        return dbTicketNumber;
     }
 }

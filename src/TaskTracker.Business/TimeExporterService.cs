@@ -25,7 +25,7 @@ public class TimeExporterService
                 SELECT c.ClientName,
                        p.ProjectName,
                        a.ActivityName,
-                       t.TicketNumber,
+                       tn.TicketNumber,
                        td.TaskDescription,
                        t.StartTime,
                        CAST((JulianDay(t.EndTime) - JulianDay(t.StartTime)) * 24 * 60 AS INTEGER) AS TimeTakenInMinutes
@@ -34,6 +34,7 @@ public class TimeExporterService
                 INNER JOIN Project p ON a.ProjectID = p.ProjectID
                 INNER JOIN Client c ON p.ClientID = c.ClientID
                 INNER JOIN TaskDescription td ON td.DescriptionID = t.DescriptionID
+                INNER JOIN TicketNumber tn ON tn.TicketNumberID = t.TicketNumberID
                 WHERE t.ActivityID IS NOT NULL
                   AND a.ActivityName <> ''
                   AND t.StartTime BETWEEN @StartDate AND @EndDate

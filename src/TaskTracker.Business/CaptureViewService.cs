@@ -33,7 +33,7 @@ public class CaptureViewService
                             .ClientName,
                         ProjectName = t.ActivityNavigation.ProjectNavigation.ProjectName,
                         ActivityName = t.ActivityNavigation.ActivityName,
-                        TicketNumber = t.TicketNumber,
+                        TicketNumber = t.TicketNumberNavigation.TicketNumber,
                         Description = t.DescriptionNavigation.TaskDescription,
                     }
             )

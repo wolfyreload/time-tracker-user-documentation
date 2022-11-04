@@ -25,7 +25,8 @@ public static class CaptureHelper
                 WindowInformationNavigation = dbWindow,
                 ApplicationInformationNavigation = dbApplication,
                 ScreenshotPath = screenshotPath,
-                DescriptionID = 1
+                DescriptionID = 1,
+                TicketNumberID = 1
             };
             dbContext.TimeCapture.Add(dbCaptureModel);
         }
