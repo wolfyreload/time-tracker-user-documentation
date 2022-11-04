@@ -10,6 +10,8 @@ import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
 import { InputTextareaModule } from 'primeng/inputtextarea';
 import { ToolbarModule } from 'primeng/toolbar';
+import { DatePipe, NgIf } from '@angular/common';
+import { DateHelpers } from '../../../helpers/date-helpers';
 
 @Component({
   selector: 'app-capture-time',
@@ -22,7 +24,9 @@ import { ToolbarModule } from 'primeng/toolbar';
     InputTextModule,
     ButtonModule,
     InputTextareaModule,
-    ToolbarModule
+    ToolbarModule,
+    NgIf,
+    DatePipe
   ],
   standalone: true
 })
@@ -46,18 +50,26 @@ export class CaptureTimeComponent implements OnInit {
     description: new FormControl('', [Validators.required])
   });
   private projectInformation: ProjectInformationList[] = [];
+  totalLengthHours: string = '';
 
   ngOnChanges(changes: SimpleChanges) {
-    if (
-      changes['formData'] &&
-      changes['formData'].currentValue != changes['formData'].previousValue
-    ) {
+    if (changes['formData'] && this.formData !== undefined) {
       let newData: CaptureViewListModel = changes['formData'].currentValue;
-      this.formGroup.controls['clientName'].setValue(newData.clientName);
-      this.formGroup.controls['projectName'].setValue(newData.projectName);
-      this.formGroup.controls['activityName'].setValue(newData.activityName);
-      this.formGroup.controls['ticketNumber'].setValue(newData.ticketNumber);
-      this.formGroup.controls['description'].setValue(newData.description);
+      this.formGroup.controls['clientName'].setValue(newData.clientName ?? '');
+      this.formGroup.controls['projectName'].setValue(newData.projectName ?? '');
+      this.formGroup.controls['activityName'].setValue(newData.activityName ?? '');
+      this.formGroup.controls['ticketNumber'].setValue(newData.ticketNumber ?? '');
+      this.formGroup.controls['description'].setValue(newData.description ?? '');
+    } else if (
+      (changes['startTask'] || changes['endTask']) &&
+      this.startTask !== undefined &&
+      this.endTask !== undefined
+    ) {
+      let lengthInMinutes = DateHelpers.GetDateDifferenceInMinutes(
+        new Date(this.startTask.startTime),
+        new Date(this.endTask.endTime)
+      );
+      this.totalLengthHours = DateHelpers.ConvertMinutesToHoursFormat(lengthInMinutes);
     }
   }
 
@@ -109,21 +121,12 @@ export class CaptureTimeComponent implements OnInit {
     });
   }
 
-  onDeleteClickHandler() {
-    if (this.startTask == undefined) return;
-    if (this.endTask == undefined) return;
-    let model: TimeCaptureEditModel = {
-      startTimeCaptureID: this.startTask.timeCaptureID,
-      endTimeCaptureID: this.endTask.timeCaptureID,
-      clientName: '',
-      projectName: '',
-      activityName: '',
-      ticketNumber: '',
-      description: ''
-    };
-    this._captureTimeService.UpdateTimeCapture(model).subscribe(() => {
-      this.updated.emit();
-    });
+  onClearClickHandler() {
+    this.formGroup.controls['clientName'].setValue('');
+    this.formGroup.controls['projectName'].setValue('');
+    this.formGroup.controls['activityName'].setValue('');
+    this.formGroup.controls['ticketNumber'].setValue('');
+    this.formGroup.controls['description'].setValue('');
   }
 
   onHideHandler() {

@@ -1,6 +1,15 @@
 <p-dialog [header]="'Allocate Time'" [(visible)]="showDialog" (onHide)="onHideHandler()">
-    <form [formGroup]="formGroup">
-        <h5>Basic Information</h5>
+    <form [formGroup]="formGroup" *ngIf="startTask && endTask">
+        <h5>Time Information</h5>
+        <div class="grid p-fluid">
+            <div class="col-12 md:col-4">
+                Start Time: {{ startTask.startTime! | date: "HH:mm" }}
+            </div>
+            <div class="col-12 md:col-4">End time: {{ endTask.endTime! | date: "HH:mm" }}</div>
+            <div class="col-12 md:col-4">Total Time: {{ totalLengthHours }}</div>
+        </div>
+
+        <h5>Task Information</h5>
         <div class="grid p-fluid">
             <div class="col-12 md:col-4">
                 <div class="p-inputgroup">
@@ -78,7 +87,9 @@
         <p-toolbar>
             <div class="p-toolbar-group-left">
                 <p-button label="Save" type="submit" (click)="onSaveClickHandler()"></p-button>
-                <p-button label="Delete" type="button" (click)="onDeleteClickHandler()"></p-button>
+            </div>
+            <div class="p-toolbar-group-right">
+                <p-button label="Clear" type="button" (click)="onClearClickHandler()"></p-button>
             </div>
         </p-toolbar>
     </form>
