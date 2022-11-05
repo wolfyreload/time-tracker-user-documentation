@@ -78,6 +78,10 @@ export class CaptureTimeComponent implements OnInit {
   constructor(private _captureTimeService: CaptureTimeService) {}
 
   ngOnInit(): void {
+    this.refreshClientProjectActivityList();
+  }
+
+  private refreshClientProjectActivityList() {
     this._captureTimeService.GetProjectInformationList().subscribe((projectInformation) => {
       this.projectInformation = projectInformation;
       this.populateClientList();
@@ -128,6 +132,7 @@ export class CaptureTimeComponent implements OnInit {
     model.startTimeCaptureID = this.startTask.timeCaptureID;
     model.endTimeCaptureID = this.endTask.timeCaptureID;
     this._captureTimeService.UpdateTimeCapture(model).subscribe(() => {
+      this.refreshClientProjectActivityList();
       this.updated.emit();
     });
   }
