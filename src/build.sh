@@ -6,30 +6,29 @@ BuildStartTime="$(date +%s)"
 rm -R Staging
 rm -R Release
 
-# Publish backend
 dotnet clean
-# We do a self contained release that has all the dll files for the obfuscation to work
+echo "Creating self contained copy of the backend to obscure code"
 dotnet publish --configuration Release --output ./Staging --runtime win-x64 --self-contained --verbosity quiet
-# This is the normal small release that requires the .net 6 CLR environment to be installed
+echo "Creating normal version of backend that needs .net 6 installed"
 dotnet publish --configuration Release --output ./Release --runtime win-x64 --no-self-contained --verbosity quiet
 
-# obscure the C# code
+echo "Obscuring C# code to avoid decompiling"
 dotnet tool run obfuscar.console obfuscar.xml -s
 cp ./Staging/temp/*.dll ./Release/ -f
 rm -R ./Staging
 
-# Build frontend and copy assets
-pushd TaskTracker.UI
+echo "Building frontend"
+pushd TaskTracker.UI || exit
 pnpm i
 npm run build:prod
 cp -R ./dist/* ../Release/ClientApp/
-popd
+popd || exit
 
-# Zip assets
-pushd Release/
+echo "zipping assets for deployment"
+pushd Release/ || exit
 gitVersion=$(git describe --tags)
 zip -9 -r -q ../Assets/TaskTracker"${gitVersion}".zip *
-popd
+popd || exit
 
 BuildDuration=$[ $(date +%s) - ${BuildStartTime} ]
 echo Total build time: "${BuildDuration}" seconds
