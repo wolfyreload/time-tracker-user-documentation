@@ -38,9 +38,9 @@ export class CaptureTimeComponent implements OnInit {
   @Output() updated = new EventEmitter<void>();
   @Output() closed = new EventEmitter<void>();
 
-  clientList: any[] = [];
-  projectList: any[] = [];
-  activityList: any[] = [];
+  clientList: string[] = [];
+  projectList: string[] = [];
+  activityList: string[] = [];
 
   formGroup: FormGroup = new FormGroup<any>({
     clientName: new FormControl('', [Validators.required]),
@@ -60,6 +60,8 @@ export class CaptureTimeComponent implements OnInit {
       this.formGroup.controls['activityName'].setValue(newData.activityName ?? '');
       this.formGroup.controls['ticketNumber'].setValue(newData.ticketNumber ?? '');
       this.formGroup.controls['description'].setValue(newData.description ?? '');
+      this.populateProjectList(newData.clientName ?? '');
+      this.populateActivityList(newData.projectName ?? '');
     } else if (
       (changes['startTask'] || changes['endTask']) &&
       this.startTask !== undefined &&
@@ -78,22 +80,45 @@ export class CaptureTimeComponent implements OnInit {
   ngOnInit(): void {
     this._captureTimeService.GetProjectInformationList().subscribe((projectInformation) => {
       this.projectInformation = projectInformation;
-      this.clientList = [...new Set(this.projectInformation.map((p) => p.clientName))];
+      this.populateClientList();
     });
   }
 
   onClientChangeHandler(clientName: string) {
+    this.populateProjectList(clientName);
+    this.resetInputIfNotInList(this.projectList, 'projectName');
+    let projectName = this.formGroup.controls['projectName'].value;
+    this.populateActivityList(projectName);
+    this.resetInputIfNotInList(this.activityList, 'activityName');
+  }
+
+  onProjectChangeHandler(projectName: string) {
+    this.populateActivityList(projectName);
+    this.resetInputIfNotInList(this.activityList, 'activityName');
+  }
+
+  private populateClientList() {
+    this.clientList = [...new Set(this.projectInformation.map((p) => p.clientName))];
+  }
+
+  private populateProjectList(clientName: string) {
     let duplicateProjectNames = this.projectInformation
       .filter((c) => c.clientName == clientName)
       .map((p) => p.projectName);
     this.projectList = [...new Set(duplicateProjectNames)];
   }
 
-  onProjectChangeHandler(projectName: string) {
+  private populateActivityList(projectName: string) {
     let duplicateActivityNames = this.projectInformation
       .filter((c) => c.projectName == projectName)
       .map((p) => p.activityName);
     this.activityList = [...new Set(duplicateActivityNames)];
+  }
+
+  private resetInputIfNotInList(itemList: string[], formControlName: string) {
+    if (itemList.find((p) => p == this.formGroup.controls[formControlName].value) === undefined) {
+      this.formGroup.controls[formControlName].setValue('');
+    }
   }
 
   onSaveClickHandler() {
