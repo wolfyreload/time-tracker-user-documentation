@@ -1,6 +1,6 @@
 ﻿#!/bin/bash
 
-START="$(date +%s)"
+BuildStartTime="$(date +%s)"
 
 # Cleanup
 rm -R Staging
@@ -25,5 +25,11 @@ npm run build:prod
 cp -R ./dist/* ../Release/ClientApp/
 popd
 
-DURATION=$[ $(date +%s) - ${START} ]
-echo Total build time: ${DURATION} seconds
+# Zip assets
+pushd Release/
+gitVersion=$(git describe --tags)
+zip -9 -r ../Assets/TaskTracker"${gitVersion}".zip *
+popd
+
+BuildDuration=$[ $(date +%s) - ${BuildStartTime} ]
+echo Total build time: "${BuildDuration}" seconds
