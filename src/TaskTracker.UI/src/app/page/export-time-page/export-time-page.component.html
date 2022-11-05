@@ -43,6 +43,7 @@
                 <th pSortableColumn="timeTakenInHoursFormat">
                     Time Taken <p-sortIcon field="timeTakenInHoursFormat"></p-sortIcon>
                 </th>
+                <th>Actions</th>
             </tr>
             <tr>
                 <th></th>
@@ -52,12 +53,16 @@
                 <th><p-columnFilter type="text" field="ticketNumber"></p-columnFilter></th>
                 <th><p-columnFilter type="text" field="taskDescription"></p-columnFilter></th>
                 <th></th>
+                <th></th>
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-rowData let-columns="columns">
             <tr>
                 <td *ngFor="let col of columns">
                     {{ rowData[col["field"]] }}
+                </td>
+                <td>
+                    <p-button label="Delete" (click)="onRowDelete(rowData)"></p-button>
                 </td>
             </tr>
         </ng-template>

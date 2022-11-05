@@ -8,6 +8,8 @@ import { CalendarModule } from 'primeng/calendar';
 import { FormsModule } from '@angular/forms';
 import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
+import { CaptureTimeBulkService } from '../../../modules/client-api/services/capture-time-bulk.service';
+import { TimeCaptureBulkDeleteModel } from '../../../modules/client-api/models/time-capture-bulk-delete-model';
 
 @Component({
   selector: 'app-export-time-page',
@@ -26,6 +28,7 @@ export class ExportTimePageComponent implements OnInit {
   constructor(
     @Inject(LOCALE_ID) private locale: string,
     private _timeExporterService: TimeExporterService,
+    private _captureTimeBulkService: CaptureTimeBulkService,
     private _activatedRoute: ActivatedRoute,
     private _router: Router
   ) {
@@ -47,6 +50,10 @@ export class ExportTimePageComponent implements OnInit {
   }
 
   private refreshTasks() {
+    this.refreshList();
+  }
+
+  private refreshList() {
     this._timeExporterService.GetTimeExportItem(this.selectedDate).subscribe((exportData) => {
       this.items = exportData.itemList!;
       this.totalHours = exportData.totalHours as string;
@@ -75,5 +82,12 @@ export class ExportTimePageComponent implements OnInit {
 
   backEventHandler() {
     this._router.navigateByUrl('/capture/' + this.selectedDate);
+  }
+
+  onRowDelete(timeItem: TimeExporterListModel) {
+    let model: TimeCaptureBulkDeleteModel = timeItem;
+    this._captureTimeBulkService.BulkDeleteTimeCapture(model).subscribe(() => {
+      this.refreshList();
+    });
   }
 }

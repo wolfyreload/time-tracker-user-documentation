@@ -3,6 +3,7 @@ import { NgModule, ModuleWithProviders } from '@angular/core';
 import { HttpClientModule } from '@angular/common/http';
 import { ApiConfiguration, ApiConfigurationInterface } from './api-configuration';
 
+import { CaptureTimeBulkService } from './services/capture-time-bulk.service';
 import { CaptureTimeService } from './services/capture-time.service';
 import { CaptureViewService } from './services/capture-view.service';
 import { TimeExporterService } from './services/time-exporter.service';
@@ -14,7 +15,13 @@ import { TimeExporterService } from './services/time-exporter.service';
   imports: [HttpClientModule],
   exports: [HttpClientModule],
   declarations: [],
-  providers: [ApiConfiguration, CaptureTimeService, CaptureViewService, TimeExporterService]
+  providers: [
+    ApiConfiguration,
+    CaptureTimeBulkService,
+    CaptureTimeService,
+    CaptureViewService,
+    TimeExporterService
+  ]
 })
 export class ApiModule {
   static forRoot(customParams: ApiConfigurationInterface): ModuleWithProviders<ApiModule> {
