@@ -18,6 +18,19 @@ public static class CaptureHelper
             var dbApplication = GetDBApplication(dbContext, captureModel);
             var dbWindow = GetDBWindow(dbContext, captureModel);
             var screenshotPath = getScreenshotPath(captureModel);
+            var dbDescription =
+                dbContext.TaskDescription.FirstOrDefault(
+                    t => t.Hash == HashHelper.GetStringHash("")
+                )
+                ?? new TaskDescriptionDatabaseModel()
+                {
+                    TaskDescription = "",
+                    Hash = HashHelper.GetStringHash("")
+                };
+            var dbTicketNumber =
+                dbContext.TicketNumber.FirstOrDefault(t => t.TicketNumber == "")
+                ?? new TicketNumberDatabaseModel() { TicketNumber = "", };
+
             dbCaptureModel = new TimeCaptureDatabaseModel()
             {
                 StartTime = captureModel.StartTime,
@@ -25,8 +38,8 @@ public static class CaptureHelper
                 WindowInformationNavigation = dbWindow,
                 ApplicationInformationNavigation = dbApplication,
                 ScreenshotPath = screenshotPath,
-                DescriptionID = 1,
-                TicketNumberID = 1
+                DescriptionNavigation = dbDescription,
+                TicketNumberNavigation = dbTicketNumber
             };
             dbContext.TimeCapture.Add(dbCaptureModel);
         }
