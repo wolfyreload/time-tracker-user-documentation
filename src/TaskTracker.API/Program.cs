@@ -1,9 +1,10 @@
 using System.Reflection;
 using Microsoft.AspNetCore;
 using Serilog;
-using TaskTracker.API;
 
-public class Program
+namespace TaskTracker.API;
+
+public static class Program
 {
     [STAThread]
     public static void Main(string[] args)
@@ -20,6 +21,16 @@ public class Program
                 rollingInterval: RollingInterval.Day
             )
             .CreateLogger();
+
+        var betaEndDate = new DateTime(2023, 01, 05);
+        if (DateTime.Now >= betaEndDate)
+        {
+            Log.Error(
+                $"Beta version has expired on {betaEndDate:yyyy-MM-dd} application will now exit"
+            );
+            return;
+        }
+        Log.Warning($"This beta edition will expired on {betaEndDate:yyyy-MM-dd}");
 
         Log.Information("Starting Task Tracker");
         var build = CreateWebHostBuilder(args).Build();
