@@ -23,10 +23,11 @@ public class CaptureTimeBulkService
         var dbTimeList = _dbContext.TimeCapture.Where(
             t =>
                 t.DescriptionNavigation.TaskDescription == model.TaskDescription
-                && t.ActivityNavigation.ActivityName == model.ActivityName
+                && t.ActivityNavigation!.ActivityName == model.ActivityName
                 && t.ActivityNavigation.ProjectNavigation.ProjectName == model.ProjectName
                 && t.ActivityNavigation.ProjectNavigation.ClientNavigation.ClientName
                     == model.ClientName
+                && t.TicketNumberNavigation.TicketNumber == model.TicketNumber
                 && startDate <= t.StartTime
                 && t.EndTime <= endDate
         );
