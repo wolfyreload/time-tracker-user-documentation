@@ -13,6 +13,12 @@
       "commands": [
         "dotnet-ef"
       ]
+    },
+    "obfuscar.globaltool": {
+      "version": "2.2.33",
+      "commands": [
+        "obfuscar.console"
+      ]
     }
   }
 }
