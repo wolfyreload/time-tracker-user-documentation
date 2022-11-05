@@ -1,5 +1,6 @@
 ﻿using Dapper;
 using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
 using TaskTracker.Business.Model;
 using TaskTracker.Database;
 using TaskTracker.Database.Model;
@@ -15,21 +16,14 @@ public static class CaptureHelper
         );
         if (dbCaptureModel == null)
         {
-            var dbApplication = GetDBApplication(dbContext, captureModel);
-            var dbWindow = GetDBWindow(dbContext, captureModel);
+            var dbApplication = getDBApplication(
+                dbContext,
+                captureModel.WindowInformation.ApplicationPath
+            );
+            var dbWindow = getDBWindow(dbContext, captureModel.WindowInformation.WindowTitle);
             var screenshotPath = getScreenshotPath(captureModel);
-            var dbDescription =
-                dbContext.TaskDescription.FirstOrDefault(
-                    t => t.Hash == HashHelper.GetStringHash("")
-                )
-                ?? new TaskDescriptionDatabaseModel()
-                {
-                    TaskDescription = "",
-                    Hash = HashHelper.GetStringHash("")
-                };
-            var dbTicketNumber =
-                dbContext.TicketNumber.FirstOrDefault(t => t.TicketNumber == "")
-                ?? new TicketNumberDatabaseModel() { TicketNumber = "", };
+            var dbDescription = GetDBTaskDescription(dbContext, "");
+            var dbTicketNumber = GetDBTicketNumber(dbContext, "");
 
             dbCaptureModel = new TimeCaptureDatabaseModel()
             {
@@ -52,12 +46,11 @@ public static class CaptureHelper
         return dbCaptureModel.TimeCaptureID;
     }
 
-    private static ApplicationInformationDatabaseModel GetDBApplication(
+    private static ApplicationInformationDatabaseModel getDBApplication(
         TrackerDBContext dbContext,
-        TimeCaptureModel captureModel
+        string applicationPath
     )
     {
-        var applicationPath = captureModel.WindowInformation.ApplicationPath;
         var fileName = new FileInfo(applicationPath).Name;
         var applicationHash = HashHelper.GetStringHash(applicationPath);
 
@@ -77,12 +70,11 @@ public static class CaptureHelper
         return dbApplication;
     }
 
-    private static WindowInformationDatabaseModel GetDBWindow(
+    private static WindowInformationDatabaseModel getDBWindow(
         TrackerDBContext dbContext,
-        TimeCaptureModel captureModel
+        string windowTitle
     )
     {
-        var windowTitle = captureModel.WindowInformation.WindowTitle;
         var titleHash = HashHelper.GetStringHash(windowTitle);
 
         var dbWindow = dbContext.WindowInformation.FirstOrDefault(a => a.Hash == titleHash);
@@ -96,6 +88,102 @@ public static class CaptureHelper
         dbContext.WindowInformation.Add(dbWindow);
 
         return dbWindow;
+    }
+
+    public static ClientDatabaseModel GetDBClient(TrackerDBContext dbContext, string clientName)
+    {
+        var dbClient = dbContext.Client
+            .Include(p => p.ProjectNavigationList)
+            .ThenInclude(p => p.ActivityNavigationList)
+            .FirstOrDefault(c => c.ClientName == clientName);
+        if (dbClient != null)
+            return dbClient;
+        dbClient = new ClientDatabaseModel() { ClientName = clientName };
+        dbContext.Client.Add(dbClient);
+        return dbClient;
+    }
+
+    public static ProjectDatabaseModel GetDBProject(
+        TrackerDBContext dbContext,
+        ClientDatabaseModel dbClient,
+        string projectName
+    )
+    {
+        var dbProject = dbClient.ProjectNavigationList.FirstOrDefault(
+            p => p.ProjectName == projectName && p.ClientNavigation == dbClient
+        );
+        if (dbProject != null)
+            return dbProject;
+        dbProject = new ProjectDatabaseModel()
+        {
+            ProjectName = projectName,
+            ClientNavigation = dbClient
+        };
+        dbClient.ProjectNavigationList.Add(dbProject);
+        return dbProject;
+    }
+
+    public static ActivityDatabaseModel GetDBActivity(
+        TrackerDBContext dbContext,
+        ClientDatabaseModel dbClient,
+        ProjectDatabaseModel dbProject,
+        string activityName
+    )
+    {
+        var dbActivity = dbProject.ActivityNavigationList.FirstOrDefault(
+            a =>
+                a.ActivityName == activityName
+                && a.ProjectNavigation == dbProject
+                && a.ProjectNavigation.ClientNavigation == dbClient
+        );
+        if (dbActivity != null)
+            return dbActivity;
+        dbActivity = new ActivityDatabaseModel()
+        {
+            ActivityName = activityName,
+            ProjectNavigation = dbProject
+        };
+        dbContext.Activity.Add(dbActivity);
+        return dbActivity;
+    }
+
+    public static TicketNumberDatabaseModel GetDBTicketNumber(
+        TrackerDBContext dbContext,
+        string ticketNumber
+    )
+    {
+        var dbTicketNumber = dbContext.TicketNumber.FirstOrDefault(
+            t => t.TicketNumber == ticketNumber
+        );
+
+        if (dbTicketNumber != null)
+            return dbTicketNumber;
+        dbTicketNumber = new TicketNumberDatabaseModel() { TicketNumber = ticketNumber };
+        dbContext.TicketNumber.Add(dbTicketNumber);
+
+        return dbTicketNumber;
+    }
+
+    public static TaskDescriptionDatabaseModel GetDBTaskDescription(
+        TrackerDBContext dbContext,
+        string taskDescription
+    )
+    {
+        var taskDescriptionHash = HashHelper.GetStringHash(taskDescription);
+        var dbTaskDescription = dbContext.TaskDescription.FirstOrDefault(
+            t => t.Hash == taskDescriptionHash
+        );
+
+        if (dbTaskDescription != null)
+            return dbTaskDescription;
+        dbTaskDescription = new TaskDescriptionDatabaseModel()
+        {
+            TaskDescription = taskDescription,
+            Hash = taskDescriptionHash,
+        };
+        dbContext.TaskDescription.Add(dbTaskDescription);
+
+        return dbTaskDescription;
     }
 
     private static string? getScreenshotPath(TimeCaptureModel captureModel)

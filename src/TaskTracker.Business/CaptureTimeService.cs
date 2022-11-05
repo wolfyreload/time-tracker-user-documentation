@@ -49,11 +49,16 @@ public class CaptureTimeService
         model.TicketNumber = model.TicketNumber.Trim();
         model.Description = model.Description.Trim();
 
-        var dbClient = getClient(model);
-        var dbProject = getProject(dbClient, model);
-        var dbActivity = getActivity(dbClient, dbProject, model);
-        var dbDescription = getDescription(model);
-        var dbTicketNumber = getTicketNumber(model);
+        var dbClient = CaptureHelper.GetDBClient(_dbContext, model.ClientName);
+        var dbProject = CaptureHelper.GetDBProject(_dbContext, dbClient, model.ProjectName);
+        var dbActivity = CaptureHelper.GetDBActivity(
+            _dbContext,
+            dbClient,
+            dbProject,
+            model.ActivityName
+        );
+        var dbDescription = CaptureHelper.GetDBTaskDescription(_dbContext, model.Description);
+        var dbTicketNumber = CaptureHelper.GetDBTicketNumber(_dbContext, model.TicketNumber);
 
         var timeEntryList = _dbContext.TimeCapture
             .Where(
@@ -71,88 +76,5 @@ public class CaptureTimeService
         }
 
         _dbContext.SaveChanges();
-    }
-
-    private ClientDatabaseModel getClient(TimeCaptureEditModel model)
-    {
-        var dbClient = _dbContext.Client
-            .Include(p => p.ProjectNavigationList)
-            .ThenInclude(p => p.ActivityNavigationList)
-            .FirstOrDefault(c => c.ClientName == model.ClientName);
-        if (dbClient != null)
-            return dbClient;
-        dbClient = new ClientDatabaseModel() { ClientName = model.ClientName ?? "" };
-        _dbContext.Client.Add(dbClient);
-        return dbClient;
-    }
-
-    private ProjectDatabaseModel getProject(
-        ClientDatabaseModel dbClient,
-        TimeCaptureEditModel model
-    )
-    {
-        var dbProject = dbClient.ProjectNavigationList.FirstOrDefault(
-            p => p.ProjectName == model.ProjectName && p.ClientNavigation == dbClient
-        );
-        if (dbProject != null)
-            return dbProject;
-        dbProject = new ProjectDatabaseModel()
-        {
-            ProjectName = model.ProjectName ?? "",
-            ClientNavigation = dbClient
-        };
-        _dbContext.Project.Add(dbProject);
-        return dbProject;
-    }
-
-    private ActivityDatabaseModel getActivity(
-        ClientDatabaseModel dbClient,
-        ProjectDatabaseModel dbProject,
-        TimeCaptureEditModel model
-    )
-    {
-        var dbActivity = dbProject.ActivityNavigationList.FirstOrDefault(
-            a =>
-                a.ActivityName == model.ActivityName
-                && a.ProjectNavigation == dbProject
-                && a.ProjectNavigation.ClientNavigation == dbClient
-        );
-        if (dbActivity != null)
-            return dbActivity;
-        dbActivity = new ActivityDatabaseModel()
-        {
-            ActivityName = model.ActivityName ?? "",
-            ProjectNavigation = dbProject
-        };
-        _dbContext.Activity.Add(dbActivity);
-        return dbActivity;
-    }
-
-    private TaskDescriptionDatabaseModel getDescription(TimeCaptureEditModel model)
-    {
-        var hash = HashHelper.GetStringHash(model.Description ?? "");
-        var dbDescription = _dbContext.TaskDescription.FirstOrDefault(t => t.Hash == hash);
-        if (dbDescription != null)
-            return dbDescription;
-        dbDescription = new TaskDescriptionDatabaseModel()
-        {
-            TaskDescription = model.Description ?? "",
-            Hash = hash
-        };
-        return dbDescription;
-    }
-
-    private TicketNumberDatabaseModel getTicketNumber(TimeCaptureEditModel model)
-    {
-        var dbTicketNumber = _dbContext.TicketNumber.FirstOrDefault(
-            t => t.TicketNumber == model.TicketNumber
-        );
-        if (dbTicketNumber != null)
-            return dbTicketNumber;
-        dbTicketNumber = new TicketNumberDatabaseModel()
-        {
-            TicketNumber = model.TicketNumber ?? "",
-        };
-        return dbTicketNumber;
     }
 }
