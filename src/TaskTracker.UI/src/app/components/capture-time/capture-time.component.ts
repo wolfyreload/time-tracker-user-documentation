@@ -5,13 +5,13 @@ import { CaptureTimeService } from '../../../modules/client-api/services/capture
 import { TimeCaptureEditModel } from '../../../modules/client-api/models/time-capture-edit-model';
 import { ProjectInformationList } from '../../../modules/client-api/models/project-information-list';
 import { DialogModule } from 'primeng/dialog';
-import { DropdownModule } from 'primeng/dropdown';
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
 import { InputTextareaModule } from 'primeng/inputtextarea';
 import { ToolbarModule } from 'primeng/toolbar';
 import { DatePipe, NgIf } from '@angular/common';
 import { DateHelpers } from '../../../helpers/date-helpers';
+import { NgSelectModule } from '@ng-select/ng-select';
 
 @Component({
   selector: 'app-capture-time',
@@ -19,14 +19,14 @@ import { DateHelpers } from '../../../helpers/date-helpers';
   styleUrls: ['./capture-time.component.css'],
   imports: [
     DialogModule,
-    DropdownModule,
     ReactiveFormsModule,
     InputTextModule,
     ButtonModule,
     InputTextareaModule,
     ToolbarModule,
     NgIf,
-    DatePipe
+    DatePipe,
+    NgSelectModule
   ],
   standalone: true
 })
@@ -78,36 +78,22 @@ export class CaptureTimeComponent implements OnInit {
   ngOnInit(): void {
     this._captureTimeService.GetProjectInformationList().subscribe((projectInformation) => {
       this.projectInformation = projectInformation;
-      let clientItems = [...new Set(this.projectInformation.map((p) => p.clientName))];
-
-      for (let client of clientItems) {
-        this.clientList.push({ value: client, label: client });
-      }
+      this.clientList = [...new Set(this.projectInformation.map((p) => p.clientName))];
     });
   }
 
-  onClientChangeHandler(event: any) {
-    let clientName = event.value;
+  onClientChangeHandler(clientName: string) {
     let duplicateProjectNames = this.projectInformation
       .filter((c) => c.clientName == clientName)
       .map((p) => p.projectName);
-    let projectItems = [...new Set(duplicateProjectNames)];
-
-    for (let project of projectItems) {
-      this.projectList.push({ value: project, label: project });
-    }
+    this.projectList = [...new Set(duplicateProjectNames)];
   }
 
-  onProjectChangeHandler(event: any) {
-    let projectName = event.value;
+  onProjectChangeHandler(projectName: string) {
     let duplicateActivityNames = this.projectInformation
       .filter((c) => c.projectName == projectName)
       .map((p) => p.activityName);
-    let ActivityItems = [...new Set(duplicateActivityNames)];
-
-    for (let activity of ActivityItems) {
-      this.activityList.push({ value: activity, label: activity });
-    }
+    this.activityList = [...new Set(duplicateActivityNames)];
   }
 
   onSaveClickHandler() {

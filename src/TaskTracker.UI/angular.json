@@ -24,6 +24,7 @@
               "node_modules/primeicons/primeicons.css",
               "primeng/resources/themes/arya-green/theme.css",
               "node_modules/primeng/resources/primeng.min.css",
+              "node_modules/@ng-select/ng-select/themes/default.theme.css",
               "src/styles.css"
             ],
             "scripts": []

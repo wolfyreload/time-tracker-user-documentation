@@ -13,3 +13,42 @@ body {
 .p-datatable .p-datatable-tbody > tr > td {
   padding: 0.3rem 1rem;
 }
+
+.ng-select .ng-select-container {
+  background: #121212;
+  border: 1px solid #383838;
+  color: rgba(255, 255, 255, 0.87);
+}
+
+.ng-select.ng-select-opened > .ng-select-container {
+  background: #121212;
+  border-color: #b3b3b3;
+}
+
+.ng-dropdown-panel .scroll-host {
+  overflow: hidden;
+  overflow-y: auto;
+  position: relative;
+  display: block;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+  background-color: #121212;
+  color: rgba(255, 255, 255, 0.87);
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked {
+  background-color: #000000;
+  color: rgb(255 255 255 / 87%);
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected {
+  background-color: #2c2727;
+  color: rgba(204, 202, 202, 0.87);
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected.ng-option-marked {
+  background-color: #000000;
+  color: rgb(255 255 255 / 87%);
+}

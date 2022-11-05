@@ -6,14 +6,15 @@
   margin-right: 5px;
 }
 
-:host ::ng-deep .p-dropdown {
-  width: 100% !important;
-}
-
 :host ::ng-deep .p-input {
   width: 100% !important;
 }
 
 :host ::ng-deep .p-inputtext {
   width: 100% !important;
+}
+
+:host ::ng-deep .dialog {
+  width: 50%;
+  min-width: 800px;
 }
