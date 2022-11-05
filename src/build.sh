@@ -25,6 +25,7 @@ cp -R ./dist/* ../Release/ClientApp/
 popd || exit
 
 echo "zipping assets for deployment"
+mkdir ./Assets
 pushd Release/ || exit
 gitVersion=$(git describe --tags)
 zip -9 -r -q ../Assets/TaskTracker"${gitVersion}".zip *
