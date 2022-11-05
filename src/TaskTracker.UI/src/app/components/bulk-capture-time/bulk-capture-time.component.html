@@ -1,0 +1,73 @@
+<p-dialog
+    [header]="'Bulk Allocate Time'"
+    [(visible)]="showDialog"
+    (onHide)="onHideHandler()"
+    styleClass="dialog"
+>
+    <form [formGroup]="formGroup">
+        <h5>Task Information</h5>
+        <div class="grid p-fluid">
+            <div class="col-12 md:col-4">
+                <div class="field">
+                    <label class="block">Client</label>
+                    <ng-select
+                        [items]="clientList"
+                        formControlName="clientName"
+                        [addTag]="true"
+                        [closeOnSelect]="true"
+                        [clearable]="true"
+                        (change)="onClientChangeHandler($event)"
+                    >
+                    </ng-select>
+                </div>
+            </div>
+
+            <div class="col-12 md:col-4">
+                <div class="field">
+                    <label class="block">Project</label>
+                    <ng-select
+                        [items]="projectList"
+                        formControlName="projectName"
+                        [addTag]="true"
+                        [closeOnSelect]="true"
+                        [clearable]="true"
+                        (change)="onProjectChangeHandler($event)"
+                    >
+                    </ng-select>
+                </div>
+            </div>
+
+            <div class="col-12 md:col-4">
+                <div class="field">
+                    <label class="block">Activity</label>
+                    <ng-select
+                        [items]="activityList"
+                        formControlName="activityName"
+                        [addTag]="true"
+                        [closeOnSelect]="true"
+                        [clearable]="true"
+                    >
+                    </ng-select>
+                </div>
+            </div>
+        </div>
+
+        <h5>Details</h5>
+        <div class="grid">
+            <div class="field col-6">
+                <label class="block">Ticket Number</label>
+                <input pInputText formControlName="ticketNumber" />
+            </div>
+            <div class="field col-12">
+                <label class="block">Description</label>
+                <textarea pInputTextarea rows="5" formControlName="taskDescription"></textarea>
+            </div>
+        </div>
+
+        <p-toolbar>
+            <div class="p-toolbar-group-left">
+                <p-button label="Save" type="submit" (click)="onSaveClickHandler()"></p-button>
+            </div>
+        </p-toolbar>
+    </form>
+</p-dialog>

@@ -62,7 +62,10 @@
                     {{ rowData[col["field"]] }}
                 </td>
                 <td>
-                    <p-button label="Delete" (click)="onRowDelete($event, rowData)"></p-button>
+                    <div class="button-group">
+                        <p-button label="Edit" (click)="onRowEdit(rowData)"></p-button>
+                        <p-button label="Delete" (click)="onRowDelete($event, rowData)"></p-button>
+                    </div>
                 </td>
             </tr>
         </ng-template>
@@ -75,9 +78,19 @@
                 <td></td>
                 <td>Total Hours</td>
                 <td>{{ totalHours }}</td>
+                <td></td>
             </tr>
         </ng-template>
     </p-table>
 </p-card>
+
+<app-bulk-capture-time
+    *ngIf="bulkUpdateData"
+    [selectedDate]="selectedDate"
+    [formData]="bulkUpdateData"
+    (updated)="bulkCaptureUpdateHandler()"
+    (closed)="bulkCaptureCloseHandler()"
+>
+</app-bulk-capture-time>
 
 <p-confirmPopup></p-confirmPopup>

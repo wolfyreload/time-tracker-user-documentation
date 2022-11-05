@@ -1,3 +1,5 @@
+export { TimeCaptureBulkUpdateModel } from './models/time-capture-bulk-update-model';
+export { TimeCaptureBulkItemModel } from './models/time-capture-bulk-item-model';
 export { TimeCaptureBulkDeleteModel } from './models/time-capture-bulk-delete-model';
 export { ProjectInformationList } from './models/project-information-list';
 export { TimeCaptureEditModel } from './models/time-capture-edit-model';

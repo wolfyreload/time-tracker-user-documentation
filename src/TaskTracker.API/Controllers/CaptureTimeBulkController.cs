@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using TaskTracker.Business;
-using TaskTracker.Business.Model.TimeCapture;
 using TaskTracker.Business.Model.TimeCaptureBulk;
 
 namespace TaskTracker.API.Controllers;
@@ -14,6 +13,12 @@ public class CaptureTimeBulkController : ControllerBase
     public CaptureTimeBulkController(CaptureTimeBulkService service)
     {
         _service = service;
+    }
+
+    [HttpPost]
+    public void BulkUpdateTimeCapture([FromBody] TimeCaptureBulkUpdateModel model)
+    {
+        _service.BulkUpdateTimeCapture(model);
     }
 
     [HttpDelete]

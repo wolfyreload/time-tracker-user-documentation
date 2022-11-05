@@ -1,7 +1,7 @@
 import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TimeExporterService } from '../../../modules/client-api/services/time-exporter.service';
-import { formatDate, NgForOf } from '@angular/common';
+import { formatDate, NgForOf, NgIf } from '@angular/common';
 import { TimeExporterListModel } from '../../../modules/client-api/models/time-exporter-list-model';
 import { ToolbarModule } from 'primeng/toolbar';
 import { CalendarModule } from 'primeng/calendar';
@@ -12,6 +12,8 @@ import { CaptureTimeBulkService } from '../../../modules/client-api/services/cap
 import { TimeCaptureBulkDeleteModel } from '../../../modules/client-api/models/time-capture-bulk-delete-model';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { ConfirmationService } from 'primeng/api';
+import { BulkCaptureTimeComponent } from '../../components/bulk-capture-time/bulk-capture-time.component';
+import { TimeCaptureBulkItemModel } from '../../../modules/client-api/models/time-capture-bulk-item-model';
 
 @Component({
   selector: 'app-export-time-page',
@@ -24,7 +26,9 @@ import { ConfirmationService } from 'primeng/api';
     CardModule,
     TableModule,
     NgForOf,
-    ConfirmPopupModule
+    ConfirmPopupModule,
+    BulkCaptureTimeComponent,
+    NgIf
   ],
   standalone: true
 })
@@ -34,6 +38,7 @@ export class ExportTimePageComponent implements OnInit {
   cols!: any[];
   selectedDate: string;
   totalHours!: string;
+  bulkUpdateData: TimeCaptureBulkItemModel | undefined;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
@@ -95,6 +100,10 @@ export class ExportTimePageComponent implements OnInit {
     this._router.navigateByUrl('/capture/' + this.selectedDate);
   }
 
+  onRowEdit(timeItem: TimeExporterListModel) {
+    this.bulkUpdateData = timeItem;
+  }
+
   onRowDelete(event: Event, timeItem: TimeExporterListModel) {
     this._confirmationService.confirm({
       target: event.target!,
@@ -108,5 +117,14 @@ export class ExportTimePageComponent implements OnInit {
         });
       }
     });
+  }
+
+  bulkCaptureUpdateHandler() {
+    this.refreshList();
+    this.bulkUpdateData = undefined;
+  }
+
+  bulkCaptureCloseHandler() {
+    this.bulkUpdateData = undefined;
   }
 }

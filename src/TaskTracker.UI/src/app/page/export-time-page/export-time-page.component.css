@@ -5,3 +5,11 @@
 :host ::ng-deep tr th {
   white-space: nowrap;
 }
+
+.button-group {
+  width: 120px;
+}
+
+:host ::ng-deep .button-group .p-button {
+  margin-right: 5px;
+}
