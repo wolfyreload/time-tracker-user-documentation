@@ -3,21 +3,27 @@
         <h5>Time Information</h5>
         <div class="grid p-fluid">
             <div class="col-12 md:col-4">
-                Start Time: {{ startTask.startTime! | date: "HH:mm" }}
+                Start Time<br />
+                {{ startTask.startTime! | date: "HH:mm" }}
             </div>
-            <div class="col-12 md:col-4">End time: {{ endTask.endTime! | date: "HH:mm" }}</div>
-            <div class="col-12 md:col-4">Total Time: {{ totalLengthHours }}</div>
+            <div class="col-12 md:col-4">
+                End time<br />
+                {{ endTask.endTime! | date: "HH:mm" }}
+            </div>
+            <div class="col-12 md:col-4">
+                Total Time<br />
+                {{ totalLengthHours }}
+            </div>
         </div>
 
         <h5>Task Information</h5>
         <div class="grid p-fluid">
             <div class="col-12 md:col-4">
-                <div class="p-inputgroup">
-                    <span class="p-inputgroup-addon"><i class="pi pi-user"></i></span>
+                <div class="field">
+                    <label class="block">Client</label>
                     <p-dropdown
                         [options]="clientList"
                         formControlName="clientName"
-                        placeholder="Client"
                         [editable]="true"
                         [filter]="true"
                         [optionValue]="'value'"
@@ -29,12 +35,11 @@
             </div>
 
             <div class="col-12 md:col-4">
-                <div class="p-inputgroup">
-                    <span class="p-inputgroup-addon"><i class="pi pi-wrench"></i></span>
+                <div class="field">
+                    <label class="block">Project</label>
                     <p-dropdown
                         [options]="projectList"
                         formControlName="projectName"
-                        placeholder="Project"
                         [editable]="true"
                         [filter]="true"
                         [optionValue]="'value'"
@@ -47,12 +52,11 @@
             </div>
 
             <div class="col-12 md:col-4">
-                <div class="p-inputgroup">
-                    <span class="p-inputgroup-addon"><i class="pi pi-stopwatch"></i></span>
+                <div class="field">
+                    <label class="block">Activity</label>
                     <p-dropdown
                         [options]="activityList"
                         formControlName="activityName"
-                        placeholder="Activity"
                         [editable]="true"
                         [filter]="true"
                         [optionValue]="'value'"
@@ -66,21 +70,13 @@
 
         <h5>Details</h5>
         <div class="grid">
-            <div class="col-12">
-                <div class="p-inputgroup">
-                    <input pInputText placeholder="Ticket Number" formControlName="ticketNumber" />
-                </div>
+            <div class="field col-6">
+                <label class="block">Ticket Number</label>
+                <input pInputText formControlName="ticketNumber" />
             </div>
-            <div class="col-12">
-                <div class="p-inputgroup">
-                    <textarea
-                        pInputTextarea
-                        rows="5"
-                        class="description"
-                        placeholder="Description"
-                        formControlName="description"
-                    ></textarea>
-                </div>
+            <div class="field col-12">
+                <label class="block">Description</label>
+                <textarea pInputTextarea rows="5" formControlName="description"></textarea>
             </div>
         </div>
 

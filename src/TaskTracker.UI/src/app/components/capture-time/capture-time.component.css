@@ -1,5 +1,5 @@
 .description {
-  width: 500px;
+  width: 100%;
 }
 
 :host ::ng-deep .p-button {
@@ -7,5 +7,13 @@
 }
 
 :host ::ng-deep .p-dropdown {
+  width: 100% !important;
+}
+
+:host ::ng-deep .p-input {
+  width: 100% !important;
+}
+
+:host ::ng-deep .p-inputtext {
   width: 100% !important;
 }
