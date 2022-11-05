@@ -18,6 +18,8 @@ public class CaptureTimeBulkService
 
     public void BulkDeleteTimeCapture(TimeCaptureBulkDeleteModel model)
     {
+        var startDate = DateTime.Parse(model.Date);
+        var endDate = startDate.AddDays(1);
         var dbTimeList = _dbContext.TimeCapture.Where(
             t =>
                 t.DescriptionNavigation.TaskDescription == model.TaskDescription
@@ -25,6 +27,8 @@ public class CaptureTimeBulkService
                 && t.ActivityNavigation.ProjectNavigation.ProjectName == model.ProjectName
                 && t.ActivityNavigation.ProjectNavigation.ClientNavigation.ClientName
                     == model.ClientName
+                && startDate <= t.StartTime
+                && t.EndTime <= endDate
         );
 
         var dbActivity =

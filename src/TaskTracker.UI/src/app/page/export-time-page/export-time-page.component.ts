@@ -101,7 +101,8 @@ export class ExportTimePageComponent implements OnInit {
       message: 'Are you sure that you want to delete this entry?',
       icon: 'pi pi-exclamation-triangle',
       accept: () => {
-        let model: TimeCaptureBulkDeleteModel = timeItem;
+        let model: TimeCaptureBulkDeleteModel = timeItem as any;
+        model.date = this.selectedDate;
         this._captureTimeBulkService.BulkDeleteTimeCapture(model).subscribe(() => {
           this.refreshList();
         });
