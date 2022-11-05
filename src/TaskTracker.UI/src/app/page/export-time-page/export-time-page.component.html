@@ -62,7 +62,7 @@
                     {{ rowData[col["field"]] }}
                 </td>
                 <td>
-                    <p-button label="Delete" (click)="onRowDelete(rowData)"></p-button>
+                    <p-button label="Delete" (click)="onRowDelete($event, rowData)"></p-button>
                 </td>
             </tr>
         </ng-template>
@@ -79,3 +79,5 @@
         </ng-template>
     </p-table>
 </p-card>
+
+<p-confirmPopup></p-confirmPopup>

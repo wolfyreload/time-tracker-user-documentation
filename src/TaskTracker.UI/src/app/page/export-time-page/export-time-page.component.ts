@@ -10,12 +10,22 @@ import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
 import { CaptureTimeBulkService } from '../../../modules/client-api/services/capture-time-bulk.service';
 import { TimeCaptureBulkDeleteModel } from '../../../modules/client-api/models/time-capture-bulk-delete-model';
+import { ConfirmPopupModule } from 'primeng/confirmpopup';
+import { ConfirmationService } from 'primeng/api';
 
 @Component({
   selector: 'app-export-time-page',
   templateUrl: './export-time-page.component.html',
   styleUrls: ['./export-time-page.component.css'],
-  imports: [ToolbarModule, CalendarModule, FormsModule, CardModule, TableModule, NgForOf],
+  imports: [
+    ToolbarModule,
+    CalendarModule,
+    FormsModule,
+    CardModule,
+    TableModule,
+    NgForOf,
+    ConfirmPopupModule
+  ],
   standalone: true
 })
 export class ExportTimePageComponent implements OnInit {
@@ -30,7 +40,8 @@ export class ExportTimePageComponent implements OnInit {
     private _timeExporterService: TimeExporterService,
     private _captureTimeBulkService: CaptureTimeBulkService,
     private _activatedRoute: ActivatedRoute,
-    private _router: Router
+    private _router: Router,
+    private _confirmationService: ConfirmationService
   ) {
     this.selectedDate = this._activatedRoute.snapshot.params['date'];
     if (this.selectedDate === undefined) {
@@ -84,10 +95,17 @@ export class ExportTimePageComponent implements OnInit {
     this._router.navigateByUrl('/capture/' + this.selectedDate);
   }
 
-  onRowDelete(timeItem: TimeExporterListModel) {
-    let model: TimeCaptureBulkDeleteModel = timeItem;
-    this._captureTimeBulkService.BulkDeleteTimeCapture(model).subscribe(() => {
-      this.refreshList();
+  onRowDelete(event: Event, timeItem: TimeExporterListModel) {
+    this._confirmationService.confirm({
+      target: event.target!,
+      message: 'Are you sure that you want to delete this entry?',
+      icon: 'pi pi-exclamation-triangle',
+      accept: () => {
+        let model: TimeCaptureBulkDeleteModel = timeItem;
+        this._captureTimeBulkService.BulkDeleteTimeCapture(model).subscribe(() => {
+          this.refreshList();
+        });
+      }
     });
   }
 }
