@@ -22,17 +22,6 @@ public class Startup
     // This method gets called by the runtime. Use this method to add services to the container.
     public void ConfigureServices(IServiceCollection services)
     {
-        GlobalConfigurationSettings.ScreenPollIntervalInSeconds = int.Parse(
-            Configuration["ScreenPollIntervalInSeconds"]
-        );
-        GlobalConfigurationSettings.IdleTimeThresholdSeconds = int.Parse(
-            Configuration["IdleTimeThresholdSeconds"]
-        );
-        GlobalConfigurationSettings.NoActivityThresholdInSeconds = int.Parse(
-            Configuration["NoActivityThresholdInSeconds"]
-        );
-        GlobalConfigurationSettings.ConnectionString = "Data Source=time-tracker.db";
-
         services.AddDbContext<TrackerDBContext>(
             options => options.UseSqlite(GlobalConfigurationSettings.ConnectionString)
         );

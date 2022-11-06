@@ -15,8 +15,33 @@ public class TrackerDBContext : DbContext
     public DbSet<ActivityDatabaseModel> Activity { get; set; } = null!;
     public DbSet<TaskDescriptionDatabaseModel> TaskDescription { get; set; } = null!;
     public DbSet<TicketNumberDatabaseModel> TicketNumber { get; set; } = null!;
+    public DbSet<GlobalConfigurationDatabaseModel> GlobalConfiguration { get; set; } = null!;
 
     public TrackerDBContext(DbContextOptions<TrackerDBContext> options) : base(options) { }
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder) { }
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder
+            .Entity<GlobalConfigurationDatabaseModel>()
+            .HasData(
+                new List<GlobalConfigurationDatabaseModel>()
+                {
+                    new()
+                    {
+                        ConfigurationName = "ScreenPollIntervalInSeconds",
+                        ConfigurationValue = "60"
+                    },
+                    new()
+                    {
+                        ConfigurationName = "NoActivityThresholdInSeconds",
+                        ConfigurationValue = "180"
+                    },
+                    new()
+                    {
+                        ConfigurationName = "IdleTimeThresholdSeconds",
+                        ConfigurationValue = "300"
+                    }
+                }
+            );
+    }
 }

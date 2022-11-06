@@ -1,6 +1,7 @@
 using System.Reflection;
 using Microsoft.AspNetCore;
 using Serilog;
+using TaskTracker.Business;
 
 namespace TaskTracker.API;
 
@@ -31,6 +32,8 @@ public static class Program
             return;
         }
         Log.Warning($"This beta edition will expired on {betaEndDate:yyyy-MM-dd}");
+
+        GlobalConfigurationSettings.Load("Data Source=time-tracker.db");
 
         Log.Information("Starting Task Tracker");
         var build = CreateWebHostBuilder(args).Build();

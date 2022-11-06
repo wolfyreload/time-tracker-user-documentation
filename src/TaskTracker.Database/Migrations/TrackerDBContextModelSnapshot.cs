@@ -82,6 +82,37 @@ namespace TaskTracker.Database.Migrations
                     b.ToTable("Client");
                 });
 
+            modelBuilder.Entity("TaskTracker.Database.Model.GlobalConfigurationDatabaseModel", b =>
+                {
+                    b.Property<string>("ConfigurationName")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ConfigurationValue")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("ConfigurationName");
+
+                    b.ToTable("GlobalConfiguration");
+
+                    b.HasData(
+                        new
+                        {
+                            ConfigurationName = "ScreenPollIntervalInSeconds",
+                            ConfigurationValue = "60"
+                        },
+                        new
+                        {
+                            ConfigurationName = "NoActivityThresholdInSeconds",
+                            ConfigurationValue = "180"
+                        },
+                        new
+                        {
+                            ConfigurationName = "IdleTimeThresholdSeconds",
+                            ConfigurationValue = "300"
+                        });
+                });
+
             modelBuilder.Entity("TaskTracker.Database.Model.ProjectDatabaseModel", b =>
                 {
                     b.Property<int>("ProjectID")
