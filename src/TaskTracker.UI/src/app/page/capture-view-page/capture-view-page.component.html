@@ -16,6 +16,7 @@
     </div>
 
     <div class="p-toolbar-group-right">
+        <p-button label="Edit Global Settings" (onClick)="showGlobalSettings = true"></p-button>
         <p-button label="Export" (onClick)="exportClickEventHandler()"></p-button>
         <p-button
             *ngIf="showAllocateTimeButton"
@@ -118,3 +119,8 @@
         (Total Activity Length: {{ totalActivityLength }} Hours)
     </span>
 </app-capture-task-view-component>
+
+<app-global-configuration-edit
+    *ngIf="showGlobalSettings"
+    (onClosedEvent)="showGlobalSettings = false"
+></app-global-configuration-edit>

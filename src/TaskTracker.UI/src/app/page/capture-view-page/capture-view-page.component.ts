@@ -11,6 +11,7 @@ import { FormsModule } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { CaptureTimeComponent } from '../../components/capture-time/capture-time.component';
 import { CaptureTaskViewComponent } from '../../components/capture-task-view/capture-task-view.component';
+import { GlobalConfigurationEditComponent } from '../../components/global-configuration-edit/global-configuration-edit.component';
 
 @Component({
   selector: 'app-capture-view-page-page',
@@ -24,7 +25,8 @@ import { CaptureTaskViewComponent } from '../../components/capture-task-view/cap
     InputTextModule,
     NgForOf,
     CaptureTimeComponent,
-    CaptureTaskViewComponent
+    CaptureTaskViewComponent,
+    GlobalConfigurationEditComponent
   ],
   standalone: true
 })
@@ -39,6 +41,7 @@ export class CaptureViewPageComponent implements OnInit {
   formData: CaptureViewListModel | undefined;
   showCaptureDialog: boolean = false;
   showAllocateTimeButton: boolean = false;
+  showGlobalSettings: boolean = false;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,

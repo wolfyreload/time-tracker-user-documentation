@@ -41,6 +41,7 @@ public class Startup
         services.AddScoped<CaptureTimeBulkService>();
         services.AddScoped<CaptureViewService>();
         services.AddScoped<TimeExporterService>();
+        services.AddScoped<GlobalConfigurationService>();
         services.AddSingleton<WatcherService>();
 
         services.AddMvc(options =>

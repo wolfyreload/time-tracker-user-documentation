@@ -1,0 +1,8 @@
+﻿namespace TaskTracker.Business.Model.GlobalConfiguration;
+
+public class GlobalConfigurationEditModel
+{
+    public int ScreenPollIntervalInMinutes { get; set; }
+    public int NoActivityThresholdInMinutes { get; set; }
+    public int IdleTimeThresholdMinutes { get; set; }
+}

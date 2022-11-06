@@ -1,15 +1,16 @@
 ﻿using Dapper;
 using Microsoft.Data.Sqlite;
 using Serilog;
+using TaskTracker.Database;
 using TaskTracker.Database.Model;
 
 namespace TaskTracker.Business;
 
 public static class GlobalConfigurationSettings
 {
-    public static int ScreenPollIntervalInSeconds { get; private set; }
-    public static int NoActivityThresholdInSeconds { get; private set; }
-    public static long IdleTimeThresholdSeconds { get; private set; }
+    public static int ScreenPollIntervalInSeconds { get; set; }
+    public static int NoActivityThresholdInSeconds { get; set; }
+    public static int IdleTimeThresholdSeconds { get; set; }
     public static string ConnectionString { get; private set; } = "Data Source=time-tracker.db";
 
     public static void Load(string connectionString)
@@ -25,21 +26,17 @@ public static class GlobalConfigurationSettings
                     "
                 )
                 .ToList();
-            ScreenPollIntervalInSeconds = getSettingInt(
+            ScreenPollIntervalInSeconds = GetSettingInt(
                 settingList,
                 "ScreenPollIntervalInSeconds",
                 60
             );
-            NoActivityThresholdInSeconds = getSettingInt(
+            NoActivityThresholdInSeconds = GetSettingInt(
                 settingList,
                 "NoActivityThresholdInSeconds",
                 180
             );
-            IdleTimeThresholdSeconds = getSettingInt(
-                settingList,
-                "IdleTimeThresholdSeconds",
-                300
-            );
+            IdleTimeThresholdSeconds = GetSettingInt(settingList, "IdleTimeThresholdSeconds", 300);
         }
         catch (SqliteException ex)
         {
@@ -50,7 +47,7 @@ public static class GlobalConfigurationSettings
         }
     }
 
-    private static int getSettingInt(
+    public static int GetSettingInt(
         IEnumerable<GlobalConfigurationDatabaseModel> settingList,
         string settingName,
         int defaultValue
@@ -60,9 +57,28 @@ public static class GlobalConfigurationSettings
         if (setting == null)
             return defaultValue;
         var hasConverted = int.TryParse(setting.ConfigurationValue, out var result);
-        if (hasConverted) return result;
+        if (hasConverted)
+            return result;
         Log.Error($"Failed to convert setting '{settingName}' from database, using default value");
         return defaultValue;
+    }
 
+    public static void SaveSettings(TrackerDBContext dbContext)
+    {
+        var settingList = dbContext.GlobalConfiguration.ToList();
+        updateSetting(settingList, "ScreenPollIntervalInSeconds", ScreenPollIntervalInSeconds);
+        updateSetting(settingList, "NoActivityThresholdInSeconds", NoActivityThresholdInSeconds);
+        updateSetting(settingList, "IdleTimeThresholdSeconds", IdleTimeThresholdSeconds);
+        dbContext.SaveChanges();
+    }
+
+    private static void updateSetting(
+        List<GlobalConfigurationDatabaseModel> settingList,
+        string settingName,
+        int newSettingValue
+    )
+    {
+        settingList.First(s => s.ConfigurationName == settingName).ConfigurationValue =
+            newSettingValue.ToString();
     }
 }
