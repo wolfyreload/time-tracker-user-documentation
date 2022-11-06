@@ -30,7 +30,8 @@ public class LinuxWindowTracker : IWindowTracker
     private byte[] getScreenshot()
     {
         var executable = "scrot";
-        var arguments = "-F temp.jpeg --quality 40 --overwrite";
+        var arguments =
+            $"-F temp.jpeg" + $" --quality 40" + $" --overwrite" + $" --focused" + $" --border";
         TerminalHelper.RunTerminalAndGetOutput(executable, arguments);
         var fileBytes = File.ReadAllBytes("temp.jpeg");
         return fileBytes;

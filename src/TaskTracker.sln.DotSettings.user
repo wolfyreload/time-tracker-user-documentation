@@ -1,0 +1,10 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=885d4921_002Df4ca_002D4530_002D8689_002Dd485e4ad8f46/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="Session" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;
+  &lt;And&gt;
+    &lt;TestAncestor&gt;
+      &lt;TestId&gt;NUnit3x::F5E57CD6-10AC-468F-9602-1CB6F63BBF1D::net6.0::TaskTracker.Business.Test.Tests.TestScreenshotOnLinux&lt;/TestId&gt;
+    &lt;/TestAncestor&gt;
+    &lt;Project Location="/media/Data/Projects/TaskTracker/src/TaskTracker.Business.Test" Presentation="&amp;lt;TaskTracker.Business.Test&amp;gt;" /&gt;
+    &lt;Namespace&gt;TaskTracker.Business.Test&lt;/Namespace&gt;
+  &lt;/And&gt;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>
