@@ -6,7 +6,7 @@ BuildStartTime="$(date +%s)"
 rm -R Staging
 rm -R Release
 
-dotnet clean
+dotnet clean --verbosity quiet
 echo "Creating self contained copy of the backend to obscure code"
 dotnet publish --configuration Release --output ./Staging --runtime win-x64 --self-contained --verbosity quiet
 echo "Creating normal version of backend that needs .net 6 installed"
