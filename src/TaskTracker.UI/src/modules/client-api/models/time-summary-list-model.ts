@@ -1,5 +1,5 @@
 /* tslint:disable */
-export interface TimeExporterListModel {
+export interface TimeSummaryListModel {
   activityName: string;
   clientName: string;
   projectName: string;

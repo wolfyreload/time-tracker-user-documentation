@@ -17,10 +17,10 @@ const routes: Routes = [
       )
   },
   {
-    path: 'export/:date',
+    path: 'time-summary/:date',
     loadComponent: () =>
-      import('./page/export-time-page/export-time-page.component').then(
-        (x) => x.ExportTimePageComponent
+      import('./page/time-summary-page/time-summary-page.component').then(
+        (x) => x.TimeSummaryPageComponent
       )
   },
   { path: '', redirectTo: '/capture', pathMatch: 'full' }

@@ -1,8 +1,6 @@
 import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TimeExporterService } from '../../../modules/client-api/services/time-exporter.service';
 import { formatDate, NgForOf, NgIf } from '@angular/common';
-import { TimeExporterListModel } from '../../../modules/client-api/models/time-exporter-list-model';
 import { ToolbarModule } from 'primeng/toolbar';
 import { CalendarModule } from 'primeng/calendar';
 import { FormsModule } from '@angular/forms';
@@ -14,11 +12,13 @@ import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { ConfirmationService } from 'primeng/api';
 import { BulkCaptureTimeComponent } from '../../components/bulk-capture-time/bulk-capture-time.component';
 import { TimeCaptureBulkItemModel } from '../../../modules/client-api/models/time-capture-bulk-item-model';
+import { TimeSummaryService } from '../../../modules/client-api/services/time-summary.service';
+import { TimeSummaryListModel } from '../../../modules/client-api/models/time-summary-list-model';
 
 @Component({
-  selector: 'app-export-time-page',
-  templateUrl: './export-time-page.component.html',
-  styleUrls: ['./export-time-page.component.css'],
+  selector: 'app-time-summary-page',
+  templateUrl: './time-summary-page.component.html',
+  styleUrls: ['./time-summary-page.component.css'],
   imports: [
     ToolbarModule,
     CalendarModule,
@@ -32,8 +32,8 @@ import { TimeCaptureBulkItemModel } from '../../../modules/client-api/models/tim
   ],
   standalone: true
 })
-export class ExportTimePageComponent implements OnInit {
-  items!: TimeExporterListModel[];
+export class TimeSummaryPageComponent implements OnInit {
+  items!: TimeSummaryListModel[];
 
   cols!: any[];
   selectedDate: string;
@@ -42,7 +42,7 @@ export class ExportTimePageComponent implements OnInit {
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
-    private _timeExporterService: TimeExporterService,
+    private _timeSummaryService: TimeSummaryService,
     private _captureTimeBulkService: CaptureTimeBulkService,
     private _activatedRoute: ActivatedRoute,
     private _router: Router,
@@ -70,7 +70,7 @@ export class ExportTimePageComponent implements OnInit {
   }
 
   private refreshList() {
-    this._timeExporterService.GetTimeExportItem(this.selectedDate).subscribe((exportData) => {
+    this._timeSummaryService.GetTimeSummaryItem(this.selectedDate).subscribe((exportData) => {
       this.items = exportData.itemList!;
       this.totalHours = exportData.totalHours as string;
     });
@@ -100,11 +100,11 @@ export class ExportTimePageComponent implements OnInit {
     this._router.navigateByUrl('/capture/' + this.selectedDate);
   }
 
-  onRowEdit(timeItem: TimeExporterListModel) {
+  onRowEdit(timeItem: TimeSummaryListModel) {
     this.bulkUpdateData = timeItem;
   }
 
-  onRowDelete(event: Event, timeItem: TimeExporterListModel) {
+  onRowDelete(event: Event, timeItem: TimeSummaryListModel) {
     this._confirmationService.confirm({
       target: event.target!,
       message: 'Are you sure that you want to delete this entry?',

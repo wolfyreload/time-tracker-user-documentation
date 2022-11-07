@@ -7,7 +7,7 @@ import { CaptureTimeBulkService } from './services/capture-time-bulk.service';
 import { CaptureTimeService } from './services/capture-time.service';
 import { CaptureViewService } from './services/capture-view.service';
 import { GlobalConfigurationService } from './services/global-configuration.service';
-import { TimeExporterService } from './services/time-exporter.service';
+import { TimeSummaryService } from './services/time-summary.service';
 
 /**
  * Provider for all Api services, plus ApiConfiguration
@@ -22,7 +22,7 @@ import { TimeExporterService } from './services/time-exporter.service';
     CaptureTimeService,
     CaptureViewService,
     GlobalConfigurationService,
-    TimeExporterService
+    TimeSummaryService
   ]
 })
 export class ApiModule {

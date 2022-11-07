@@ -40,7 +40,7 @@ public class Startup
         services.AddScoped<CaptureTimeService>();
         services.AddScoped<CaptureTimeBulkService>();
         services.AddScoped<CaptureViewService>();
-        services.AddScoped<TimeExporterService>();
+        services.AddScoped<TimeSummaryService>();
         services.AddScoped<GlobalConfigurationService>();
         services.AddSingleton<WatcherService>();
 

@@ -1,12 +1,12 @@
 ﻿using Dapper;
 using Microsoft.Data.Sqlite;
-using TaskTracker.Business.Model.TimeExporter;
+using TaskTracker.Business.Model.TimeSummary;
 
 namespace TaskTracker.Business;
 
-public class TimeExporterService
+public class TimeSummaryService
 {
-    public TimeExporterItemModel GetTimeExportItem(DateTime startDate)
+    public TimeSummaryItemModel GetTimeSummaryItem(DateTime startDate)
     {
         var endDate = startDate.AddDays(1);
         using var conn = new SqliteConnection(GlobalConfigurationSettings.ConnectionString);
@@ -49,7 +49,7 @@ public class TimeExporterService
             .ToList();
 
         long totalMinutes = 0;
-        var returnList = new List<TimeExporterListModel>();
+        var returnList = new List<TimeSummaryListModel>();
         foreach (var item in list)
         {
             // Here we want to always have the data rounded off but we still want to bill for
@@ -63,7 +63,7 @@ public class TimeExporterService
             var minutesPart = (timeTakenInMinutes % 60).ToString().PadLeft(2, '0');
             var timeTakenInHoursFormat = $"{hoursPart}:{minutesPart}";
 
-            var returnItem = new TimeExporterListModel()
+            var returnItem = new TimeSummaryListModel()
             {
                 ClientName = item.ClientName,
                 ProjectName = item.ProjectName,
@@ -79,7 +79,7 @@ public class TimeExporterService
         var hoursPartTotal = (totalMinutes / 60).ToString().PadLeft(2, '0');
         var minutesPartTotal = (totalMinutes % 60).ToString().PadLeft(2, '0');
 
-        var model = new TimeExporterItemModel()
+        var model = new TimeSummaryItemModel()
         {
             ItemList = returnList,
             TotalHours = $"{hoursPartTotal}:{minutesPartTotal}"
