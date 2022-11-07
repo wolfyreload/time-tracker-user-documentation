@@ -18,22 +18,28 @@ public class WatcherService
 
     public void Start()
     {
-        Log.Information("Removing any captured entries that have ");
-        CaptureHelper.RemoveCapturesTooShort();
-
         Task.Run(() =>
         {
-            using var scope = _scopeFactory.CreateScope();
-            var idleTracker = scope.ServiceProvider.GetService<IIdleTracker>()!;
-            var windowTracker = scope.ServiceProvider.GetService<IWindowTracker>()!;
-            monitorWindowChanges(idleTracker, windowTracker);
+            Log.Information("Starting window monitor");
+            try
+            {
+                Log.Information("Removing any captured entries that have ");
+                CaptureHelper.RemoveCapturesTooShort();
+
+                using var scope = _scopeFactory.CreateScope();
+                var idleTracker = scope.ServiceProvider.GetService<IIdleTracker>()!;
+                var windowTracker = scope.ServiceProvider.GetService<IWindowTracker>()!;
+                monitorWindowChanges(idleTracker, windowTracker);
+            }
+            catch (Exception ex)
+            {
+                Log.Error(ex, "window monitor service failed to start");
+            }
         });
     }
 
     private void monitorWindowChanges(IIdleTracker idleTracker, IWindowTracker windowTracker)
     {
-        Log.Information("Starting window monitor");
-
         var startTime = DateTime.Now;
         var oldWindowInformation = windowTracker.GetWindowInformation();
         long captureID = 0;
