@@ -3,3 +3,4 @@ obj/
 Release/
 Staging/
 Assets/
+*.DotSettings.user
