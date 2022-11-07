@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Serilog;
 using TaskTracker.Business.Helpers;
 using TaskTracker.Business.Model;
 
@@ -17,12 +18,20 @@ public class LinuxWindowTracker : IWindowTracker
 
     private string getApplicationPath()
     {
-        var executable = "/usr/bin/xdotool";
-        var arguments = "getwindowfocus getwindowpid";
-        var output = TerminalHelper.RunTerminalAndGetOutput(executable, arguments);
-        var processID = int.Parse(output);
-        var process = Process.GetProcessById(processID);
-        var fullPath = process.MainModule?.FileName;
+        string? fullPath = null;
+        try
+        {
+            var executable = "/usr/bin/xdotool";
+            var arguments = "getwindowfocus getwindowpid";
+            var output = TerminalHelper.RunTerminalAndGetOutput(executable, arguments);
+            var processID = int.Parse(output);
+            var process = Process.GetProcessById(processID);
+            fullPath = process.MainModule?.FileName;
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Failed to get application path");
+        }
 
         return fullPath ?? "UNKNOWN";
     }
