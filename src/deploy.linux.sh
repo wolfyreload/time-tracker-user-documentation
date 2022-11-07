@@ -1,7 +1,8 @@
 ﻿#!/bin/bash
 
-taskkill //im "TaskTracker.API.exe" //F
+killall -e "TaskTracker.API"
 /bin/bash build.sh
-rm -R ../../../Tools/TaskTracker/ClientApp/*
-cp -R ./Release/Linux/* ../../../Tools/TaskTracker/
-dotnet ../../../Tools/TaskTracker/TaskTracker.API.dll &
+rm -R ~/Tools/TaskTracker/ClientApp/*
+cp -R ./Release/Linux/* ~/Tools/TaskTracker/
+chmod +x ~/Tools/TaskTracker/TaskTracker.API 
+~/Tools/TaskTracker/TaskTracker.API &
