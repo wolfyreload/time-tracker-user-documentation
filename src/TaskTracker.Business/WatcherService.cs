@@ -20,20 +20,24 @@ public class WatcherService
     {
         Task.Run(() =>
         {
-            Log.Information("Starting window monitor");
-            try
+            while (true)
             {
-                Log.Information("Removing any captured entries that have ");
-                CaptureHelper.RemoveCapturesTooShort();
+                try
+                {
+                    Log.Information("Removing any captured entries that have ");
+                    CaptureHelper.RemoveCapturesTooShort();
 
-                using var scope = _scopeFactory.CreateScope();
-                var idleTracker = scope.ServiceProvider.GetService<IIdleTracker>()!;
-                var windowTracker = scope.ServiceProvider.GetService<IWindowTracker>()!;
-                monitorWindowChanges(idleTracker, windowTracker);
-            }
-            catch (Exception ex)
-            {
-                Log.Error(ex, "window monitor service failed to start");
+                    Log.Information("Starting window monitor");
+                    using var scope = _scopeFactory.CreateScope();
+                    var idleTracker = scope.ServiceProvider.GetService<IIdleTracker>()!;
+                    var windowTracker = scope.ServiceProvider.GetService<IWindowTracker>()!;
+                    monitorWindowChanges(idleTracker, windowTracker);
+                }
+                catch (Exception ex)
+                {
+                    Log.Error(ex, "window monitor service failed to start");
+                    Thread.Sleep(30 * 1000);
+                }
             }
         });
     }
