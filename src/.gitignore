@@ -4,3 +4,4 @@ Release/
 Staging/
 Assets/
 *.DotSettings.user
+nohup.out
