@@ -43,6 +43,12 @@ public class LinuxWindowTracker : IWindowTracker
             $"-F temp.jpeg" + $" --quality 40" + $" --overwrite" + $" --focused" + $" --border";
         TerminalHelper.RunTerminalAndGetOutput(executable, arguments);
         var fileBytes = File.ReadAllBytes("temp.jpeg");
+        var tempFile = new FileInfo("temp.jpeg");
+        if (tempFile.Exists)
+        {
+            tempFile.Delete();
+        }
+
         return fileBytes;
     }
 
