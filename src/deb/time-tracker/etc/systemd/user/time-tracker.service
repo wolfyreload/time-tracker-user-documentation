@@ -1,0 +1,12 @@
+[Unit]
+Description=Time Tracker application service
+After=multi-user.target
+
+[Service]
+Type=simple
+BusName=com.system76.SystemUpdater.Local
+Restart=always
+ExecStart=/opt/TimeTracker/TaskTracker.API
+
+[Install]
+WantedBy=default.target

@@ -5,3 +5,5 @@ Staging/
 Assets/
 *.DotSettings.user
 nohup.out
+deb/time-tracker/opt/
+*.deb
