@@ -3,8 +3,11 @@
 BuildStartTime="$(date +%s)"
 
 # Cleanup
-rm -R Staging
-rm -R Release
+rm -R ./Staging
+rm -R ./Release
+mkdir ./Assets
+
+set -e
 
 pushd ./TaskTracker.API/ || exit
 dotnet clean --verbosity quiet
@@ -12,7 +15,7 @@ echo "Creating self contained copy of the backend to obscure code"
 dotnet publish --configuration Release --output ../Staging --runtime win-x64 --self-contained --verbosity quiet
 echo "Creating normal version of backend that needs .net 6 installed"
 dotnet publish --configuration Release --output ../Release/Windows --runtime win-x64 --no-self-contained --verbosity quiet
-dotnet publish --configuration Release --output ../Release/Linux --runtime linux-x64 --no-self-contained --verbosity quiet
+dotnet publish --configuration Release --output ../Release/Linux --runtime linux-x64 --self-contained --verbosity quiet
 popd
 
 echo "Obscuring C# code to avoid decompiling"
@@ -22,22 +25,25 @@ cp ./Staging/temp/*.dll ./Release/Linux/ -f
 rm -R ./Staging
 
 echo "Building frontend"
-pushd TaskTracker.UI || exit
+pushd ./TaskTracker.UI || exit
 pnpm i
 npm run build:prod
 cp -R ./dist/* ../Release/Windows/ClientApp/
 cp -R ./dist/* ../Release/Linux/ClientApp/
 popd || exit
 
+echo "make service executable and copy platform dependant README files"
+chmod +x ./Release/Linux/TimeTrackerService
+cp ./README-Linux.md ./Release/Linux/
+
 echo "zipping assets for deployment"
-mkdir ./Assets
-pushd Release/Windows/ || exit
+pushd ./Release/Windows/ || exit
 gitVersion=$(git describe --tags)
-zip -9 -r -q ../../Assets/TaskTracker.Windows"${gitVersion}".zip *
+zip -9 -r -q ../../Assets/TimeTracker.Windows."${gitVersion}".zip *
 popd || exit
-pushd Release/Linux/ || exit
+pushd ./Release/Linux/ || exit
 gitVersion=$(git describe --tags)
-zip -9 -r -q ../../Assets/TaskTracker.Linux"${gitVersion}".zip *
+tar -czf ../../Assets/TimeTracker.Linux."${gitVersion}".tar.gz *
 popd || exit
 
 BuildDuration=$[ $(date +%s) - ${BuildStartTime} ]

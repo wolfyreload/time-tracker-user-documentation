@@ -1,8 +1,8 @@
 ﻿#!/bin/bash
 
-killall -e "TaskTracker.API"
+killall -e "TimeTrackerService"
+mkdir -p ~/Tools/TimeTracker
 /bin/bash build.sh
-rm -R ~/Tools/TaskTracker/ClientApp/*
-cp -R ./Release/Linux/* ~/Tools/TaskTracker/
-chmod +x ~/Tools/TaskTracker/TaskTracker.API 
-nohup ~/Tools/TaskTracker/TaskTracker.API &
+rm -R ~/Tools/TimeTracker/ClientApp/*
+cp -R ./Release/Linux/* ~/Tools/TimeTracker/
+nohup ~/Tools/TimeTracker/TimeTrackerService &

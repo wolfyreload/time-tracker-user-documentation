@@ -35,7 +35,7 @@ public static class Program
 
         GlobalConfigurationSettings.Load("Data Source=time-tracker.db");
 
-        Log.Information("Starting Task Tracker");
+        Log.Information("Starting Time Tracker");
         var build = CreateWebHostBuilder(args).Build();
         build.Run();
     }

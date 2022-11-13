@@ -14,7 +14,7 @@
     <Var name="ReuseNames" value="true" />
     <Var name="UseUnicodeNames" value="true" />
     
-    <Module file="$(InPath)/TaskTracker.API.dll" />
+    <Module file="$(InPath)/TimeTrackerService.dll" />
     <Module file="$(InPath)/TaskTracker.Business.dll" />
     <Module file="$(InPath)/TaskTracker.Database.dll" />
 </Obfuscator>

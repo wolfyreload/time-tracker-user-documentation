@@ -1,6 +1,6 @@
 {
-  "name": "Task Tracker",
-  "short_name": "Task Tracker",
+  "name": "Time Tracker",
+  "short_name": "Time Tracker",
   "icons": [
     {
       "src": "assets/android-chrome-192x192.png",

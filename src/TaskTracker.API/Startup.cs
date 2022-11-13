@@ -52,7 +52,7 @@ public class Startup
         // Register the Swagger services
         services.AddSwaggerDocument(options =>
         {
-            options.Title = "Task Tracker API";
+            options.Title = "Time Tracker API";
             options.Version = "v1";
             options.OperationProcessors.Add(new CustomNSwagOperationProcessor());
         });
