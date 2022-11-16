@@ -22,6 +22,34 @@ public class CaptureTimeController : ControllerBase
         return list;
     }
 
+    [HttpGet]
+    public string[] GetTicketLookupList(
+        string? clientName,
+        string? projectName,
+        string? activityName
+    )
+    {
+        var list = _service.GetTicketLookupList(clientName, projectName, activityName);
+        return list;
+    }
+
+    [HttpGet]
+    public string GetLastDescripiton(
+        string? clientName,
+        string? projectName,
+        string? activityName,
+        string? ticketNumber
+    )
+    {
+        var lastDescription = _service.GetLastDescription(
+            clientName,
+            projectName,
+            activityName,
+            ticketNumber
+        );
+        return lastDescription;
+    }
+
     [HttpPost]
     public void UpdateTimeCapture([FromBody] TimeCaptureEditModel model)
     {

@@ -35,6 +35,58 @@ public class CaptureTimeService
         return list;
     }
 
+    public string[] GetTicketLookupList(
+        string? clientName,
+        string? projectName,
+        string? activityName
+    )
+    {
+        clientName ??= "";
+        projectName ??= "";
+        activityName ??= "";
+        var list = _dbContext.TimeCapture
+            .Where(
+                t =>
+                    t.ActivityNavigation.ProjectNavigation.ClientNavigation.ClientName == clientName
+                    && t.ActivityNavigation.ProjectNavigation.ProjectName == projectName
+                    && t.ActivityNavigation.ActivityName == activityName
+            )
+            .Select(t => t.TicketNumberNavigation.TicketNumber)
+            .Distinct()
+            .OrderBy(t => t)
+            .ToArray();
+
+        return list;
+    }
+
+    public string GetLastDescription(
+        string? clientName,
+        string? projectName,
+        string? activityName,
+        string? ticketNumber
+    )
+    {
+        clientName ??= "";
+        projectName ??= "";
+        activityName ??= "";
+        ticketNumber ??= "";
+        var lastDescription = _dbContext.TimeCapture
+            .Where(
+                t =>
+                    t.ActivityNavigation.ProjectNavigation.ClientNavigation.ClientName == clientName
+                    && t.ActivityNavigation.ProjectNavigation.ProjectName == projectName
+                    && t.ActivityNavigation.ActivityName == activityName
+                    && t.TicketNumberNavigation.TicketNumber == ticketNumber
+            )
+            .OrderByDescending(t => t.StartTime)
+            .Take(1)
+            .Select(t => t.DescriptionNavigation.TaskDescription)
+            .FirstOrDefault();
+        lastDescription ??= "";
+
+        return lastDescription;
+    }
+
     public void UpdateTimeCapture(TimeCaptureEditModel model)
     {
         model.ClientName ??= "";

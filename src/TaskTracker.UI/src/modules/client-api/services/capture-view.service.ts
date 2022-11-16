@@ -10,22 +10,23 @@ import { map as __map, filter as __filter } from 'rxjs/operators';
 import { CaptureViewListModel } from '../models/capture-view-list-model';
 import { ScreenshotModel } from '../models/screenshot-model';
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 class CaptureViewService extends __BaseService {
   static readonly GetCaptureListPath = '/api/CaptureView/GetCaptureList';
   static readonly GetScreenshotPath = '/api/CaptureView/GetScreenshot/{timeCaptureID}';
 
-  constructor(config: __Configuration, http: HttpClient) {
+  constructor(
+    config: __Configuration,
+    http: HttpClient
+  ) {
     super(config, http);
   }
 
   /**
    * @param date undefined
    */
-  GetCaptureListResponse(
-    date?: null | string
-  ): __Observable<__StrictHttpResponse<Array<CaptureViewListModel>>> {
+  GetCaptureListResponse(date?: null | string): __Observable<__StrictHttpResponse<Array<CaptureViewListModel>>> {
     let __params = this.newParams();
     let __headers = new HttpHeaders();
     let __body: any = null;
@@ -38,11 +39,10 @@ class CaptureViewService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      }
-    );
+      });
 
     return this.http.request<any>(req).pipe(
-      __filter((_r) => _r instanceof HttpResponse),
+      __filter(_r => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<Array<CaptureViewListModel>>;
       })
@@ -53,16 +53,14 @@ class CaptureViewService extends __BaseService {
    */
   GetCaptureList(date?: null | string): __Observable<Array<CaptureViewListModel>> {
     return this.GetCaptureListResponse(date).pipe(
-      __map((_r) => _r.body as Array<CaptureViewListModel>)
+      __map(_r => _r.body as Array<CaptureViewListModel>)
     );
   }
 
   /**
    * @param timeCaptureID undefined
    */
-  GetScreenshotResponse(
-    timeCaptureID: number
-  ): __Observable<__StrictHttpResponse<ScreenshotModel>> {
+  GetScreenshotResponse(timeCaptureID: number): __Observable<__StrictHttpResponse<ScreenshotModel>> {
     let __params = this.newParams();
     let __headers = new HttpHeaders();
     let __body: any = null;
@@ -75,11 +73,10 @@ class CaptureViewService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      }
-    );
+      });
 
     return this.http.request<any>(req).pipe(
-      __filter((_r) => _r instanceof HttpResponse),
+      __filter(_r => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<ScreenshotModel>;
       })
@@ -90,11 +87,12 @@ class CaptureViewService extends __BaseService {
    */
   GetScreenshot(timeCaptureID: number): __Observable<ScreenshotModel> {
     return this.GetScreenshotResponse(timeCaptureID).pipe(
-      __map((_r) => _r.body as ScreenshotModel)
+      __map(_r => _r.body as ScreenshotModel)
     );
   }
 }
 
-module CaptureViewService {}
+module CaptureViewService {
+}
 
-export { CaptureViewService };
+export { CaptureViewService }

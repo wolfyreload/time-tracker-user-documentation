@@ -41,6 +41,7 @@ export class CaptureTimeComponent implements OnInit {
   clientList: string[] = [];
   projectList: string[] = [];
   activityList: string[] = [];
+  ticketNumberList: string[] = [];
 
   formGroup: FormGroup = new FormGroup<any>({
     clientName: new FormControl('', [Validators.required]),
@@ -101,6 +102,17 @@ export class CaptureTimeComponent implements OnInit {
     this.resetInputIfNotInList(this.activityList, 'activityName');
   }
 
+
+  onActivityChangeHandler() {
+    this.populateTicketNumberList();
+    this.populateTaskDescription();
+  }
+
+
+  onTicketNumberChangeHandler() {
+    this.populateTaskDescription();
+  }
+
   private populateClientList() {
     this.clientList = [...new Set(this.projectInformation.map((p) => p.clientName))];
   }
@@ -117,6 +129,21 @@ export class CaptureTimeComponent implements OnInit {
       .filter((c) => c.projectName == projectName)
       .map((p) => p.activityName);
     this.activityList = [...new Set(duplicateActivityNames)];
+  }
+
+  private populateTicketNumberList() {
+    let params = this.formGroup.value;
+    this._captureTimeService.GetTicketLookupList(params).subscribe((ticketNumberList) => {
+      this.ticketNumberList = ticketNumberList;
+    })
+  }
+
+  private populateTaskDescription() {
+    if (this.formGroup.controls['description'].value !== '') return;
+    let params = this.formGroup.value;
+    this._captureTimeService.GetLastDescripiton(params).subscribe((lastDescription) => {
+      this.formGroup.controls['description'].setValue(lastDescription);
+    })
   }
 
   private resetInputIfNotInList(itemList: string[], formControlName: string) {

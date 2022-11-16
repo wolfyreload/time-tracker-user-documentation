@@ -62,6 +62,7 @@
                         [addTag]="true"
                         [closeOnSelect]="true"
                         [clearable]="true"
+                        (change)="onActivityChangeHandler()"
                     >
                     </ng-select>
                 </div>
@@ -72,7 +73,15 @@
         <div class="grid">
             <div class="field col-6">
                 <label class="block">Ticket Number</label>
-                <input pInputText formControlName="ticketNumber" />
+                <ng-select
+                        [items]="ticketNumberList"
+                        formControlName="ticketNumber"
+                        [addTag]="true"
+                        [closeOnSelect]="true"
+                        [clearable]="true"
+                        (change)="onTicketNumberChangeHandler()"
+                >
+                </ng-select>
             </div>
             <div class="field col-12">
                 <label class="block">Description</label>
