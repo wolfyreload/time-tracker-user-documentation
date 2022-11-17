@@ -5,6 +5,7 @@ using Microsoft.Net.Http.Headers;
 using Serilog;
 using TaskTracker.API.Middleware;
 using TaskTracker.Business;
+using TaskTracker.Business.Helpers;
 using TaskTracker.Business.Trackers;
 using TaskTracker.Database;
 
@@ -35,6 +36,7 @@ public class Startup
         {
             services.AddScoped<IIdleTracker, WindowsIdleTracker>();
             services.AddScoped<IWindowTracker, WindowsWindowTracker>();
+            ConsoleHiderHelper.HideConsoleWindow();
         }
 
         services.AddScoped<CaptureTimeService>();
