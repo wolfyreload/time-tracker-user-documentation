@@ -12,6 +12,9 @@ public static class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == null)
+            Environment.SetEnvironmentVariable("ASPNETCORE_ENVIRONMENT", "Production");
+
         var isProduction =
             Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Production";
 
