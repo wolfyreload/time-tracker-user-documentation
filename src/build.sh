@@ -5,6 +5,7 @@ BuildStartTime="$(date +%s)"
 # Cleanup
 rm -R ./Staging
 rm -R ./Release
+rm -R ./Docker/Staging
 mkdir ./Assets
 
 set -e
@@ -24,8 +25,12 @@ cp ./Staging/temp/*.dll ./Release/Windows/ -f
 cp ./Staging/temp/*.dll ./Release/Linux/ -f
 rm -R ./Staging
 
+
 echo "Building frontend"
 pushd ./TaskTracker.UI || exit
+git describe --tags > ./src/assets/version.txt
+sed -i 's/\r//' ./src/assets/version.txt
+sed -i 's/\n//' ./src/assets/version.txt
 pnpm i
 npm run build:prod
 cp -R ./dist/* ../Release/Windows/ClientApp/
@@ -45,6 +50,23 @@ pushd ./Release/Linux/ || exit
 gitVersion=$(git describe --tags)
 tar -czf ../../Assets/TimeTracker.Linux."${gitVersion}".tar.gz *
 popd || exit
+
+# Set version file and remove new lines
+
+
+echo "Copy files to Docker location (we have a separate docker folder so we don't need to play with the .dockerignore files)"
+mkdir Docker/Staging/
+cp -r ./Release/Windows/* ./Docker/Staging/
+
+echo "Make exe installer by using docker"
+pushd Docker || exit
+docker build ./ -f dockerbuild.dockerfile -t docker-exe-installer
+popd || exit
+
+echo "create docker container so we can copy the assets"
+docker container rm docker-exe-installer --force
+docker create -ti --name docker-exe-installer docker-exe-installer /bin/ash
+docker cp docker-exe-installer:/app/ ./Assets/
 
 BuildDuration=$[ $(date +%s) - ${BuildStartTime} ]
 echo Total build time: "${BuildDuration}" seconds
