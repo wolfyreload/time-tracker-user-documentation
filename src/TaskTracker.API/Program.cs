@@ -1,7 +1,9 @@
 using System.Reflection;
+using System.Runtime.InteropServices;
 using Microsoft.AspNetCore;
 using Serilog;
 using TaskTracker.Business;
+using TaskTracker.Business.Helpers;
 
 namespace TaskTracker.API;
 
@@ -10,8 +12,21 @@ public static class Program
     [STAThread]
     public static void Main(string[] args)
     {
-        var path = new FileInfo(Assembly.GetEntryAssembly()?.Location!).DirectoryName;
-        Directory.SetCurrentDirectory(path!);
+        var isProduction =
+            Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Production";
+
+        if (isProduction)
+        {
+            // We want to be able to install the application to program files on windows
+            // So we need the data for the application to be stored in c:\Users\UserName\AppData\Local\TimeTracker on windows
+            // and we'll be storing the data in /home/username/.local/share/TimeTracker on linux
+            PathHelper.SetCurrentPathToLocalUserAppData();
+        }
+        else
+        {
+            var path = new FileInfo(Assembly.GetEntryAssembly()?.Location!).DirectoryName;
+            Directory.SetCurrentDirectory(path!);
+        }
 
         Log.Logger = new LoggerConfiguration().MinimumLevel
             .Debug()
