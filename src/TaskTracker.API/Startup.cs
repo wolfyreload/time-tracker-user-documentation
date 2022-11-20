@@ -36,7 +36,6 @@ public class Startup
         {
             services.AddScoped<IIdleTracker, WindowsIdleTracker>();
             services.AddScoped<IWindowTracker, WindowsWindowTracker>();
-            ConsoleHiderHelper.HideConsoleWindow();
         }
 
         services.AddScoped<CaptureTimeService>();

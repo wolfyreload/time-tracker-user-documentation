@@ -12,6 +12,12 @@ public static class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        // Hide terminal for windows installs
+        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+        {
+            ConsoleHiderHelper.HideConsoleWindow();
+        }
+
         if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == null)
             Environment.SetEnvironmentVariable("ASPNETCORE_ENVIRONMENT", "Production");
 
