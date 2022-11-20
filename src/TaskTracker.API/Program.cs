@@ -38,7 +38,7 @@ public static class Program
             )
             .CreateLogger();
 
-        var betaEndDate = new DateTime(2023, 01, 05);
+        var betaEndDate = new DateTime(2023, 01, 31);
         if (DateTime.Now >= betaEndDate)
         {
             Log.Error(
@@ -46,7 +46,7 @@ public static class Program
             );
             return;
         }
-        Log.Warning($"This beta edition will expired on {betaEndDate:yyyy-MM-dd}");
+        Log.Warning($"This beta edition will expire on {betaEndDate:yyyy-MM-dd}");
 
         GlobalConfigurationSettings.Load("Data Source=time-tracker.db");
 
