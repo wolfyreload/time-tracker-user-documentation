@@ -191,7 +191,7 @@ public static class CaptureHelper
         if (captureModel.WindowInformation.Screenshot == null)
             return null;
         var screenshotPath =
-            $"Screenshots/{DateTime.Now.ToString("yyyy-MM-dd")}/{DateTime.Now.ToString("HH-mm-ss")}.jpeg";
+            $"{GlobalConfigurationSettings.UserDataPath}/Screenshots/{DateTime.Now.ToString("yyyy-MM-dd")}/{DateTime.Now.ToString("HH-mm-ss")}.jpeg";
         var directoryInfo = new FileInfo(screenshotPath).Directory!;
         if (!directoryInfo.Exists)
         {
