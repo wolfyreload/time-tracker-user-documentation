@@ -53,7 +53,9 @@ public class CaptureViewService
             return null;
         }
 
-        var fileInfo = new FileInfo(dbCaptureTime.ScreenshotPath);
+        var fileInfo = new FileInfo(
+            $"{GlobalConfigurationSettings.UserDataPath}/{dbCaptureTime.ScreenshotPath}"
+        );
         if (!fileInfo.Exists)
             return null;
 

@@ -12,6 +12,7 @@ public static class GlobalConfigurationSettings
     public static int NoActivityThresholdInSeconds { get; set; }
     public static int IdleTimeThresholdSeconds { get; set; }
     public static string ConnectionString { get; private set; } = "Data Source=time-tracker.db";
+    public static string? UserDataPath { get; set; }
 
     public static void Load(string connectionString)
     {

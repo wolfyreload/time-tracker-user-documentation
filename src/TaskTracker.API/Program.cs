@@ -24,24 +24,23 @@ public static class Program
         var isProduction =
             Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Production";
 
-        if (isProduction)
-        {
-            // We want to be able to install the application to program files on windows
-            // So we need the data for the application to be stored in c:\Users\UserName\AppData\Local\TimeTracker on windows
-            // and we'll be storing the data in /home/username/.local/share/TimeTracker on linux
-            PathHelper.SetCurrentPathToLocalUserAppData();
-        }
-        else
-        {
-            var path = new FileInfo(Assembly.GetEntryAssembly()?.Location!).DirectoryName;
-            Directory.SetCurrentDirectory(path!);
-        }
+        var applicationDirectoryPath = new FileInfo(
+            Assembly.GetEntryAssembly()?.Location!
+        ).DirectoryName;
+        Directory.SetCurrentDirectory(applicationDirectoryPath!);
+
+        // We want to be able to install the application to program files on windows
+        // So we need the data for the application to be stored in c:\Users\UserName\AppData\Local\TimeTracker on windows
+        // and we'll be storing the data in /home/username/.local/share/TimeTracker on linux
+        GlobalConfigurationSettings.UserDataPath = isProduction
+            ? PathHelper.GetLocalUserAppDataPath()
+            : applicationDirectoryPath;
 
         Log.Logger = new LoggerConfiguration().MinimumLevel
             .Debug()
             .WriteTo.Console()
             .WriteTo.File(
-                "logs/log.txt",
+                $"{GlobalConfigurationSettings.UserDataPath}/logs/log.txt",
                 outputTemplate: "{Timestamp:HH:mm:ss.fff} [{Level:u3}] {Message:lj}{NewLine}{Exception}",
                 rollingInterval: RollingInterval.Day
             )
@@ -57,7 +56,9 @@ public static class Program
         }
         Log.Warning($"This beta edition will expire on {betaEndDate:yyyy-MM-dd}");
 
-        GlobalConfigurationSettings.Load("Data Source=time-tracker.db");
+        GlobalConfigurationSettings.Load(
+            $"Data Source={GlobalConfigurationSettings.UserDataPath}/time-tracker.db"
+        );
 
         Log.Information("Starting Time Tracker");
         var build = CreateWebHostBuilder(args).Build();
