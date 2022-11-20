@@ -89,9 +89,6 @@ public class Startup
         dbContext.Database.Migrate();
         Log.Information("Database migration complete");
 
-        var watcherService = app.ApplicationServices.GetService<WatcherService>()!;
-        watcherService.Start();
-
         app.UseResponseCompression();
 
         app.UseDefaultFiles();
@@ -133,5 +130,8 @@ public class Startup
         {
             spa.Options.SourcePath = "ClientApp";
         });
+
+        var watcherService = app.ApplicationServices.GetService<WatcherService>()!;
+        watcherService.Start();
     }
 }
