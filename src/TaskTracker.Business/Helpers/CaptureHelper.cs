@@ -190,15 +190,17 @@ public static class CaptureHelper
     {
         if (captureModel.WindowInformation.Screenshot == null)
             return null;
-        var screenshotPath =
-            $"{GlobalConfigurationSettings.UserDataPath}/Screenshots/{DateTime.Now.ToString("yyyy-MM-dd")}/{DateTime.Now.ToString("HH-mm-ss")}.jpeg";
-        var directoryInfo = new FileInfo(screenshotPath).Directory!;
+        var shortScreenshotPath =
+            $"Screenshots/{DateTime.Now.ToString("yyyy-MM-dd")}/{DateTime.Now.ToString("HH-mm-ss")}.jpeg";
+        var fullScreenshotPath =
+            $"{GlobalConfigurationSettings.UserDataPath}/{shortScreenshotPath}";
+        var directoryInfo = new FileInfo(fullScreenshotPath).Directory!;
         if (!directoryInfo.Exists)
         {
             directoryInfo.Create();
         }
-        File.WriteAllBytes(screenshotPath, captureModel.WindowInformation.Screenshot);
-        return screenshotPath;
+        File.WriteAllBytes(fullScreenshotPath, captureModel.WindowInformation.Screenshot);
+        return shortScreenshotPath;
     }
 
     public static void RemoveCapturesTooShort()
