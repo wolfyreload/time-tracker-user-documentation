@@ -7,7 +7,6 @@ import { FormsModule } from '@angular/forms';
 import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
 import { CaptureTimeBulkService } from '../../../modules/client-api/services/capture-time-bulk.service';
-import { TimeCaptureBulkItemModel } from '../../../modules/client-api/models/time-capture-bulk-item-model';
 import { TimeSummaryService } from '../../../modules/client-api/services/time-summary.service';
 import { TimeSummaryListModel } from '../../../modules/client-api/models/time-summary-list-model';
 
