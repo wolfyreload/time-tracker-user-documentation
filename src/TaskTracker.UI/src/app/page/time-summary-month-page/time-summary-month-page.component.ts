@@ -80,6 +80,6 @@ export class TimeSummaryMonthPageComponent implements OnInit {
   ngOnInit(): void {}
 
   backEventHandler() {
-    this._router.navigateByUrl('/capture/' + this.startDate);
+    this._router.navigateByUrl('/capture');
   }
 }
