@@ -1,5 +1,5 @@
 Package: time-tracker
-Version: 1.1.2
+Version: ##versionNumber##
 Section: development
 Priority: optional
 Architecture: all

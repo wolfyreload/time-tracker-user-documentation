@@ -79,13 +79,17 @@ make_windows_exe () {
 }
 
 make_deb () {
+    gitVersion=$(git describe --tags)
+    gitVersion=${gitVersion//[$'\r\n']} # strip out new line chars in the gitversion
+
     echo "making deb file"
+    cp deb-control-source ./deb/time-tracker/DEBIAN/control -f
+    sed -i "s|##versionNumber##|${gitVersion}|" ./deb/time-tracker/DEBIAN/control
     mkdir -p ./deb/time-tracker/opt/TimeTracker/
     cp -r ./Release/Linux/* ./deb/time-tracker/opt/TimeTracker/
     pushd deb || exit
     dpkg-deb --build --root-owner-group time-tracker
-    gitVersion=$(git describe --tags)
-    mv time-tracker.deb ../Assets/time-tracker-"${gitVersion}".deb
+    cp time-tracker.deb ../Assets/time-tracker-"${gitVersion}".deb
     popd || exit
 }
 
