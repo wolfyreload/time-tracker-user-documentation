@@ -38,12 +38,12 @@ public class LinuxWindowTracker : IWindowTracker
 
     private byte[] getScreenshot()
     {
+        var tempFilePath = $"{GlobalConfigurationSettings.UserDataPath}/temp.jpeg";
         var executable = "scrot";
-        var arguments =
-            $"-F temp.jpeg" + $" --quality 40" + $" --overwrite" + $" --focused" + $" --border";
+        var arguments = $"-F {tempFilePath} --quality 40 --overwrite --focused --border";
         TerminalHelper.RunTerminalAndGetOutput(executable, arguments);
-        var fileBytes = File.ReadAllBytes("temp.jpeg");
-        var tempFile = new FileInfo("temp.jpeg");
+        var fileBytes = File.ReadAllBytes(tempFilePath);
+        var tempFile = new FileInfo(tempFilePath);
         if (tempFile.Exists)
         {
             tempFile.Delete();
