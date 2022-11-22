@@ -1,8 +1,11 @@
 ﻿#!/bin/bash
 
-killall -e "TimeTrackerService"
-mkdir -p ~/Tools/TimeTracker
 /bin/bash build.sh
-rm -R ~/Tools/TimeTracker/ClientApp/*
-cp -R ./Release/Linux/* ~/Tools/TimeTracker/
-nohup ~/Tools/TimeTracker/TimeTrackerService &
+
+# uninstall deb 
+sudo apt-get -y remove time-tracker
+
+# install new deb
+sudo apt-get -y install ./deb/time-tracker.deb
+
+nohup /opt/TimeTracker/TimeTrackerService &
