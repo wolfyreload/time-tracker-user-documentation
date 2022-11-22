@@ -9,7 +9,11 @@ rm -R ./Docker/Staging
 rm ./deb/time-tracker.deb
 rm -r ./deb/time-tracker/opt
 
-mkdir ./Assets
+# Make directories needed for the build
+mkdir -p ./Assets
+mkdir -p ./deb/time-tracker/DEBIAN/
+mkdir -p ./Docker/Staging/
+mkdir -p ./deb/time-tracker/opt/TimeTracker/
 
 set -e
 
@@ -64,7 +68,6 @@ make_windows_zip () {
 
 make_windows_exe () {
     echo "Copy files to Docker location (we have a separate docker folder so we don't need to play with the .dockerignore files)"
-    mkdir Docker/Staging/
     cp -r ./Release/Windows/* ./Docker/Staging/
     
     echo "Make exe installer by using docker"
@@ -85,7 +88,6 @@ make_deb () {
     echo "making deb file"
     cp deb-control-source ./deb/time-tracker/DEBIAN/control -f
     sed -i "s|##versionNumber##|${gitVersion}|" ./deb/time-tracker/DEBIAN/control
-    mkdir -p ./deb/time-tracker/opt/TimeTracker/
     cp -r ./Release/Linux/* ./deb/time-tracker/opt/TimeTracker/
     pushd deb || exit
     dpkg-deb --build --root-owner-group time-tracker
