@@ -102,12 +102,10 @@ export class CaptureTimeComponent implements OnInit {
     this.resetInputIfNotInList(this.activityList, 'activityName');
   }
 
-
   onActivityChangeHandler() {
     this.populateTicketNumberList();
     this.populateTaskDescription();
   }
-
 
   onTicketNumberChangeHandler() {
     this.populateTaskDescription();
@@ -135,7 +133,7 @@ export class CaptureTimeComponent implements OnInit {
     let params = this.formGroup.value;
     this._captureTimeService.GetTicketLookupList(params).subscribe((ticketNumberList) => {
       this.ticketNumberList = ticketNumberList;
-    })
+    });
   }
 
   private populateTaskDescription() {
@@ -143,7 +141,7 @@ export class CaptureTimeComponent implements OnInit {
     let params = this.formGroup.value;
     this._captureTimeService.GetLastDescripiton(params).subscribe((lastDescription) => {
       this.formGroup.controls['description'].setValue(lastDescription);
-    })
+    });
   }
 
   private resetInputIfNotInList(itemList: string[], formControlName: string) {

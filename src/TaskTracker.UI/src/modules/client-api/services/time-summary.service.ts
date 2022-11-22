@@ -9,22 +9,21 @@ import { map as __map, filter as __filter } from 'rxjs/operators';
 
 import { TimeSummaryItemModel } from '../models/time-summary-item-model';
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 class TimeSummaryService extends __BaseService {
   static readonly GetTimeSummaryItemPath = '/api/TimeSummary/GetTimeSummaryItem';
 
-  constructor(
-    config: __Configuration,
-    http: HttpClient
-  ) {
+  constructor(config: __Configuration, http: HttpClient) {
     super(config, http);
   }
 
   /**
    * @param date undefined
    */
-  GetTimeSummaryItemResponse(date?: null | string): __Observable<__StrictHttpResponse<TimeSummaryItemModel>> {
+  GetTimeSummaryItemResponse(
+    date?: null | string
+  ): __Observable<__StrictHttpResponse<TimeSummaryItemModel>> {
     let __params = this.newParams();
     let __headers = new HttpHeaders();
     let __body: any = null;
@@ -37,10 +36,11 @@ class TimeSummaryService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<TimeSummaryItemModel>;
       })
@@ -51,12 +51,11 @@ class TimeSummaryService extends __BaseService {
    */
   GetTimeSummaryItem(date?: null | string): __Observable<TimeSummaryItemModel> {
     return this.GetTimeSummaryItemResponse(date).pipe(
-      __map(_r => _r.body as TimeSummaryItemModel)
+      __map((_r) => _r.body as TimeSummaryItemModel)
     );
   }
 }
 
-module TimeSummaryService {
-}
+module TimeSummaryService {}
 
-export { TimeSummaryService }
+export { TimeSummaryService };
