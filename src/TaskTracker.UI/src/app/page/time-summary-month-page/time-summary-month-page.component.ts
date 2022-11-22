@@ -1,0 +1,85 @@
+import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { formatDate, NgForOf, NgIf } from '@angular/common';
+import { ToolbarModule } from 'primeng/toolbar';
+import { CalendarModule } from 'primeng/calendar';
+import { FormsModule } from '@angular/forms';
+import { CardModule } from 'primeng/card';
+import { TableModule } from 'primeng/table';
+import { CaptureTimeBulkService } from '../../../modules/client-api/services/capture-time-bulk.service';
+import { TimeCaptureBulkItemModel } from '../../../modules/client-api/models/time-capture-bulk-item-model';
+import { TimeSummaryService } from '../../../modules/client-api/services/time-summary.service';
+import { TimeSummaryListModel } from '../../../modules/client-api/models/time-summary-list-model';
+
+@Component({
+  selector: 'app-time-summary-month-page',
+  templateUrl: './time-summary-month-page.component.html',
+  styleUrls: ['./time-summary-month-page.component.css'],
+  imports: [ToolbarModule, CalendarModule, FormsModule, CardModule, TableModule, NgForOf, NgIf],
+  standalone: true
+})
+export class TimeSummaryMonthPageComponent implements OnInit {
+  items!: TimeSummaryListModel[];
+
+  cols!: any[];
+  startDate: string;
+  endDate: string;
+  totalHours!: string;
+
+  constructor(
+    @Inject(LOCALE_ID) private locale: string,
+    private _timeSummaryService: TimeSummaryService,
+    private _captureTimeBulkService: CaptureTimeBulkService,
+    private _activatedRoute: ActivatedRoute,
+    private _router: Router
+  ) {
+    this.startDate = formatDate(this.getFirstDayOfMonth(), 'yyyy-MM-dd', this.locale);
+    this.endDate = formatDate(this.getLastDayOfMonth(), 'yyyy-MM-dd', this.locale);
+
+    this.cols = [
+      { field: 'clientName', header: 'Client' },
+      { field: 'projectName', header: 'Project' },
+      { field: 'activityName', header: 'Activity' },
+      { field: 'timeTakenInHoursFormat', header: 'Time Taken' }
+    ];
+    this.refreshTasks();
+  }
+
+  private getFirstDayOfMonth(): number {
+    let startDate = new Date();
+    let newDate = new Date(startDate.getFullYear(), startDate.getMonth(), 1);
+    return newDate.getTime();
+  }
+
+  private getLastDayOfMonth(): number {
+    let startDate = new Date(this.getFirstDayOfMonth());
+    let firstDayNextMonth = new Date(startDate.setMonth(startDate.getMonth() + 1));
+    let lastDayOfMonth = new Date(firstDayNextMonth.setMinutes(firstDayNextMonth.getMinutes() - 1));
+    return lastDayOfMonth.getTime();
+  }
+
+  private refreshTasks() {
+    this.refreshList();
+  }
+
+  private refreshList() {
+    let params: TimeSummaryService.GetTimeSummaryForMonthParams = {
+      startDate: this.startDate,
+      endDate: this.endDate
+    };
+    this._timeSummaryService.GetTimeSummaryForMonth(params).subscribe((exportData) => {
+      this.items = exportData.itemList!;
+      this.totalHours = exportData.totalHours as string;
+    });
+  }
+
+  calendarChangeEventHandler() {
+    this.refreshTasks();
+  }
+
+  ngOnInit(): void {}
+
+  backEventHandler() {
+    this._router.navigateByUrl('/capture/' + this.startDate);
+  }
+}

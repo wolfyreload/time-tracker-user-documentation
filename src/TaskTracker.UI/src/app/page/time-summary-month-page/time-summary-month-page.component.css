@@ -1,0 +1,19 @@
+:host ::ng-deep .p-toolbar .p-button {
+  margin: 5px;
+}
+
+:host ::ng-deep tr th {
+  white-space: nowrap;
+}
+
+.button-group {
+  width: 120px;
+}
+
+:host ::ng-deep .button-group .p-button {
+  margin-right: 5px;
+}
+
+:host ::ng-deep .p-datatable-wrapper {
+  height: 80vh;
+}

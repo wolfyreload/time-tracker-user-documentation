@@ -1,5 +1,5 @@
 import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { formatDate, NgForOf, NgIf } from '@angular/common';
 import { ToolbarModule } from 'primeng/toolbar';
 import { CalendarModule } from 'primeng/calendar';
@@ -16,9 +16,9 @@ import { TimeSummaryService } from '../../../modules/client-api/services/time-su
 import { TimeSummaryListModel } from '../../../modules/client-api/models/time-summary-list-model';
 
 @Component({
-  selector: 'app-time-summary-page',
-  templateUrl: './time-summary-page.component.html',
-  styleUrls: ['./time-summary-page.component.css'],
+  selector: 'app-time-summary-day-page',
+  templateUrl: './time-summary-day-page.component.html',
+  styleUrls: ['./time-summary-day-page.component.css'],
   imports: [
     ToolbarModule,
     CalendarModule,
@@ -28,11 +28,12 @@ import { TimeSummaryListModel } from '../../../modules/client-api/models/time-su
     NgForOf,
     ConfirmPopupModule,
     BulkCaptureTimeComponent,
-    NgIf
+    NgIf,
+    RouterLink
   ],
   standalone: true
 })
-export class TimeSummaryPageComponent implements OnInit {
+export class TimeSummaryDayPageComponent implements OnInit {
   items!: TimeSummaryListModel[];
 
   cols!: any[];
@@ -70,7 +71,7 @@ export class TimeSummaryPageComponent implements OnInit {
   }
 
   private refreshList() {
-    this._timeSummaryService.GetTimeSummaryItem(this.selectedDate).subscribe((exportData) => {
+    this._timeSummaryService.GetTimeSummaryForDay(this.selectedDate).subscribe((exportData) => {
       this.items = exportData.itemList!;
       this.totalHours = exportData.totalHours as string;
     });

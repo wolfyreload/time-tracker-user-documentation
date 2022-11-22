@@ -8,3 +8,5 @@ export { ScreenshotModel } from './models/screenshot-model';
 export { GlobalConfigurationEditModel } from './models/global-configuration-edit-model';
 export { TimeSummaryItemModel } from './models/time-summary-item-model';
 export { TimeSummaryListModel } from './models/time-summary-list-model';
+export { TimeSummaryMonthItemModel } from './models/time-summary-month-item-model';
+export { TimeSummaryMonthListModel } from './models/time-summary-month-list-model';

@@ -17,10 +17,17 @@ const routes: Routes = [
       )
   },
   {
-    path: 'time-summary/:date',
+    path: 'time-summary-day/:date',
     loadComponent: () =>
-      import('./page/time-summary-page/time-summary-page.component').then(
-        (x) => x.TimeSummaryPageComponent
+      import('./page/time-summary-day-page/time-summary-day-page.component').then(
+        (x) => x.TimeSummaryDayPageComponent
+      )
+  },
+  {
+    path: 'time-summary-month',
+    loadComponent: () =>
+      import('./page/time-summary-month-page/time-summary-month-page.component').then(
+        (x) => x.TimeSummaryMonthPageComponent
       )
   },
   { path: '', redirectTo: '/capture', pathMatch: 'full' }

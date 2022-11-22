@@ -255,7 +255,7 @@ export class CaptureViewPageComponent implements OnInit {
   }
 
   exportClickEventHandler() {
-    this._router.navigateByUrl('/time-summary/' + this.selectedDate);
+    this._router.navigateByUrl('/time-summary-day/' + this.selectedDate);
   }
 
   onCapturedClickHandler(task: CaptureViewListModel) {

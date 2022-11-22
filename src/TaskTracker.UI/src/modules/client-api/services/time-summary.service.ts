@@ -8,11 +8,13 @@ import { Observable as __Observable } from 'rxjs';
 import { map as __map, filter as __filter } from 'rxjs/operators';
 
 import { TimeSummaryItemModel } from '../models/time-summary-item-model';
+import { TimeSummaryMonthItemModel } from '../models/time-summary-month-item-model';
 @Injectable({
   providedIn: 'root'
 })
 class TimeSummaryService extends __BaseService {
-  static readonly GetTimeSummaryItemPath = '/api/TimeSummary/GetTimeSummaryItem';
+  static readonly GetTimeSummaryForDayPath = '/api/TimeSummary/GetTimeSummaryForDay';
+  static readonly GetTimeSummaryForMonthPath = '/api/TimeSummary/GetTimeSummaryForMonth';
 
   constructor(config: __Configuration, http: HttpClient) {
     super(config, http);
@@ -21,7 +23,7 @@ class TimeSummaryService extends __BaseService {
   /**
    * @param date undefined
    */
-  GetTimeSummaryItemResponse(
+  GetTimeSummaryForDayResponse(
     date?: null | string
   ): __Observable<__StrictHttpResponse<TimeSummaryItemModel>> {
     let __params = this.newParams();
@@ -30,7 +32,7 @@ class TimeSummaryService extends __BaseService {
     if (date != null) __params = __params.set('date', date.toString());
     let req = new HttpRequest<any>(
       'GET',
-      this.rootUrl + `/api/TimeSummary/GetTimeSummaryItem`,
+      this.rootUrl + `/api/TimeSummary/GetTimeSummaryForDay`,
       __body,
       {
         headers: __headers,
@@ -49,13 +51,69 @@ class TimeSummaryService extends __BaseService {
   /**
    * @param date undefined
    */
-  GetTimeSummaryItem(date?: null | string): __Observable<TimeSummaryItemModel> {
-    return this.GetTimeSummaryItemResponse(date).pipe(
+  GetTimeSummaryForDay(date?: null | string): __Observable<TimeSummaryItemModel> {
+    return this.GetTimeSummaryForDayResponse(date).pipe(
       __map((_r) => _r.body as TimeSummaryItemModel)
+    );
+  }
+
+  /**
+   * @param params The `TimeSummaryService.GetTimeSummaryForMonthParams` containing the following parameters:
+   *
+   * - `startDate`:
+   *
+   * - `endDate`:
+   */
+  GetTimeSummaryForMonthResponse(
+    params: TimeSummaryService.GetTimeSummaryForMonthParams
+  ): __Observable<__StrictHttpResponse<TimeSummaryMonthItemModel>> {
+    let __params = this.newParams();
+    let __headers = new HttpHeaders();
+    let __body: any = null;
+    if (params.startDate != null) __params = __params.set('startDate', params.startDate.toString());
+    if (params.endDate != null) __params = __params.set('endDate', params.endDate.toString());
+    let req = new HttpRequest<any>(
+      'GET',
+      this.rootUrl + `/api/TimeSummary/GetTimeSummaryForMonth`,
+      __body,
+      {
+        headers: __headers,
+        params: __params,
+        responseType: 'json'
+      }
+    );
+
+    return this.http.request<any>(req).pipe(
+      __filter((_r) => _r instanceof HttpResponse),
+      __map((_r) => {
+        return _r as __StrictHttpResponse<TimeSummaryMonthItemModel>;
+      })
+    );
+  }
+  /**
+   * @param params The `TimeSummaryService.GetTimeSummaryForMonthParams` containing the following parameters:
+   *
+   * - `startDate`:
+   *
+   * - `endDate`:
+   */
+  GetTimeSummaryForMonth(
+    params: TimeSummaryService.GetTimeSummaryForMonthParams
+  ): __Observable<TimeSummaryMonthItemModel> {
+    return this.GetTimeSummaryForMonthResponse(params).pipe(
+      __map((_r) => _r.body as TimeSummaryMonthItemModel)
     );
   }
 }
 
-module TimeSummaryService {}
+module TimeSummaryService {
+  /**
+   * Parameters for GetTimeSummaryForMonth
+   */
+  export interface GetTimeSummaryForMonthParams {
+    startDate?: null | string;
+    endDate?: null | string;
+  }
+}
 
 export { TimeSummaryService };
