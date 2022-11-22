@@ -6,6 +6,9 @@ BuildStartTime="$(date +%s)"
 rm -R ./Staging
 rm -R ./Release
 rm -R ./Docker/Staging
+rm ./deb/time-tracker.deb
+rm -r ./deb/time-tracker/opt
+
 mkdir ./Assets
 
 set -e
@@ -75,11 +78,23 @@ make_windows_exe () {
     docker cp docker-exe-installer:/app/ ./Assets/  
 }
 
+make_deb () {
+    echo "making deb file"
+    mkdir -p ./deb/time-tracker/opt/TimeTracker/
+    cp -r ./Release/Linux/* ./deb/time-tracker/opt/TimeTracker/
+    pushd deb || exit
+    dpkg-deb --build --root-owner-group time-tracker
+    gitVersion=$(git describe --tags)
+    mv time-tracker.deb ../Assets/time-tracker-"${gitVersion}".deb
+    popd || exit
+}
+
 build_api
 build_frontend
 make_linux_zip
 make_windows_zip
 make_windows_exe
+make_deb
 
 BuildDuration=$[ $(date +%s) - ${BuildStartTime} ]
 echo Total build time: "${BuildDuration}" seconds
