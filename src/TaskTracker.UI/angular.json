@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "TaskTracker.UI": {
+    "TaskTracker-UI": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -66,10 +66,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "TaskTracker.UI:build:production"
+              "browserTarget": "TaskTracker-UI:build:production"
             },
             "development": {
-              "browserTarget": "TaskTracker.UI:build:development"
+              "browserTarget": "TaskTracker-UI:build:development"
             }
           },
           "defaultConfiguration": "development"
