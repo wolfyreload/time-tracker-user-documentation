@@ -52,8 +52,7 @@ public class WatcherService : IDisposable
 
     private void monitorWindowChanges(IIdleTracker idleTracker, IWindowTracker windowTracker)
     {
-        var startTime = DateTime.Now;
-        var oldWindowInformation = windowTracker.GetWindowInformation();
+        WindowInformationModel? oldWindowInformation = null;
         long captureID = 0;
         var wasIdle = false;
         while (true)

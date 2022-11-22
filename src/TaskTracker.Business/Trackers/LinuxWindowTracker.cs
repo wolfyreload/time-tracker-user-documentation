@@ -12,7 +12,7 @@ public class LinuxWindowTracker : IWindowTracker
         var executable = "/usr/bin/xdotool";
         var arguments = "getwindowfocus getwindowname";
         var output = TerminalHelper.RunTerminalAndGetOutput(executable, arguments);
-
+        Log.Debug($"Detected Window Title: {output}");
         return output;
     }
 
@@ -27,6 +27,7 @@ public class LinuxWindowTracker : IWindowTracker
             var processID = int.Parse(output);
             var process = Process.GetProcessById(processID);
             fullPath = process.MainModule?.FileName;
+            Log.Debug($"Detected Application path: {fullPath}");
         }
         catch (Exception ex)
         {
