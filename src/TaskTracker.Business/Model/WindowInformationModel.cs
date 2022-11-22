@@ -18,7 +18,7 @@ public class WindowInformationModel
         var model = other as WindowInformationModel;
         if (model == null)
             return false;
-        return ApplicationPath == model.ApplicationPath;
+        return WindowTitle == model.WindowTitle;
     }
 
     public override int GetHashCode()

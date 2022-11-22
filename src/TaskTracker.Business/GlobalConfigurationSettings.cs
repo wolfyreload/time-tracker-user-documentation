@@ -30,7 +30,7 @@ public static class GlobalConfigurationSettings
             ScreenPollIntervalInSeconds = GetSettingInt(
                 settingList,
                 "ScreenPollIntervalInSeconds",
-                60
+                180
             );
             NoActivityThresholdInSeconds = GetSettingInt(
                 settingList,
