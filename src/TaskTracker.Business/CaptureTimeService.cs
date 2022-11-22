@@ -47,7 +47,8 @@ public class CaptureTimeService
         var list = _dbContext.TimeCapture
             .Where(
                 t =>
-                    t.ActivityNavigation.ProjectNavigation.ClientNavigation.ClientName == clientName
+                    t.ActivityNavigation!.ProjectNavigation.ClientNavigation.ClientName
+                        == clientName
                     && t.ActivityNavigation.ProjectNavigation.ProjectName == projectName
                     && t.ActivityNavigation.ActivityName == activityName
             )
@@ -73,7 +74,8 @@ public class CaptureTimeService
         var lastDescription = _dbContext.TimeCapture
             .Where(
                 t =>
-                    t.ActivityNavigation.ProjectNavigation.ClientNavigation.ClientName == clientName
+                    t.ActivityNavigation!.ProjectNavigation.ClientNavigation.ClientName
+                        == clientName
                     && t.ActivityNavigation.ProjectNavigation.ProjectName == projectName
                     && t.ActivityNavigation.ActivityName == activityName
                     && t.TicketNumberNavigation.TicketNumber == ticketNumber
