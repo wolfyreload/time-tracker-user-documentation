@@ -4,9 +4,8 @@ After=multi-user.target
 
 [Service]
 Type=simple
-BusName=com.system76.SystemUpdater.Local
 Restart=always
-ExecStart=/opt/TimeTracker/TaskTracker.API
+ExecStart=/opt/TimeTracker/TimeTrackerService
 
 [Install]
 WantedBy=default.target
