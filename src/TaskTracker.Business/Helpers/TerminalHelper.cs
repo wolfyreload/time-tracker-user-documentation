@@ -1,3 +1,5 @@
+using Serilog;
+
 namespace TaskTracker.Business.Helpers;
 
 public static class TerminalHelper
@@ -16,6 +18,7 @@ public static class TerminalHelper
             RedirectStandardOutput = true
         };
         process.Start();
+        Log.Debug($"Running terminal command: {executable} {arguments}");
         var output = process.StandardOutput.ReadToEnd().Trim();
         process.WaitForExit();
         return output;
