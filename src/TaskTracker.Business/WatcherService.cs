@@ -7,20 +7,22 @@ using TaskTracker.Database;
 
 namespace TaskTracker.Business;
 
-public class WatcherService
+public class WatcherService : IDisposable
 {
     private readonly IServiceScopeFactory _scopeFactory;
+    private readonly CancellationTokenSource _cancelationToken;
 
     public WatcherService(IServiceScopeFactory scopeFactory)
     {
         _scopeFactory = scopeFactory;
+        _cancelationToken = new CancellationTokenSource();
     }
 
     public void Start()
     {
         Task.Run(() =>
         {
-            while (true)
+            while (!_cancelationToken.Token.IsCancellationRequested)
             {
                 try
                 {
@@ -40,6 +42,12 @@ public class WatcherService
                 }
             }
         });
+    }
+
+    public void Dispose()
+    {
+        Log.Information("Stopping window monitor");
+        _cancelationToken.Cancel();
     }
 
     private void monitorWindowChanges(IIdleTracker idleTracker, IWindowTracker windowTracker)
