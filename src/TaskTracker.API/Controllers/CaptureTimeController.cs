@@ -34,7 +34,7 @@ public class CaptureTimeController : ControllerBase
     }
 
     [HttpGet]
-    public string GetLastDescripiton(
+    public string GetLastDescription(
         string? clientName,
         string? projectName,
         string? activityName,

@@ -15,7 +15,7 @@ import { TimeCaptureEditModel } from '../models/time-capture-edit-model';
 class CaptureTimeService extends __BaseService {
   static readonly GetProjectInformationListPath = '/api/CaptureTime/GetProjectInformationList';
   static readonly GetTicketLookupListPath = '/api/CaptureTime/GetTicketLookupList';
-  static readonly GetLastDescripitonPath = '/api/CaptureTime/GetLastDescripiton';
+  static readonly GetLastDescriptionPath = '/api/CaptureTime/GetLastDescription';
   static readonly UpdateTimeCapturePath = '/api/CaptureTime/UpdateTimeCapture';
 
   constructor(config: __Configuration, http: HttpClient) {
@@ -106,7 +106,7 @@ class CaptureTimeService extends __BaseService {
   }
 
   /**
-   * @param params The `CaptureTimeService.GetLastDescripitonParams` containing the following parameters:
+   * @param params The `CaptureTimeService.GetLastDescriptionParams` containing the following parameters:
    *
    * - `ticketNumber`:
    *
@@ -116,8 +116,8 @@ class CaptureTimeService extends __BaseService {
    *
    * - `activityName`:
    */
-  GetLastDescripitonResponse(
-    params: CaptureTimeService.GetLastDescripitonParams
+  GetLastDescriptionResponse(
+    params: CaptureTimeService.GetLastDescriptionParams
   ): __Observable<__StrictHttpResponse<string>> {
     let __params = this.newParams();
     let __headers = new HttpHeaders();
@@ -132,7 +132,7 @@ class CaptureTimeService extends __BaseService {
       __params = __params.set('activityName', params.activityName.toString());
     let req = new HttpRequest<any>(
       'GET',
-      this.rootUrl + `/api/CaptureTime/GetLastDescripiton`,
+      this.rootUrl + `/api/CaptureTime/GetLastDescription`,
       __body,
       {
         headers: __headers,
@@ -149,7 +149,7 @@ class CaptureTimeService extends __BaseService {
     );
   }
   /**
-   * @param params The `CaptureTimeService.GetLastDescripitonParams` containing the following parameters:
+   * @param params The `CaptureTimeService.GetLastDescriptionParams` containing the following parameters:
    *
    * - `ticketNumber`:
    *
@@ -159,8 +159,8 @@ class CaptureTimeService extends __BaseService {
    *
    * - `activityName`:
    */
-  GetLastDescripiton(params: CaptureTimeService.GetLastDescripitonParams): __Observable<string> {
-    return this.GetLastDescripitonResponse(params).pipe(__map((_r) => _r.body as string));
+  GetLastDescription(params: CaptureTimeService.GetLastDescriptionParams): __Observable<string> {
+    return this.GetLastDescriptionResponse(params).pipe(__map((_r) => _r.body as string));
   }
 
   /**
@@ -208,9 +208,9 @@ module CaptureTimeService {
   }
 
   /**
-   * Parameters for GetLastDescripiton
+   * Parameters for GetLastDescription
    */
-  export interface GetLastDescripitonParams {
+  export interface GetLastDescriptionParams {
     ticketNumber?: null | string;
     projectName?: null | string;
     clientName?: null | string;

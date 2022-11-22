@@ -139,7 +139,7 @@ export class CaptureTimeComponent implements OnInit {
   private populateTaskDescription() {
     if (this.formGroup.controls['description'].value !== '') return;
     let params = this.formGroup.value;
-    this._captureTimeService.GetLastDescripiton(params).subscribe((lastDescription) => {
+    this._captureTimeService.GetLastDescription(params).subscribe((lastDescription) => {
       this.formGroup.controls['description'].setValue(lastDescription);
     });
   }
