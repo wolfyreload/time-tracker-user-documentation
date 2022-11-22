@@ -2,10 +2,15 @@
 
 To install and run Time Tracker on linux double click on the TimeTracker.deb file and install with Eddy.
 
-Start the service manually with bash (should start automatically on next restart)
+Enable and start the service
+
 ```bash
-systemctl --user start time-tracker.service
+systemctl --user daemon-reload
+systemctl start --user time-tracker
+systemctl enable --user time-tracker
 ```
+
+navigate to <http://127.0.0.1:8093> in Chrome or Edge to use the application
 
 # User files location
 
