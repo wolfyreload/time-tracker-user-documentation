@@ -2,7 +2,7 @@ import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
 import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
 import { ActivatedRoute, Router } from '@angular/router';
-import { formatDate, NgForOf, NgIf } from '@angular/common';
+import { formatDate, NgForOf, NgIf, NgStyle } from '@angular/common';
 import { interval } from 'rxjs';
 import { DateHelpers } from '../../../helpers/date-helpers';
 import { ToolbarModule } from 'primeng/toolbar';
@@ -26,7 +26,8 @@ import { GlobalConfigurationEditComponent } from '../../components/global-config
     NgForOf,
     CaptureTimeComponent,
     CaptureTaskViewComponent,
-    GlobalConfigurationEditComponent
+    GlobalConfigurationEditComponent,
+    NgStyle
   ],
   standalone: true
 })
@@ -76,6 +77,15 @@ export class CaptureViewPageComponent implements OnInit {
   }
   set zoom(value: number) {
     localStorage.setItem('zoom', value.toString());
+  }
+
+  get taskBarWidth(): number {
+    let sessionValue = localStorage.getItem('taskBarWidth');
+    if (sessionValue === null) return 95;
+    return Number.parseFloat(sessionValue);
+  }
+  set taskBarWidth(value: number) {
+    localStorage.setItem('taskBarWidth', value.toString());
   }
 
   get searchField(): string {
@@ -203,10 +213,13 @@ export class CaptureViewPageComponent implements OnInit {
   zoomOut() {
     this.zoom = this.zoom - 0.25;
     if (this.zoom <= 1) this.zoom = 1;
+    this.taskBarWidth -= 25;
+    if (this.taskBarWidth < 95) this.taskBarWidth = 95;
   }
 
   zoomIn() {
     this.zoom = this.zoom + 0.25;
+    this.taskBarWidth += 25;
   }
 
   onSearchChange() {

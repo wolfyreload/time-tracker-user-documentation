@@ -36,8 +36,8 @@
   border-width: 2px;
 }
 
-.task-bar {
-  display: inline-block;
+.task-bar-wrapper {
+  overflow-x: auto;
 }
 
 :host ::ng-deep .p-toolbar .p-button {
