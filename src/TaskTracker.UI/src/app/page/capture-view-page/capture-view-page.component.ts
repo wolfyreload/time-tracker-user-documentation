@@ -121,6 +121,8 @@ export class CaptureViewPageComponent implements OnInit {
       this.calculateCapturedTimeGrid(list);
 
       this.onSearchChange();
+
+      this.calculateTaskbarWidth();
     });
   }
 
@@ -195,7 +197,7 @@ export class CaptureViewPageComponent implements OnInit {
       let dateStart = new Date(this.selectedStartTask.startTime!);
       let dateEnd = new Date(this.selectedEndTask.endTime!);
 
-      let lengthInMinutes = Math.floor((dateEnd.getTime() - dateStart.getTime()) / 1000 / 60);
+      let lengthInMinutes = DateHelpers.GetDateDifferenceInMinutes(dateStart, dateEnd);
       totalLengthInHours = DateHelpers.ConvertMinutesToHoursFormat(lengthInMinutes);
     }
     this.totalActivityLength = totalLengthInHours;
@@ -217,13 +219,23 @@ export class CaptureViewPageComponent implements OnInit {
   zoomOut() {
     this.zoom = this.zoom - 0.25;
     if (this.zoom <= 1) this.zoom = 1;
-    this.taskBarWidth -= 25;
-    if (this.taskBarWidth < 95) this.taskBarWidth = 95;
+    this.calculateTaskbarWidth();
   }
 
   zoomIn() {
     this.zoom = this.zoom + 0.25;
-    this.taskBarWidth += 25;
+    this.calculateTaskbarWidth();
+  }
+
+  private calculateTaskbarWidth() {
+    let firstStartTime = this.taskList[0].startTime;
+    let endStartTime = this.taskList[this.taskList.length - 1].endTime;
+
+    let dateStart = new Date(firstStartTime);
+    let dateEnd = new Date(endStartTime);
+    let numberOfMinutes = DateHelpers.GetDateDifferenceInMinutes(dateStart, dateEnd);
+    let width = Math.floor(numberOfMinutes * this.zoom) + 100;
+    this.taskBarWidth = width;
   }
 
   onSearchChange() {
