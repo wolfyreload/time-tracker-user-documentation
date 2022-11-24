@@ -5,12 +5,14 @@ import { DateHelpers } from '../../../helpers/date-helpers';
 import { CardModule } from 'primeng/card';
 import { DatePipe, NgIf } from '@angular/common';
 import { DialogModule } from 'primeng/dialog';
+import { ContextMenuModule } from 'primeng/contextmenu';
+import { MenuItem } from 'primeng/api';
 
 @Component({
   selector: 'app-capture-task-view-component',
   templateUrl: './capture-task-view.component.html',
   styleUrls: ['./capture-task-view.component.css'],
-  imports: [CardModule, NgIf, DialogModule, DatePipe],
+  imports: [CardModule, NgIf, DialogModule, DatePipe, ContextMenuModule],
   standalone: true
 })
 export class CaptureTaskViewComponent implements OnInit, OnChanges {
@@ -23,6 +25,13 @@ export class CaptureTaskViewComponent implements OnInit, OnChanges {
   screenshot: string | undefined;
   activityTimeInHours: string = '';
   showImageDialog: boolean = false;
+  contextMenuItems: MenuItem[] = [
+    {
+      label: 'Delete Screenshot',
+      icon: 'pi pi-fw pi-trash',
+      command: () => this.deleteScreenshot()
+    }
+  ];
 
   constructor(private _captureViewService: CaptureViewService) {}
 
@@ -53,5 +62,11 @@ export class CaptureTaskViewComponent implements OnInit, OnChanges {
 
   closeImageDialogHandler() {
     this.showImageDialog = false;
+  }
+
+  private deleteScreenshot() {
+    this._captureViewService.DeleteScreenshot(this.task?.timeCaptureID!).subscribe(() => {
+      this.screenshot = undefined;
+    });
   }
 }

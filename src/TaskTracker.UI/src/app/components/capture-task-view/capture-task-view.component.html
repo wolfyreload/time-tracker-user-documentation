@@ -14,13 +14,14 @@
         <div *ngIf="task.ticketNumber">Ticket Number: {{ task.ticketNumber }}</div>
         <div *ngIf="task.description">Task Description: {{ task.description }}</div>
 
-        <div *ngIf="screenshot">
-            <img
+        <div #screenshotTag *ngIf="screenshot">
+            <img 
                 alt="screenshot"
                 class="screenshot"
                 [src]="screenshot"
                 (click)="showImageDialogHandler()"
             />
+            <p-contextMenu [model]="contextMenuItems" [target]="screenshotTag"></p-contextMenu>
         </div>
     </ng-container>
 </p-card>
