@@ -33,7 +33,7 @@
 </p-toolbar>
 <br />
 
-<div class="task-bar-wrapper">
+<div #taskbarWrapper class="task-bar-wrapper">
     <div class="task-bar" [ngStyle]="{ width: taskBarWidth + 'px' }">
         <div>
             <div class="grid-label">Captured</div>
@@ -130,4 +130,8 @@
     (onClosedEvent)="showGlobalSettings = false"
 ></app-global-configuration-edit>
 
-<p-contextMenu [global]="true" [model]="contextMenuItems"></p-contextMenu>
+<p-contextMenu
+    [model]="contextMenuItems"
+    [target]="taskbarWrapper"
+    (onHide)="closeContextMenuHandler()"
+></p-contextMenu>

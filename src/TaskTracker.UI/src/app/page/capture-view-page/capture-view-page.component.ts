@@ -297,6 +297,7 @@ export class CaptureViewPageComponent implements OnInit {
   showContextMenuTask(event: MouseEvent, task: CaptureViewListModel) {
     // disable the right click context menu from showing
     event.preventDefault();
+    if (task === undefined) return;
     this.contextMenuItems = [
       {
         label: 'Delete Screenshot',
@@ -307,8 +308,13 @@ export class CaptureViewPageComponent implements OnInit {
   }
 
   private deleteScreenshot(task: CaptureViewListModel) {
+    this.contextMenuItems = [];
     this._captureViewService.DeleteScreenshot(task.timeCaptureID).subscribe(() => {
       this.refreshTasks(this.selectedDate);
     });
+  }
+
+  closeContextMenuHandler() {
+    this.contextMenuItems = [];
   }
 }
