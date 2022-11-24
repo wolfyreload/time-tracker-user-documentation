@@ -67,4 +67,25 @@ public class CaptureViewService
 
         return model;
     }
+
+    public void DeleteScreenshot(long timeCaptureID)
+    {
+        var dbCaptureTime = _dbContext.TimeCapture.FirstOrDefault(
+            t => t.TimeCaptureID == timeCaptureID
+        );
+
+        if (dbCaptureTime?.ScreenshotPath == null)
+        {
+            return;
+        }
+
+        var fileInfo = new FileInfo(
+            $"{GlobalConfigurationSettings.UserDataPath}/{dbCaptureTime.ScreenshotPath}"
+        );
+        if (fileInfo.Exists)
+            fileInfo.Delete();
+
+        dbCaptureTime.ScreenshotPath = null;
+        _dbContext.SaveChanges();
+    }
 }

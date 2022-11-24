@@ -61,6 +61,7 @@
                     [class.search-matches]="task.searchMatches"
                     (mouseenter)="onHoverTaskHandler(task)"
                     (click)="onStartGridClickHandler(task)"
+                    (contextmenu)="showContextMenuTask($event, task)"
                 ></div>
             </ng-container>
         </div>
@@ -76,6 +77,7 @@
                     [class.search-matches]="task.searchMatches"
                     (mouseenter)="onHoverTaskHandler(task)"
                     (click)="onEndGridClickHandler(task)"
+                    (contextmenu)="showContextMenuTask($event, task)"
                 ></div>
             </ng-container>
         </div>
@@ -127,3 +129,5 @@
     *ngIf="showGlobalSettings"
     (onClosedEvent)="showGlobalSettings = false"
 ></app-global-configuration-edit>
+
+<p-contextMenu [global]="true" [model]="contextMenuItems"></p-contextMenu>

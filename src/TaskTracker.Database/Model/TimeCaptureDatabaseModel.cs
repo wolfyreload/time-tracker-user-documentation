@@ -18,7 +18,7 @@ public sealed class TimeCaptureDatabaseModel
     public int? ActivityID { get; set; }
     public int TicketNumberID { get; set; }
     public int DescriptionID { get; set; }
-    public string? ScreenshotPath { get; init; }
+    public string? ScreenshotPath { get; set; }
 
     [ForeignKey(nameof(WindowTitleInformationID))]
     public WindowInformationDatabaseModel WindowInformationNavigation { get; init; } = null!;

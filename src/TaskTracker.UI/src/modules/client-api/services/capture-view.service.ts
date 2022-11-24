@@ -15,6 +15,7 @@ import { ScreenshotModel } from '../models/screenshot-model';
 class CaptureViewService extends __BaseService {
   static readonly GetCaptureListPath = '/api/CaptureView/GetCaptureList';
   static readonly GetScreenshotPath = '/api/CaptureView/GetScreenshot/{timeCaptureID}';
+  static readonly DeleteScreenshotPath = '/api/CaptureView/DeleteScreenshot/{timeCaptureID}';
 
   constructor(config: __Configuration, http: HttpClient) {
     super(config, http);
@@ -92,6 +93,40 @@ class CaptureViewService extends __BaseService {
     return this.GetScreenshotResponse(timeCaptureID).pipe(
       __map((_r) => _r.body as ScreenshotModel)
     );
+  }
+
+  /**
+   * @param timeCaptureID undefined
+   */
+  DeleteScreenshotResponse(timeCaptureID: number): __Observable<__StrictHttpResponse<null>> {
+    let __params = this.newParams();
+    let __headers = new HttpHeaders();
+    let __body: any = null;
+
+    let req = new HttpRequest<any>(
+      'DELETE',
+      this.rootUrl +
+        `/api/CaptureView/DeleteScreenshot/${encodeURIComponent(String(timeCaptureID))}`,
+      __body,
+      {
+        headers: __headers,
+        params: __params,
+        responseType: 'json'
+      }
+    );
+
+    return this.http.request<any>(req).pipe(
+      __filter((_r) => _r instanceof HttpResponse),
+      __map((_r) => {
+        return _r as __StrictHttpResponse<null>;
+      })
+    );
+  }
+  /**
+   * @param timeCaptureID undefined
+   */
+  DeleteScreenshot(timeCaptureID: number): __Observable<null> {
+    return this.DeleteScreenshotResponse(timeCaptureID).pipe(__map((_r) => _r.body as null));
   }
 }
 

@@ -12,6 +12,8 @@ import { InputTextModule } from 'primeng/inputtext';
 import { CaptureTimeComponent } from '../../components/capture-time/capture-time.component';
 import { CaptureTaskViewComponent } from '../../components/capture-task-view/capture-task-view.component';
 import { GlobalConfigurationEditComponent } from '../../components/global-configuration-edit/global-configuration-edit.component';
+import { ContextMenuModule } from 'primeng/contextmenu';
+import { MenuItem } from 'primeng/api';
 
 @Component({
   selector: 'app-capture-view-page-page',
@@ -27,7 +29,8 @@ import { GlobalConfigurationEditComponent } from '../../components/global-config
     CaptureTimeComponent,
     CaptureTaskViewComponent,
     GlobalConfigurationEditComponent,
-    NgStyle
+    NgStyle,
+    ContextMenuModule
   ],
   standalone: true
 })
@@ -43,6 +46,7 @@ export class CaptureViewPageComponent implements OnInit {
   showCaptureDialog: boolean = false;
   showAllocateTimeButton: boolean = false;
   showGlobalSettings: boolean = false;
+  contextMenuItems: MenuItem[] = [];
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
@@ -276,5 +280,23 @@ export class CaptureViewPageComponent implements OnInit {
     if (this.showAllocateTimeButton) {
       this.showCaptureDialog = true;
     }
+  }
+
+  showContextMenuTask(event: MouseEvent, task: CaptureViewListModel) {
+    // disable the right click context menu from showing
+    event.preventDefault();
+    this.contextMenuItems = [
+      {
+        label: 'Delete Screenshot',
+        icon: 'pi pi-fw pi-trash',
+        command: () => this.deleteScreenshot(task)
+      }
+    ];
+  }
+
+  private deleteScreenshot(task: CaptureViewListModel) {
+    this._captureViewService.DeleteScreenshot(task.timeCaptureID).subscribe(() => {
+      this.refreshTasks(this.selectedDate);
+    });
   }
 }

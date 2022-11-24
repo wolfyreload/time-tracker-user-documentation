@@ -30,4 +30,11 @@ public class CaptureViewController : ControllerBase
         var model = _service.GetScreenshot(timeCaptureID);
         return model;
     }
+
+    [HttpDelete]
+    [Route("{timeCaptureID}")]
+    public void DeleteScreenshot(long timeCaptureID)
+    {
+        _service.DeleteScreenshot(timeCaptureID);
+    }
 }
