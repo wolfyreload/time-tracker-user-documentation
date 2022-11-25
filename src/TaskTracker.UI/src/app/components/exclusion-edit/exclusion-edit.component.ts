@@ -57,6 +57,10 @@ export class ExclusionEditComponent implements OnInit {
   constructor(private _exclusionService: ExclusionService) {}
 
   ngOnInit(): void {
+    this.refreshList();
+  }
+
+  private refreshList() {
     this._exclusionService.GetExclusionList().subscribe((list) => {
       this.tableData = list;
     });
@@ -76,7 +80,16 @@ export class ExclusionEditComponent implements OnInit {
     }
   }
 
-  onTableActionClickedHandler(event: ITableAction) {}
+  onTableActionClickedHandler(event: ITableAction) {
+    this.formData = {
+      exclusionID: 0,
+      applicationNameLike: '',
+      windowNameLike: '',
+      isHideApplicationName: false,
+      isHideWindowName: false,
+      isHideScreenshot: false
+    };
+  }
 
   onFormButtonActionEventHandler(event: IButtonAction<ExclusionEditModel>) {
     switch (event.action.name) {
@@ -87,6 +100,7 @@ export class ExclusionEditComponent implements OnInit {
         if (!event.formValid) return;
         this._exclusionService.UpdateExclusion(event.data).subscribe(() => {
           this.formData = undefined;
+          this.refreshList();
         });
     }
   }
