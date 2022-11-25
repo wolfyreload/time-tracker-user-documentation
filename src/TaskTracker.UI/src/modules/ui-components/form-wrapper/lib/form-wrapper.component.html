@@ -73,7 +73,7 @@
             <p-button
                 [label]="button.title ?? ''"
                 class="p-mr-2"
-                (onClick)="buttonClickHandler(button)"
+                (onClick)="buttonClickHandler(button, $event)"
             ></p-button>
         </ng-container>
     </div>

@@ -27,18 +27,17 @@ export class ExclusionEditComponent implements OnInit {
   tableInfo: ITable<ExclusionListModel> = {
     stateKey: 'exclusion-edit-table',
     columnList: [
-      { field: 'applicationNameLike', header: 'Application Name' },
-      { field: 'windowNameLike', header: 'Window Name' },
-      { field: 'isHideApplicationName', header: 'Hide Application' },
-      { field: 'isHideWindowName', header: 'Hide Window' },
-      { field: 'isHideScreenshot', header: 'Hide Screenshot' }
+      { name: 'applicationNameLike', title: 'Application Name' },
+      { name: 'windowNameLike', title: 'Window Name' },
+      { name: 'isHideApplicationName', title: 'Hide Application' },
+      { name: 'isHideWindowName', title: 'Hide Window' },
+      { name: 'isHideScreenshot', title: 'Hide Screenshot' }
     ],
     rowButtonList: [{ name: 'Edit' }, { name: 'Delete' }],
     tableActionButtonList: [{ name: 'Add' }]
   };
   tableData: Array<ExclusionListModel> = [];
   form: IForm<ExclusionEditModel> = {
-    formName: 'exclusion-edit',
     fieldList: [
       { name: 'applicationNameLike', title: 'Application Name' },
       { name: 'windowNameLike', title: 'Window Name' },
@@ -70,7 +69,7 @@ export class ExclusionEditComponent implements OnInit {
     this.onClosedEvent.emit();
   }
 
-  onRowActionClickedHandler(event: ITableRowAction<ExclusionListModel>) {
+  onTableRowActionClickedHandler(event: ITableRowAction<ExclusionListModel>) {
     switch (event.action.name) {
       case 'Edit':
         this.formData = event.rowData;
@@ -94,14 +93,14 @@ export class ExclusionEditComponent implements OnInit {
     };
   }
 
-  onFormButtonActionEventHandler(event: IButtonAction<ExclusionEditModel>) {
+  onFormActionEventHandler(event: IButtonAction<ExclusionEditModel>) {
     switch (event.action.name) {
       case 'Back':
         this.formData = undefined;
         break;
       case 'Save':
         if (!event.formValid) return;
-        this._exclusionService.UpdateExclusion(event.data).subscribe(() => {
+        this._exclusionService.UpdateExclusion(event.formData).subscribe(() => {
           this.formData = undefined;
           this.refreshList();
         });

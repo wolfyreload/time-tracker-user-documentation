@@ -1,6 +1,6 @@
 <p-table
     #dt
-    [value]="dataRows"
+    [value]="tableData"
     [rows]="tableInfo.rowsPerPage!"
     [showCurrentPageReport]="true"
     [rowsPerPageOptions]="tableInfo.rowsPerPageOptions!"
@@ -9,7 +9,7 @@
     sortMode="single"
     [autoLayout]="true"
     styleClass="p-datatable-striped"
-    [(selection)]="selectedDataRows"
+    [(selection)]="selectedTableData"
     [globalFilterFields]="selectedColumns"
     stateStorage="session"
     [stateKey]="tableInfo.stateKey!"
@@ -77,15 +77,15 @@
                 <th
                     *ngIf="col.isVisible"
                     [style.width]="col.width !== undefined ? col.width : 'auto'"
-                    [pSortableColumn]="tableInfo.enableSorting ? col.field : ''"
+                    [pSortableColumn]="tableInfo.enableSorting ? col.name : ''"
                 >
-                    {{ col.header }}
-                    <p-sortIcon *ngIf="tableInfo.enableSorting" [field]="col.field"> </p-sortIcon>
+                    {{ col.title }}
+                    <p-sortIcon *ngIf="tableInfo.enableSorting" [field]="col.name"> </p-sortIcon>
                     <p-columnFilter
                         *ngIf="tableInfo.enableHeadingFilters"
                         type="text"
                         matchMode="contains"
-                        [field]="col.field"
+                        [field]="col.name"
                         display="menu"
                         [showOperator]="false"
                     ></p-columnFilter>
@@ -99,22 +99,22 @@
                 <th *ngIf="col.isVisible">
                     <input
                         *ngIf="
-                            checkPropertyType(col.field, 'string') ||
-                            checkPropertyType(col.field, 'number') ||
-                            checkPropertyType(col.field, 'object')
+                            checkPropertyType(col.name, 'string') ||
+                            checkPropertyType(col.name, 'number') ||
+                            checkPropertyType(col.name, 'object')
                         "
                         pInputText
                         type="text"
-                        (input)="filterTableColumn(dt, $event, col.field)"
+                        (input)="filterTableColumn(dt, $event, col.name)"
                         class="ui-column-filter"
                         [value]="col.initialValue !== undefined ? col.initialValue : ''"
                     />
                     <p-dropdown
-                        *ngIf="checkPropertyType(col.field, 'boolean')"
+                        *ngIf="checkPropertyType(col.name, 'boolean')"
                         [options]="booleanFilters"
                         optionLabel="name"
                         optionValue="id"
-                        (onChange)="dt.filter($event.value, col.field, 'equals')"
+                        (onChange)="dt.filter($event.value, col.name, 'equals')"
                         autoWidth="false"
                         [style]="{ width: '100%' }"
                         [appendTo]="'body'"
@@ -133,27 +133,27 @@
             </td>
             <ng-container *ngFor="let col of columns">
                 <td *ngIf="col.isVisible">
-                    <span class="p-column-title">{{ col.header }}</span>
+                    <span class="p-column-title">{{ col.title }}</span>
                     <ng-container
                         *ngIf="
-                            checkPropertyType(col.field, 'string') ||
-                            checkPropertyType(col.field, 'number') ||
-                            checkPropertyType(col.field, 'object')
+                            checkPropertyType(col.name, 'string') ||
+                            checkPropertyType(col.name, 'number') ||
+                            checkPropertyType(col.name, 'object')
                         "
                     >
                         <ng-container *ngIf="!col.maxCharacters">
-                            {{ model[col.field] }}
+                            {{ model[col.name] }}
                         </ng-container>
                         <ng-container *ngIf="col.maxCharacters">
-                            <span [title]="model[col.field]">{{
-                                limitCharacters(model[col.field], col.maxCharacters)
+                            <span [title]="model[col.name]">{{
+                                limitCharacters(model[col.name], col.maxCharacters)
                             }}</span>
                         </ng-container>
                     </ng-container>
 
-                    <ng-container *ngIf="checkPropertyType(col.field, 'boolean')">
+                    <ng-container *ngIf="checkPropertyType(col.name, 'boolean')">
                         <p-inputSwitch
-                            [(ngModel)]="model[col.field]"
+                            [(ngModel)]="model[col.name]"
                             [disabled]="true"
                         ></p-inputSwitch>
                     </ng-container>

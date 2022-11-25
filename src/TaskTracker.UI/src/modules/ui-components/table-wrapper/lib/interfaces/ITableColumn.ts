@@ -1,6 +1,6 @@
 export interface ITableColumn {
-  field: string;
-  header?: string;
+  name: string;
+  title?: string;
   initialValue?: string;
   maxCharacters?: number;
   width?: string;

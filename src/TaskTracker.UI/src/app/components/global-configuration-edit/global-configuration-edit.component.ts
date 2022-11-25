@@ -28,8 +28,7 @@ export class GlobalConfigurationEditComponent implements OnInit {
   @Output() onClosedEvent = new EventEmitter<void>();
   showDialog: boolean = true;
 
-  form: IForm<GlobalConfigurationEditModel> = {
-    formName: 'global-form-edit',
+  formInfo: IForm<GlobalConfigurationEditModel> = {
     fieldList: [
       {
         name: 'screenPollIntervalInMinutes',
@@ -68,8 +67,8 @@ export class GlobalConfigurationEditComponent implements OnInit {
     this.onClosedEvent.emit();
   }
 
-  onSaveClickHandler(event: IButtonAction<GlobalConfigurationEditModel>) {
-    let model = event.data;
+  onFormActionClickedHandler(event: IButtonAction<GlobalConfigurationEditModel>) {
+    let model = event.formData;
     this._globalConfigurationService.UpdateGlobalConfigurationSettings(model).subscribe(() => {
       this.onClosedEvent.emit();
     });

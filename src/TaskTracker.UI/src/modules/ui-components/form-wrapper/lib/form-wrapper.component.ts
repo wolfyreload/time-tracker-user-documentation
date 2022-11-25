@@ -20,19 +20,19 @@ import { IFormField } from './interfaces/IFormField';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FormWrapperComponent<T> implements OnInit {
-  @Input() form!: IForm<T>;
+  @Input() formInfo!: IForm<T>;
   @Input() formData!: T | any;
 
-  @Output() formButtonActionEvent = new EventEmitter<IButtonAction<T>>();
-  @Output() dropdownActionEvent = new EventEmitter<IDropDownAction>();
+  @Output() onFormActionClicked = new EventEmitter<IButtonAction<T>>();
+  @Output() onDropdownActionEvent = new EventEmitter<IDropDownAction>();
 
   showDialog: boolean = true;
   fieldList: IFormField[] = [];
   buttonList: IButton[] = [];
 
   ngOnInit() {
-    this.fieldList = this.form.fieldList ?? [];
-    this.buttonList = this.form.buttonList ?? [];
+    this.fieldList = this.formInfo.fieldList ?? [];
+    this.buttonList = this.formInfo.buttonList ?? [];
 
     if (this.formData === undefined) {
       this.formData = {} as T;
@@ -63,10 +63,10 @@ export class FormWrapperComponent<T> implements OnInit {
       field: field,
       value: event.name
     };
-    this.dropdownActionEvent.emit(dropDownActionParams);
+    this.onDropdownActionEvent.emit(dropDownActionParams);
   }
 
-  buttonClickHandler(button: IButton) {
+  buttonClickHandler(button: IButton, event: Event) {
     let formErrors = [];
     let formData = this.formData;
     for (let field of this.fieldList) {
@@ -82,11 +82,12 @@ export class FormWrapperComponent<T> implements OnInit {
     let formValid = formErrors.length === 0;
 
     const buttonEventParams: IButtonAction<T> = {
-      data: this.formData,
+      formData: this.formData,
       action: button,
       formErrors: formErrors,
-      formValid: formValid
+      formValid: formValid,
+      event: event
     };
-    this.formButtonActionEvent.emit(buttonEventParams);
+    this.onFormActionClicked.emit(buttonEventParams);
   }
 }

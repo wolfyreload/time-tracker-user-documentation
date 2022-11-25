@@ -7,15 +7,15 @@
     <ui-table-wrapper
         *ngIf="!formData"
         [tableInfo]="tableInfo"
-        [dataRows]="tableData"
-        (onRowActionClicked)="onRowActionClickedHandler($event)"
-        (onActionClicked)="onTableActionClickedHandler($event)"
+        [tableData]="tableData"
+        (onTableRowActionClicked)="onTableRowActionClickedHandler($event)"
+        (onTableActionClicked)="onTableActionClickedHandler($event)"
     ></ui-table-wrapper>
     <ui-form-wrapper
         *ngIf="formData"
-        [form]="form"
+        [formInfo]="form"
         [formData]="formData"
-        (formButtonActionEvent)="onFormButtonActionEventHandler($event)"
+        (onFormActionClicked)="onFormActionEventHandler($event)"
     >
     </ui-form-wrapper>
 </p-dialog>

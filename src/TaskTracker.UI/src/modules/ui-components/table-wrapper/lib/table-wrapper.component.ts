@@ -26,16 +26,15 @@ import { FilterMetadata } from 'primeng/api';
 })
 export class TableWrapperComponent<T> implements OnInit, ITableSelection<T> {
   @Input() tableInfo!: ITable<T>;
-  @Input() dataRows!: T[];
-  @Input() selectedDataRows: T[] | undefined;
+  @Input() tableData!: T[];
+  @Input() selectedTableData: T[] | undefined;
 
-  @Output() onRowActionClicked = new EventEmitter<ITableRowAction<T>>();
-  @Output() onActionClicked = new EventEmitter<ITableAction>();
+  @Output() onTableRowActionClicked = new EventEmitter<ITableRowAction<T>>();
+  @Output() onTableActionClicked = new EventEmitter<ITableAction>();
   @ViewChild(Table) table!: Table;
 
   tableRowActions: ITableRowButton[] = [];
   tableActionsButtons: ITableActionButton[] = [];
-  globalSearchFields: string[] = [];
   globalFilterString: string = '';
 
   booleanFilters = [
@@ -67,7 +66,7 @@ export class TableWrapperComponent<T> implements OnInit, ITableSelection<T> {
     for (let column of this.columns) {
       column.isVisible = column.isVisible ?? true;
     }
-    this.selectedColumns = this.columns.filter((c) => c.isVisible).map((c) => c.field);
+    this.selectedColumns = this.columns.filter((c) => c.isVisible).map((c) => c.name);
 
     this.tableInfo.rowButtonList = this.tableInfo.rowButtonList ?? [];
     for (let action of this.tableInfo.rowButtonList) {
@@ -87,18 +86,18 @@ export class TableWrapperComponent<T> implements OnInit, ITableSelection<T> {
       return;
     }
 
-    // On swtiching screens the currently selected global filter is not loading
-    // We we retrieve it from state
+    // On switching screens the currently selected global filter is not loading
+    // We retrieve it from state
     this.globalFilterString = (this.table.filters['global'] as FilterMetadata).value;
 
-    // This get's rid of the following error
+    // This gets rid of the following error
     // NG0100: ExpressionChangedAfterItHasBeenCheckedError: Expression has changed after it was checked. Previous value: 'x'. Current value: 't'
     this._changeDetector.detectChanges();
   }
 
   onVisibleColumnsChange() {
     for (let column of this.columns) {
-      let matchedColumn = this.selectedColumns.find((s) => s === column.field) !== undefined;
+      let matchedColumn = this.selectedColumns.find((s) => s === column.name) !== undefined;
       column.isVisible = matchedColumn;
     }
   }
@@ -108,7 +107,7 @@ export class TableWrapperComponent<T> implements OnInit, ITableSelection<T> {
       action: button,
       event: event
     };
-    this.onActionClicked.emit(tableAction);
+    this.onTableActionClicked.emit(tableAction);
   }
 
   onActionClick(action: ITableRowButton, model: T, event: Event) {
@@ -117,14 +116,14 @@ export class TableWrapperComponent<T> implements OnInit, ITableSelection<T> {
       rowData: model,
       event: event
     };
-    this.onRowActionClicked.emit(tableRowAction);
+    this.onTableRowActionClicked.emit(tableRowAction);
   }
 
   checkPropertyType(fieldName: string, typeToCheck: string) {
-    if (this.dataRows === undefined) return false;
-    if (this.dataRows.length === 0) return false;
+    if (this.tableData === undefined) return false;
+    if (this.tableData.length === 0) return false;
 
-    let type = typeof (this.dataRows as any)[0][fieldName];
+    let type = typeof (this.tableData as any)[0][fieldName];
     if (type === typeToCheck) {
       return true;
     } else {
@@ -134,14 +133,14 @@ export class TableWrapperComponent<T> implements OnInit, ITableSelection<T> {
 
   private deleteAndRenameColumns() {
     // Clone the model (deep clone)
-    let modelClone = JSON.parse(JSON.stringify(this.dataRows));
+    let modelClone = JSON.parse(JSON.stringify(this.tableData));
 
     let availableColumns = Object.keys(modelClone[0]);
 
     // Find out which columns to remove
     let columnsToDelete = [];
     for (let availableColumn of availableColumns) {
-      let matchingColumn = this.columns.find((a) => a.field === availableColumn && a.isVisible);
+      let matchingColumn = this.columns.find((a) => a.name === availableColumn && a.isVisible);
       if (matchingColumn === undefined) {
         columnsToDelete.push(availableColumn);
       }
@@ -156,14 +155,14 @@ export class TableWrapperComponent<T> implements OnInit, ITableSelection<T> {
       // Rename json headings of remaining rows
       for (let column of this.columns) {
         // Skip columns that are not selected
-        if (this.selectedColumns.find((f) => f === column.field) === undefined) {
+        if (this.selectedColumns.find((f) => f === column.name) === undefined) {
           continue;
         }
 
         // Rename the column and remove the old column name (if they the field and header name differ)
-        if (column.header !== column.field) {
-          modelRow[column.header!] = modelRow[column.field];
-          delete modelRow[column.field];
+        if (column.title !== column.name) {
+          modelRow[column.title!] = modelRow[column.name];
+          delete modelRow[column.name];
         }
       }
     }
@@ -172,20 +171,20 @@ export class TableWrapperComponent<T> implements OnInit, ITableSelection<T> {
   }
 
   SetFilter(value: string, field: string, matchMode: string = 'contains') {
-    // Programattically filter the table
+    // Programmatically filter the table
     this.table.filter(value, field, matchMode);
 
     // Fill in the text of the filter column
-    this.columns.filter((f) => f.field === field)[0].initialValue = value;
+    this.columns.filter((f) => f.name === field)[0].initialValue = value;
   }
 
-  limitCharacters(value: string, numberofCharacters: number) {
-    numberofCharacters = numberofCharacters - 3;
+  limitCharacters(value: string, numberCharacters: number) {
+    numberCharacters = numberCharacters - 3;
 
     if (value === undefined || value === null) return value;
 
-    if (value.length > numberofCharacters) {
-      value = value.substr(0, numberofCharacters) + '...';
+    if (value.length > numberCharacters) {
+      value = value.substr(0, numberCharacters) + '...';
     }
 
     return value;
@@ -201,21 +200,21 @@ export class TableWrapperComponent<T> implements OnInit, ITableSelection<T> {
     if (this.table.filteredValue !== undefined && this.table.filteredValue !== null) {
       this.table.filteredValue.forEach((f) => items.push(f));
     } else {
-      this.dataRows.forEach((f) => items.push(f));
+      this.tableData.forEach((f) => items.push(f));
     }
     return items;
   }
 
   public GetSelected(): T[] {
-    if (!this.selectedDataRows) return [];
-    return this.selectedDataRows;
+    if (!this.selectedTableData) return [];
+    return this.selectedTableData;
   }
 
   public GetUnSelected(): T[] {
     let unselected: T[] = [];
-    if (this.selectedDataRows === undefined) return unselected;
-    for (let row of this.dataRows) {
-      let index = this.selectedDataRows.indexOf(row);
+    if (this.selectedTableData === undefined) return unselected;
+    for (let row of this.tableData) {
+      let index = this.selectedTableData.indexOf(row);
       if (index === -1) {
         unselected.push(row);
       }
@@ -224,8 +223,8 @@ export class TableWrapperComponent<T> implements OnInit, ITableSelection<T> {
   }
 
   public ClearSelected() {
-    if (this.selectedDataRows) {
-      this.selectedDataRows = [];
+    if (this.selectedTableData) {
+      this.selectedTableData = [];
     }
   }
 

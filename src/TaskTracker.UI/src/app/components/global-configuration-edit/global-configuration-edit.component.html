@@ -6,9 +6,9 @@
 >
     <ui-form-wrapper
         *ngIf="formData"
-        [form]="form"
+        [formInfo]="formInfo"
         [formData]="formData"
-        (formButtonActionEvent)="onSaveClickHandler($event)"
+        (onFormActionClicked)="onFormActionClickedHandler($event)"
     >
     </ui-form-wrapper>
 </p-dialog>
