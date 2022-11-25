@@ -34,9 +34,9 @@
 </p-toolbar>
 <br />
 
-<div #taskbarWrapper class="task-bar-wrapper">
+<div class="task-bar-wrapper">
     <div class="task-bar" [ngStyle]="{ width: taskBarWidth + 'px' }">
-        <div>
+        <div #taskbarWrapper>
             <div class="grid-label">Captured</div>
             <ng-container *ngFor="let task of capturedTime">
                 <div
@@ -45,8 +45,9 @@
                     [class.captured]="task.projectName"
                     [class.uncaptured]="!task.projectName"
                     [class.search-matches]="task.searchMatches"
-                    (mouseenter)="onHoverTaskHandler(task)"
+                    (mouseenter)="onHoverLeaveTaskHandler()"
                     (click)="onCapturedClickHandler(task)"
+                    (contextmenu)="showCaptureContextMenu($event, task)"
                 ></div>
             </ng-container>
         </div>
@@ -62,7 +63,6 @@
                     [class.search-matches]="task.searchMatches"
                     (mouseenter)="onHoverTaskHandler(task)"
                     (click)="onStartGridClickHandler(task)"
-                    (contextmenu)="showContextMenuTask($event, task)"
                 ></div>
             </ng-container>
         </div>
@@ -78,7 +78,6 @@
                     [class.search-matches]="task.searchMatches"
                     (mouseenter)="onHoverTaskHandler(task)"
                     (click)="onEndGridClickHandler(task)"
-                    (contextmenu)="showContextMenuTask($event, task)"
                 ></div>
             </ng-container>
         </div>

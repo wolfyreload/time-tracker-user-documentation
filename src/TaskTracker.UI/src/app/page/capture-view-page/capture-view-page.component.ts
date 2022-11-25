@@ -298,24 +298,21 @@ export class CaptureViewPageComponent implements OnInit {
     }
   }
 
-  showContextMenuTask(event: MouseEvent, task: CaptureViewListModel) {
+  showCaptureContextMenu(event: MouseEvent, task: CaptureViewListModel) {
+    if (this.selectedStartTask === undefined || this.selectedEndTask === undefined) return;
     // disable the right click context menu from showing
     event.preventDefault();
-    if (task === undefined) return;
+
     this.contextMenuItems = [
       {
-        label: 'Delete Screenshot',
-        icon: 'pi pi-fw pi-trash',
-        command: () => this.deleteScreenshot(task)
+        label: 'Allocate Time',
+        icon: 'pi pi-fw pi-calendar-plus',
+        command: () => {
+          this.formData = task;
+          this.showCaptureDialog = true;
+        }
       }
     ];
-  }
-
-  private deleteScreenshot(task: CaptureViewListModel) {
-    this.contextMenuItems = [];
-    this._captureViewService.DeleteScreenshot(task.timeCaptureID).subscribe(() => {
-      this.refreshTasks(this.selectedDate);
-    });
   }
 
   closeContextMenuHandler() {
