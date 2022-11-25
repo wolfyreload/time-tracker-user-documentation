@@ -1,0 +1,80 @@
+<div class="p-fluid p-formgrid p-grid">
+    <ng-container *ngFor="let field of fieldList">
+        <div [class]="'p-field p-col-12 p-md-' + field.controlSize">
+            <!-- textbox -->
+            <ng-container *ngIf="field.controlType === 0">
+                <label>{{ field.title }}</label>
+                <input
+                    [type]="field.fieldType"
+                    pInputText
+                    [(ngModel)]="formData[field.name]"
+                    [required]="field.required!"
+                    [readonly]="field.disabled!"
+                    [maxlength]="field.maxlength!"
+                />
+            </ng-container>
+
+            <!-- editable dropdown -->
+            <ng-container *ngIf="field.controlType === 1 && field.lookupData">
+                <label>{{ field.title }}</label>
+                <ng-select
+                    [items]="field.lookupData!"
+                    [(ngModel)]="formData[field.name]"
+                    [addTag]="true"
+                    bindLabel="name"
+                    bindValue="name"
+                    [clearable]="false"
+                    (change)="onDropDownChangeHandler(field, $event)"
+                    [required]="field.required!"
+                    [maxlength]="field.maxlength!"
+                    [readonly]="field.disabled!"
+                >
+                </ng-select>
+            </ng-container>
+
+            <!-- dropdown -->
+            <ng-container *ngIf="field.controlType === 2 && field.lookupData">
+                <label>{{ field.title }}</label>
+                <ng-select
+                    [items]="field.lookupData!"
+                    [(ngModel)]="formData[field.name]"
+                    bindLabel="name"
+                    bindValue="id"
+                    [clearable]="false"
+                    (change)="onDropDownChangeHandler(field, $event)"
+                    [required]="field.required!"
+                    [readonly]="field.disabled!"
+                >
+                </ng-select>
+            </ng-container>
+
+            <!-- toggle -->
+            <ng-container *ngIf="field.controlType === 3">
+                <label>{{ field.title }}</label>
+                <p-inputSwitch
+                    [(ngModel)]="formData[field.name]"
+                    [readonly]="field.disabled!"
+                ></p-inputSwitch>
+            </ng-container>
+
+            <!-- blank -->
+            <ng-container *ngIf="field.controlType === 4"> </ng-container>
+        </div>
+    </ng-container>
+</div>
+
+<ng-content></ng-content>
+
+<p-toolbar>
+    <div class="p-toolbar-group-left"></div>
+
+    <div class="p-toolbar-group-right">
+        <ng-container *ngFor="let button of buttonList">
+            <p-button
+                [label]="button.title ?? ''"
+                class="p-mr-2"
+                (onClick)="buttonClickHandler(button)"
+            ></p-button>
+        </ng-container>
+    </div>
+</p-toolbar>

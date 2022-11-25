@@ -1,0 +1,26 @@
+.p-mr-2 {
+  margin-right: 0.5rem !important;
+}
+
+p-inputswitch {
+  display: block;
+}
+
+.ng-invalid {
+  border: #720000 2.5px solid;
+}
+
+input:read-only {
+  background-color: #181616;
+  cursor: pointer;
+}
+
+:host ::ng-deep .ng-select-disabled .ng-select-container {
+  background-color: #181616 !important;
+}
+
+:host ::ng-deep .ng-select .ng-select-container {
+  background-color: #17212f;
+  color: white;
+  border: 1px solid #304562;
+}

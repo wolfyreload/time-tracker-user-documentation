@@ -1,0 +1,179 @@
+<p-toolbar *ngIf="tableActionsButtons && tableActionsButtons.length > 0">
+    <div class="p-toolbar-group-left"></div>
+
+    <div class="p-toolbar-group-right">
+        <ng-container *ngFor="let button of tableActionsButtons">
+            <p-button
+                [label]="button.title ?? ''"
+                class="p-mr-2"
+                (onClick)="actionButtonClickHandler(button, $event)"
+            >
+            </p-button>
+        </ng-container>
+    </div>
+</p-toolbar>
+
+<p-table
+    #dt
+    [value]="dataRows"
+    [rows]="tableInfo.rowsPerPage!"
+    [showCurrentPageReport]="true"
+    [rowsPerPageOptions]="tableInfo.rowsPerPageOptions!"
+    [paginator]="tableInfo.enablePaging!"
+    [filterDelay]="0"
+    sortMode="single"
+    [autoLayout]="true"
+    styleClass="p-datatable-striped"
+    [(selection)]="selectedDataRows"
+    [globalFilterFields]="selectedColumns"
+    stateStorage="session"
+    [stateKey]="tableInfo.stateKey!"
+>
+    <ng-template
+        pTemplate="caption"
+        *ngIf="
+            tableInfo.enableClearFilter ||
+            tableInfo.enableGlobalFilter ||
+            tableInfo.enableColumnSelector ||
+            tableInfo.enableExport
+        "
+    >
+        <div class="p-d-flex">
+            <button
+                *ngIf="tableInfo.enableClearFilter"
+                pButton
+                label="Clear"
+                class="p-button-outlined"
+                icon="pi pi-filter-slash"
+                (click)="clearFilters(dt)"
+            ></button>
+            <div class="p-ml-auto">
+                <p-multiSelect
+                    *ngIf="tableInfo.enableColumnSelector"
+                    [options]="columns"
+                    [(ngModel)]="selectedColumns"
+                    optionLabel="header"
+                    optionValue="field"
+                    selectedItemsLabel="{0} columns selected"
+                    class="select-columns-control"
+                    placeholder="Choose Columns"
+                    (onChange)="onVisibleColumnsChange()"
+                >
+                </p-multiSelect>
+                <span *ngIf="tableInfo.enableGlobalFilter" class="p-input-icon-left">
+                    <i class="pi pi-search"></i>
+                    <input
+                        pInputText
+                        type="text"
+                        [(ngModel)]="globalFilterString"
+                        (input)="globalFilterTable(dt, $event)"
+                        placeholder="Search"
+                    />
+                </span>
+            </div>
+        </div>
+    </ng-template>
+    <ng-template pTemplate="header">
+        <tr>
+            <th *ngIf="tableInfo.enableSelectable" style="width: 3rem; padding-left: 6px">
+                <p-tableHeaderCheckbox *ngIf="tableInfo.enableSelectAll"></p-tableHeaderCheckbox>
+            </th>
+            <ng-container *ngFor="let col of columns">
+                <th
+                    *ngIf="col.isVisible"
+                    [style.width]="col.width !== undefined ? col.width : 'auto'"
+                    [pSortableColumn]="tableInfo.enableSorting ? col.field : ''"
+                >
+                    {{ col.header }}
+                    <p-sortIcon *ngIf="tableInfo.enableSorting" [field]="col.field"> </p-sortIcon>
+                    <p-columnFilter
+                        *ngIf="tableInfo.enableHeadingFilters"
+                        type="text"
+                        matchMode="contains"
+                        [field]="col.field"
+                        display="menu"
+                        [showOperator]="false"
+                    ></p-columnFilter>
+                </th>
+            </ng-container>
+            <th *ngIf="tableRowActions.length > 0">Actions</th>
+        </tr>
+        <tr *ngIf="tableInfo.enableFilterRow">
+            <th *ngIf="tableInfo.enableSelectable"></th>
+            <ng-container *ngFor="let col of columns">
+                <th *ngIf="col.isVisible">
+                    <input
+                        *ngIf="
+                            checkPropertyType(col.field, 'string') ||
+                            checkPropertyType(col.field, 'number') ||
+                            checkPropertyType(col.field, 'object')
+                        "
+                        pInputText
+                        type="text"
+                        (input)="filterTableColumn(dt, $event, col.field)"
+                        class="ui-column-filter"
+                        [value]="col.initialValue !== undefined ? col.initialValue : ''"
+                    />
+                    <p-dropdown
+                        *ngIf="checkPropertyType(col.field, 'boolean')"
+                        [options]="booleanFilters"
+                        optionLabel="name"
+                        optionValue="id"
+                        (onChange)="dt.filter($event.value, col.field, 'equals')"
+                        autoWidth="false"
+                        [style]="{ width: '100%' }"
+                        [appendTo]="'body'"
+                    >
+                    </p-dropdown>
+                </th>
+            </ng-container>
+
+            <th *ngIf="tableRowActions.length > 0"></th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-model>
+        <tr>
+            <td *ngIf="tableInfo.enableSelectable">
+                <p-tableCheckbox [value]="model"></p-tableCheckbox>
+            </td>
+            <ng-container *ngFor="let col of columns">
+                <td *ngIf="col.isVisible">
+                    <span class="p-column-title">{{ col.header }}</span>
+                    <ng-container
+                        *ngIf="
+                            checkPropertyType(col.field, 'string') ||
+                            checkPropertyType(col.field, 'number') ||
+                            checkPropertyType(col.field, 'object')
+                        "
+                    >
+                        <ng-container *ngIf="!col.maxCharacters">
+                            {{ model[col.field] }}
+                        </ng-container>
+                        <ng-container *ngIf="col.maxCharacters">
+                            <span [title]="model[col.field]">{{
+                                limitCharacters(model[col.field], col.maxCharacters)
+                            }}</span>
+                        </ng-container>
+                    </ng-container>
+
+                    <ng-container *ngIf="checkPropertyType(col.field, 'boolean')">
+                        <p-inputSwitch
+                            [(ngModel)]="model[col.field]"
+                            [disabled]="true"
+                        ></p-inputSwitch>
+                    </ng-container>
+                </td>
+            </ng-container>
+
+            <td *ngIf="tableRowActions.length > 0">
+                <div class="grid-button-container">
+                    <div class="grid-button-wrapper" *ngFor="let action of tableRowActions">
+                        <p-button (click)="onActionClick(action, model, $event)">{{
+                            action.title
+                        }}</p-button>
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </ng-template>
+</p-table>

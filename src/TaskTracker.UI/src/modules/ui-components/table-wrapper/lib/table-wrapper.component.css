@@ -1,0 +1,46 @@
+.p-column-filter {
+  width: 100%;
+}
+
+:host ::ng-deep .p-column-filter-menu {
+  display: inline-block;
+}
+
+:host ::ng-deep .pi-filter-icon {
+  font-size: 0.8rem;
+}
+
+:host ::ng-deep .p-column-filter {
+  vertical-align: middle;
+}
+
+.select-columns-control {
+  min-width: 200px;
+  margin-right: 10px;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-thead > tr > th {
+  /* don't allow headings to go to new line */
+  white-space: nowrap;
+  padding: 0.4rem 0.4rem;
+}
+
+:host ::ng-deep .p-datatable .p-datatable-tbody > tr > td {
+  padding: 0.4rem 0.4rem;
+}
+
+:host ::ng-deep .p-inputtext {
+  width: 100%;
+}
+
+:host ::ng-deep .p-toolbar {
+  padding: 0.6rem;
+  border: none;
+  margin-top: -72px;
+  margin-bottom: 5px;
+}
+
+.grid-button-wrapper {
+  display: inline-block;
+  margin-left: 5px;
+}
