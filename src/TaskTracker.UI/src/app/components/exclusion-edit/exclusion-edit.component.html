@@ -5,7 +5,7 @@
     styleClass="dialog"
 >
     <ui-table-wrapper
-        *ngIf="tableData && !formData"
+        *ngIf="!formData"
         [tableInfo]="tableInfo"
         [dataRows]="tableData"
         (onRowActionClicked)="onRowActionClickedHandler($event)"

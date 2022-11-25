@@ -36,7 +36,7 @@ export class ExclusionEditComponent implements OnInit {
     rowButtonList: [{ name: 'Edit' }, { name: 'Delete' }],
     tableActionButtonList: [{ name: 'Add' }]
   };
-  tableData: Array<ExclusionListModel> | undefined;
+  tableData: Array<ExclusionListModel> = [];
   form: IForm<ExclusionEditModel> = {
     formName: 'exclusion-edit',
     fieldList: [
