@@ -67,14 +67,18 @@ export class CaptureViewPageComponent implements OnInit {
   onBackClick() {
     let date = new Date(this.selectedDate);
     date.setDate(date.getDate() - 1);
-    this.selectedDate = formatDate(date, 'yyyy-MM-dd', this.locale);
+    let dateAsString = formatDate(date, 'yyyy-MM-dd', this.locale);
+    this._router.navigate(['/capture', dateAsString]);
+    this.selectedDate = dateAsString;
     this.refreshTasks(this.selectedDate);
   }
 
   onForwardClick() {
     let date = new Date(this.selectedDate);
     date.setDate(date.getDate() + 1);
-    this.selectedDate = formatDate(date, 'yyyy-MM-dd', this.locale);
+    let dateAsString = formatDate(date, 'yyyy-MM-dd', this.locale);
+    this._router.navigate(['/capture', dateAsString]);
+    this.selectedDate = dateAsString;
     this.refreshTasks(this.selectedDate);
   }
 
