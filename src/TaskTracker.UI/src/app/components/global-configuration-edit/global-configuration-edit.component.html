@@ -5,18 +5,18 @@
     styleClass="dialog"
 >
     <form [formGroup]="formGroup">
-        <div class="grid p-fluid">
-            <div class="field col-12 md:col-4">
+        <div class="p-grid p-fluid">
+            <div class="p-field p-col-4">
                 <label>Screen Poll Interval (In Minutes)</label>
                 <input pInputText type="number" formControlName="screenPollIntervalInMinutes" />
             </div>
 
-            <div class="field col-12 md:col-4">
+            <div class="p-field p-col-4">
                 <label>Idle Time Threshold (In Minutes)</label>
                 <input pInputText type="number" formControlName="idleTimeThresholdMinutes" />
             </div>
 
-            <div class="field col-12 md:col-4">
+            <div class="p-field p-col-4">
                 <label>No Activity Threshold (In Minutes)</label>
                 <input pInputText type="number" formControlName="noActivityThresholdInMinutes" />
             </div>
