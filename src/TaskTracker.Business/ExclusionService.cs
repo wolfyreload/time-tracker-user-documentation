@@ -55,4 +55,13 @@ public class ExclusionService
 
         _dbContext.SaveChanges();
     }
+
+    public void DeleteExclusion(int exclusionId)
+    {
+        var dbExclusion = _dbContext.Exclusion.Find(exclusionId);
+        if (dbExclusion == null)
+            return;
+        _dbContext.Exclusion.Remove(dbExclusion);
+        _dbContext.SaveChanges();
+    }
 }

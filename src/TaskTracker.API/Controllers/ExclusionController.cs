@@ -28,4 +28,10 @@ public class ExclusionController : ControllerBase
     {
         _service.UpdateExclusion(model);
     }
+
+    [HttpDelete]
+    public void DeleteExclusion(int exclusionID)
+    {
+        _service.DeleteExclusion(exclusionID);
+    }
 }

@@ -15,6 +15,7 @@ import { ExclusionEditModel } from '../models/exclusion-edit-model';
 class ExclusionService extends __BaseService {
   static readonly GetExclusionListPath = '/api/Exclusion/GetExclusionList';
   static readonly UpdateExclusionPath = '/api/Exclusion/UpdateExclusion';
+  static readonly DeleteExclusionPath = '/api/Exclusion/DeleteExclusion';
 
   constructor(config: __Configuration, http: HttpClient) {
     super(config, http);
@@ -78,6 +79,39 @@ class ExclusionService extends __BaseService {
    */
   UpdateExclusion(model: ExclusionEditModel): __Observable<null> {
     return this.UpdateExclusionResponse(model).pipe(__map((_r) => _r.body as null));
+  }
+
+  /**
+   * @param exclusionID undefined
+   */
+  DeleteExclusionResponse(exclusionID?: number): __Observable<__StrictHttpResponse<null>> {
+    let __params = this.newParams();
+    let __headers = new HttpHeaders();
+    let __body: any = null;
+    if (exclusionID != null) __params = __params.set('exclusionID', exclusionID.toString());
+    let req = new HttpRequest<any>(
+      'DELETE',
+      this.rootUrl + `/api/Exclusion/DeleteExclusion`,
+      __body,
+      {
+        headers: __headers,
+        params: __params,
+        responseType: 'json'
+      }
+    );
+
+    return this.http.request<any>(req).pipe(
+      __filter((_r) => _r instanceof HttpResponse),
+      __map((_r) => {
+        return _r as __StrictHttpResponse<null>;
+      })
+    );
+  }
+  /**
+   * @param exclusionID undefined
+   */
+  DeleteExclusion(exclusionID?: number): __Observable<null> {
+    return this.DeleteExclusionResponse(exclusionID).pipe(__map((_r) => _r.body as null));
   }
 }
 
