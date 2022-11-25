@@ -5,14 +5,12 @@ BuildStartTime="$(date +%s)"
 # Cleanup
 rm -R ./Staging
 rm -R ./Release
-rm -R ./Docker/Staging
 rm ./deb/time-tracker.deb
 rm -r ./deb/time-tracker/opt
 
 # Make directories needed for the build
 mkdir -p ./Assets
 mkdir -p ./deb/time-tracker/DEBIAN/
-mkdir -p ./Docker/Staging/
 mkdir -p ./deb/time-tracker/opt/TimeTracker/
 
 set -e
@@ -66,21 +64,6 @@ make_windows_zip () {
   popd || exit
 }
 
-make_windows_exe () {
-    echo "Copy files to Docker location (we have a separate docker folder so we don't need to play with the .dockerignore files)"
-    cp -r ./Release/Windows/* ./Docker/Staging/
-    
-    echo "Make exe installer by using docker"
-    pushd Docker || exit
-    docker build ./ -f dockerbuild.dockerfile -t docker-exe-installer
-    popd || exit
-    
-    echo "create docker container so we can copy the assets"
-    docker container rm docker-exe-installer --force
-    docker create -ti --name docker-exe-installer docker-exe-installer /bin/ash
-    docker cp docker-exe-installer:/app/ ./Assets/  
-}
-
 make_deb () {
     gitVersion=$(git describe --tags)
     gitVersion=${gitVersion//[$'\r\n']} # strip out new line chars in the gitversion
@@ -99,7 +82,6 @@ build_api
 build_frontend
 make_linux_zip
 make_windows_zip
-make_windows_exe
 make_deb
 
 BuildDuration=$[ $(date +%s) - ${BuildStartTime} ]
