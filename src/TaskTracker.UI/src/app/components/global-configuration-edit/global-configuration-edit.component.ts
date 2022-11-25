@@ -6,29 +6,61 @@ import { InputTextModule } from 'primeng/inputtext';
 import { ToolbarModule } from 'primeng/toolbar';
 import { ButtonModule } from 'primeng/button';
 import { GlobalConfigurationEditModel } from '../../../modules/client-api/models/global-configuration-edit-model';
+import { FormWrapperModule, IButtonAction, IControlType, IForm } from '@ui-components/form-wrapper';
+import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-global-configuration-edit',
   templateUrl: './global-configuration-edit.component.html',
   styleUrls: ['./global-configuration-edit.component.css'],
-  imports: [DialogModule, ReactiveFormsModule, InputTextModule, ToolbarModule, ButtonModule],
+  imports: [
+    DialogModule,
+    ReactiveFormsModule,
+    InputTextModule,
+    ToolbarModule,
+    ButtonModule,
+    FormWrapperModule,
+    NgIf
+  ],
   standalone: true
 })
 export class GlobalConfigurationEditComponent implements OnInit {
   @Output() onClosedEvent = new EventEmitter<void>();
-
   showDialog: boolean = true;
-  formGroup: FormGroup = new FormGroup<any>({
-    screenPollIntervalInMinutes: new FormControl(1, [Validators.required]),
-    idleTimeThresholdMinutes: new FormControl(5, [Validators.required]),
-    noActivityThresholdInMinutes: new FormControl(3, [Validators.required])
-  });
+
+  form: IForm<GlobalConfigurationEditModel> = {
+    formName: 'global-form-edit',
+    fieldList: [
+      {
+        name: 'screenPollIntervalInMinutes',
+        title: 'Screen Poll Interval (In Minutes)',
+        fieldType: 'number'
+      },
+      {
+        name: 'idleTimeThresholdMinutes',
+        title: 'Idle Time Threshold (In Minutes)',
+        fieldType: 'number'
+      },
+      {
+        name: 'noActivityThresholdInMinutes',
+        title: 'No Activity Threshold (In Minutes)',
+        fieldType: 'number'
+      },
+      {
+        name: 'isAutoStartEnabled',
+        title: 'Auto Start Application',
+        controlType: IControlType.switch
+      }
+    ],
+    buttonList: [{ name: 'Save' }]
+  };
+  formData: GlobalConfigurationEditModel | undefined;
 
   constructor(private _globalConfigurationService: GlobalConfigurationService) {}
 
   ngOnInit(): void {
     this._globalConfigurationService.GetGlobalConfigurationSettings().subscribe((settings) => {
-      this.formGroup.setValue(settings);
+      this.formData = settings;
     });
   }
 
@@ -36,8 +68,8 @@ export class GlobalConfigurationEditComponent implements OnInit {
     this.onClosedEvent.emit();
   }
 
-  onSaveClickHandler() {
-    let model: GlobalConfigurationEditModel = this.formGroup.value;
+  onSaveClickHandler(event: IButtonAction<GlobalConfigurationEditModel>) {
+    let model = event.data;
     this._globalConfigurationService.UpdateGlobalConfigurationSettings(model).subscribe(() => {
       this.onClosedEvent.emit();
     });

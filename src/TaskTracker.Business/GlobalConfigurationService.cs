@@ -1,4 +1,5 @@
-﻿using TaskTracker.Business.Model.GlobalConfiguration;
+﻿using TaskTracker.Business.Helpers;
+using TaskTracker.Business.Model.GlobalConfiguration;
 using TaskTracker.Database;
 
 namespace TaskTracker.Business;
@@ -20,7 +21,8 @@ public class GlobalConfigurationService
                 GlobalConfigurationSettings.ScreenPollIntervalInSeconds / 60,
             NoActivityThresholdInMinutes =
                 GlobalConfigurationSettings.NoActivityThresholdInSeconds / 60,
-            IdleTimeThresholdMinutes = GlobalConfigurationSettings.IdleTimeThresholdSeconds / 60
+            IdleTimeThresholdMinutes = GlobalConfigurationSettings.IdleTimeThresholdSeconds / 60,
+            IsAutoStartEnabled = GlobalConfigurationSettings.IsAutoStartEnabled
         };
 
         return model;
@@ -33,6 +35,8 @@ public class GlobalConfigurationService
         GlobalConfigurationSettings.NoActivityThresholdInSeconds =
             model.NoActivityThresholdInMinutes * 60;
         GlobalConfigurationSettings.IdleTimeThresholdSeconds = model.IdleTimeThresholdMinutes * 60;
+        GlobalConfigurationSettings.IsAutoStartEnabled = model.IsAutoStartEnabled;
+        AutoStartHelper.SetAutoStart(model.IsAutoStartEnabled);
         GlobalConfigurationSettings.SaveSettings(_dbContext);
     }
 }

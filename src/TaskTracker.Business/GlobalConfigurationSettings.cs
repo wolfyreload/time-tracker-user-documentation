@@ -13,6 +13,7 @@ public static class GlobalConfigurationSettings
     public static int IdleTimeThresholdSeconds { get; set; }
     public static string ConnectionString { get; private set; } = "Data Source=time-tracker.db";
     public static string? UserDataPath { get; set; }
+    public static bool IsAutoStartEnabled { get; set; }
 
     public static void Load(string connectionString)
     {
@@ -38,6 +39,7 @@ public static class GlobalConfigurationSettings
                 180
             );
             IdleTimeThresholdSeconds = GetSettingInt(settingList, "IdleTimeThresholdSeconds", 300);
+            IsAutoStartEnabled = GetSettingInt(settingList, "IsAutoStartEnabled", 0) == 1;
         }
         catch (SqliteException ex)
         {
@@ -70,6 +72,7 @@ public static class GlobalConfigurationSettings
         updateSetting(settingList, "ScreenPollIntervalInSeconds", ScreenPollIntervalInSeconds);
         updateSetting(settingList, "NoActivityThresholdInSeconds", NoActivityThresholdInSeconds);
         updateSetting(settingList, "IdleTimeThresholdSeconds", IdleTimeThresholdSeconds);
+        updateSetting(settingList, "IsAutoStartEnabled", IsAutoStartEnabled ? 1 : 0);
         dbContext.SaveChanges();
     }
 
@@ -79,7 +82,12 @@ public static class GlobalConfigurationSettings
         int newSettingValue
     )
     {
-        settingList.First(s => s.ConfigurationName == settingName).ConfigurationValue =
-            newSettingValue.ToString();
+        var dbSetting = settingList.FirstOrDefault(s => s.ConfigurationName == settingName);
+        if (dbSetting == null)
+        {
+            dbSetting = new GlobalConfigurationDatabaseModel() { ConfigurationName = settingName };
+            settingList.Add(dbSetting);
+        }
+        dbSetting.ConfigurationValue = newSettingValue.ToString();
     }
 }
