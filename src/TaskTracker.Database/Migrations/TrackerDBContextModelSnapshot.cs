@@ -82,6 +82,34 @@ namespace TaskTracker.Database.Migrations
                     b.ToTable("Client");
                 });
 
+            modelBuilder.Entity("TaskTracker.Database.Model.ExclusionDatabaseModel", b =>
+                {
+                    b.Property<int>("ExclusionID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ApplicationNameLike")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsHideApplicationName")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsHideScreenshot")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsHideWindowName")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("WindowNameLike")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("ExclusionID");
+
+                    b.ToTable("Exclusion");
+                });
+
             modelBuilder.Entity("TaskTracker.Database.Model.GlobalConfigurationDatabaseModel", b =>
                 {
                     b.Property<string>("ConfigurationName")

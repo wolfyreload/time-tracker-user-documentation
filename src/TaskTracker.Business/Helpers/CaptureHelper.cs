@@ -16,6 +16,8 @@ public static class CaptureHelper
         );
         if (dbCaptureModel == null)
         {
+            removeSensitiveCaptureInformation(dbContext, captureModel);
+
             var dbApplication = getDBApplication(
                 dbContext,
                 captureModel.WindowInformation.ApplicationPath
@@ -44,6 +46,36 @@ public static class CaptureHelper
 
         dbContext.SaveChanges();
         return dbCaptureModel.TimeCaptureID;
+    }
+
+    private static void removeSensitiveCaptureInformation(
+        TrackerDBContext dbContext,
+        TimeCaptureModel captureModel
+    )
+    {
+        var applicationPath = captureModel.WindowInformation.ApplicationPath;
+        var windowTitle = captureModel.WindowInformation.WindowTitle;
+        var dbExclusionList = dbContext.Exclusion.ToArray();
+        var dbExclude = dbExclusionList.FirstOrDefault(
+            e =>
+                applicationPath.Contains(
+                    e.ApplicationNameLike,
+                    StringComparison.InvariantCultureIgnoreCase
+                )
+                && windowTitle.Contains(
+                    e.WindowNameLike,
+                    StringComparison.InvariantCultureIgnoreCase
+                )
+        );
+        if (dbExclude == null)
+            return;
+
+        if (dbExclude.IsHideScreenshot)
+            captureModel.WindowInformation.Screenshot = null;
+        if (dbExclude.IsHideApplicationName)
+            captureModel.WindowInformation.ApplicationPath = "HIDDEN";
+        if (dbExclude.IsHideWindowName)
+            captureModel.WindowInformation.WindowTitle = "HIDDEN";
     }
 
     private static ApplicationInformationDatabaseModel getDBApplication(

@@ -4,9 +4,9 @@ namespace TaskTracker.Business.Model;
 
 public class WindowInformationModel
 {
-    public string WindowTitle { get; init; } = null!;
-    public string ApplicationPath { get; init; } = null!;
-    public byte[]? Screenshot { get; init; }
+    public string WindowTitle { get; internal set; } = null!;
+    public string ApplicationPath { get; internal set; } = null!;
+    public byte[]? Screenshot { get; internal set; }
 
     public override string ToString()
     {
