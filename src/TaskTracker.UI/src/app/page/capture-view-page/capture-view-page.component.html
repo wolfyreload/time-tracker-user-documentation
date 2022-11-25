@@ -16,7 +16,8 @@
     </div>
 
     <div class="p-toolbar-group-right">
-        <p-button label="Edit Global Settings" (onClick)="showGlobalSettings = true"></p-button>
+        <p-button label="Exclusions" (onClick)="showExclusionSettings = true"></p-button>
+        <p-button label="Global Settings" (onClick)="showGlobalSettings = true"></p-button>
         <p-button label="Summary" (onClick)="exportClickEventHandler()"></p-button>
         <p-button
             *ngIf="showAllocateTimeButton"
@@ -129,6 +130,9 @@
     *ngIf="showGlobalSettings"
     (onClosedEvent)="showGlobalSettings = false"
 ></app-global-configuration-edit>
+
+<app-exclusion-edit *ngIf="showExclusionSettings" (onClosedEvent)="showExclusionSettings = false">
+</app-exclusion-edit>
 
 <p-contextMenu
     [model]="contextMenuItems"

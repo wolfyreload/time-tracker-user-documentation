@@ -1,0 +1,21 @@
+<p-dialog
+    [header]="'Exclusions'"
+    [(visible)]="showDialog"
+    (onHide)="onHideHandler()"
+    styleClass="dialog"
+>
+    <ui-table-wrapper
+        *ngIf="tableData && !formData"
+        [tableInfo]="tableInfo"
+        [dataRows]="tableData"
+        (onRowActionClicked)="onRowActionClickedHandler($event)"
+        (onActionClicked)="onTableActionClickedHandler($event)"
+    ></ui-table-wrapper>
+    <ui-form-wrapper
+        *ngIf="formData"
+        [form]="form"
+        [formData]="formData"
+        (formButtonActionEvent)="onFormButtonActionEventHandler($event)"
+    >
+    </ui-form-wrapper>
+</p-dialog>

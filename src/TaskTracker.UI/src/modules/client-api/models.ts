@@ -5,6 +5,8 @@ export { ProjectInformationList } from './models/project-information-list';
 export { TimeCaptureEditModel } from './models/time-capture-edit-model';
 export { CaptureViewListModel } from './models/capture-view-list-model';
 export { ScreenshotModel } from './models/screenshot-model';
+export { ExclusionListModel } from './models/exclusion-list-model';
+export { ExclusionEditModel } from './models/exclusion-edit-model';
 export { GlobalConfigurationEditModel } from './models/global-configuration-edit-model';
 export { TimeSummaryItemModel } from './models/time-summary-item-model';
 export { TimeSummaryListModel } from './models/time-summary-list-model';

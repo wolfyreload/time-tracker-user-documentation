@@ -1,0 +1,7 @@
+:host ::ng-deep .p-dialog {
+  height: 70vh;
+}
+
+:host ::ng-deep .p-dialog-content {
+  overflow: hidden;
+}

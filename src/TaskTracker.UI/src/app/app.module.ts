@@ -16,6 +16,7 @@ import { ConfirmationService } from 'primeng/api';
     ApiModule.forRoot({ rootUrl: environment.baseUrl })
   ],
   providers: [ConfirmationService],
+  exports: [],
   bootstrap: [AppComponent]
 })
 export class AppModule {}

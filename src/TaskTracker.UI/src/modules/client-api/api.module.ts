@@ -6,6 +6,7 @@ import { ApiConfiguration, ApiConfigurationInterface } from './api-configuration
 import { CaptureTimeBulkService } from './services/capture-time-bulk.service';
 import { CaptureTimeService } from './services/capture-time.service';
 import { CaptureViewService } from './services/capture-view.service';
+import { ExclusionService } from './services/exclusion.service';
 import { GlobalConfigurationService } from './services/global-configuration.service';
 import { TimeSummaryService } from './services/time-summary.service';
 
@@ -21,6 +22,7 @@ import { TimeSummaryService } from './services/time-summary.service';
     CaptureTimeBulkService,
     CaptureTimeService,
     CaptureViewService,
+    ExclusionService,
     GlobalConfigurationService,
     TimeSummaryService
   ]

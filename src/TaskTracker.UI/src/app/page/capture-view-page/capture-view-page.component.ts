@@ -14,6 +14,8 @@ import { CaptureTaskViewComponent } from '../../components/capture-task-view/cap
 import { GlobalConfigurationEditComponent } from '../../components/global-configuration-edit/global-configuration-edit.component';
 import { ContextMenuModule } from 'primeng/contextmenu';
 import { MenuItem } from 'primeng/api';
+import { AppModule } from '../../app.module';
+import { ExclusionEditComponent } from '../../components/exclusion-edit/exclusion-edit.component';
 
 @Component({
   selector: 'app-capture-view-page-page',
@@ -30,7 +32,8 @@ import { MenuItem } from 'primeng/api';
     CaptureTaskViewComponent,
     GlobalConfigurationEditComponent,
     NgStyle,
-    ContextMenuModule
+    ContextMenuModule,
+    ExclusionEditComponent
   ],
   standalone: true
 })
@@ -47,6 +50,7 @@ export class CaptureViewPageComponent implements OnInit {
   showAllocateTimeButton: boolean = false;
   showGlobalSettings: boolean = false;
   contextMenuItems: MenuItem[] = [];
+  showExclusionSettings: boolean = false;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,

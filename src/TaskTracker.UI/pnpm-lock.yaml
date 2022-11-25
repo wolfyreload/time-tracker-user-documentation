@@ -15,7 +15,7 @@ specifiers:
   '@ng-select/ng-select': ^9.0.2
   ng-swagger-gen: ^2.3.1
   prettier: 2.7.1
-  primeflex: ^3.2.1
+  primeflex: ^2.0.0
   primeicons: ^6.0.1
   primeng: ^14.1.2
   rxjs: ~7.5.0
@@ -33,7 +33,7 @@ dependencies:
   '@angular/platform-browser-dynamic': 14.2.8_iywgoyehgskqliodutdrtqowny
   '@angular/router': 14.2.8_hsyve4xtwcwpaazpewcxlz4zle
   '@ng-select/ng-select': 9.0.2_w73blzd3mt3jkyhmxyg2ss46gq
-  primeflex: 3.2.1
+  primeflex: 2.0.0
   primeicons: 6.0.1
   primeng: 14.1.2_twxzmqwytag4r52we4rjwui6ki
   rxjs: 7.5.7
@@ -5606,8 +5606,8 @@ packages:
     engines: {node: '>=6'}
     dev: true
 
-  /primeflex/3.2.1:
-    resolution: {integrity: sha512-sGDJ4mh2fG19xa1yc4IPGSQ8MUMyu5nU+tYnl27AFuFHhX8XwEA7fWCtWyBbclclVhXtre+Kf9WobWPnfxWAEQ==}
+  /primeflex/2.0.0:
+    resolution: {integrity: sha512-t6AG3iRI1rh04uI+9nC4JSlbKfA8PnpRDFtjyqi3rDSLRgdfOuhIiunJbjVQ4alnnCfuQAAbVyde1AKN9QxT/w==}
     dev: false
 
   /primeicons/6.0.1:

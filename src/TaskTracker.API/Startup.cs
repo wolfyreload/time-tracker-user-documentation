@@ -43,6 +43,7 @@ public class Startup
         services.AddScoped<CaptureViewService>();
         services.AddScoped<TimeSummaryService>();
         services.AddScoped<GlobalConfigurationService>();
+        services.AddScoped<ExclusionService>();
         services.AddSingleton<WatcherService>();
 
         services.AddMvc(options =>
