@@ -30,6 +30,8 @@ build_api () {
   cp ./Staging/temp/*.dll ./Release/Windows/ -f
   cp ./Staging/temp/*.dll ./Release/Linux/ -f
   rm -R ./Staging  
+  cp ./README-Linux.md ./Release/Linux/
+  cp ./README-Windows.md ./Release/Windows/
 }
 
 build_frontend () {
@@ -48,7 +50,6 @@ build_frontend () {
 make_linux_zip () {
   echo "make service executable and copy platform dependant README files"
   chmod +x ./Release/Linux/TimeTrackerService
-  cp ./README-Linux.md ./Release/Linux/
   
   pushd ./Release/Linux/ || exit
   gitVersion=$(git describe --tags)
