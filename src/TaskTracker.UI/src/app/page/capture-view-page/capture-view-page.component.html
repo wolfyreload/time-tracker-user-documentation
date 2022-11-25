@@ -45,7 +45,7 @@
                     [class.captured]="task.projectName"
                     [class.uncaptured]="!task.projectName"
                     [class.search-matches]="task.searchMatches"
-                    (mouseenter)="onHoverLeaveTaskHandler()"
+                    (mouseenter)="onHoverTaskHandler(task)"
                     (click)="onCapturedClickHandler(task)"
                     (contextmenu)="showCaptureContextMenu($event, task)"
                 ></div>
