@@ -41,7 +41,8 @@ public class TrackerDBContext : DbContext
                     {
                         ConfigurationName = "IdleTimeThresholdSeconds",
                         ConfigurationValue = "300"
-                    }
+                    },
+                    new() { ConfigurationName = "IsAutoStartEnabled", ConfigurationValue = "0" }
                 }
             );
     }

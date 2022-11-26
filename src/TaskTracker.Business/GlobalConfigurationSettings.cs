@@ -84,10 +84,7 @@ public static class GlobalConfigurationSettings
     {
         var dbSetting = settingList.FirstOrDefault(s => s.ConfigurationName == settingName);
         if (dbSetting == null)
-        {
-            dbSetting = new GlobalConfigurationDatabaseModel() { ConfigurationName = settingName };
-            settingList.Add(dbSetting);
-        }
+            throw new Exception($"Invalid configuration setting '{settingName}'");
         dbSetting.ConfigurationValue = newSettingValue.ToString();
     }
 }

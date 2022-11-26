@@ -138,6 +138,11 @@ namespace TaskTracker.Database.Migrations
                         {
                             ConfigurationName = "IdleTimeThresholdSeconds",
                             ConfigurationValue = "300"
+                        },
+                        new
+                        {
+                            ConfigurationName = "IsAutoStartEnabled",
+                            ConfigurationValue = "0"
                         });
                 });
 
