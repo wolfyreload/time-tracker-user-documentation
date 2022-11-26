@@ -16,7 +16,7 @@ public static class AutoStartHelper
                 $@"
 [Desktop Entry]
 Type=Application
-Exec={Directory.GetCurrentDirectory()}/TimeTrackerService
+Exec={Directory.GetCurrentDirectory()}/TimeTrackerService --SkipLaunchBrowser
 Hidden=false
 NoDisplay=false
 X-GNOME-Autostart-enabled=true
@@ -48,6 +48,7 @@ Comment=
             var shortcutLink = (IShellLink)new ShellLink();
             shortcutLink.SetDescription("Task Tracker Service");
             shortcutLink.SetPath(applicationPath);
+            shortcutLink.SetArguments("--SkipLaunchBrowser");
             var shortcutFile = (IPersistFile)shortcutLink;
             var fileInfo = new FileInfo(shortcutFilePath);
             switch (isAutoStartEnabled)
