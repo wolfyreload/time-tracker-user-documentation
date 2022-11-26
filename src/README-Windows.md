@@ -1,7 +1,7 @@
 # Installation
 
 To install and run Time Tracker on Windows you first need to install
-the [dotnet 6 hosting bundle](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-aspnetcore-6.0.11-windows-hosting-bundle-installer)
+the [dotnet 6 hosting bundle](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-aspnetcore-6.0.11-windows-hosting-bundle-installer) unless you are using the portable version.
 
 Take the zip file and extract it anywhere on your computer. Start the application by running the TimeTrackerService.exe
 file.

@@ -67,6 +67,13 @@ make_windows_zip () {
   popd || exit
 }
 
+make_windows_self_contained_zip () {
+  echo "zipping assets for deployment"
+  pushd ./Release/WindowsSelfContained/ || exit
+  zip -9 -r -q ../../Assets/TimeTracker.Windows.Portal."${gitVersion}".zip *
+  popd || exit
+}
+
 make_deb () {
     echo "making deb file"
     cp deb-control-source ./deb/time-tracker/DEBIAN/control -f
@@ -82,6 +89,7 @@ build_api
 build_frontend
 make_linux_zip
 make_windows_zip
+make_windows_self_contained_zip
 make_deb
 
 BuildDuration=$[ $(date +%s) - ${BuildStartTime} ]
