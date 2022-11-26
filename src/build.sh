@@ -21,8 +21,6 @@ set -e
 build_api () {
   pushd ./TaskTracker.API/ || exit
   dotnet clean --verbosity quiet
-  echo "Creating self contained copy of the backend to obscure code"
-  dotnet publish --configuration Release --output ../Staging --runtime win-x64 --self-contained --verbosity quiet
   echo "Creating normal version of backend that needs .net 6 installed"
   dotnet publish --configuration Release --output ../Release/Linux --runtime linux-x64 --self-contained --verbosity quiet \
     /property:PublishSingleFile=True \
