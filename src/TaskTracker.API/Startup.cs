@@ -90,6 +90,8 @@ public class Startup
         dbContext.Database.Migrate();
         Log.Information("Database migration complete");
 
+        app.UseMiddleware<ExceptionHandlingMiddleware>();
+
         app.UseResponseCompression();
 
         app.UseDefaultFiles();
