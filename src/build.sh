@@ -2,6 +2,9 @@
 
 BuildStartTime="$(date +%s)"
 
+gitVersion=$(git describe --tags)
+gitVersion="${gitVersion//[$'\r\n']}"
+
 # Cleanup
 rm -R ./Staging
 rm -R ./Release
@@ -23,11 +26,13 @@ build_api () {
   echo "Creating normal version of backend that needs .net 6 installed"
   dotnet publish --configuration Release --output ../Release/Windows --runtime win-x64 --no-self-contained --verbosity quiet
   dotnet publish --configuration Release --output ../Release/Linux --runtime linux-x64 --self-contained --verbosity quiet
+  dotnet publish --configuration Release --output ../Release/WindowsSelfContained --runtime win-x64 --self-contained --verbosity quiet
   popd
   
   echo "Obscuring C# code to avoid decompiling"
   dotnet tool run obfuscar.console obfuscar.xml -s
   cp ./Staging/temp/*.dll ./Release/Windows/ -f
+  cp ./Staging/temp/*.dll ./Release/WindowsSelfContained/ -f
   cp ./Staging/temp/*.dll ./Release/Linux/ -f
   rm -R ./Staging  
   cp ./README-Linux.md ./Release/Linux/
@@ -37,12 +42,11 @@ build_api () {
 build_frontend () {
   echo "Building frontend"
   pushd ./TaskTracker.UI || exit
-  git describe --tags > ./src/assets/version.txt
-  sed -i 's/\r//' ./src/assets/version.txt
-  sed -i 's/\n//' ./src/assets/version.txt
+  echo "${gitVersion}" > ./src/assets/version.txt
   pnpm i
   npm run build:prod
   cp -R ./dist/* ../Release/Windows/ClientApp/
+  cp -R ./dist/* ../Release/WindowsSelfContained/ClientApp/
   cp -R ./dist/* ../Release/Linux/ClientApp/
   popd || exit
 }
@@ -52,7 +56,6 @@ make_linux_zip () {
   chmod +x ./Release/Linux/TimeTrackerService
   
   pushd ./Release/Linux/ || exit
-  gitVersion=$(git describe --tags)
   tar -czf ../../Assets/TimeTracker.Linux."${gitVersion}".tar.gz *
   popd || exit
 }
@@ -60,15 +63,11 @@ make_linux_zip () {
 make_windows_zip () {
   echo "zipping assets for deployment"
   pushd ./Release/Windows/ || exit
-  gitVersion=$(git describe --tags)
   zip -9 -r -q ../../Assets/TimeTracker.Windows."${gitVersion}".zip *
   popd || exit
 }
 
 make_deb () {
-    gitVersion=$(git describe --tags)
-    gitVersion=${gitVersion//[$'\r\n']} # strip out new line chars in the gitversion
-
     echo "making deb file"
     cp deb-control-source ./deb/time-tracker/DEBIAN/control -f
     sed -i "s|##versionNumber##|${gitVersion}|" ./deb/time-tracker/DEBIAN/control
