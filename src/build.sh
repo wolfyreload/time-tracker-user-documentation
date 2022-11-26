@@ -25,14 +25,12 @@ build_api () {
   dotnet publish --configuration Release --output ../Staging --runtime win-x64 --self-contained --verbosity quiet
   echo "Creating normal version of backend that needs .net 6 installed"
   dotnet publish --configuration Release --output ../Release/Linux --runtime linux-x64 --self-contained --verbosity quiet \
-    /property:PublishTrimmed=True \
     /property:PublishSingleFile=True \
     /property:IncludeNativeLibrariesForSelfExtract=True \
     /property:DebugType=None \
     /property:DebugSymbols=False \
     /property:EnableCompressionInSingleFile=True
   dotnet publish --configuration Release --output ../Release/Windows --runtime win-x64 --self-contained --verbosity quiet \
-    /property:PublishTrimmed=True \
     /property:PublishSingleFile=True \
     /property:IncludeNativeLibrariesForSelfExtract=True \
     /property:DebugType=None \
