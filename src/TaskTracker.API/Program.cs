@@ -24,9 +24,7 @@ public static class Program
         var isProduction =
             Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Production";
 
-        var applicationDirectoryPath = new FileInfo(
-            Assembly.GetEntryAssembly()?.Location!
-        ).DirectoryName;
+        var applicationDirectoryPath = AppContext.BaseDirectory;
         Directory.SetCurrentDirectory(applicationDirectoryPath!);
 
         var isOpenBrowser =
