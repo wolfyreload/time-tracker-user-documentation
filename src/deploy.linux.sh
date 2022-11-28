@@ -15,4 +15,4 @@ killall -e "TimeTrackerService"
 # install new deb
 sudo apt-get -y install ./deb/time-tracker.deb
 
-nohup /opt/TimeTracker/TimeTrackerService &
+nohup /opt/TimeTracker/App/TimeTrackerService &

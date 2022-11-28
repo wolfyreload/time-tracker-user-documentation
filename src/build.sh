@@ -21,7 +21,7 @@ set -e
 obfuscate () {
   path=$1
   pushd "${path}" || exit
-  dotnet dotnet obfuscar.console ../../obfuscar.xml -s
+  dotnet dotnet obfuscar.console ../../../obfuscar.xml -s
   mv ./Obfuscated/*.dll ./
   rm -r Obfuscated
   popd || exit
@@ -34,7 +34,7 @@ build_api () {
   echo "Creating normal version of backend that needs .net 6 installed"
   dotnet publish \
     --configuration Release \
-    --output ../Release/Linux \
+    --output ../Release/Linux/App \
     --runtime linux-x64 \
     --self-contained \
     --verbosity quiet \
@@ -42,7 +42,7 @@ build_api () {
     /property:DebugSymbols=False
   dotnet publish \
     --configuration Release \
-    --output ../Release/Windows \
+    --output ../Release/Windows/App \
     --runtime win-x64 \
     --self-contained \
     --verbosity quiet \
@@ -50,10 +50,11 @@ build_api () {
     /property:DebugSymbols=False
   cp ../README-Linux.md ../Release/Linux/README.md
   cp ../README-Windows.md ../Release/Windows/README.md
+  chmod +x ../Release/Linux/App/TimeTrackerService
   
   # obfuscation
-  obfuscate "../Release/Windows" 
-  obfuscate "../Release/Linux"
+  obfuscate "../Release/Windows/App" 
+  obfuscate "../Release/Linux/App"
   
   popd || exit
 }
@@ -64,15 +65,13 @@ build_frontend () {
   echo "${gitVersion}" > ./src/assets/version.txt
   pnpm i
   npm run build:prod
-  cp -R ./dist/* ../Release/Windows/ClientApp/
-  cp -R ./dist/* ../Release/Linux/ClientApp/
+  cp -R ./dist/* ../Release/Windows/App/ClientApp/
+  cp -R ./dist/* ../Release/Linux/App/ClientApp/
   popd || exit
 }
 
 make_linux_zip () {
   echo "make service executable and copy platform dependant README files"
-  chmod +x ./Release/Linux/TimeTrackerService
-  
   pushd ./Release/Linux/ || exit
   tar -czf ../../Assets/TimeTracker.Linux."${gitVersion}".tar.gz *
   popd || exit
