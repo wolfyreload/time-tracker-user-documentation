@@ -18,25 +18,44 @@ mkdir -p ./deb/time-tracker/opt/TimeTracker/
 
 set -e
 
+obfuscate () {
+  path=$1
+  pushd "${path}" || exit
+  dotnet dotnet obfuscar.console ../../obfuscar.xml -s
+  mv ./Obfuscated/*.dll ./
+  rm -r Obfuscated
+  popd || exit
+}
+
 build_api () {
   pushd ./TaskTracker.API/ || exit
   dotnet clean --verbosity quiet
+  dotnet restore --verbosity quiet
   echo "Creating normal version of backend that needs .net 6 installed"
-  dotnet publish --configuration Release --output ../Release/Linux --runtime linux-x64 --self-contained --verbosity quiet \
-    /property:PublishSingleFile=True \
-    /property:IncludeNativeLibrariesForSelfExtract=True \
+  dotnet publish \
+    --configuration Release \
+    --output ../Release/Linux \
+    --runtime linux-x64 \
+    --self-contained \
+    --verbosity quiet \
     /property:DebugType=None \
-    /property:DebugSymbols=False \
-    /property:EnableCompressionInSingleFile=True
-  dotnet publish --configuration Release --output ../Release/Windows --runtime win-x64 --self-contained --verbosity quiet \
-    /property:PublishSingleFile=True \
-    /property:IncludeNativeLibrariesForSelfExtract=True \
+    /property:DebugSymbols=False
+  dotnet publish \
+    --configuration Release \
+    --output ../Release/Windows \
+    --runtime win-x64 \
+    --self-contained \
+    --verbosity quiet \
     /property:DebugType=None \
-    /property:DebugSymbols=False \
-    /property:EnableCompressionInSingleFile=True
+    /property:DebugSymbols=False
   cp ../README-Linux.md ../Release/Linux/README.md
   cp ../README-Windows.md ../Release/Windows/README.md
-  popd
+  
+  # obfuscation
+  obfuscate "../Release/Windows" 
+  obfuscate "../Release/Linux"
+  
+  popd || exit
 }
 
 build_frontend () {
