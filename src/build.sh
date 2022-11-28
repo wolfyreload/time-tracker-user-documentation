@@ -34,6 +34,8 @@ build_api () {
     /property:DebugType=None \
     /property:DebugSymbols=False \
     /property:EnableCompressionInSingleFile=True
+  cp ../README-Linux.md ../Release/Linux/README.md
+  cp ../README-Windows.md ../Release/Windows/README.md
   popd
 }
 
