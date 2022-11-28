@@ -9,11 +9,19 @@ public class LinuxWindowTracker : IWindowTracker
 {
     private string getWindowTitle()
     {
-        var executable = "/usr/bin/xdotool";
-        var arguments = "getwindowfocus getwindowname";
-        var output = TerminalHelper.RunTerminalAndGetOutput(executable, arguments);
-        Log.Debug($"Detected Window Title: {output}");
-        return output;
+        string? output = null;
+        try
+        {
+            var executable = "/usr/bin/xdotool";
+            var arguments = "getwindowfocus getwindowname";
+            output = TerminalHelper.RunTerminalAndGetOutput(executable, arguments);
+            Log.Debug($"Detected Window Title: {output}");
+        }
+        catch (Exception e)
+        {
+            Log.Error(e, "Error capturing screen title");
+        }
+        return output ?? "UNKNOWN";
     }
 
     private string getApplicationPath()
@@ -31,7 +39,7 @@ public class LinuxWindowTracker : IWindowTracker
         }
         catch (Exception ex)
         {
-            Log.Error(ex, "Failed to get application path");
+            Log.Error(ex, "Error capturing application path");
         }
 
         return fullPath ?? "UNKNOWN";
@@ -39,18 +47,26 @@ public class LinuxWindowTracker : IWindowTracker
 
     private byte[] getScreenshot()
     {
-        var tempFilePath = $"{GlobalConfigurationSettings.UserDataPath}/temp.jpeg";
-        var executable = "scrot";
-        var arguments = $"-F {tempFilePath} --quality 40 --overwrite --focused --border";
-        TerminalHelper.RunTerminalAndGetOutput(executable, arguments);
-        var fileBytes = File.ReadAllBytes(tempFilePath);
-        var tempFile = new FileInfo(tempFilePath);
-        if (tempFile.Exists)
+        try
         {
-            tempFile.Delete();
-        }
+            var tempFilePath = $"{GlobalConfigurationSettings.UserDataPath}/temp.jpeg";
+            var executable = "scrot";
+            var arguments = $"-F {tempFilePath} --quality 40 --overwrite --focused --border";
+            TerminalHelper.RunTerminalAndGetOutput(executable, arguments);
+            var fileBytes = File.ReadAllBytes(tempFilePath);
+            var tempFile = new FileInfo(tempFilePath);
+            if (tempFile.Exists)
+            {
+                tempFile.Delete();
+            }
 
-        return fileBytes;
+            return fileBytes;
+        }
+        catch (Exception e)
+        {
+            Log.Error(e, "Error capturing screenshot");
+            return null!;
+        }
     }
 
     public WindowInformationModel GetWindowInformation()

@@ -7,12 +7,20 @@ public class LinuxIdleTracker : IIdleTracker
 {
     private int getIdleTimeSeconds()
     {
-        var executable = "xprintidle";
-        var arguments = "";
-        var output = TerminalHelper.RunTerminalAndGetOutput(executable, arguments);
-        var idleTimeSeconds = int.Parse(output) / 1000;
-
-        return idleTimeSeconds;
+        try
+        {
+            var executable = "xprintidle";
+            var arguments = "";
+            var output = TerminalHelper.RunTerminalAndGetOutput(executable, arguments);
+            Log.Debug($"xprintidle output: {output}");
+            var idleTimeSeconds = int.Parse(output) / 1000;
+            return idleTimeSeconds;
+        }
+        catch (Exception e)
+        {
+            Log.Error(e, "Error capturing idle time");
+            return 0;
+        }
     }
 
     public bool IsUserIdle()
