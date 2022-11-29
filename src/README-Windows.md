@@ -3,10 +3,10 @@
 Take the zip file and extract it anywhere on your computer. Start the application by running the TimeTrackerService.exe
 file.
 
-Pin create a shortcut to application <http://127.0.0.1:8093> in Chrome or Edge to use the application
+Start the application by running the batch executable **TimeTrackerService.bat**. Pin create a shortcut to application <http://127.0.0.1:8093>
 
-If you want to set the application to start up automatically, select the **Global Settings** button, toggle **Auto Start
-Application** and click on the **Save** button.
+If you want to disable the auto start of the application, select the **Global Settings** button, set **Auto Start
+Application** to disabled and click on the **Save** button.
 
 # User files location
 

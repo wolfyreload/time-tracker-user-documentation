@@ -34,6 +34,13 @@ public static class Program
         {
             UrlHelper.OpenUrl("http://127.0.0.1:8093");
         }
+        var isAutoStart =
+            Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Production"
+            && args.Contains("--EnableAutoStart");
+        if (isAutoStart)
+        {
+            AutoStartHelper.SetAutoStart(true);
+        }
 
         // We want to be able to install the application to program files on windows
         // So we need the data for the application to be stored in c:\Users\UserName\AppData\Local\TimeTracker on windows

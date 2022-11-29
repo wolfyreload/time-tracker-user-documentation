@@ -56,6 +56,11 @@ build_api () {
   obfuscate "../Release/Windows/App" 
   obfuscate "../Release/Linux/App"
   
+  # startup scripts
+  cp ../TimeTrackerService.sh ../Release/Linux/
+  chmod +x ../Release/Linux/TimeTrackerService.sh
+  cp ../TimeTrackerService.bat ../Release/Windows/
+  
   popd || exit
 }
 
