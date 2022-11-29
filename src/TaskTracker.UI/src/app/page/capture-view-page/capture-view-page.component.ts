@@ -14,7 +14,6 @@ import { CaptureTaskViewComponent } from '../../components/capture-task-view/cap
 import { GlobalConfigurationEditComponent } from '../../components/global-configuration-edit/global-configuration-edit.component';
 import { ContextMenuModule } from 'primeng/contextmenu';
 import { MenuItem } from 'primeng/api';
-import { AppModule } from '../../app.module';
 import { ExclusionEditComponent } from '../../components/exclusion-edit/exclusion-edit.component';
 
 @Component({
@@ -241,13 +240,15 @@ export class CaptureViewPageComponent implements OnInit {
   }
 
   private calculateTaskbarWidth() {
-    let firstStartTime = this.taskList[0].startTime;
-    let endStartTime = this.taskList[this.taskList.length - 1].endTime;
+    let totalMinutes = 0;
+    for (let task of this.taskList) {
+      const dateStart = new Date(task.startTime);
+      const dateEnd = new Date(task.endTime);
+      const numberOfMinutes = DateHelpers.GetDateDifferenceInMinutes(dateStart, dateEnd);
+      totalMinutes += numberOfMinutes;
+    }
+    let width = Math.floor(totalMinutes * this.zoom) + 100;
 
-    let dateStart = new Date(firstStartTime);
-    let dateEnd = new Date(endStartTime);
-    let numberOfMinutes = DateHelpers.GetDateDifferenceInMinutes(dateStart, dateEnd);
-    let width = Math.floor(numberOfMinutes * this.zoom) + 100;
     this.taskBarWidth = width;
   }
 
