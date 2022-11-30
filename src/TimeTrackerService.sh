@@ -2,6 +2,6 @@
 
 SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 
-killall -e "./TimeTrackerService"
+killall -e "${SCRIPT_DIR}/App/TimeTrackerService"
 COMMAND="nohup ${SCRIPT_DIR}/App/TimeTrackerService --EnableAutoStart &"
 eval ${COMMAND}
