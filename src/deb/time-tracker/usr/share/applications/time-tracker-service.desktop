@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Time Tracker Background Service
+Comment=Time Tracker Background Service
+Exec=/opt/TimeTracker/TimeTrackerService.sh
+Icon=/opt/TimeTracker/App/ClientApp/assets/android-chrome-192x192.png
+Type=Application
+StartupNotify=false
+Categories=Productivity
