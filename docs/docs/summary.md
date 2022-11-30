@@ -1,0 +1,23 @@
+## Introduction
+
+The Summary screen shows you all the activities you achieved for your day
+rounded off to the nearest 15 minutes. If you repeated the same activity again
+later in the day, the time is combined as one.
+
+![](img/summary-screen/overview.png)
+
+Using the summary screen, you can very easily see how much time you spent on
+completing your tasks for completing your daily timesheets.
+
+## Monthly Summary
+
+If you would like to see which projects you worked on for the entire month.
+Simply select the **Month Summary** button.
+
+![](img/summary-screen/month-summary.png)
+
+You can adjust the start and end day for the "Month Summary" by changing the
+**Start** and **End** dates. So you can easily see what you did for the last
+week, month, year, etc.
+
+![](img/summary-screen/monthly-summary-start-and-end.png)
