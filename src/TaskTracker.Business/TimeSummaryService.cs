@@ -48,7 +48,6 @@ public class TimeSummaryService
             )
             .ToList();
 
-        long totalMinutes = 0;
         var returnList = new List<TimeSummaryListModel>();
         foreach (var item in list)
         {
@@ -57,7 +56,6 @@ public class TimeSummaryService
             // to ensure that we rounding up correctly. Same applies for if we do 50 minutes of work
             // it needs to get rounded up to 1 hour rather than being rounded down to 45 minutes
             var timeTakenInMinutes = (item.TimeTakenInMinutes + 10) / 15 * 15;
-            totalMinutes += timeTakenInMinutes;
 
             var hoursPart = (timeTakenInMinutes / 60).ToString().PadLeft(2, '0');
             var minutesPart = (timeTakenInMinutes % 60).ToString().PadLeft(2, '0');
@@ -71,19 +69,13 @@ public class TimeSummaryService
                 TicketNumber = item.TicketNumber,
                 TaskDescription = item.TaskDescription,
                 StartTime = item.StartTime.ToString("HH:mm"),
-                TimeTakenInHoursFormat = timeTakenInHoursFormat
+                TimeTakenInHoursFormat = timeTakenInHoursFormat,
+                TimeTakenInMinutes = timeTakenInMinutes,
             };
             returnList.Add(returnItem);
         }
 
-        var hoursPartTotal = (totalMinutes / 60).ToString().PadLeft(2, '0');
-        var minutesPartTotal = (totalMinutes % 60).ToString().PadLeft(2, '0');
-
-        var model = new TimeSummaryItemModel()
-        {
-            ItemList = returnList,
-            TotalHours = $"{hoursPartTotal}:{minutesPartTotal}"
-        };
+        var model = new TimeSummaryItemModel() { ItemList = returnList };
 
         return model;
     }
@@ -132,7 +124,6 @@ public class TimeSummaryService
             // to ensure that we rounding up correctly. Same applies for if we do 50 minutes of work
             // it needs to get rounded up to 1 hour rather than being rounded down to 45 minutes
             var timeTakenInMinutes = (item.TimeTakenInMinutes + 10) / 15 * 15;
-            totalMinutes += timeTakenInMinutes;
 
             var hoursPart = (timeTakenInMinutes / 60).ToString().PadLeft(2, '0');
             var minutesPart = (timeTakenInMinutes % 60).ToString().PadLeft(2, '0');
@@ -143,19 +134,13 @@ public class TimeSummaryService
                 ClientName = item.ClientName,
                 ProjectName = item.ProjectName,
                 ActivityName = item.ActivityName,
-                TimeTakenInHoursFormat = timeTakenInHoursFormat
+                TimeTakenInHoursFormat = timeTakenInHoursFormat,
+                TimeTakenInMinutes = timeTakenInMinutes
             };
             returnList.Add(returnItem);
         }
 
-        var hoursPartTotal = (totalMinutes / 60).ToString().PadLeft(2, '0');
-        var minutesPartTotal = (totalMinutes % 60).ToString().PadLeft(2, '0');
-
-        var model = new TimeSummaryMonthItemModel()
-        {
-            ItemList = returnList,
-            TotalHours = $"{hoursPartTotal}:{minutesPartTotal}"
-        };
+        var model = new TimeSummaryMonthItemModel() { ItemList = returnList, };
 
         return model;
     }

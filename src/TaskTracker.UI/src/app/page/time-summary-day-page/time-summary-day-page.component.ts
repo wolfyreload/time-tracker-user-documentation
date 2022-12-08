@@ -14,6 +14,7 @@ import { BulkCaptureTimeComponent } from '../../components/bulk-capture-time/bul
 import { TimeCaptureBulkItemModel } from '../../../modules/client-api/models/time-capture-bulk-item-model';
 import { TimeSummaryService } from '../../../modules/client-api/services/time-summary.service';
 import { TimeSummaryListModel } from '../../../modules/client-api/models/time-summary-list-model';
+import { TimeHelpers } from '../../../helpers/time-helpers';
 
 @Component({
   selector: 'app-time-summary-day-page',
@@ -72,8 +73,10 @@ export class TimeSummaryDayPageComponent implements OnInit {
 
   private refreshList() {
     this._timeSummaryService.GetTimeSummaryForDay(this.selectedDate).subscribe((exportData) => {
-      this.items = exportData.itemList!;
-      this.totalHours = exportData.totalHours as string;
+      if (exportData.itemList === undefined) return;
+      let totalMinutes = TimeHelpers.GetTotalMinutes(exportData.itemList);
+      this.items = exportData.itemList;
+      this.totalHours = TimeHelpers.MinutesToHoursFormat(totalMinutes);
     });
   }
 

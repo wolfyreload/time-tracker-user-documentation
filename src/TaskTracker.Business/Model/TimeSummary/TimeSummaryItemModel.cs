@@ -8,5 +8,4 @@ public class TimeSummaryItemModel
     }
 
     public List<TimeSummaryListModel> ItemList { get; set; }
-    public string TotalHours { get; set; } = null!;
 }

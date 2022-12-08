@@ -9,6 +9,7 @@ import { TableModule } from 'primeng/table';
 import { CaptureTimeBulkService } from '../../../modules/client-api/services/capture-time-bulk.service';
 import { TimeSummaryService } from '../../../modules/client-api/services/time-summary.service';
 import { TimeSummaryListModel } from '../../../modules/client-api/models/time-summary-list-model';
+import { TimeHelpers } from '../../../helpers/time-helpers';
 
 @Component({
   selector: 'app-time-summary-month-page',
@@ -67,8 +68,10 @@ export class TimeSummaryMonthPageComponent implements OnInit {
       endDate: this.endDate
     };
     this._timeSummaryService.GetTimeSummaryForMonth(params).subscribe((exportData) => {
+      if (exportData.itemList === undefined) return;
+      let totalMinutes = TimeHelpers.GetTotalMinutes(exportData.itemList);
       this.items = exportData.itemList!;
-      this.totalHours = exportData.totalHours as string;
+      this.totalHours = TimeHelpers.MinutesToHoursFormat(totalMinutes);
     });
   }
 
