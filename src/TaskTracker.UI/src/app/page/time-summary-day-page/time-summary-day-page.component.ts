@@ -131,4 +131,10 @@ export class TimeSummaryDayPageComponent implements OnInit {
   bulkCaptureCloseHandler() {
     this.bulkUpdateData = undefined;
   }
+
+  onFilter(event: any) {
+    let filteredRows = event.filteredValue as TimeSummaryListModel[];
+    let totalMinutes = TimeHelpers.GetTotalMinutes(filteredRows);
+    this.totalHours = TimeHelpers.MinutesToHoursFormat(totalMinutes);
+  }
 }

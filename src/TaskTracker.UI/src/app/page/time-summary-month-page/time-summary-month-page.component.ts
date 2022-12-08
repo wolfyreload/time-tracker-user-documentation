@@ -84,4 +84,10 @@ export class TimeSummaryMonthPageComponent implements OnInit {
   backEventHandler() {
     this._router.navigateByUrl('/capture');
   }
+
+  onFilter(event: any) {
+    let filteredRows = event.filteredValue as TimeSummaryListModel[];
+    let totalMinutes = TimeHelpers.GetTotalMinutes(filteredRows);
+    this.totalHours = TimeHelpers.MinutesToHoursFormat(totalMinutes);
+  }
 }

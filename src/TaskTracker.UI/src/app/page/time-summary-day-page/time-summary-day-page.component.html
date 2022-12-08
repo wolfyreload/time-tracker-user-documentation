@@ -20,7 +20,13 @@
 <br />
 
 <p-card>
-    <p-table [columns]="cols" [value]="items" responsiveLayout="scroll">
+    <p-table
+        #dt
+        [columns]="cols"
+        [value]="items"
+        responsiveLayout="scroll"
+        (onFilter)="onFilter($event)"
+    >
         <ng-template pTemplate="header">
             <tr>
                 <th pSortableColumn="startTime">
