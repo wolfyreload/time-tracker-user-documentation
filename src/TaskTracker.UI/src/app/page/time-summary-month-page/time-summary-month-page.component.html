@@ -49,9 +49,27 @@
                 </th>
             </tr>
             <tr>
-                <th><p-columnFilter type="text" field="clientName"></p-columnFilter></th>
-                <th><p-columnFilter type="text" field="projectName"></p-columnFilter></th>
-                <th><p-columnFilter type="text" field="activityName"></p-columnFilter></th>
+                <th>
+                    <p-columnFilter
+                        type="text"
+                        field="clientName"
+                        matchMode="contains"
+                    ></p-columnFilter>
+                </th>
+                <th>
+                    <p-columnFilter
+                        type="text"
+                        field="projectName"
+                        matchMode="contains"
+                    ></p-columnFilter>
+                </th>
+                <th>
+                    <p-columnFilter
+                        type="text"
+                        field="activityName"
+                        matchMode="contains"
+                    ></p-columnFilter>
+                </th>
                 <th></th>
             </tr>
         </ng-template>
