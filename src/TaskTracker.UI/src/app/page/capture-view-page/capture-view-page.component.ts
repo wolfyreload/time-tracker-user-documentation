@@ -123,11 +123,6 @@ export class CaptureViewPageComponent implements OnInit {
 
   private refreshTasks(date: string) {
     this._captureViewService.GetCaptureList(date).subscribe((list) => {
-      // any task that is less than 1 minute is not displaying
-      for (let task of list) {
-        if (task.timeInMinutes < 1) task.timeInMinutes = 1;
-      }
-
       this.taskList = list;
 
       this.calculateCapturedTimeGrid(list);

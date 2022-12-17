@@ -24,7 +24,7 @@ public class CaptureViewService
                         TimeCaptureID = t.TimeCaptureID,
                         StartTime = t.StartTime,
                         EndTime = t.EndTime,
-                        TimeInMinutes = (long)(t.EndTime - t.StartTime).TotalMinutes,
+                        TimeInMinutes = (t.EndTime - t.StartTime).TotalMinutes,
                         ApplicationName = t.ApplicationInformationNavigation.ApplicationPath,
                         WindowName = t.WindowInformationNavigation.WindowName,
                         ClientName = t.ActivityNavigation!
@@ -37,9 +37,25 @@ public class CaptureViewService
                         Description = t.DescriptionNavigation.TaskDescription,
                     }
             )
-            .ToArray();
+            .AsEnumerable()
+            .Where(t => t.TimeInMinutes >= 1.0)
+            .ToList();
 
-        return list;
+        foreach (var item in list)
+        {
+            item.StartTime = new DateTime(
+                item.StartTime.Year,
+                item.StartTime.Month,
+                item.StartTime.Day,
+                item.StartTime.Hour,
+                item.StartTime.Minute,
+                0
+            );
+            item.TimeInMinutes = Math.Round(item.TimeInMinutes);
+            item.EndTime = item.StartTime.AddMinutes(item.TimeInMinutes);
+        }
+
+        return list.ToArray();
     }
 
     public ScreenshotModel? GetScreenshot(long timeCaptureID)

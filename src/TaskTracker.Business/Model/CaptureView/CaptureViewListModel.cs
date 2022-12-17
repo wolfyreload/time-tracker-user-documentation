@@ -8,7 +8,7 @@ public class CaptureViewListModel
     public DateTime EndTime { get; set; }
     public string ApplicationName { get; init; } = null!;
     public string WindowName { get; init; } = null!;
-    public long TimeInMinutes { get; set; }
+    public double TimeInMinutes { get; set; }
     public string? ClientName { get; set; }
     public string? ProjectName { get; set; }
     public string? TicketNumber { get; set; }
