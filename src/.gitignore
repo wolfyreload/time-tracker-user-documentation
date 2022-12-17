@@ -8,3 +8,4 @@ nohup.out
 deb/time-tracker/opt/
 *.deb
 deb/time-tracker/DEBIAN/control
+.idea/
