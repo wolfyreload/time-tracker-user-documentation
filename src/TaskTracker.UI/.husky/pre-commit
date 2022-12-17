@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+cd ./src/TaskTracker.UI/
+npm run format
+
+cd ../
+dotnet tool restore
+dotnet csharpier ./
+
