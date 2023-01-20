@@ -59,7 +59,7 @@ public static class Program
             )
             .CreateLogger();
 
-        var betaEndDate = new DateTime(2023, 01, 31);
+        var betaEndDate = new DateTime(2023, 03, 31);
         if (DateTime.Now >= betaEndDate)
         {
             Log.Error(
