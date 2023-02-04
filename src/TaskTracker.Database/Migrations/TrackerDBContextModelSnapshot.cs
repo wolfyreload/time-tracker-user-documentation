@@ -65,6 +65,34 @@ namespace TaskTracker.Database.Migrations
                     b.ToTable("ApplicationInformation");
                 });
 
+            modelBuilder.Entity("TaskTracker.Database.Model.AutoCaptureTemplateDatabaseModel", b =>
+                {
+                    b.Property<int>("AutoCaptureTemplateID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ActivityID")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("ApplicationNameLike")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("DescriptionID")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("TicketNumberID")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("WindowNameLike")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("AutoCaptureTemplateID");
+
+                    b.ToTable("AutoCaptureTemplate");
+                });
+
             modelBuilder.Entity("TaskTracker.Database.Model.ClientDatabaseModel", b =>
                 {
                     b.Property<int>("ClientID")

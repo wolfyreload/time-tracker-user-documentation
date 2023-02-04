@@ -14,6 +14,7 @@ public class TrackerDBContext : DbContext
     public DbSet<ClientDatabaseModel> Client { get; set; } = null!;
     public DbSet<ActivityDatabaseModel> Activity { get; set; } = null!;
     public DbSet<ExclusionDatabaseModel> Exclusion { get; set; } = null!;
+    public DbSet<AutoCaptureTemplateDatabaseModel> AutoCaptureTemplate { get; set; } = null!;
     public DbSet<TaskDescriptionDatabaseModel> TaskDescription { get; set; } = null!;
     public DbSet<TicketNumberDatabaseModel> TicketNumber { get; set; } = null!;
     public DbSet<GlobalConfigurationDatabaseModel> GlobalConfiguration { get; set; } = null!;

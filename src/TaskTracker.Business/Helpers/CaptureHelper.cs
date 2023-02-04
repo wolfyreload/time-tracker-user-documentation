@@ -14,9 +14,12 @@ public static class CaptureHelper
         var dbCaptureModel = dbContext.TimeCapture.FirstOrDefault(
             c => c.TimeCaptureID == captureModel.TimeCaptureID
         );
+
         if (dbCaptureModel == null)
         {
             removeSensitiveCaptureInformation(dbContext, captureModel);
+
+            autoCaptureTime(dbContext, captureModel);
 
             var dbApplication = getDBApplication(
                 dbContext,
@@ -24,8 +27,27 @@ public static class CaptureHelper
             );
             var dbWindow = getDBWindow(dbContext, captureModel.WindowInformation.WindowTitle);
             var screenshotPath = getScreenshotPath(captureModel);
-            var dbDescription = GetDBTaskDescription(dbContext, "");
-            var dbTicketNumber = GetDBTicketNumber(dbContext, "");
+
+            TaskDescriptionDatabaseModel dbDescription;
+            TicketNumberDatabaseModel dbTicketNumber;
+            ActivityDatabaseModel? dbActivity;
+
+            if (captureModel.ActivityID != null)
+            {
+                dbDescription = dbContext.TaskDescription.First(
+                    a => a.DescriptionID == captureModel.DescriptionID
+                );
+                dbTicketNumber = dbContext.TicketNumber.First(
+                    a => a.TicketNumberID == captureModel.TicketNumberID
+                );
+                dbActivity = dbContext.Activity.First(a => a.ActivityID == captureModel.ActivityID);
+            }
+            else
+            {
+                dbDescription = GetDBTaskDescription(dbContext, "");
+                dbTicketNumber = GetDBTicketNumber(dbContext, "");
+                dbActivity = null;
+            }
 
             dbCaptureModel = new TimeCaptureDatabaseModel()
             {
@@ -34,8 +56,9 @@ public static class CaptureHelper
                 WindowInformationNavigation = dbWindow,
                 ApplicationInformationNavigation = dbApplication,
                 ScreenshotPath = screenshotPath,
+                ActivityNavigation = dbActivity,
+                TicketNumberNavigation = dbTicketNumber,
                 DescriptionNavigation = dbDescription,
-                TicketNumberNavigation = dbTicketNumber
             };
             dbContext.TimeCapture.Add(dbCaptureModel);
         }
@@ -76,6 +99,31 @@ public static class CaptureHelper
             captureModel.WindowInformation.ApplicationPath = "HIDDEN";
         if (dbExclude.IsHideWindowName)
             captureModel.WindowInformation.WindowTitle = "HIDDEN";
+    }
+
+    private static void autoCaptureTime(TrackerDBContext dbContext, TimeCaptureModel captureModel)
+    {
+        var autoCaptureList = dbContext.AutoCaptureTemplate.ToArray();
+        var applicationPath = captureModel.WindowInformation.ApplicationPath;
+        var windowTitle = captureModel.WindowInformation.WindowTitle;
+        var dbAutoCapture = autoCaptureList.FirstOrDefault(
+            e =>
+                applicationPath.Contains(
+                    e.ApplicationNameLike,
+                    StringComparison.InvariantCultureIgnoreCase
+                )
+                && windowTitle.Contains(
+                    e.WindowNameLike,
+                    StringComparison.InvariantCultureIgnoreCase
+                )
+        );
+
+        if (dbAutoCapture != null)
+        {
+            captureModel.ActivityID = dbAutoCapture.ActivityID;
+            captureModel.DescriptionID = dbAutoCapture.DescriptionID;
+            captureModel.TicketNumberID = dbAutoCapture.TicketNumberID;
+        }
     }
 
     private static ApplicationInformationDatabaseModel getDBApplication(
