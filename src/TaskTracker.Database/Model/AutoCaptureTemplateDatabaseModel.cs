@@ -13,4 +13,13 @@ public class AutoCaptureTemplateDatabaseModel
     public int ActivityID { get; set; }
     public int TicketNumberID { get; set; }
     public int DescriptionID { get; set; }
+
+    [ForeignKey(nameof(ActivityID))]
+    public ActivityDatabaseModel ActivityNavigation { get; set; }
+
+    [ForeignKey(nameof(TicketNumberID))]
+    public TicketNumberDatabaseModel TicketNumberNavigation { get; set; }
+
+    [ForeignKey(nameof(DescriptionID))]
+    public TaskDescriptionDatabaseModel DescriptionNavigation { get; set; }
 }

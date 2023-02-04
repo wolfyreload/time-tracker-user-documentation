@@ -1,0 +1,21 @@
+<p-dialog
+    [header]="'Auto Capture'"
+    [(visible)]="showDialog"
+    (onHide)="onHideHandler()"
+    styleClass="dialog"
+>
+    <ui-table-wrapper
+        *ngIf="!formData"
+        [tableInfo]="tableInfo"
+        [tableData]="tableData"
+        (onTableRowActionClicked)="onTableRowActionClickedHandler($event)"
+        (onTableActionClicked)="onTableActionClickedHandler($event)"
+    ></ui-table-wrapper>
+    <ui-form-wrapper
+        *ngIf="formData"
+        [formInfo]="form"
+        [formData]="formData"
+        (onFormActionClicked)="onFormActionEventHandler($event)"
+    >
+    </ui-form-wrapper>
+</p-dialog>

@@ -15,6 +15,7 @@ import { GlobalConfigurationEditComponent } from '../../components/global-config
 import { ContextMenuModule } from 'primeng/contextmenu';
 import { MenuItem } from 'primeng/api';
 import { ExclusionEditComponent } from '../../components/exclusion-edit/exclusion-edit.component';
+import { AutoCaptureEditComponent } from '../../components/auto-capture-edit/auto-capture-edit.component';
 
 @Component({
   selector: 'app-capture-view-page-page',
@@ -32,7 +33,8 @@ import { ExclusionEditComponent } from '../../components/exclusion-edit/exclusio
     GlobalConfigurationEditComponent,
     NgStyle,
     ContextMenuModule,
-    ExclusionEditComponent
+    ExclusionEditComponent,
+    AutoCaptureEditComponent
   ],
   standalone: true
 })
@@ -50,6 +52,7 @@ export class CaptureViewPageComponent implements OnInit {
   showGlobalSettings: boolean = false;
   contextMenuItems: MenuItem[] = [];
   showExclusionSettings: boolean = false;
+  showAutoCaptureSettings: boolean = false;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,

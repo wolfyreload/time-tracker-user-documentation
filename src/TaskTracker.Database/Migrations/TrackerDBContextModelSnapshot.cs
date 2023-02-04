@@ -90,6 +90,12 @@ namespace TaskTracker.Database.Migrations
 
                     b.HasKey("AutoCaptureTemplateID");
 
+                    b.HasIndex("ActivityID");
+
+                    b.HasIndex("DescriptionID");
+
+                    b.HasIndex("TicketNumberID");
+
                     b.ToTable("AutoCaptureTemplate");
                 });
 
@@ -313,6 +319,33 @@ namespace TaskTracker.Database.Migrations
                         .IsRequired();
 
                     b.Navigation("ProjectNavigation");
+                });
+
+            modelBuilder.Entity("TaskTracker.Database.Model.AutoCaptureTemplateDatabaseModel", b =>
+                {
+                    b.HasOne("TaskTracker.Database.Model.ActivityDatabaseModel", "ActivityNavigation")
+                        .WithMany()
+                        .HasForeignKey("ActivityID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TaskTracker.Database.Model.TaskDescriptionDatabaseModel", "DescriptionNavigation")
+                        .WithMany()
+                        .HasForeignKey("DescriptionID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TaskTracker.Database.Model.TicketNumberDatabaseModel", "TicketNumberNavigation")
+                        .WithMany()
+                        .HasForeignKey("TicketNumberID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ActivityNavigation");
+
+                    b.Navigation("DescriptionNavigation");
+
+                    b.Navigation("TicketNumberNavigation");
                 });
 
             modelBuilder.Entity("TaskTracker.Database.Model.ProjectDatabaseModel", b =>

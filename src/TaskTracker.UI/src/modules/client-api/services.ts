@@ -1,3 +1,4 @@
+export { AutoCaptureService } from './services/auto-capture.service';
 export { CaptureTimeBulkService } from './services/capture-time-bulk.service';
 export { CaptureTimeService } from './services/capture-time.service';
 export { CaptureViewService } from './services/capture-view.service';

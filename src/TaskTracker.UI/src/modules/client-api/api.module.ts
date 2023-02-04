@@ -3,6 +3,7 @@ import { NgModule, ModuleWithProviders } from '@angular/core';
 import { HttpClientModule } from '@angular/common/http';
 import { ApiConfiguration, ApiConfigurationInterface } from './api-configuration';
 
+import { AutoCaptureService } from './services/auto-capture.service';
 import { CaptureTimeBulkService } from './services/capture-time-bulk.service';
 import { CaptureTimeService } from './services/capture-time.service';
 import { CaptureViewService } from './services/capture-view.service';
@@ -19,6 +20,7 @@ import { TimeSummaryService } from './services/time-summary.service';
   declarations: [],
   providers: [
     ApiConfiguration,
+    AutoCaptureService,
     CaptureTimeBulkService,
     CaptureTimeService,
     CaptureViewService,

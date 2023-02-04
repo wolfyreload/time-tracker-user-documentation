@@ -45,6 +45,7 @@ public class Startup
         services.AddScoped<GlobalConfigurationService>();
         services.AddScoped<ExclusionService>();
         services.AddSingleton<WatcherService>();
+        services.AddScoped<AutoCaptureService>();
 
         services.AddMvc(options =>
         {

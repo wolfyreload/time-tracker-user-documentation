@@ -1,3 +1,5 @@
+export { AutoCaptureListModel } from './models/auto-capture-list-model';
+export { AutoCaptureEditModel } from './models/auto-capture-edit-model';
 export { TimeCaptureBulkUpdateModel } from './models/time-capture-bulk-update-model';
 export { TimeCaptureBulkItemModel } from './models/time-capture-bulk-item-model';
 export { TimeCaptureBulkDeleteModel } from './models/time-capture-bulk-delete-model';
