@@ -68,7 +68,7 @@ public class AutoCaptureService
             _dbContext,
             clientNavigation,
             projectNavigation,
-            model.ProjectName
+            model.ActivityName
         );
         var ticketNumberNavigation = CaptureHelper.GetDBTicketNumber(
             _dbContext,
