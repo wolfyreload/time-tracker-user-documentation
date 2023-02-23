@@ -50,7 +50,7 @@ public static class Program
             : applicationDirectoryPath;
 
         Log.Logger = new LoggerConfiguration().MinimumLevel
-            .Debug()
+            .Information()
             .WriteTo.Console()
             .WriteTo.File(
                 $"{GlobalConfigurationSettings.UserDataPath}/logs/log.txt",
