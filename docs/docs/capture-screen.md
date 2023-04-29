@@ -58,3 +58,7 @@ Sometimes you have some items that you want captured, e.g. a password
 spreadsheet, or a sensitive email. To exclude screenshots for specific
 applications simply add an exclusion by clicking on the
 [Exclusions](exclusions.md) button.
+
+Do you have daily repetitive tasks like responding to emails, checking on
+support ticket statuses etc? To simpify this process you can setup auto tagging
+by using the [Auto Capture](auto-capture.md) button.

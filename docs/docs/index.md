@@ -30,4 +30,5 @@ By default, the application will be set to start up with your computer. You can
 turn off this functionality in [Global Settings](global-settings.md) or in your
 startup applications in windows.
 
-To get started with using the tool have a look at the [Capture Screen](capture-screen.md)
+To get started with using the tool have a look at the
+[Capture Screen](capture-screen.md)
