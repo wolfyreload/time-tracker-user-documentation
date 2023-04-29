@@ -26,7 +26,7 @@ theme:
     prev: 'Previous'
     next: 'Next'
 
-copyright: "Copyright &copy; 2022 Michael van Antwerpen"
+copyright: "Copyright &copy; 2023 Michael van Antwerpen"
 
 extra_css:
   - css/extra.css
