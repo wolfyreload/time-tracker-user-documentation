@@ -3,8 +3,6 @@ Tracker
 
 ## Introduction
 
-Skill level required: Beginner
-
 Consider these questions:
 
 -   Did I start my day at 7:30 AM or 7:45 AM?
@@ -20,15 +18,19 @@ most of the day, then **Time Tracker** is the answer all of the above questions.
 ## Installing Time Tracker
 
 There currently isn't an installer for the tool. Take the
-**TimeTracker.Windows.1.2.9.zip** and extract it anywhere on your computer.
+**TimeTracker.Windows.1.3.4.zip** and extract it anywhere on your computer.
 
 Start the application by running the **TimeTrackerService.bat** file.
 
 ![](img/installer/launch-application.png)
 
-By default, the application will be set to start up with your computer. You can
-turn off this functionality in [Global Settings](global-settings.md) or in your
-startup applications in windows.
+By default, the application isn't set to auto start. You can turn on this
+functionality in [Global Settings](global-settings.md) or in your startup
+applications in windows.
+
+Note that once the backend service has started you'll need to open your browser
+and navigate to http://localhost:8093 tag time. Even if the browser isn't open
+the tool will continue to operate in the background
 
 To get started with using the tool have a look at the
 [Capture Screen](capture-screen.md)
