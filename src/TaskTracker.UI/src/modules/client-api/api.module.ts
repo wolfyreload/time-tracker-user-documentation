@@ -10,6 +10,7 @@ import { CaptureViewService } from './services/capture-view.service';
 import { ExclusionService } from './services/exclusion.service';
 import { GlobalConfigurationService } from './services/global-configuration.service';
 import { TimeSummaryService } from './services/time-summary.service';
+import { VersionService } from './services/version.service';
 
 /**
  * Provider for all Api services, plus ApiConfiguration
@@ -26,7 +27,8 @@ import { TimeSummaryService } from './services/time-summary.service';
     CaptureViewService,
     ExclusionService,
     GlobalConfigurationService,
-    TimeSummaryService
+    TimeSummaryService,
+    VersionService
   ]
 })
 export class ApiModule {

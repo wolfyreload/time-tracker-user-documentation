@@ -14,6 +14,7 @@ public static class GlobalConfigurationSettings
     public static string ConnectionString { get; private set; } = "Data Source=time-tracker.db";
     public static string? UserDataPath { get; set; }
     public static bool IsAutoStartEnabled { get; set; }
+    public static DateTime BetaEndDate { get; set; }
 
     public static void Load(string connectionString)
     {

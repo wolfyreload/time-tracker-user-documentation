@@ -49,6 +49,8 @@ public static class Program
             ? PathHelper.GetLocalUserAppDataPath()
             : applicationDirectoryPath;
 
+        GlobalConfigurationSettings.BetaEndDate = new DateTime(2023, 07, 31);
+
         Log.Logger = new LoggerConfiguration().MinimumLevel
             .Information()
             .WriteTo.Console()
@@ -59,8 +61,8 @@ public static class Program
             )
             .CreateLogger();
 
-        var betaEndDate = new DateTime(2023, 07, 31);
-        if (DateTime.Now >= betaEndDate)
+        var betaEndDate = GlobalConfigurationSettings.BetaEndDate;
+        if (DateTime.Now >= GlobalConfigurationSettings.BetaEndDate)
         {
             Log.Error(
                 $"Beta version has expired on {betaEndDate:yyyy-MM-dd} application will now exit"

@@ -5,3 +5,4 @@ export { CaptureViewService } from './services/capture-view.service';
 export { ExclusionService } from './services/exclusion.service';
 export { GlobalConfigurationService } from './services/global-configuration.service';
 export { TimeSummaryService } from './services/time-summary.service';
+export { VersionService } from './services/version.service';

@@ -1,11 +1,11 @@
 /* tslint:disable */
 export interface AutoCaptureEditModel {
-  activityName: string;
-  applicationName: string;
+  activityName?: string;
+  applicationName?: string;
   autoCaptureID: number;
-  clientName: string;
+  clientName?: string;
   description?: string;
-  projectName: string;
+  projectName?: string;
   ticketNumber?: string;
-  windowName: string;
+  windowName?: string;
 }
