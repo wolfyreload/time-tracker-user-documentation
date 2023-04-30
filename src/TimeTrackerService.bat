@@ -3,4 +3,4 @@ cd /D "%~dp0"
 taskkill /im "TaskTrackerService.exe" /F
 
 cd App
-TimeTrackerService.exe --EnableAutoStart
+TimeTrackerService.exe
