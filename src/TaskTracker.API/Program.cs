@@ -34,13 +34,6 @@ public static class Program
         {
             UrlHelper.OpenUrl("http://127.0.0.1:8093");
         }
-        var isAutoStart =
-            Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Production"
-            && args.Contains("--EnableAutoStart");
-        if (isAutoStart)
-        {
-            AutoStartHelper.SetAutoStart(true);
-        }
 
         // We want to be able to install the application to program files on windows
         // So we need the data for the application to be stored in c:\Users\UserName\AppData\Local\TimeTracker on windows
@@ -74,6 +67,16 @@ public static class Program
         GlobalConfigurationSettings.Load(
             $"Data Source={GlobalConfigurationSettings.UserDataPath}/time-tracker.db"
         );
+
+        // We can only update the shortcut if autostart is enabled
+        var isUpdateShortcut =
+            Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Production"
+            && args.Contains("--UpdateAutoStartShortcut");
+
+        if (isUpdateShortcut && GlobalConfigurationSettings.IsAutoStartEnabled)
+        {
+            AutoStartHelper.SetAutoStart(true);
+        }
 
         Log.Information("Starting Time Tracker");
         var build = CreateWebHostBuilder(args).Build();
