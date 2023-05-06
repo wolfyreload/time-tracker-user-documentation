@@ -49,7 +49,7 @@ build_api () {
     /property:DebugType=None \
     /property:DebugSymbols=False
   cp ../README-Linux.md ../Release/Linux/README.md
-  cp ../README-Windows.md ../Release/Windows/README.md
+  cp ../README-Windows.md ../Release/Windows/README.txt
   chmod +x ../Release/Linux/App/TimeTrackerService
   
   # obfuscation
