@@ -15,3 +15,8 @@ tool.
 -   Auto Start Application - Launch tool automatically when your user logs in
 
 Remember to select the **Save** button for your changes to take effect.
+
+!!! warning
+
+    If you enable "Auto Start Application" but you disable the application in the Startup Apps in Windows Settings
+    then Time Tracker will obey the windows settings and not start up.
