@@ -52,3 +52,8 @@ body {
   background-color: #000000;
   color: rgb(255 255 255 / 87%);
 }
+
+/* Hide the clear button */
+.p-datepicker-buttonbar button:nth-child(2) {
+  display: none;
+}
