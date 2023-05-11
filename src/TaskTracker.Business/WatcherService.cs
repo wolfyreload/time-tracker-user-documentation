@@ -26,7 +26,9 @@ public class WatcherService : IDisposable
             {
                 try
                 {
-                    Log.Information("Removing any captured entries that have ");
+                    Log.Information(
+                        "Removing any captured entries that have less time captured that the minimum time allowed"
+                    );
                     CaptureHelper.RemoveCapturesTooShort();
 
                     Log.Information("Starting window monitor");
