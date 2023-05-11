@@ -18,6 +18,7 @@ import { ExclusionEditComponent } from '../../components/exclusion-edit/exclusio
 import { AutoCaptureEditComponent } from '../../components/auto-capture-edit/auto-capture-edit.component';
 import { MenuModule } from 'primeng/menu';
 import { CaptureTaskPreviewComponent } from '../../components/capture-task-preview/capture-task-preview.component';
+import { TaskItemListComponent } from '../../components/task-item-list/task-item-list.component';
 
 @Component({
   selector: 'app-capture-view-page-page',
@@ -38,12 +39,14 @@ import { CaptureTaskPreviewComponent } from '../../components/capture-task-previ
     ExclusionEditComponent,
     AutoCaptureEditComponent,
     MenuModule,
-    CaptureTaskPreviewComponent
+    CaptureTaskPreviewComponent,
+    TaskItemListComponent
   ],
   standalone: true
 })
 export class CaptureViewPageComponent implements OnInit {
   taskList: Array<CaptureViewListModel> = [];
+  selectedTaskList: Array<CaptureViewListModel> = [];
   hoverTask: CaptureViewListModel | undefined;
   selectedStartTask: CaptureViewListModel | undefined;
   selectedEndTask: CaptureViewListModel | undefined;
@@ -210,6 +213,7 @@ export class CaptureViewPageComponent implements OnInit {
       this.showAllocateTimeButton = true;
     }
     this.calculateActivityLength();
+    this.updateDetailGrid();
   }
 
   onEndGridClickHandler(task: CaptureViewListModel) {
@@ -218,6 +222,7 @@ export class CaptureViewPageComponent implements OnInit {
       this.showAllocateTimeButton = true;
     }
     this.calculateActivityLength();
+    this.updateDetailGrid();
   }
 
   private calculateActivityLength() {
@@ -230,6 +235,16 @@ export class CaptureViewPageComponent implements OnInit {
       totalLengthInHours = DateHelpers.ConvertMinutesToHoursFormat(lengthInMinutes);
     }
     this.totalActivityLength = totalLengthInHours;
+  }
+
+  private updateDetailGrid() {
+    if (!this.selectedStartTask) return;
+    if (!this.selectedEndTask) return;
+
+    let startIndex = this.taskList.indexOf(this.selectedStartTask);
+    let endIndex = this.taskList.indexOf(this.selectedEndTask);
+    let selectedItems = this.taskList.slice(startIndex, endIndex + 1);
+    this.selectedTaskList = JSON.parse(JSON.stringify(selectedItems));
   }
 
   updatedCaptureTimeHandler() {

@@ -4,11 +4,6 @@
   padding: 0.25rem 0.5rem;
 }
 
-/*remove scrollbars from app*/
-body {
-  overflow: hidden;
-}
-
 /*make table entries much smaller*/
 .p-datatable .p-datatable-tbody > tr > td {
   padding: 0.3rem 1rem;

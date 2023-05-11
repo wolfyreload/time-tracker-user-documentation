@@ -86,6 +86,7 @@
 </div>
 
 <br />
+
 <app-capture-time
     [showDialog]="showCaptureDialog"
     [startTask]="selectedStartTask"
@@ -125,6 +126,12 @@
         (Total Activity Length: {{ totalActivityLength }} Hours)
     </span>
 </app-capture-task-view-component>
+
+<br />
+<br />
+
+<app-task-item-list *ngIf="selectedTaskList.length > 0" [items]="selectedTaskList">
+</app-task-item-list>
 
 <app-global-configuration-edit
     *ngIf="showGlobalSettings"
