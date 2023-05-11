@@ -17,9 +17,8 @@
     </div>
 
     <div class="p-toolbar-group-right">
-        <p-button label="Auto Capture" (onClick)="showAutoCaptureSettings = true"></p-button>
-        <p-button label="Exclusions" (onClick)="showExclusionSettings = true"></p-button>
-        <p-button label="Global Settings" (onClick)="showGlobalSettings = true"></p-button>
+        <p-button icon="pi pi-bars" label="Administration" (click)="menu.toggle($event)"></p-button>
+        <p-menu #menu [popup]="true" [model]="menuItems"></p-menu>
         <p-button label="Summary" (onClick)="exportClickEventHandler()"></p-button>
         <p-button
             *ngIf="showAllocateTimeButton"

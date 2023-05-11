@@ -16,6 +16,7 @@ import { ContextMenuModule } from 'primeng/contextmenu';
 import { MenuItem } from 'primeng/api';
 import { ExclusionEditComponent } from '../../components/exclusion-edit/exclusion-edit.component';
 import { AutoCaptureEditComponent } from '../../components/auto-capture-edit/auto-capture-edit.component';
+import { MenuModule } from 'primeng/menu';
 
 @Component({
   selector: 'app-capture-view-page-page',
@@ -34,7 +35,8 @@ import { AutoCaptureEditComponent } from '../../components/auto-capture-edit/aut
     NgStyle,
     ContextMenuModule,
     ExclusionEditComponent,
-    AutoCaptureEditComponent
+    AutoCaptureEditComponent,
+    MenuModule
   ],
   standalone: true
 })
@@ -65,6 +67,21 @@ export class CaptureViewPageComponent implements OnInit {
       this.selectedDate = formatDate(Date.now(), 'yyyy-MM-dd', this.locale);
     }
   }
+
+  menuItems: MenuItem[] = [
+    {
+      label: 'Auto Capture',
+      command: () => (this.showAutoCaptureSettings = true)
+    },
+    {
+      label: 'Exclusions',
+      command: () => (this.showExclusionSettings = true)
+    },
+    {
+      label: 'Global Settings',
+      command: () => (this.showGlobalSettings = true)
+    }
+  ];
 
   onBackClick() {
     let date = new Date(this.selectedDate);

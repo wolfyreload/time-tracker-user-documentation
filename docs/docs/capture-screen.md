@@ -52,13 +52,13 @@ When you are done for the day you can easily see what activities you have spent
 your day on by simply clicking on the [Summary](summary.md) button.
 
 You can adjust the application settings by selecting the
-[Global Settings](global-settings.md) button.
+Administration >> [Global Settings](global-settings.md) button.
 
 Sometimes you may have some items you want to captur, such as a password
 spreadsheet, or a sensitive email. To exclude screenshots for specific
 applications or windows simply add an exclusion by clicking on the
-[Exclusions](exclusions.md) button.
+Administration >> [Exclusions](exclusions.md) button.
 
 Do you have daily repetitive tasks such as answering emails, checking on ticket
 statuses etc? To simplify this process you can set up automatic tagging by using
-the [Auto Capture](auto-capture.md) button.
+the Administration >> [Auto Capture](auto-capture.md) button.
