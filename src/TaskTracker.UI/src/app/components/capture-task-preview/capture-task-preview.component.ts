@@ -1,0 +1,72 @@
+import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
+import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
+import { DateHelpers } from '../../../helpers/date-helpers';
+import { CardModule } from 'primeng/card';
+import { DatePipe, NgIf } from '@angular/common';
+import { DialogModule } from 'primeng/dialog';
+import { ContextMenuModule } from 'primeng/contextmenu';
+import { MenuItem } from 'primeng/api';
+
+@Component({
+  selector: 'app-capture-task-preview-component',
+  templateUrl: './capture-task-preview.component.html',
+  styleUrls: ['./capture-task-preview.component.css'],
+  imports: [CardModule, NgIf, DialogModule, DatePipe, ContextMenuModule],
+  standalone: true
+})
+export class CaptureTaskPreviewComponent implements OnInit, OnChanges {
+  @Input() task!: CaptureViewListModel | undefined;
+  @Input() header: string = '';
+  @Input() showStartTime: boolean = false;
+  @Input() showEndTime: boolean = false;
+  @Input() showActivityLength: boolean = false;
+  @Input() componentStyle: string = 'half-width';
+  screenshot: string | undefined;
+  activityTimeInHours: string = '';
+  showImageDialog: boolean = false;
+  contextMenuItems: MenuItem[] = [
+    {
+      label: 'Delete Screenshot',
+      icon: 'pi pi-fw pi-trash',
+      command: () => this.deleteScreenshot()
+    }
+  ];
+
+  constructor(private _captureViewService: CaptureViewService) {}
+
+  ngOnChanges(changes: SimpleChanges) {
+    this.getScreenshot();
+    let timeInMinutes = this.task?.timeInMinutes ?? 0;
+    this.activityTimeInHours = DateHelpers.ConvertMinutesToHoursFormat(timeInMinutes);
+  }
+
+  ngOnInit(): void {
+    this.getScreenshot();
+  }
+
+  private getScreenshot() {
+    if (this.task === undefined) return;
+    this.screenshot = undefined;
+    this._captureViewService.GetScreenshot(this.task.timeCaptureID!).subscribe((screenshot) => {
+      this.screenshot = undefined;
+      if (screenshot !== null) {
+        this.screenshot = 'data:image/jpeg;base64,' + screenshot.screenshotData;
+      }
+    });
+  }
+
+  showImageDialogHandler() {
+    this.showImageDialog = true;
+  }
+
+  closeImageDialogHandler() {
+    this.showImageDialog = false;
+  }
+
+  private deleteScreenshot() {
+    this._captureViewService.DeleteScreenshot(this.task?.timeCaptureID!).subscribe(() => {
+      this.screenshot = undefined;
+    });
+  }
+}

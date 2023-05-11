@@ -95,7 +95,7 @@
     (closed)="closedCaptureTimeHandler()"
 ></app-capture-time>
 
-<app-capture-task-view-component
+<app-capture-task-preview-component
     *ngIf="hoverTask"
     [header]="'Preview'"
     [task]="hoverTask"
@@ -105,7 +105,7 @@
     [showActivityLength]="true"
     [componentStyle]="'full-width'"
 >
-</app-capture-task-view-component>
+</app-capture-task-preview-component>
 
 <app-capture-task-view-component
     *ngIf="selectedStartTask && !hoverTask"

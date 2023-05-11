@@ -11,7 +11,7 @@
 }
 
 :host ::ng-deep .half-width {
-  width: 48vw;
+  width: 30vw;
 }
 
 :host ::ng-deep .full-width {

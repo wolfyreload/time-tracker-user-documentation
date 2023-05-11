@@ -1,0 +1,19 @@
+.screenshot {
+  width: 99%;
+  height: auto;
+  cursor: pointer;
+}
+
+:host ::ng-deep .p-card {
+  display: inline-block;
+  margin-right: 10px;
+  vertical-align: top;
+}
+
+:host ::ng-deep .half-width {
+  width: 48vw;
+}
+
+:host ::ng-deep .full-width {
+  width: 70vw;
+}

@@ -17,6 +17,7 @@ import { MenuItem } from 'primeng/api';
 import { ExclusionEditComponent } from '../../components/exclusion-edit/exclusion-edit.component';
 import { AutoCaptureEditComponent } from '../../components/auto-capture-edit/auto-capture-edit.component';
 import { MenuModule } from 'primeng/menu';
+import { CaptureTaskPreviewComponent } from '../../components/capture-task-preview/capture-task-preview.component';
 
 @Component({
   selector: 'app-capture-view-page-page',
@@ -36,7 +37,8 @@ import { MenuModule } from 'primeng/menu';
     ContextMenuModule,
     ExclusionEditComponent,
     AutoCaptureEditComponent,
-    MenuModule
+    MenuModule,
+    CaptureTaskPreviewComponent
   ],
   standalone: true
 })
