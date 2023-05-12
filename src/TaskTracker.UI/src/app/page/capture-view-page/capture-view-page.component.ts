@@ -254,6 +254,7 @@ export class CaptureViewPageComponent implements OnInit {
     this.totalActivityLength = '';
     this.showCaptureDialog = false;
     this.showAllocateTimeButton = false;
+    this.selectedTaskList = [];
   }
 
   closedCaptureTimeHandler() {
