@@ -35,7 +35,7 @@
 </p-toolbar>
 <br />
 
-<div class="task-bar-wrapper">
+<div class="task-bar-wrapper" (mouseleave)="onHoverLeaveTaskHandler()">
     <div class="task-bar" [ngStyle]="{ width: taskBarWidth + 'px' }">
         <div #taskbarWrapper>
             <div class="grid-label">Captured</div>
@@ -100,7 +100,6 @@
     *ngIf="hoverTask"
     [header]="'Preview'"
     [task]="hoverTask"
-    (mouseenter)="onHoverLeaveTaskHandler()"
     [showStartTime]="true"
     [showEndTime]="true"
     [showActivityLength]="true"
