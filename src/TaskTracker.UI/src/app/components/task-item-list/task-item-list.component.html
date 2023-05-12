@@ -1,11 +1,13 @@
 <p-table #dt [columns]="columns" [value]="items" responsiveLayout="scroll">
     <ng-template pTemplate="header">
         <tr>
+            <th></th>
             <th *ngFor="let col of columns">
                 {{ col.header }}
             </th>
         </tr>
         <tr>
+            <th></th>
             <th *ngFor="let col of columns">
                 <p-columnFilter
                     *ngIf="col.showFilter"
@@ -18,9 +20,31 @@
     </ng-template>
     <ng-template pTemplate="body" let-rowData let-columns="columns">
         <tr>
+            <td>
+                <p-button
+                    icon="pi pi-image"
+                    (mouseenter)="onMouseEnterTaskHandler(rowData)"
+                    (mouseleave)="onMouseLeaveTaskHandler()"
+                ></p-button>
+            </td>
             <td *ngFor="let col of columns">
                 {{ rowData[col["field"]] }}
             </td>
         </tr>
     </ng-template>
 </p-table>
+
+<div class="preview-wrapper">
+    <div class="centered">
+        <app-capture-task-preview-component
+            *ngIf="hoverTask"
+            [header]="'Preview'"
+            [task]="hoverTask"
+            [showStartTime]="false"
+            [showEndTime]="false"
+            [showActivityLength]="true"
+            [componentStyle]="'full-width'"
+        >
+        </app-capture-task-preview-component>
+    </div>
+</div>

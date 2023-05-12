@@ -1,22 +1,22 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
 import { ButtonModule } from 'primeng/button';
 import { NgForOf, NgIf } from '@angular/common';
 import { SharedModule } from 'primeng/api';
 import { TableModule } from 'primeng/table';
-import { TimeSummaryListModel } from '../../../modules/client-api/models/time-summary-list-model';
-import { TimeHelpers } from '../../../helpers/time-helpers';
+import { CaptureTaskPreviewComponent } from '../capture-task-preview/capture-task-preview.component';
 
 @Component({
   selector: 'app-task-item-list',
   templateUrl: './task-item-list.component.html',
   styleUrls: ['./task-item-list.component.css'],
-  imports: [ButtonModule, NgForOf, SharedModule, TableModule, NgIf],
+  imports: [ButtonModule, NgForOf, SharedModule, TableModule, NgIf, CaptureTaskPreviewComponent],
   standalone: true
 })
 export class TaskItemListComponent implements OnChanges {
   @Input() items: any[] = [];
   columns: { field: string; header: string; showFilter: boolean }[];
+  hoverTask: CaptureViewListModel | undefined;
 
   constructor() {
     this.columns = [
@@ -45,5 +45,13 @@ export class TaskItemListComponent implements OnChanges {
     const differenceInMilliseconds = date2.getTime() - date1.getTime();
     const differenceInMinutes = differenceInMilliseconds / 1000 / 60;
     return differenceInMinutes;
+  }
+
+  onMouseEnterTaskHandler(rowData: any) {
+    this.hoverTask = rowData;
+  }
+
+  onMouseLeaveTaskHandler() {
+    this.hoverTask = undefined;
   }
 }

@@ -1,0 +1,17 @@
+.preview-wrapper {
+  position: fixed;
+  z-index: 54;
+  top: 10%;
+  left: 25%;
+}
+
+.centered {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+:host ::ng-deep .full-width {
+  width: 60vw;
+}
