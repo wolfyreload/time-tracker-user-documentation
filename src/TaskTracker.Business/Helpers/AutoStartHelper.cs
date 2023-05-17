@@ -48,7 +48,7 @@ Comment=
             var shortcutLink = (IShellLink)new ShellLink();
             shortcutLink.SetDescription("Task Tracker Service");
             shortcutLink.SetPath(applicationPath);
-            shortcutLink.SetArguments("--SkipLaunchBrowser");
+            shortcutLink.SetArguments("--SkipLaunchBrowser --HideConsoleWindow");
             var shortcutFile = (IPersistFile)shortcutLink;
             var fileInfo = new FileInfo(shortcutFilePath);
             switch (isAutoStartEnabled)

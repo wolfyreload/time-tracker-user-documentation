@@ -12,8 +12,10 @@ public static class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        var hideConsoleWindow = args.Contains("--HideConsoleWindow");
+
         // Hide terminal for windows installs
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+        if (hideConsoleWindow && RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
         {
             ConsoleHiderHelper.HideConsoleWindow();
         }
