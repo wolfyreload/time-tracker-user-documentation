@@ -44,6 +44,22 @@ public static class Program
             ? PathHelper.GetLocalUserAppDataPath()
             : applicationDirectoryPath;
 
+        // We can only update the shortcut if autostart is enabled
+        var isUpdateShortcut =
+            Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Production"
+            && args.Contains("--UpdateAutoStartShortcut");
+
+        // If the user wants the app to be portable
+        // we'll store the data in the application directory
+        var isPortable = args.Contains("--Portable");
+        if (isPortable)
+        {
+            GlobalConfigurationSettings.UserDataPath = applicationDirectoryPath;
+
+            // You cannot update the auto launch shortcut if you are running in portable mode
+            isUpdateShortcut = false;
+        }
+
         GlobalConfigurationSettings.BetaEndDate = new DateTime(2023, 07, 31);
 
         Log.Logger = new LoggerConfiguration().MinimumLevel
@@ -69,11 +85,6 @@ public static class Program
         GlobalConfigurationSettings.Load(
             $"Data Source={GlobalConfigurationSettings.UserDataPath}/time-tracker.db"
         );
-
-        // We can only update the shortcut if autostart is enabled
-        var isUpdateShortcut =
-            Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Production"
-            && args.Contains("--UpdateAutoStartShortcut");
 
         if (isUpdateShortcut && GlobalConfigurationSettings.IsAutoStartEnabled)
         {
