@@ -60,7 +60,7 @@ public static class Program
             isUpdateShortcut = false;
         }
 
-        GlobalConfigurationSettings.BetaEndDate = new DateTime(2023, 07, 31);
+        GlobalConfigurationSettings.BetaEndDate = new DateTime(2023, 09, 30);
 
         Log.Logger = new LoggerConfiguration().MinimumLevel
             .Information()
