@@ -30,6 +30,13 @@ const routes: Routes = [
         (x) => x.TimeSummaryMonthPageComponent
       )
   },
+  {
+    path: 'beta-expired',
+    loadComponent: () =>
+      import('./page/beta-expired-page/beta-expired-page.component').then(
+        (x) => x.BetaExpiredPageComponent
+      )
+  },
   { path: '', redirectTo: '/capture', pathMatch: 'full' }
 ];
 

@@ -78,9 +78,11 @@ public static class Program
             Log.Error(
                 $"Beta version has expired on {betaEndDate:yyyy-MM-dd} application will now exit"
             );
-            return;
         }
-        Log.Warning($"This beta edition will expire on {betaEndDate:yyyy-MM-dd}");
+        else
+        {
+            Log.Warning($"This beta edition will expire on {betaEndDate:yyyy-MM-dd}");
+        }
 
         GlobalConfigurationSettings.Load(
             $"Data Source={GlobalConfigurationSettings.UserDataPath}/time-tracker.db"

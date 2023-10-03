@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule, Provider } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -6,7 +6,15 @@ import { ApiModule } from '../modules/client-api/api.module';
 import { environment } from '../environments/environment';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ConfirmationService } from 'primeng/api';
+import { HTTP_INTERCEPTORS } from '@angular/common/http';
+import { ErrorInterceptor } from './services/error.interceptor';
+import { BetaExpiredPageComponent } from './page/beta-expired-page/beta-expired-page.component';
 
+export const ERROR_INTERCEPTOR: Provider = {
+  provide: HTTP_INTERCEPTORS,
+  useClass: ErrorInterceptor,
+  multi: true
+};
 @NgModule({
   declarations: [AppComponent],
   imports: [
@@ -15,7 +23,7 @@ import { ConfirmationService } from 'primeng/api';
     AppRoutingModule,
     ApiModule.forRoot({ rootUrl: environment.baseUrl })
   ],
-  providers: [ConfirmationService],
+  providers: [ConfirmationService, ERROR_INTERCEPTOR],
   exports: [],
   bootstrap: [AppComponent]
 })

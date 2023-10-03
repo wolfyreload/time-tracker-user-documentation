@@ -92,6 +92,7 @@ public class Startup
         Log.Information("Database migration complete");
 
         app.UseMiddleware<ExceptionHandlingMiddleware>();
+        app.UseMiddleware<BetaCheckMiddleware>();
 
         app.UseResponseCompression();
 

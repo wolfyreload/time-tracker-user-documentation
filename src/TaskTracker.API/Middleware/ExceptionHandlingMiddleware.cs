@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.Json;
 using Serilog;
+using TaskTracker.Business.Model;
 
 namespace TaskTracker.API.Middleware;
 
@@ -33,6 +34,10 @@ public class ExceptionHandlingMiddleware
         var errorResponse = new ErrorResponse { Success = false };
         switch (exception)
         {
+            case BetaExpiredException:
+                response.StatusCode = 403;
+                errorResponse.Message = exception.Message;
+                break;
             default:
                 response.StatusCode = (int)HttpStatusCode.InternalServerError;
                 errorResponse.Message = "Internal Server error.";
