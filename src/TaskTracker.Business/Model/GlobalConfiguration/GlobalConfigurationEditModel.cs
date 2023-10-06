@@ -6,4 +6,6 @@ public class GlobalConfigurationEditModel
     public int NoActivityThresholdInMinutes { get; set; }
     public int IdleTimeThresholdMinutes { get; set; }
     public bool IsAutoStartEnabled { get; set; }
+    public int RoundUpMinutes { get; set; }
+    public int RoundByMinutes { get; set; }
 }

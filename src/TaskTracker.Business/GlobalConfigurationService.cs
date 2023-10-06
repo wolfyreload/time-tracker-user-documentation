@@ -22,7 +22,9 @@ public class GlobalConfigurationService
             NoActivityThresholdInMinutes =
                 GlobalConfigurationSettings.NoActivityThresholdInSeconds / 60,
             IdleTimeThresholdMinutes = GlobalConfigurationSettings.IdleTimeThresholdSeconds / 60,
-            IsAutoStartEnabled = GlobalConfigurationSettings.IsAutoStartEnabled
+            IsAutoStartEnabled = GlobalConfigurationSettings.IsAutoStartEnabled,
+            RoundUpMinutes = GlobalConfigurationSettings.RoundUpMinutes,
+            RoundByMinutes = GlobalConfigurationSettings.RoundByMinutes,
         };
 
         return model;
@@ -36,6 +38,8 @@ public class GlobalConfigurationService
             model.NoActivityThresholdInMinutes * 60;
         GlobalConfigurationSettings.IdleTimeThresholdSeconds = model.IdleTimeThresholdMinutes * 60;
         GlobalConfigurationSettings.IsAutoStartEnabled = model.IsAutoStartEnabled;
+        GlobalConfigurationSettings.RoundUpMinutes = model.RoundUpMinutes;
+        GlobalConfigurationSettings.RoundByMinutes = model.RoundByMinutes;
         AutoStartHelper.SetAutoStart(model.IsAutoStartEnabled);
         GlobalConfigurationSettings.SaveSettings(_dbContext);
     }

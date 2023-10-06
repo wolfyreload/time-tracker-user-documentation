@@ -15,6 +15,8 @@ public static class GlobalConfigurationSettings
     public static string? UserDataPath { get; set; }
     public static bool IsAutoStartEnabled { get; set; }
     public static DateTime BetaEndDate { get; set; }
+    public static int RoundUpMinutes { get; set; }
+    public static int RoundByMinutes { get; set; }
 
     public static void Load(string connectionString)
     {
@@ -41,6 +43,8 @@ public static class GlobalConfigurationSettings
             );
             IdleTimeThresholdSeconds = GetSettingInt(settingList, "IdleTimeThresholdSeconds", 300);
             IsAutoStartEnabled = GetSettingInt(settingList, "IsAutoStartEnabled", 0) == 1;
+            RoundUpMinutes = GetSettingInt(settingList, "RoundUpMinutes", 10);
+            RoundByMinutes = GetSettingInt(settingList, "RoundByMinutes", 15);
         }
         catch (SqliteException ex)
         {
@@ -48,6 +52,8 @@ public static class GlobalConfigurationSettings
             ScreenPollIntervalInSeconds = 60;
             NoActivityThresholdInSeconds = 180;
             IdleTimeThresholdSeconds = 300;
+            RoundUpMinutes = 15;
+            RoundByMinutes = 10;
         }
     }
 
@@ -74,6 +80,8 @@ public static class GlobalConfigurationSettings
         updateSetting(settingList, "NoActivityThresholdInSeconds", NoActivityThresholdInSeconds);
         updateSetting(settingList, "IdleTimeThresholdSeconds", IdleTimeThresholdSeconds);
         updateSetting(settingList, "IsAutoStartEnabled", IsAutoStartEnabled ? 1 : 0);
+        updateSetting(settingList, "RoundUpMinutes", RoundUpMinutes);
+        updateSetting(settingList, "RoundByMinutes", RoundByMinutes);
         dbContext.SaveChanges();
     }
 

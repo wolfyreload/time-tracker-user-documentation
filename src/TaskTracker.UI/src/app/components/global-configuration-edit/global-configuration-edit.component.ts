@@ -49,6 +49,16 @@ export class GlobalConfigurationEditComponent implements OnInit {
         name: 'isAutoStartEnabled',
         title: 'Auto Start Application',
         controlType: IControlType.switch
+      },
+      {
+        name: 'roundUpMinutes',
+        title: 'Round Up Minutes',
+        fieldType: 'number'
+      },
+      {
+        name: 'roundByMinutes',
+        title: 'Round By Minutes',
+        fieldType: 'number'
       }
     ],
     buttonList: [{ name: 'Save' }]
