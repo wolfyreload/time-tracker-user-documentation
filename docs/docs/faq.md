@@ -11,7 +11,7 @@ File Explorer
 -   **time-tracker.db** - the SQLLite database storing all previously tracked
     time
 
-!!! Tip 
+!!! Tip
 
     Clean out old screenshots from time to time as this folder can grow
     quite large

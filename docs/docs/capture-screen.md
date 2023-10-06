@@ -51,8 +51,8 @@ line.
 When you are done for the day you can easily see what activities you have spent
 your day on by simply clicking on the [Summary](summary.md) button.
 
-You can adjust the application settings by selecting the
-Administration >> [Global Settings](global-settings.md) button.
+You can adjust the application settings by selecting the Administration >>
+[Global Settings](global-settings.md) button.
 
 Sometimes you may have some items you want to captur, such as a password
 spreadsheet, or a sensitive email. To exclude screenshots for specific
