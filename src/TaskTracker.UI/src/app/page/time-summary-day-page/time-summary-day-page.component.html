@@ -48,9 +48,8 @@
                 <th pSortableColumn="taskDescription">
                     Description <p-sortIcon field="taskDescription"></p-sortIcon>
                 </th>
-                <th pSortableColumn="timeTakenInHoursFormat">
-                    Time Taken <p-sortIcon field="timeTakenInHoursFormat"></p-sortIcon>
-                </th>
+                <th>Time Taken</th>
+                <th>Rounded</th>
                 <th>Actions</th>
             </tr>
             <tr>
@@ -92,6 +91,7 @@
                 </th>
                 <th></th>
                 <th></th>
+                <th></th>
             </tr>
         </ng-template>
         <ng-template pTemplate="body" let-rowData let-columns="columns">
@@ -116,6 +116,7 @@
                 <td></td>
                 <td>Total Hours</td>
                 <td>{{ totalHours }}</td>
+                <td>{{ totalHoursRounded }}</td>
                 <td></td>
             </tr>
         </ng-template>

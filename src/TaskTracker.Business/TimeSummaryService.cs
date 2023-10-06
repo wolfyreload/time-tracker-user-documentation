@@ -55,11 +55,10 @@ public class TimeSummaryService
             // something that took 5 minutes to do. So we increase the amount of captured minutes by 10
             // to ensure that we rounding up correctly. Same applies for if we do 50 minutes of work
             // it needs to get rounded up to 1 hour rather than being rounded down to 45 minutes
-            var timeTakenInMinutes = (item.TimeTakenInMinutes + 10) / 15 * 15;
+            var timeTakenInMinutesRoundUp = (item.TimeTakenInMinutes + 10) / 15 * 15;
 
-            var hoursPart = (timeTakenInMinutes / 60).ToString().PadLeft(2, '0');
-            var minutesPart = (timeTakenInMinutes % 60).ToString().PadLeft(2, '0');
-            var timeTakenInHoursFormat = $"{hoursPart}:{minutesPart}";
+            var timeTakenRoundUpString = formatAsHoursMinutes(timeTakenInMinutesRoundUp);
+            var timeTakenString = formatAsHoursMinutes(item.TimeTakenInMinutes);
 
             var returnItem = new TimeSummaryListModel()
             {
@@ -69,8 +68,10 @@ public class TimeSummaryService
                 TicketNumber = item.TicketNumber,
                 TaskDescription = item.TaskDescription,
                 StartTime = item.StartTime.ToString("HH:mm"),
-                TimeTakenInHoursFormat = timeTakenInHoursFormat,
-                TimeTakenInMinutes = timeTakenInMinutes,
+                TimeTakenInHoursRoundedFormat = timeTakenRoundUpString,
+                TimeTakenInMinutesRounded = timeTakenInMinutesRoundUp,
+                TimeTakenInHoursFormat = timeTakenString,
+                TimeTakenInMinutes = item.TimeTakenInMinutes,
             };
             returnList.Add(returnItem);
         }
@@ -78,6 +79,14 @@ public class TimeSummaryService
         var model = new TimeSummaryItemModel() { ItemList = returnList };
 
         return model;
+    }
+
+    private static string formatAsHoursMinutes(int timeTakenInMinutesRoundUp)
+    {
+        var hoursPart = (timeTakenInMinutesRoundUp / 60).ToString().PadLeft(2, '0');
+        var minutesPart = (timeTakenInMinutesRoundUp % 60).ToString().PadLeft(2, '0');
+        var timeTakenInHoursRoundUpString = $"{hoursPart}:{minutesPart}";
+        return timeTakenInHoursRoundUpString;
     }
 
     public TimeSummaryMonthItemModel GetTimeSummaryForMonth(DateTime startDate, DateTime endDate)
@@ -123,19 +132,22 @@ public class TimeSummaryService
             // something that took 5 minutes to do. So we increase the amount of captured minutes by 10
             // to ensure that we rounding up correctly. Same applies for if we do 50 minutes of work
             // it needs to get rounded up to 1 hour rather than being rounded down to 45 minutes
-            var timeTakenInMinutes = (item.TimeTakenInMinutes + 10) / 15 * 15;
+            var timeTakenInMinutesRounded = (item.TimeTakenInMinutes + 10) / 15 * 15;
 
-            var hoursPart = (timeTakenInMinutes / 60).ToString().PadLeft(2, '0');
-            var minutesPart = (timeTakenInMinutes % 60).ToString().PadLeft(2, '0');
-            var timeTakenInHoursFormat = $"{hoursPart}:{minutesPart}";
+            var hoursPart = (timeTakenInMinutesRounded / 60).ToString().PadLeft(2, '0');
+            var minutesPart = (timeTakenInMinutesRounded % 60).ToString().PadLeft(2, '0');
+            var timeTakenInHoursRoundedFormat = $"{hoursPart}:{minutesPart}";
+            var timeTakenString = formatAsHoursMinutes(item.TimeTakenInMinutes);
 
             var returnItem = new TimeSummaryMonthListModel()
             {
                 ClientName = item.ClientName,
                 ProjectName = item.ProjectName,
                 ActivityName = item.ActivityName,
-                TimeTakenInHoursFormat = timeTakenInHoursFormat,
-                TimeTakenInMinutes = timeTakenInMinutes
+                TimeTakenInHoursRoundedFormat = timeTakenInHoursRoundedFormat,
+                TimeTakenInMinutesRounded = timeTakenInMinutesRounded,
+                TimeTakenInHoursFormat = timeTakenString,
+                TimeTakenInMinutes = item.TimeTakenInMinutes,
             };
             returnList.Add(returnItem);
         }

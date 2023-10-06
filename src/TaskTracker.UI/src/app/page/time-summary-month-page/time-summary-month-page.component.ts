@@ -25,6 +25,7 @@ export class TimeSummaryMonthPageComponent implements OnInit {
   startDate: string;
   endDate: string;
   totalHours!: string;
+  totalHoursRoundUp!: string;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
@@ -40,7 +41,8 @@ export class TimeSummaryMonthPageComponent implements OnInit {
       { field: 'clientName', header: 'Client' },
       { field: 'projectName', header: 'Project' },
       { field: 'activityName', header: 'Activity' },
-      { field: 'timeTakenInHoursFormat', header: 'Time Taken' }
+      { field: 'timeTakenInHoursFormat', header: 'Time Taken' },
+      { field: 'timeTakenInHoursRoundedFormat', header: 'Time Taken Round Up' }
     ];
     this.refreshTasks();
   }
@@ -70,8 +72,10 @@ export class TimeSummaryMonthPageComponent implements OnInit {
     this._timeSummaryService.GetTimeSummaryForMonth(params).subscribe((exportData) => {
       if (exportData.itemList === undefined) return;
       let totalMinutes = TimeHelpers.GetTotalMinutes(exportData.itemList);
-      this.items = exportData.itemList!;
+      let totalMinutesRoundUp = TimeHelpers.GetTotalMinutesRounded(exportData.itemList);
       this.totalHours = TimeHelpers.MinutesToHoursFormat(totalMinutes);
+      this.totalHoursRoundUp = TimeHelpers.MinutesToHoursFormat(totalMinutesRoundUp);
+      this.items = exportData.itemList;
     });
   }
 
@@ -88,6 +92,8 @@ export class TimeSummaryMonthPageComponent implements OnInit {
   onFilter(event: any) {
     let filteredRows = event.filteredValue as TimeSummaryListModel[];
     let totalMinutes = TimeHelpers.GetTotalMinutes(filteredRows);
+    let totalMinutesRoundUp = TimeHelpers.GetTotalMinutesRounded(filteredRows);
     this.totalHours = TimeHelpers.MinutesToHoursFormat(totalMinutes);
+    this.totalHoursRoundUp = TimeHelpers.MinutesToHoursFormat(totalMinutesRoundUp);
   }
 }

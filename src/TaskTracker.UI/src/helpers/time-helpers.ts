@@ -16,4 +16,12 @@ export class TimeHelpers {
     }
     return totalMinutes;
   }
+
+  static GetTotalMinutesRounded(itemList: Array<TimeSummaryListModel>): number {
+    let totalMinutes = 0;
+    for (let item of itemList) {
+      totalMinutes += item.timeTakenInMinutesRounded;
+    }
+    return totalMinutes;
+  }
 }

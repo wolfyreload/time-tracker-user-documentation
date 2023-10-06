@@ -40,6 +40,7 @@ export class TimeSummaryDayPageComponent implements OnInit {
   cols!: any[];
   selectedDate: string;
   totalHours!: string;
+  totalHoursRounded!: string;
   bulkUpdateData: TimeCaptureBulkItemModel | undefined;
 
   constructor(
@@ -62,7 +63,8 @@ export class TimeSummaryDayPageComponent implements OnInit {
       { field: 'activityName', header: 'Activity' },
       { field: 'ticketNumber', header: 'Ticket Number' },
       { field: 'taskDescription', header: 'Description' },
-      { field: 'timeTakenInHoursFormat', header: 'Time Taken' }
+      { field: 'timeTakenInHoursFormat', header: 'Time Taken' },
+      { field: 'timeTakenInHoursRoundedFormat', header: 'Time Taken Round Up' }
     ];
     this.refreshTasks();
   }
@@ -75,8 +77,10 @@ export class TimeSummaryDayPageComponent implements OnInit {
     this._timeSummaryService.GetTimeSummaryForDay(this.selectedDate).subscribe((exportData) => {
       if (exportData.itemList === undefined) return;
       let totalMinutes = TimeHelpers.GetTotalMinutes(exportData.itemList);
-      this.items = exportData.itemList;
+      let totalMinutesRoundUp = TimeHelpers.GetTotalMinutesRounded(exportData.itemList);
       this.totalHours = TimeHelpers.MinutesToHoursFormat(totalMinutes);
+      this.totalHoursRounded = TimeHelpers.MinutesToHoursFormat(totalMinutesRoundUp);
+      this.items = exportData.itemList;
     });
   }
 
@@ -135,6 +139,8 @@ export class TimeSummaryDayPageComponent implements OnInit {
   onFilter(event: any) {
     let filteredRows = event.filteredValue as TimeSummaryListModel[];
     let totalMinutes = TimeHelpers.GetTotalMinutes(filteredRows);
+    let totalMinutesRoundUp = TimeHelpers.GetTotalMinutesRounded(filteredRows);
     this.totalHours = TimeHelpers.MinutesToHoursFormat(totalMinutes);
+    this.totalHoursRounded = TimeHelpers.MinutesToHoursFormat(totalMinutesRoundUp);
   }
 }

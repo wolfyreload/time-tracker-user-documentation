@@ -10,4 +10,6 @@ public class TimeSummaryMonthListModel
     public string TaskDescription { get; set; } = null!;
     public int TimeTakenInMinutes { get; set; }
     public string TimeTakenInHoursFormat { get; set; } = null!;
+    public int TimeTakenInMinutesRounded { get; set; }
+    public string TimeTakenInHoursRoundedFormat { get; set; } = null!;
 }

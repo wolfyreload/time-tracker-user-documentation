@@ -7,5 +7,7 @@ export interface TimeSummaryListModel {
   taskDescription: string;
   ticketNumber: string;
   timeTakenInHoursFormat: string;
+  timeTakenInHoursRoundedFormat: string;
   timeTakenInMinutes: number;
+  timeTakenInMinutesRounded: number;
 }
