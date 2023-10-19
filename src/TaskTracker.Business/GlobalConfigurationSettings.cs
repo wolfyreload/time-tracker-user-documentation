@@ -75,25 +75,29 @@ public static class GlobalConfigurationSettings
 
     public static void SaveSettings(TrackerDBContext dbContext)
     {
-        var settingList = dbContext.GlobalConfiguration.ToList();
-        updateSetting(settingList, "ScreenPollIntervalInSeconds", ScreenPollIntervalInSeconds);
-        updateSetting(settingList, "NoActivityThresholdInSeconds", NoActivityThresholdInSeconds);
-        updateSetting(settingList, "IdleTimeThresholdSeconds", IdleTimeThresholdSeconds);
-        updateSetting(settingList, "IsAutoStartEnabled", IsAutoStartEnabled ? 1 : 0);
-        updateSetting(settingList, "RoundUpMinutes", RoundUpMinutes);
-        updateSetting(settingList, "RoundByMinutes", RoundByMinutes);
+        updateSetting(dbContext, "ScreenPollIntervalInSeconds", ScreenPollIntervalInSeconds);
+        updateSetting(dbContext, "NoActivityThresholdInSeconds", NoActivityThresholdInSeconds);
+        updateSetting(dbContext, "IdleTimeThresholdSeconds", IdleTimeThresholdSeconds);
+        updateSetting(dbContext, "IsAutoStartEnabled", IsAutoStartEnabled ? 1 : 0);
+        updateSetting(dbContext, "RoundUpMinutes", RoundUpMinutes);
+        updateSetting(dbContext, "RoundByMinutes", RoundByMinutes);
         dbContext.SaveChanges();
     }
 
     private static void updateSetting(
-        List<GlobalConfigurationDatabaseModel> settingList,
+        TrackerDBContext dbContext,
         string settingName,
         int newSettingValue
     )
     {
-        var dbSetting = settingList.FirstOrDefault(s => s.ConfigurationName == settingName);
+        var dbSetting = dbContext.GlobalConfiguration.FirstOrDefault(
+            s => s.ConfigurationName == settingName
+        );
         if (dbSetting == null)
-            throw new Exception($"Invalid configuration setting '{settingName}'");
+        {
+            dbSetting = new GlobalConfigurationDatabaseModel() { ConfigurationName = settingName, };
+            dbContext.GlobalConfiguration.Add(dbSetting);
+        }
         dbSetting.ConfigurationValue = newSettingValue.ToString();
     }
 }
