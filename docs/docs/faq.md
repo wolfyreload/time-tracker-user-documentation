@@ -29,3 +29,28 @@ on your new computer and start Time Tracker
 Unfortunately Time Tracker does not have any networking capabilities at present.
 If this is a very common requirement then I will consider building in this
 functionality in future
+
+## How to remove Time Tracker from my computer?
+
+Open Task Manager, go to the Details tab, locate TimeTrackerService.exe and
+click the **End Task** button. When the confirmation dialogue box appears,
+select **End Process**.
+
+![task-manager](img/task-manager.png)
+
+Note that if your Task Manager is not showing details, you'll need to first
+click on the "More details" option, otherwise the **Details** tab will not be
+selectable.
+
+![task-manager-more-details](img/task-manager-more-details.png)
+
+Next, we will remove the screenshots and database for the tool. In File
+Explorer, navigate to C:
+\Users\fill-in-your-user-name-here\AppData\Local\TimeTracker now delete the
+contents of this folder
+
+![application-data-location](img/faq/application-data-location.png)
+
+Finally, remove the zip file and the files you have extracted.
+
+Time Tracker will now be completely uninstalled from your computer.
