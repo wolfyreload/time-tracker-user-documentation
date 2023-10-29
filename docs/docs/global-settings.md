@@ -28,6 +28,5 @@ Remember to select the **Save** button for your changes to take effect.
 !!! note
 
     The formula for Rounded time is rounded = (original_Time + round_up_minutes) / round_by_minutes * round_by_minutes.
-    Be default this will make 5 minutes 15 minutes and 51 minutes will round to 1 hour. They allow for more precise 
+    Be default this will make 5 minutes 15 minutes and 51 minutes will round to 1 hour. They allow for more precise
     control over time tracking and can help to ensure consistency in reported times.
-
