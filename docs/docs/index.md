@@ -24,6 +24,10 @@ Start the application by running the **TimeTrackerService.bat** file.
 
 ![](img/installer/launch-application.png)
 
+!!! Warning
+
+    You cannot run this application without extracting it from the .zip file
+
 By default, the application isn't set to auto start. You can turn on this
 functionality in [Global Settings](global-settings.md) (the Auto Start
 Application option) to add Time Tracker to your startup applications.
