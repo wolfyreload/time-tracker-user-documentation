@@ -16,8 +16,10 @@ public static class TelemetryHelper
             var macAddresses = new Dictionary<string, long>();
             foreach (var nic in NetworkInterface.GetAllNetworkInterfaces())
             {
-                if (nic.OperationalStatus == OperationalStatus.Up &&
-                    nic.NetworkInterfaceType != NetworkInterfaceType.Loopback)
+                if (
+                    nic.OperationalStatus == OperationalStatus.Up
+                    && nic.NetworkInterfaceType != NetworkInterfaceType.Loopback
+                )
                     macAddresses[nic.GetPhysicalAddress().ToString()] =
                         nic.GetIPStatistics().BytesSent + nic.GetIPStatistics().BytesReceived;
             }
@@ -36,7 +38,6 @@ public static class TelemetryHelper
         }
 
         return "";
-
     }
 
     public static string GetTimeZoneName()
@@ -56,9 +57,17 @@ public static class TelemetryHelper
         Task.Run(() =>
         {
             using var client = new HttpClient();
-            var content = new StringContent(telemetryModelString, Encoding.UTF8, "application/json");
-            _ = client.PostAsync(new Uri("https://timetracker-telemetry.azurewebsites.net/api/Telemetry"), content).Result;
+            var content = new StringContent(
+                telemetryModelString,
+                Encoding.UTF8,
+                "application/json"
+            );
+            _ = client
+                .PostAsync(
+                    new Uri("https://timetracker-telemetry.azurewebsites.net/api/Telemetry"),
+                    content
+                )
+                .Result;
         });
-
     }
 }

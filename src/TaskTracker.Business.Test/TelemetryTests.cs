@@ -13,12 +13,11 @@ public class TelemetryHelperTests
         var macAddress = TelemetryHelper.GetDefaultMacAddress();
         Assert.That(macAddress, Does.Not.StartWith("00000000"));
     }
-    
+
     [Test]
     public void TestGetTimezoneName()
     {
         var region = TelemetryHelper.GetTimeZoneName();
         Assert.That(region, Is.EqualTo("South Africa Standard Time"));
-        
     }
 }

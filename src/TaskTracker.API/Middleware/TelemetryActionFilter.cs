@@ -3,7 +3,7 @@ using TaskTracker.Business.Helpers;
 
 namespace TaskTracker.API.Middleware;
 
-public class TelemetryActionFilter: ActionFilterAttribute
+public class TelemetryActionFilter : ActionFilterAttribute
 {
     public override void OnActionExecuting(ActionExecutingContext filterContext)
     {
@@ -15,10 +15,11 @@ public class TelemetryActionFilter: ActionFilterAttribute
 
     private static bool isValidTelemetryCandidate(string controllerPath)
     {
-        return !string.IsNullOrWhiteSpace(controllerPath) && (
-            controllerPath.Contains("UpdateTimeCapture") 
-            || controllerPath.Contains("GetVersionNumber") 
-            || controllerPath.Contains("BulkUpdateTimeCapture")
-        );
+        return !string.IsNullOrWhiteSpace(controllerPath)
+            && (
+                controllerPath.Contains("UpdateTimeCapture")
+                || controllerPath.Contains("GetVersionNumber")
+                || controllerPath.Contains("BulkUpdateTimeCapture")
+            );
     }
 }
