@@ -31,7 +31,7 @@ def telemetry_endpoint():
     return jsonify({})
 
 
-if __name__ == '__main__':
-    helpers.load_telemetry_data_from_disk()
-    #app.run(debug=True, port=5001)
-    app.run()
+def load():
+    global telemetry_data
+    telemetry_data = helpers.load_telemetry_data_from_disk()
+
