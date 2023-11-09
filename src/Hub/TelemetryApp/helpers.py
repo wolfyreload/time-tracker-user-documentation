@@ -1,8 +1,8 @@
 import json
 import os
 
-from custom_encoder import CustomEncoder
 from custom_decoder import CustomDecoder
+from custom_encoder import CustomEncoder
 from instance_information import InstanceInformation
 
 

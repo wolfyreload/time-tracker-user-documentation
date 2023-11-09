@@ -29,4 +29,3 @@ def telemetry_endpoint():
 def load():
     global telemetry_data
     telemetry_data = helpers.load_telemetry_data_from_disk()
-

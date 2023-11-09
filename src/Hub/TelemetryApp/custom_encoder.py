@@ -11,5 +11,3 @@ class CustomEncoder(json.JSONEncoder):
         if isinstance(obj, EndpointInformation):
             return obj.__dict__
         return super().default(obj)
-
-
