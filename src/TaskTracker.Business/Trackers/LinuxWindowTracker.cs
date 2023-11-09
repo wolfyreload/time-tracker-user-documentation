@@ -53,13 +53,13 @@ public class LinuxWindowTracker : IWindowTracker
             var executable = "scrot";
             var arguments = $"-F {tempFilePath} --quality 40 --overwrite --focused --border";
             TerminalHelper.RunTerminalAndGetOutput(executable, arguments);
-            var fileBytes = File.ReadAllBytes(tempFilePath);
             var tempFile = new FileInfo(tempFilePath);
-            if (tempFile.Exists)
-            {
-                tempFile.Delete();
-            }
 
+            if (!tempFile.Exists)
+                return null!;
+
+            var fileBytes = File.ReadAllBytes(tempFilePath);
+            tempFile.Delete();
             return fileBytes;
         }
         catch (Exception e)
