@@ -4,10 +4,13 @@ from endpoint_information import EndpointInformation
 
 
 class InstanceInformation:
-    def __init__(self, mac_address: str, time_zone_name):
+    def __init__(self, mac_address: str, time_zone_name, endpoint_information=None):
         self.mac_address = mac_address
         self.time_zone_name = time_zone_name
-        self.endpoint_information: List[EndpointInformation] = []
+        if endpoint_information is None:
+            self.endpoint_information: List[EndpointInformation] = []
+        else:
+            self.endpoint_information = endpoint_information
 
     def log_data(self, controller_path: str):
         for endpoint in self.endpoint_information:
