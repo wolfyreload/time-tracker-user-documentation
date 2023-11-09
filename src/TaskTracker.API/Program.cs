@@ -61,6 +61,8 @@ public static class Program
         }
 
         GlobalConfigurationSettings.BetaEndDate = new DateTime(2024, 01, 31);
+        GlobalConfigurationSettings.MacAddress = TelemetryHelper.GetDefaultMacAddress();
+        GlobalConfigurationSettings.TimeZoneName = TelemetryHelper.GetTimeZoneName();
 
         Log.Logger = new LoggerConfiguration().MinimumLevel
             .Information()

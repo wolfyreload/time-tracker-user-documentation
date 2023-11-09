@@ -17,6 +17,8 @@ public static class GlobalConfigurationSettings
     public static DateTime BetaEndDate { get; set; }
     public static int RoundUpMinutes { get; set; }
     public static int RoundByMinutes { get; set; }
+    public static string MacAddress { get; set; } = "";
+    public static string TimeZoneName { get; set; } = "";
 
     public static void Load(string connectionString)
     {

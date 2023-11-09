@@ -50,6 +50,7 @@ public class Startup
         services.AddMvc(options =>
         {
             options.EnableEndpointRouting = false;
+            options.Filters.Add<TelemetryActionFilter>();
         });
 
         // Register the Swagger services

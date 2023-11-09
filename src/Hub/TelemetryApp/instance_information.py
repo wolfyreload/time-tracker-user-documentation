@@ -1,0 +1,18 @@
+from typing import List
+
+from endpoint_information import EndpointInformation
+
+
+class InstanceInformation:
+    def __init__(self, mac_address: str, time_zone_name):
+        self.mac_address = mac_address
+        self.time_zone_name = time_zone_name
+        self.endpoint_information: List[EndpointInformation] = []
+
+    def log_data(self, controller_path: str):
+        for endpoint in self.endpoint_information:
+            if endpoint.path == controller_path:
+                endpoint.increment_count()
+                return
+
+        self.endpoint_information.append(EndpointInformation(controller_path))
