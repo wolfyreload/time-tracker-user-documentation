@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
@@ -25,14 +24,12 @@ public partial class App : Application
 
     private void menuOpenUIClick(object? sender, EventArgs e)
     {
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-        {
-            TerminalHelper.RunTerminalAndGetOutput("open", "http://localhost:8093");
-        }
-        else
-        {
-            TerminalHelper.RunTerminalAndGetOutput("explorer", "http://localhost:8093");
-        }
+        UrlHelper.OpenUrl("http://127.0.0.1:8093");
+    }
+    
+    private void menuHelpClick(object? sender, EventArgs e)
+    {
+        UrlHelper.OpenUrl("https://wolfyreload.github.io/time-tracker-user-documentation/");
     }
 
     private void menuExitClick(object? sender, EventArgs e)
