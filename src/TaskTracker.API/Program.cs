@@ -1,5 +1,7 @@
+using Avalonia;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using Avalonia.Controls;
 using Microsoft.AspNetCore;
 using Serilog;
 using TaskTracker.Business;
@@ -12,14 +14,6 @@ public static class Program
     [STAThread]
     public static void Main(string[] args)
     {
-        var hideConsoleWindow = args.Contains("--HideConsoleWindow");
-
-        // Hide terminal for windows installs
-        if (hideConsoleWindow && RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-        {
-            ConsoleHiderHelper.HideConsoleWindow();
-        }
-
         if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == null)
             Environment.SetEnvironmentVariable("ASPNETCORE_ENVIRONMENT", "Production");
 
@@ -97,11 +91,21 @@ public static class Program
 
         Log.Information("Starting Time Tracker");
         var build = CreateWebHostBuilder(args).Build();
-        build.Run();
+        build.RunAsync();
+        
+        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }
 
     private static IWebHostBuilder CreateWebHostBuilder(string[] args)
     {
         return WebHost.CreateDefaultBuilder(args).UseStartup<Startup>();
+    }
+
+    public static AppBuilder BuildAvaloniaApp()
+    {
+        return AppBuilder.Configure<App>()
+            .UsePlatformDetect()
+            .WithInterFont()
+            .LogToTrace();
     }
 }
