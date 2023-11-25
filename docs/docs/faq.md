@@ -32,17 +32,11 @@ functionality in future
 
 ## How to remove Time Tracker from my computer?
 
-Open Task Manager, go to the Details tab, locate TimeTrackerService.exe and
-click the **End Task** button. When the confirmation dialogue box appears,
-select **End Process**.
+Find the Time Tracker tray icon
 
-![task-manager](img/task-manager.png)
+![](./img/tray-icon.png)
 
-Note that if your Task Manager is not showing details, you'll need to first
-click on the "More details" option, otherwise the **Details** tab will not be
-selectable.
-
-![task-manager-more-details](img/task-manager-more-details.png)
+Right-click on the tray icon and select the **Exit** menu option
 
 Next, we will remove the screenshots and database for the tool. In File
 Explorer, navigate to C:

@@ -18,7 +18,7 @@ most of the day, then **Time Tracker** is the answer all of the above questions.
 ## Installing Time Tracker
 
 There currently isn't an installer for the tool. Take the
-**TimeTracker.Windows.1.3.5.zip** and extract it anywhere on your computer.
+**TimeTracker.Windows.1.4.2.zip** and extract it anywhere on your computer.
 
 Start the application by running the **TimeTrackerService.bat** file.
 
@@ -32,9 +32,15 @@ By default, the application isn't set to auto start. You can turn on this
 functionality in [Global Settings](global-settings.md) (the Auto Start
 Application option) to add Time Tracker to your startup applications.
 
-Note that once the backend service has started you'll need to open your browser
-and navigate to http://localhost:8093 tag time. Even if the browser isn't open
-the tool will continue to operate in the background
+When the application is running you'll see it's icon in the system tray
+
+![](img/tray-icon.png)
+
+To use the application either:
+
+* Double-click on the tray icon
+* Right-click on the tray icon and select **Capture Time**
+* Open your browser and navigate to http://localhost:8093 
 
 To get started with using the tool have a look at the
 [Capture Screen](capture-screen.md)
