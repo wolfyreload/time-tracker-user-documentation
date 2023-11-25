@@ -38,7 +38,7 @@ When the application is running you'll see it's icon in the system tray
 
 To use the application either:
 
-* Double-click on the tray icon
+* Left-click on the tray icon
 * Right-click on the tray icon and select **Capture Time**
 * Open your browser and navigate to http://localhost:8093 
 

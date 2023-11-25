@@ -10,7 +10,8 @@
              <TrayIcon.Icons>
                  <TrayIcons>
                      <TrayIcon Icon="icon.png" 
-                               ToolTipText="Time Tracker">
+                               ToolTipText="Time Tracker"
+                               Clicked="menuOpenUIClick">
                          <TrayIcon.Menu>
                              <NativeMenu>
                                  <NativeMenuItem Header="Capture Time" Click="menuOpenUIClick">
