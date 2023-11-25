@@ -93,7 +93,7 @@ public static class Program
         var build = CreateWebHostBuilder(args).Build();
         build.RunAsync();
         
-        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args, shutdownMode: ShutdownMode.OnExplicitShutdown);
     }
 
     private static IWebHostBuilder CreateWebHostBuilder(string[] args)
