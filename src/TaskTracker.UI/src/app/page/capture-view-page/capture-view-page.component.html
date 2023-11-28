@@ -17,7 +17,11 @@
     </div>
 
     <div class="p-toolbar-group-right">
-        <p-button label="Clear Selected Time" (click)="clearSelectedTime()"></p-button>
+        <p-button
+            *ngIf="selectedStartTask || selectedEndTask"
+            label="Clear Selected Time"
+            (click)="clearSelectedTime()"
+        ></p-button>
         <p-button icon="pi pi-bars" label="Administration" (click)="menu.toggle($event)"></p-button>
         <p-menu #menu [popup]="true" [model]="menuItems"></p-menu>
         <p-button label="Summary" (onClick)="exportClickEventHandler()"></p-button>
