@@ -41,7 +41,7 @@
 <br />
 
 <div class="task-bar-wrapper" (mouseleave)="onHoverLeaveTaskHandler()">
-    <div class="task-bar" [ngStyle]="{ width: taskBarWidth + 'px' }">
+    <div class="task-bar">
         <div #taskbarWrapper>
             <div class="grid-label">Captured</div>
             <ng-container *ngFor="let task of capturedTime">

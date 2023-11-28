@@ -118,15 +118,6 @@ export class CaptureViewPageComponent implements OnInit {
     localStorage.setItem('zoom', value.toString());
   }
 
-  get taskBarWidth(): number {
-    let sessionValue = localStorage.getItem('taskBarWidth');
-    if (sessionValue === null) return 95;
-    return Number.parseFloat(sessionValue);
-  }
-  set taskBarWidth(value: number) {
-    localStorage.setItem('taskBarWidth', value.toString());
-  }
-
   get searchField(): string {
     let sessionValue = localStorage.getItem('search-field');
     if (sessionValue === null) {
@@ -160,8 +151,6 @@ export class CaptureViewPageComponent implements OnInit {
       this.calculateCapturedTimeGrid(list);
 
       this.onSearchChange();
-
-      this.calculateTaskbarWidth();
 
       if (startTaskID !== undefined) {
         this.selectedStartTask = this.taskList.find((t) => t.timeCaptureID === startTaskID);
@@ -278,25 +267,10 @@ export class CaptureViewPageComponent implements OnInit {
   zoomOut() {
     this.zoom = this.zoom - 0.25;
     if (this.zoom <= 1) this.zoom = 1;
-    this.calculateTaskbarWidth();
   }
 
   zoomIn() {
     this.zoom = this.zoom + 0.25;
-    this.calculateTaskbarWidth();
-  }
-
-  private calculateTaskbarWidth() {
-    let totalMinutes = 0;
-    for (let task of this.taskList) {
-      const dateStart = new Date(task.startTime);
-      const dateEnd = new Date(task.endTime);
-      const numberOfMinutes = DateHelpers.GetDateDifferenceInMinutes(dateStart, dateEnd);
-      totalMinutes += numberOfMinutes;
-    }
-    let width = Math.floor(totalMinutes * this.zoom) + 100;
-
-    this.taskBarWidth = width;
   }
 
   onSearchChange() {

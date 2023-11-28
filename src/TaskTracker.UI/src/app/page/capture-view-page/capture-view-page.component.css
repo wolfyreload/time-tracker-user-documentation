@@ -1,5 +1,6 @@
 .task-block {
   display: inline-block;
+  position: relative;
   border: none;
   background-color: #6abd6e;
   height: 20px;
@@ -38,6 +39,8 @@
 
 .task-bar-wrapper {
   overflow-x: auto;
+  white-space: nowrap;
+  width: 95vw;
 }
 
 :host ::ng-deep .p-toolbar .p-button {
