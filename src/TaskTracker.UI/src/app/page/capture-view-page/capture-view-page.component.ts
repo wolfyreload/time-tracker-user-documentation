@@ -137,7 +137,7 @@ export class CaptureViewPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.refreshTasks(this.selectedDate);
-    interval(5 * 60 * 1000).subscribe(() => {
+    interval(15 * 60 * 1000).subscribe(() => {
       this.refreshTasks(this.selectedDate);
     });
   }
@@ -146,7 +146,7 @@ export class CaptureViewPageComponent implements OnInit {
     this.refreshTasks(this.selectedDate);
   }
 
-  private refreshTasks(date: string) {
+  refreshTasks(date: string) {
     this._captureViewService.GetCaptureList(date).subscribe((list) => {
       this.taskList = list;
 
