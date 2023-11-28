@@ -40,7 +40,7 @@
 .task-bar-wrapper {
   overflow-x: auto;
   white-space: nowrap;
-  width: 95vw;
+  width: 99vw;
 }
 
 :host ::ng-deep .p-toolbar .p-button {
@@ -54,4 +54,9 @@
 .grid-label {
   width: 65px;
   display: inline-block;
+}
+
+.details-wrapper {
+  height: 75vh;
+  overflow-y: auto;
 }

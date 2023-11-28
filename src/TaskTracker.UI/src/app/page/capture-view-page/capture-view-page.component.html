@@ -92,50 +92,43 @@
 
 <br />
 
-<app-capture-time
-    [showDialog]="showCaptureDialog"
-    [startTask]="selectedStartTask"
-    [endTask]="selectedEndTask"
-    [formData]="formData"
-    (updated)="updatedCaptureTimeHandler()"
-    (closed)="closedCaptureTimeHandler()"
-></app-capture-time>
+<div class="details-wrapper">
+    <app-capture-task-preview-component
+        *ngIf="hoverTask"
+        [header]="'Preview'"
+        [task]="hoverTask"
+        [showStartTime]="true"
+        [showEndTime]="true"
+        [showActivityLength]="true"
+        [componentStyle]="'full-width'"
+    >
+    </app-capture-task-preview-component>
 
-<app-capture-task-preview-component
-    *ngIf="hoverTask"
-    [header]="'Preview'"
-    [task]="hoverTask"
-    [showStartTime]="true"
-    [showEndTime]="true"
-    [showActivityLength]="true"
-    [componentStyle]="'full-width'"
->
-</app-capture-task-preview-component>
+    <app-capture-task-view-component
+        *ngIf="selectedStartTask && !hoverTask"
+        [header]="'Start'"
+        [task]="selectedStartTask"
+        [showStartTime]="true"
+    >
+    </app-capture-task-view-component>
 
-<app-capture-task-view-component
-    *ngIf="selectedStartTask && !hoverTask"
-    [header]="'Start'"
-    [task]="selectedStartTask"
-    [showStartTime]="true"
->
-</app-capture-task-view-component>
+    <app-capture-task-view-component
+        *ngIf="selectedEndTask && !hoverTask"
+        [header]="'End'"
+        [task]="selectedEndTask"
+        [showEndTime]="true"
+    >
+        <span *ngIf="totalActivityLength !== ''">
+            (Total Activity Length: {{ totalActivityLength }} Hours)
+        </span>
+    </app-capture-task-view-component>
 
-<app-capture-task-view-component
-    *ngIf="selectedEndTask && !hoverTask"
-    [header]="'End'"
-    [task]="selectedEndTask"
-    [showEndTime]="true"
->
-    <span *ngIf="totalActivityLength !== ''">
-        (Total Activity Length: {{ totalActivityLength }} Hours)
-    </span>
-</app-capture-task-view-component>
+    <br />
+    <br />
 
-<br />
-<br />
-
-<app-task-item-list *ngIf="selectedTaskList.length > 0" [items]="selectedTaskList">
-</app-task-item-list>
+    <app-task-item-list *ngIf="selectedTaskList.length > 0" [items]="selectedTaskList">
+    </app-task-item-list>
+</div>
 
 <app-global-configuration-edit
     *ngIf="showGlobalSettings"
@@ -156,3 +149,12 @@
     [target]="taskbarWrapper"
     (onHide)="closeContextMenuHandler()"
 ></p-contextMenu>
+
+<app-capture-time
+    [showDialog]="showCaptureDialog"
+    [startTask]="selectedStartTask"
+    [endTask]="selectedEndTask"
+    [formData]="formData"
+    (updated)="updatedCaptureTimeHandler()"
+    (closed)="closedCaptureTimeHandler()"
+></app-capture-time>
