@@ -371,4 +371,10 @@ export class CaptureViewPageComponent implements OnInit {
   closeContextMenuHandler() {
     this.contextMenuItems = [];
   }
+
+  clearSelectedTime() {
+    this.selectedStartTask = undefined;
+    this.selectedEndTask = undefined;
+    this.showAllocateTimeButton = false;
+  }
 }
