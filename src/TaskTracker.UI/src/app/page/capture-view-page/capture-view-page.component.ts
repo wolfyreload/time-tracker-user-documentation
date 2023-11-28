@@ -90,6 +90,7 @@ export class CaptureViewPageComponent implements OnInit {
   ];
 
   onBackClick() {
+    this.clearSelectedTime();
     let date = new Date(this.selectedDate);
     date.setDate(date.getDate() - 1);
     let dateAsString = formatDate(date, 'yyyy-MM-dd', this.locale);
@@ -99,6 +100,7 @@ export class CaptureViewPageComponent implements OnInit {
   }
 
   onForwardClick() {
+    this.clearSelectedTime();
     let date = new Date(this.selectedDate);
     date.setDate(date.getDate() + 1);
     let dateAsString = formatDate(date, 'yyyy-MM-dd', this.locale);
@@ -144,6 +146,7 @@ export class CaptureViewPageComponent implements OnInit {
   }
 
   calendarChangeEventHandler() {
+    this.clearSelectedTime();
     this.refreshTasks(this.selectedDate);
   }
 
