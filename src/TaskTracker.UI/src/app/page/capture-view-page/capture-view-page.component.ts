@@ -60,6 +60,7 @@ export class CaptureViewPageComponent implements OnInit {
   contextMenuItems: MenuItem[] = [];
   showExclusionSettings: boolean = false;
   showAutoCaptureSettings: boolean = false;
+  private readonly AUTO_REFRESH_INTERVAL = 30 * 1000;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
@@ -137,7 +138,7 @@ export class CaptureViewPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.refreshTasks(this.selectedDate);
-    interval(15 * 60 * 1000).subscribe(() => {
+    interval(this.AUTO_REFRESH_INTERVAL).subscribe(() => {
       this.refreshTasks(this.selectedDate);
     });
   }
