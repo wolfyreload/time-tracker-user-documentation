@@ -147,6 +147,9 @@ export class CaptureViewPageComponent implements OnInit {
   }
 
   refreshTasks(date: string) {
+    let startTaskID = this.selectedStartTask?.timeCaptureID;
+    let endTaskID = this.selectedEndTask?.timeCaptureID;
+
     this._captureViewService.GetCaptureList(date).subscribe((list) => {
       this.taskList = list;
 
@@ -155,6 +158,13 @@ export class CaptureViewPageComponent implements OnInit {
       this.onSearchChange();
 
       this.calculateTaskbarWidth();
+
+      if (startTaskID !== undefined) {
+        this.selectedStartTask = this.taskList.find((t) => t.timeCaptureID === startTaskID);
+      }
+      if (endTaskID !== undefined) {
+        this.selectedEndTask = this.taskList.find((t) => t.timeCaptureID === endTaskID);
+      }
     });
   }
 
