@@ -1,7 +1,7 @@
 from flask import Flask, request, jsonify
 
 import helpers
-from instance_information import InstanceInformation
+from services.telemetry_service import TelemetryService
 
 app = Flask(__name__)
 
@@ -12,20 +12,15 @@ telemetry_data = {}
 def telemetry_endpoint():
     data = request.get_json()
 
-    mac_address = data.get('MacAddress')
-    time_zone_name = data.get('TimeZoneName')
-    controller_path = data.get('ControllerPath')
-
-    if mac_address not in telemetry_data:
-        telemetry_data[mac_address] = InstanceInformation(mac_address, time_zone_name)
-
-    telemetry_data[mac_address].log_data(controller_path)
-
-    helpers.write_telemetry_data_to_disk(telemetry_data[mac_address])
+    TelemetryService.update(data)
 
     return jsonify({})
 
 
-def load():
-    global telemetry_data
-    telemetry_data = helpers.load_telemetry_data_from_disk()
+@app.route('/stats', methods=['GET'])
+def stats():
+    data = TelemetryService.get()
+
+    return jsonify(data)
+
+
