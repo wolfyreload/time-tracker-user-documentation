@@ -17,6 +17,9 @@ class TelemetryService:
         if mac_address not in cls.telemetry_data:
             cls.telemetry_data[mac_address] = InstanceInformation(mac_address, time_zone_name, capture_date, remote_ip)
 
+        cls.telemetry_data[mac_address].capture_date = capture_date
+        cls.telemetry_data[mac_address].remote_ip = remote_ip
+
         cls.telemetry_data[mac_address].log_data(controller_path)
 
         helpers.write_telemetry_data_to_disk(cls.telemetry_data[mac_address])
