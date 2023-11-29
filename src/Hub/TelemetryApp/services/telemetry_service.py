@@ -1,18 +1,22 @@
+from datetime import datetime
+
 import helpers
 from instance_information import InstanceInformation
 
 
 class TelemetryService:
-    telemetry_data = {}
+    telemetry_data: dict[InstanceInformation] = {}
 
     @classmethod
     def update(cls, data):
         mac_address = data.get('MacAddress')
         time_zone_name = data.get('TimeZoneName')
         controller_path = data.get('ControllerPath')
-
+        capture_date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         if mac_address not in cls.telemetry_data:
             cls.telemetry_data[mac_address] = InstanceInformation(mac_address, time_zone_name)
+
+        cls.telemetry_data[mac_address].capture_date = capture_date
 
         cls.telemetry_data[mac_address].log_data(controller_path)
 
@@ -25,7 +29,8 @@ class TelemetryService:
             db_item = cls.telemetry_data[key]
             row = {
                 "mac_address": db_item.mac_address,
-                "time_zone_name": db_item.time_zone_name
+                "time_zone_name": db_item.time_zone_name,
+                "capture_date": db_item.capture_date
             }
             results.append(row)
         return results
