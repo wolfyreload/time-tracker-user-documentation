@@ -5,7 +5,7 @@ from services.telemetry_service import TelemetryService
 
 app = Flask(__name__)
 
-telemetry_data = {}
+telemetry_data = TelemetryService.load()
 
 
 @app.route('/api/Telemetry', methods=['POST'])
