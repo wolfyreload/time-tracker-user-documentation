@@ -11,7 +11,7 @@ telemetry_data = {}
 @app.route('/api/Telemetry', methods=['POST'])
 def telemetry_endpoint():
     data = request.get_json()
-
+    data["RemoteIP"] = request.remote_addr
     TelemetryService.update(data)
 
     return jsonify({})
