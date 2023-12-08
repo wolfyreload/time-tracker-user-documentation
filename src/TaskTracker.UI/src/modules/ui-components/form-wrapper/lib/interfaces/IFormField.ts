@@ -1,6 +1,5 @@
 import { LookupModel } from '../models/lookup-model';
 import { IControlType } from './IControlType';
-import { ILookupInfo } from './ILookupInfo';
 
 export interface IFormField {
   /* the mapped name of the field, should be the same as the provided model */

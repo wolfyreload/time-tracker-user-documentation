@@ -8,7 +8,6 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ConfirmationService } from 'primeng/api';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { ErrorInterceptor } from './services/error.interceptor';
-import { BetaExpiredPageComponent } from './page/beta-expired-page/beta-expired-page.component';
 
 export const ERROR_INTERCEPTOR: Provider = {
   provide: HTTP_INTERCEPTORS,

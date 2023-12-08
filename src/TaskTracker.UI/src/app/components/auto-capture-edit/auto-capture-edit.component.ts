@@ -1,16 +1,13 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { DialogModule } from 'primeng/dialog';
 import { ReactiveFormsModule } from '@angular/forms';
-import { FormWrapperModule, IButtonAction, IControlType, IForm } from '@ui-components/form-wrapper';
-import { ExclusionEditModel } from '../../../modules/client-api/models/exclusion-edit-model';
+import { FormWrapperModule, IButtonAction, IForm } from '@ui-components/form-wrapper';
 import {
   ITable,
   ITableAction,
   ITableRowAction,
   TableWrapperModule
 } from '@ui-components/table-wrapper';
-import { ExclusionListModel } from '../../../modules/client-api/models/exclusion-list-model';
-import { ExclusionService } from '../../../modules/client-api/services/exclusion.service';
 import { NgIf } from '@angular/common';
 import { AutoCaptureService } from '../../../modules/client-api/services/auto-capture.service';
 import { AutoCaptureListModel } from '../../../modules/client-api/models/auto-capture-list-model';
