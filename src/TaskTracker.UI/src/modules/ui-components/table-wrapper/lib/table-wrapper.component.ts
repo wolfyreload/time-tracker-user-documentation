@@ -180,7 +180,7 @@ export class TableWrapperComponent<T> implements OnInit, ITableSelection<T> {
     if (value === undefined || value === null) return value;
 
     if (value.length > numberCharacters) {
-      value = value.substr(0, numberCharacters) + '...';
+      value = value.substring(0, numberCharacters) + '...';
     }
 
     return value;
