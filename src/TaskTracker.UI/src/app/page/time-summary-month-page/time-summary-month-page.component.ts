@@ -1,7 +1,7 @@
 // noinspection JSIgnoredPromiseFromCall
 
 import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
-import {  Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { formatDate, NgForOf, NgIf } from '@angular/common';
 import { ToolbarModule } from 'primeng/toolbar';
 import { CalendarModule } from 'primeng/calendar';
