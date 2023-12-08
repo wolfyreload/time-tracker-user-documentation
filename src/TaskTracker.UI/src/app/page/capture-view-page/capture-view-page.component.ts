@@ -1,3 +1,5 @@
+// noinspection JSIgnoredPromiseFromCall
+
 import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
 import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';

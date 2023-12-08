@@ -1,12 +1,13 @@
+// noinspection JSIgnoredPromiseFromCall
+
 import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import {  Router } from '@angular/router';
 import { formatDate, NgForOf, NgIf } from '@angular/common';
 import { ToolbarModule } from 'primeng/toolbar';
 import { CalendarModule } from 'primeng/calendar';
 import { FormsModule } from '@angular/forms';
 import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
-import { CaptureTimeBulkService } from '../../../modules/client-api/services/capture-time-bulk.service';
 import { TimeSummaryService } from '../../../modules/client-api/services/time-summary.service';
 import { TimeSummaryListModel } from '../../../modules/client-api/models/time-summary-list-model';
 import { TimeHelpers } from '../../../helpers/time-helpers';
@@ -30,8 +31,6 @@ export class TimeSummaryMonthPageComponent implements OnInit {
   constructor(
     @Inject(LOCALE_ID) private locale: string,
     private _timeSummaryService: TimeSummaryService,
-    private _captureTimeBulkService: CaptureTimeBulkService,
-    private _activatedRoute: ActivatedRoute,
     private _router: Router
   ) {
     this.startDate = formatDate(this.getFirstDayOfMonth(), 'yyyy-MM-dd', this.locale);
