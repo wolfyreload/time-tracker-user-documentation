@@ -44,3 +44,7 @@
   display: inline-block;
   margin-left: 5px;
 }
+
+.grid-button-container {
+  white-space: nowrap;
+}
