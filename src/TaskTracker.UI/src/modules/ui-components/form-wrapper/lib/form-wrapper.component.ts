@@ -48,7 +48,7 @@ export class FormWrapperComponent<T> implements OnInit {
       field.maxlength = field.maxlength ?? 999999;
 
       // if field is disabled, it cannot be required
-      if (field.disabled === true) {
+      if (field.disabled) {
         field.required = false;
       }
     }

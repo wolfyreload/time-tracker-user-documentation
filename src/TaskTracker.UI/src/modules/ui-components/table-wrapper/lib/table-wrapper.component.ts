@@ -124,11 +124,7 @@ export class TableWrapperComponent<T> implements OnInit, ITableSelection<T> {
     if (this.tableData.length === 0) return false;
 
     let type = typeof (this.tableData as any)[0][fieldName];
-    if (type === typeToCheck) {
-      return true;
-    } else {
-      return false;
-    }
+    return type === typeToCheck;
   }
 
   private deleteAndRenameColumns() {
