@@ -10,16 +10,16 @@ dependencies:
     version: 17.0.6(@angular/core@17.0.6)
   '@angular/common':
     specifier: ^17.0.6
-    version: 17.0.6(@angular/core@17.0.6)(rxjs@7.5.7)
+    version: 17.0.6(@angular/core@17.0.6)(rxjs@7.8.1)
   '@angular/compiler':
     specifier: ^17.0.6
     version: 17.0.6(@angular/core@17.0.6)
   '@angular/core':
     specifier: ^17.0.6
-    version: 17.0.6(rxjs@7.5.7)(zone.js@0.14.2)
+    version: 17.0.6(rxjs@7.8.1)(zone.js@0.14.2)
   '@angular/forms':
     specifier: ^17.0.6
-    version: 17.0.6(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/platform-browser@17.0.6)(rxjs@7.5.7)
+    version: 17.0.6(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/platform-browser@17.0.6)(rxjs@7.8.1)
   '@angular/platform-browser':
     specifier: ^17.0.6
     version: 17.0.6(@angular/animations@17.0.6)(@angular/common@17.0.6)(@angular/core@17.0.6)
@@ -28,10 +28,10 @@ dependencies:
     version: 17.0.6(@angular/common@17.0.6)(@angular/compiler@17.0.6)(@angular/core@17.0.6)(@angular/platform-browser@17.0.6)
   '@angular/router':
     specifier: ^17.0.6
-    version: 17.0.6(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/platform-browser@17.0.6)(rxjs@7.5.7)
+    version: 17.0.6(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/platform-browser@17.0.6)(rxjs@7.8.1)
   '@ng-select/ng-select':
-    specifier: ^10.0.4
-    version: 10.0.4(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/forms@17.0.6)
+    specifier: ^12.0.4
+    version: 12.0.4(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/forms@17.0.6)
   primeflex:
     specifier: ^2.0.0
     version: 2.0.0
@@ -39,11 +39,11 @@ dependencies:
     specifier: ^6.0.1
     version: 6.0.1
   primeng:
-    specifier: ^15.3.0
-    version: 15.3.0(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/forms@17.0.6)(primeicons@6.0.1)(rxjs@7.5.7)(zone.js@0.14.2)
+    specifier: ^17.0.0
+    version: 17.0.0(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/forms@17.0.6)(rxjs@7.8.1)(zone.js@0.14.2)
   rxjs:
-    specifier: ~7.5.0
-    version: 7.5.7
+    specifier: ~7.8.1
+    version: 7.8.1
   tslib:
     specifier: ^2.3.0
     version: 2.4.1
@@ -66,7 +66,7 @@ devDependencies:
     version: 8.0.3
   ng-swagger-gen:
     specifier: ^2.3.1
-    version: 2.3.1(@angular/core@17.0.6)(rxjs@7.5.7)
+    version: 2.3.1(@angular/core@17.0.6)(rxjs@7.8.1)
   prettier:
     specifier: 2.8.7
     version: 2.8.7
@@ -269,7 +269,7 @@ packages:
     peerDependencies:
       '@angular/core': 17.0.6
     dependencies:
-      '@angular/core': 17.0.6(rxjs@7.5.7)(zone.js@0.14.2)
+      '@angular/core': 17.0.6(rxjs@7.8.1)(zone.js@0.14.2)
       tslib: 2.6.1
     dev: false
 
@@ -302,15 +302,15 @@ packages:
       - supports-color
     dev: true
 
-  /@angular/common@17.0.6(@angular/core@17.0.6)(rxjs@7.5.7):
+  /@angular/common@17.0.6(@angular/core@17.0.6)(rxjs@7.8.1):
     resolution: {integrity: sha512-FZtf8ol8W2V21ZDgFtcxmJ6JJKUO97QZ+wr/bosyYEryWMmn6VGrbOARhfW7BlrEgn14NdFkLb72KKtqoqRjrg==}
     engines: {node: ^18.13.0 || >=20.9.0}
     peerDependencies:
       '@angular/core': 17.0.6
       rxjs: ^6.5.3 || ^7.4.0
     dependencies:
-      '@angular/core': 17.0.6(rxjs@7.5.7)(zone.js@0.14.2)
-      rxjs: 7.5.7
+      '@angular/core': 17.0.6(rxjs@7.8.1)(zone.js@0.14.2)
+      rxjs: 7.8.1
       tslib: 2.6.1
     dev: false
 
@@ -345,21 +345,21 @@ packages:
       '@angular/core':
         optional: true
     dependencies:
-      '@angular/core': 17.0.6(rxjs@7.5.7)(zone.js@0.14.2)
+      '@angular/core': 17.0.6(rxjs@7.8.1)(zone.js@0.14.2)
       tslib: 2.6.1
 
-  /@angular/core@17.0.6(rxjs@7.5.7)(zone.js@0.14.2):
+  /@angular/core@17.0.6(rxjs@7.8.1)(zone.js@0.14.2):
     resolution: {integrity: sha512-QzfKRTDNgGOY9D5VxenUUz20cvPVC+uVw9xiqkDuHgGfLYVFlCAK9ymFYkdUCLTcVzJPxckP+spMpPX8nc4Aqw==}
     engines: {node: ^18.13.0 || >=20.9.0}
     peerDependencies:
       rxjs: ^6.5.3 || ^7.4.0
       zone.js: ~0.14.0
     dependencies:
-      rxjs: 7.5.7
+      rxjs: 7.8.1
       tslib: 2.6.1
       zone.js: 0.14.2
 
-  /@angular/forms@17.0.6(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/platform-browser@17.0.6)(rxjs@7.5.7):
+  /@angular/forms@17.0.6(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/platform-browser@17.0.6)(rxjs@7.8.1):
     resolution: {integrity: sha512-n/trsMtQHUBGiWz5lFaggMcMOuw0gH+96TCtHxQiUYJOdrbOemkFdGrNh3B4fGHmogWuOYJVF5FAm97WRES2XA==}
     engines: {node: ^18.13.0 || >=20.9.0}
     peerDependencies:
@@ -368,10 +368,10 @@ packages:
       '@angular/platform-browser': 17.0.6
       rxjs: ^6.5.3 || ^7.4.0
     dependencies:
-      '@angular/common': 17.0.6(@angular/core@17.0.6)(rxjs@7.5.7)
-      '@angular/core': 17.0.6(rxjs@7.5.7)(zone.js@0.14.2)
+      '@angular/common': 17.0.6(@angular/core@17.0.6)(rxjs@7.8.1)
+      '@angular/core': 17.0.6(rxjs@7.8.1)(zone.js@0.14.2)
       '@angular/platform-browser': 17.0.6(@angular/animations@17.0.6)(@angular/common@17.0.6)(@angular/core@17.0.6)
-      rxjs: 7.5.7
+      rxjs: 7.8.1
       tslib: 2.6.1
     dev: false
 
@@ -384,9 +384,9 @@ packages:
       '@angular/core': 17.0.6
       '@angular/platform-browser': 17.0.6
     dependencies:
-      '@angular/common': 17.0.6(@angular/core@17.0.6)(rxjs@7.5.7)
+      '@angular/common': 17.0.6(@angular/core@17.0.6)(rxjs@7.8.1)
       '@angular/compiler': 17.0.6(@angular/core@17.0.6)
-      '@angular/core': 17.0.6(rxjs@7.5.7)(zone.js@0.14.2)
+      '@angular/core': 17.0.6(rxjs@7.8.1)(zone.js@0.14.2)
       '@angular/platform-browser': 17.0.6(@angular/animations@17.0.6)(@angular/common@17.0.6)(@angular/core@17.0.6)
       tslib: 2.6.1
     dev: false
@@ -403,12 +403,12 @@ packages:
         optional: true
     dependencies:
       '@angular/animations': 17.0.6(@angular/core@17.0.6)
-      '@angular/common': 17.0.6(@angular/core@17.0.6)(rxjs@7.5.7)
-      '@angular/core': 17.0.6(rxjs@7.5.7)(zone.js@0.14.2)
+      '@angular/common': 17.0.6(@angular/core@17.0.6)(rxjs@7.8.1)
+      '@angular/core': 17.0.6(rxjs@7.8.1)(zone.js@0.14.2)
       tslib: 2.6.1
     dev: false
 
-  /@angular/router@17.0.6(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/platform-browser@17.0.6)(rxjs@7.5.7):
+  /@angular/router@17.0.6(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/platform-browser@17.0.6)(rxjs@7.8.1):
     resolution: {integrity: sha512-xW6yDxREpBOB9MoODSfIw5HwkwLK+OgK34Q6sGYs0ft9UryMoFwft+pHGAaDz2nzhA72n+Ht9B2eai78UE9jGQ==}
     engines: {node: ^18.13.0 || >=20.9.0}
     peerDependencies:
@@ -417,10 +417,10 @@ packages:
       '@angular/platform-browser': 17.0.6
       rxjs: ^6.5.3 || ^7.4.0
     dependencies:
-      '@angular/common': 17.0.6(@angular/core@17.0.6)(rxjs@7.5.7)
-      '@angular/core': 17.0.6(rxjs@7.5.7)(zone.js@0.14.2)
+      '@angular/common': 17.0.6(@angular/core@17.0.6)(rxjs@7.8.1)
+      '@angular/core': 17.0.6(rxjs@7.8.1)(zone.js@0.14.2)
       '@angular/platform-browser': 17.0.6(@angular/animations@17.0.6)(@angular/common@17.0.6)(@angular/core@17.0.6)
-      rxjs: 7.5.7
+      rxjs: 7.8.1
       tslib: 2.6.1
     dev: false
 
@@ -2108,18 +2108,18 @@ packages:
       call-bind: 1.0.2
     dev: true
 
-  /@ng-select/ng-select@10.0.4(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/forms@17.0.6):
-    resolution: {integrity: sha512-Vc/JIgcFkSgf47cX7+pQQo9HYhDktfqrY7o/ZPGMvu63P7E9d1MibVipqmcLbgms6Ac9lu621CDZPGHdxag7hA==}
-    engines: {node: '>= 12.20.0', npm: '>= 6.0.0'}
+  /@ng-select/ng-select@12.0.4(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/forms@17.0.6):
+    resolution: {integrity: sha512-bcvYLCdmKtJBZRLFLfnKauPqVlJJDecMzU4pZ360h1V8EsE4BCHoabNJQptqOESigcxBY1bpAe0i6aKu6JgL5Q==}
+    engines: {node: '>= 16', npm: '>= 8'}
     peerDependencies:
-      '@angular/common': <16.0.0
-      '@angular/core': <16.0.0
-      '@angular/forms': <16.0.0
+      '@angular/common': ^17.0.0-rc.0
+      '@angular/core': ^17.0.0-rc.0
+      '@angular/forms': ^17.0.0-rc.0
     dependencies:
-      '@angular/common': 17.0.6(@angular/core@17.0.6)(rxjs@7.5.7)
-      '@angular/core': 17.0.6(rxjs@7.5.7)(zone.js@0.14.2)
-      '@angular/forms': 17.0.6(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/platform-browser@17.0.6)(rxjs@7.5.7)
-      tslib: 2.5.0
+      '@angular/common': 17.0.6(@angular/core@17.0.6)(rxjs@7.8.1)
+      '@angular/core': 17.0.6(rxjs@7.8.1)(zone.js@0.14.2)
+      '@angular/forms': 17.0.6(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/platform-browser@17.0.6)(rxjs@7.8.1)
+      tslib: 2.6.2
     dev: false
 
   /@ngtools/webpack@17.0.6(@angular/compiler-cli@17.0.6)(typescript@5.2.2)(webpack@5.89.0):
@@ -5210,21 +5210,21 @@ packages:
     resolution: {integrity: sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==}
     dev: true
 
-  /ng-swagger-gen@2.3.1(@angular/core@17.0.6)(rxjs@7.5.7):
+  /ng-swagger-gen@2.3.1(@angular/core@17.0.6)(rxjs@7.8.1):
     resolution: {integrity: sha512-PJ3nSP0Mpl2vaL7qdkFCF0UDkudk0M2FKNSNMw0le7sbCE4Jft7+s7cMFMDiuxxHEZ7q+w5BDbuUX2ItDDtecA==}
     hasBin: true
     peerDependencies:
       '@angular/core': '>=6.0.0'
       rxjs: '>=6.0.0'
     dependencies:
-      '@angular/core': 17.0.6(rxjs@7.5.7)(zone.js@0.14.2)
+      '@angular/core': 17.0.6(rxjs@7.8.1)(zone.js@0.14.2)
       argparse: 1.0.10
       global-agent: 2.2.0
       global-tunnel-ng: 2.7.1
       json-schema-ref-parser: 5.1.3
       mustache: 2.3.2
       npm-conf: 1.1.3
-      rxjs: 7.5.7
+      rxjs: 7.8.1
     transitivePeerDependencies:
       - supports-color
     dev: true
@@ -5802,22 +5802,20 @@ packages:
     resolution: {integrity: sha512-KDeO94CbWI4pKsPnYpA1FPjo79EsY9I+M8ywoPBSf9XMXoe/0crjbUK7jcQEDHuc0ZMRIZsxH3TYLv4TUtHmAA==}
     dev: false
 
-  /primeng@15.3.0(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/forms@17.0.6)(primeicons@6.0.1)(rxjs@7.5.7)(zone.js@0.14.2):
-    resolution: {integrity: sha512-vfNPk+KV5Bihu7vU+KYY4eTKmh3V+CPLt9l7kSuCqx02UAtDWHN579BS1AXrQleoUcg4G63/tvuI7JEuiRF0FQ==}
+  /primeng@17.0.0(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/forms@17.0.6)(rxjs@7.8.1)(zone.js@0.14.2):
+    resolution: {integrity: sha512-6ja5koKWaENKr2C1o8N5xqRII/yA0Byy9AHeb25f4vQ9gEivkRit8O9tqoiaG9fncZUL8gLVjbImUtZj2kw4gQ==}
     peerDependencies:
-      '@angular/common': ^15.2.1
-      '@angular/core': ^15.2.1
-      '@angular/forms': ^15.2.1
-      primeicons: ^6.0.1
-      rxjs: ^6.0.0 || ^7.5.0
-      zone.js: ^0.10.2 || ^0.11.0 || ^0.12.0
+      '@angular/common': ^17.0.0
+      '@angular/core': ^17.0.0
+      '@angular/forms': ^17.0.0
+      rxjs: ^6.0.0 || ^7.8.1
+      zone.js: ~0.14.0
     dependencies:
-      '@angular/common': 17.0.6(@angular/core@17.0.6)(rxjs@7.5.7)
-      '@angular/core': 17.0.6(rxjs@7.5.7)(zone.js@0.14.2)
-      '@angular/forms': 17.0.6(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/platform-browser@17.0.6)(rxjs@7.5.7)
-      primeicons: 6.0.1
-      rxjs: 7.5.7
-      tslib: 2.5.0
+      '@angular/common': 17.0.6(@angular/core@17.0.6)(rxjs@7.8.1)
+      '@angular/core': 17.0.6(rxjs@7.8.1)(zone.js@0.14.2)
+      '@angular/forms': 17.0.6(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/platform-browser@17.0.6)(rxjs@7.8.1)
+      rxjs: 7.8.1
+      tslib: 2.6.2
       zone.js: 0.14.2
     dev: false
 
@@ -6124,16 +6122,10 @@ packages:
     resolution: {integrity: sha512-CiaiuN6gapkdl+cZUr67W6I8jquN4lkak3vtIsIWCl4XIPP8ffsoyN6/+PuGXnQy8Cu8W2y9Xxh31Rq4M6wUug==}
     dev: true
 
-  /rxjs@7.5.7:
-    resolution: {integrity: sha512-z9MzKh/UcOqB3i20H6rtrlaE/CgjLOvheWK/9ILrbhROGTweAi1BaFsTT9FbwZi5Trr1qNRs+MXkhmR06awzQA==}
-    dependencies:
-      tslib: 2.4.1
-
   /rxjs@7.8.1:
     resolution: {integrity: sha512-AA3TVj+0A2iuIoQkWEK/tqFjBq2j+6PO6Y0zJcvzLAFhEFIO3HL0vls9hWLncZbAAbK0mar7oZ4V079I/qPMxg==}
     dependencies:
       tslib: 2.6.2
-    dev: true
 
   /safe-buffer@5.1.2:
     resolution: {integrity: sha512-Gd2UZBJDkXlY7GbJxfsE8/nvKkUEU1G38c1siN6QP6a9PT9MmHB8GnpscSmMJSoF8LOIrt8ud/wPtojys4G6+g==}
@@ -6801,9 +6793,6 @@ packages:
 
   /tslib@2.4.1:
     resolution: {integrity: sha512-tGyy4dAjRIEwI7BzsB0lynWgOpfqjUdq91XXAlIWD2OwKBH7oCl/GZG/HT4BOHrTlPMOASlMQ7veyTqpmRcrNA==}
-
-  /tslib@2.5.0:
-    resolution: {integrity: sha512-336iVw3rtn2BUK7ORdIAHTyxHGRIHVReokCR3XjbckJMK7ms8FysBfhLR8IXnAgy7T0PTPNBWKiH514FOW/WSg==}
     dev: false
 
   /tslib@2.6.1:
@@ -6811,7 +6800,6 @@ packages:
 
   /tslib@2.6.2:
     resolution: {integrity: sha512-AEYxH93jGFPn/a2iVAwW87VuUIkR1FVUKB77NwMF7nBTDkDrrT/Hpt/IrCJ0QXhW27jTBDcf5ZY7w6RiqTMw2Q==}
-    dev: true
 
   /tuf-js@2.1.0:
     resolution: {integrity: sha512-eD7YPPjVlMzdggrOeE8zwoegUaG/rt6Bt3jwoQPunRiNVzgcCE009UDFJKJjG+Gk9wFu6W/Vi+P5d/5QpdD9jA==}

@@ -192,7 +192,7 @@ export class TableWrapperComponent<T> implements OnInit, ITableSelection<T> {
 
   ForceRefresh() {
     // Set a garbage global filter to force the table refresh
-    this.table.filterGlobal(null, null);
+    this.table.filterGlobal(null, 'contains');
   }
 
   GetFilteredRows(): T[] {
