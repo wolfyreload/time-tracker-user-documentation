@@ -11,15 +11,15 @@ export class ErrorInterceptor implements HttpInterceptor {
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     return next.handle(request).pipe(
-      tap(
-        (x) => x,
-        (err) => {
+      tap({
+        next: (x) => x,
+        error: (err) => {
           let statusCode = err.status;
           if (statusCode === 403) {
             this._router.navigateByUrl('/beta-expired');
           }
         }
-      )
+      })
     );
   }
 }
