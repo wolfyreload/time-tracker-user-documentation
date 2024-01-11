@@ -54,7 +54,7 @@ public static class Program
             isUpdateShortcut = false;
         }
 
-        GlobalConfigurationSettings.BetaEndDate = new DateTime(2024, 01, 31);
+        GlobalConfigurationSettings.BetaEndDate = new DateTime(2024, 03, 31);
         GlobalConfigurationSettings.MacAddress = TelemetryHelper.GetDefaultMacAddress();
         GlobalConfigurationSettings.TimeZoneName = TelemetryHelper.GetTimeZoneName();
 
