@@ -96,8 +96,7 @@ public class WatcherService : IDisposable
 
         if (idleTracker.IsUserIdle())
         {
-            captureID = captureIdleTime(captureID, ref wasIdle, out oldWindowInformation);
-            oldWindowInformation = null;
+            captureID = captureIdleTime(captureID, ref wasIdle, oldWindowInformation);
             return captureID;
         }
 
@@ -127,20 +126,16 @@ public class WatcherService : IDisposable
         return captureID;
     }
 
-    private long captureIdleTime(
-        long captureID,
-        ref bool wasIdle,
-        out WindowInformationModel? oldWindowInformation
-    )
+    private long captureIdleTime(long captureID,
+        ref bool wasIdle, WindowInformationModel? oldWindowInformation)
     {
         if (!wasIdle)
         {
             captureID = 0;
         }
 
-        captureID = captureIdleTime(captureID);
+        captureID = captureIdleTime(captureID, oldWindowInformation);
         Log.Debug($"Captured ID: {captureID} Updated IDLE time");
-        oldWindowInformation = null;
         Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
         wasIdle = true;
         return captureID;
@@ -183,22 +178,31 @@ public class WatcherService : IDisposable
         return captureID;
     }
 
-    private long captureIdleTime(long captureID)
+    private long captureIdleTime(long captureID, WindowInformationModel? oldWindowInformation)
     {
         using var scope = _scopeFactory.CreateScope();
         using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
         var endTime = DateTime.Now;
+        if (oldWindowInformation == null)
+        {
+            oldWindowInformation = new WindowInformationModel()
+            {
+                Screenshot = null,
+                ApplicationPath = "IDLE",
+                WindowTitle = "IDLE"
+            };
+        }
+        else
+        {
+            oldWindowInformation.WindowTitle += " (IDLE)";
+        }
+        
         var captureModel = new TimeCaptureModel()
         {
             TimeCaptureID = captureID,
             StartTime = getMaxLastEndTimeForToday(dbContext),
             EndTime = endTime,
-            WindowInformation = new WindowInformationModel()
-            {
-                Screenshot = null,
-                ApplicationPath = "IDLE",
-                WindowTitle = "IDLE"
-            }
+            WindowInformation = oldWindowInformation
         };
 
         captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
