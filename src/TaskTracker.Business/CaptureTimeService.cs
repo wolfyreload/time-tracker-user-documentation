@@ -1,8 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿#pragma warning disable CS8604 // Possible null reference argument.
 using TaskTracker.Business.Helpers;
 using TaskTracker.Business.Model.TimeCapture;
 using TaskTracker.Database;
-using TaskTracker.Database.Model;
 
 namespace TaskTracker.Business;
 
@@ -70,7 +69,8 @@ public class CaptureTimeService
         clientName ??= "";
         projectName ??= "";
         activityName ??= "";
-        ticketNumber ??= "";
+        ticketNumber = TicketNumberHelper.ProcessTicketNumber(ticketNumber);
+        
         var lastDescription = _dbContext.TimeCapture
             .Where(
                 t =>
@@ -91,17 +91,7 @@ public class CaptureTimeService
 
     public void UpdateTimeCapture(TimeCaptureEditModel model)
     {
-        model.ClientName ??= "";
-        model.ProjectName ??= "";
-        model.ActivityName ??= "";
-        model.TicketNumber ??= "";
-        model.Description ??= "";
-
-        model.ClientName = model.ClientName.Trim();
-        model.ProjectName = model.ProjectName.Trim();
-        model.ActivityName = model.ActivityName.Trim();
-        model.TicketNumber = model.TicketNumber.Trim();
-        model.Description = model.Description.Trim();
+        model.CleanupModel();
 
         var dbClient = CaptureHelper.GetDBClient(_dbContext, model.ClientName);
         var dbProject = CaptureHelper.GetDBProject(_dbContext, dbClient, model.ProjectName);

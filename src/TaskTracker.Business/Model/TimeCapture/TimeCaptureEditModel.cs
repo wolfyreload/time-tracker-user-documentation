@@ -1,4 +1,6 @@
-﻿namespace TaskTracker.Business.Model.TimeCapture;
+﻿using TaskTracker.Business.Helpers;
+
+namespace TaskTracker.Business.Model.TimeCapture;
 
 public class TimeCaptureEditModel
 {
@@ -9,4 +11,19 @@ public class TimeCaptureEditModel
     public string? ActivityName { get; set; }
     public string? TicketNumber { get; set; }
     public string? Description { get; set; }
+
+    public void CleanupModel()
+    {
+        ClientName ??= "";
+        ProjectName ??= "";
+        ActivityName ??= "";
+        TicketNumber ??= "";
+        Description ??= "";
+
+        ClientName = ClientName.Trim();
+        ProjectName = ProjectName.Trim();
+        ActivityName = ActivityName.Trim();
+        TicketNumber = TicketNumberHelper.ProcessTicketNumber(TicketNumber);
+        Description = Description.Trim();
+    }
 }
