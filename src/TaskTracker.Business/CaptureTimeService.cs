@@ -151,6 +151,7 @@ public class CaptureTimeService
             .ThenBy(q => q.ProjectName)
             .ThenBy(q => q.ActivityName)
             .ThenBy(q => q.TicketNumber)
+            .ThenBy(q => q.TaskDescription)
             .ToList();
         return results;
     }
