@@ -55,4 +55,11 @@ public class CaptureTimeController : ControllerBase
     {
         _service.UpdateTimeCapture(model);
     }
+
+    [HttpGet]
+    public List<RecentlyCapturedListModel> GetRecentlyCapturedList()
+    {
+        var results = _service.GetRecentlyCapturedList();
+        return results;
+    }
 }

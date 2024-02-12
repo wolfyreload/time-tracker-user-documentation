@@ -12,6 +12,9 @@ import { ToolbarModule } from 'primeng/toolbar';
 import { DatePipe, NgIf } from '@angular/common';
 import { DateHelpers } from '../../../helpers/date-helpers';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { ITableRowAction } from '@ui-components/table-wrapper';
+import { RecentlyCapturedListModel } from 'src/modules/client-api/models';
+import { RecentlyCapturedTableComponent } from '../recently-captured-table/recently-captured-table';
 
 @Component({
   selector: 'app-capture-time',
@@ -26,7 +29,8 @@ import { NgSelectModule } from '@ng-select/ng-select';
     ToolbarModule,
     NgIf,
     DatePipe,
-    NgSelectModule
+    NgSelectModule,
+    RecentlyCapturedTableComponent
   ],
   standalone: true
 })
@@ -172,5 +176,13 @@ export class CaptureTimeComponent implements OnInit {
 
   onHideHandler() {
     this.closed.emit();
+  }
+
+  onRecentlyCapturedClickedHandler(event: ITableRowAction<RecentlyCapturedListModel>) {
+    this.formGroup.controls['clientName'].setValue(event.rowData.clientName);
+    this.formGroup.controls['projectName'].setValue(event.rowData.projectName);
+    this.formGroup.controls['activityName'].setValue(event.rowData.activityName);
+    this.formGroup.controls['ticketNumber'].setValue(event.rowData.ticketNumber);
+    this.formGroup.controls['description'].setValue(event.rowData.taskDescription);
   }
 }

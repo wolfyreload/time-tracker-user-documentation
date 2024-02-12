@@ -9,6 +9,7 @@ import { map as __map, filter as __filter } from 'rxjs/operators';
 
 import { ProjectInformationList } from '../models/project-information-list';
 import { TimeCaptureEditModel } from '../models/time-capture-edit-model';
+import { RecentlyCapturedListModel } from '../models/recently-captured-list-model';
 @Injectable({
   providedIn: 'root'
 })
@@ -17,6 +18,7 @@ class CaptureTimeService extends __BaseService {
   static readonly GetTicketLookupListPath = '/api/CaptureTime/GetTicketLookupList';
   static readonly GetLastDescriptionPath = '/api/CaptureTime/GetLastDescription';
   static readonly UpdateTimeCapturePath = '/api/CaptureTime/UpdateTimeCapture';
+  static readonly GetRecentlyCapturedListPath = '/api/CaptureTime/GetRecentlyCapturedList';
 
   constructor(config: __Configuration, http: HttpClient) {
     super(config, http);
@@ -194,6 +196,35 @@ class CaptureTimeService extends __BaseService {
    */
   UpdateTimeCapture(model: TimeCaptureEditModel): __Observable<null> {
     return this.UpdateTimeCaptureResponse(model).pipe(__map((_r) => _r.body as null));
+  }
+  GetRecentlyCapturedListResponse(): __Observable<
+    __StrictHttpResponse<Array<RecentlyCapturedListModel>>
+  > {
+    let __params = this.newParams();
+    let __headers = new HttpHeaders();
+    let __body: any = null;
+    let req = new HttpRequest<any>(
+      'GET',
+      this.rootUrl + `/api/CaptureTime/GetRecentlyCapturedList`,
+      __body,
+      {
+        headers: __headers,
+        params: __params,
+        responseType: 'json'
+      }
+    );
+
+    return this.http.request<any>(req).pipe(
+      __filter((_r) => _r instanceof HttpResponse),
+      __map((_r) => {
+        return _r as __StrictHttpResponse<Array<RecentlyCapturedListModel>>;
+      })
+    );
+  }
+  GetRecentlyCapturedList(): __Observable<Array<RecentlyCapturedListModel>> {
+    return this.GetRecentlyCapturedListResponse().pipe(
+      __map((_r) => _r.body as Array<RecentlyCapturedListModel>)
+    );
   }
 }
 

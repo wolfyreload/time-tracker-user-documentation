@@ -5,6 +5,7 @@ export { TimeCaptureBulkItemModel } from './models/time-capture-bulk-item-model'
 export { TimeCaptureBulkDeleteModel } from './models/time-capture-bulk-delete-model';
 export { ProjectInformationList } from './models/project-information-list';
 export { TimeCaptureEditModel } from './models/time-capture-edit-model';
+export { RecentlyCapturedListModel } from './models/recently-captured-list-model';
 export { CaptureViewListModel } from './models/capture-view-list-model';
 export { ScreenshotModel } from './models/screenshot-model';
 export { ExclusionListModel } from './models/exclusion-list-model';

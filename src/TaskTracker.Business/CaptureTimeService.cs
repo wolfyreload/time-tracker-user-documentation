@@ -1,4 +1,6 @@
 ﻿#pragma warning disable CS8604 // Possible null reference argument.
+using Dapper;
+using Microsoft.Data.Sqlite;
 using TaskTracker.Business.Helpers;
 using TaskTracker.Business.Model.TimeCapture;
 using TaskTracker.Database;
@@ -120,5 +122,35 @@ public class CaptureTimeService
         }
 
         _dbContext.SaveChanges();
+    }
+
+    public List<RecentlyCapturedListModel> GetRecentlyCapturedList()
+    {
+        using var conn = new SqliteConnection(GlobalConfigurationSettings.ConnectionString);
+        var query =
+            @"
+            SELECT 
+                c.ClientName,
+                p.ProjectName,
+                a.ActivityName,
+                tn.TicketNumber,
+                td.TaskDescription
+            FROM TimeCapture tc
+                     INNER JOIN Activity a ON tc.ActivityID = a.ActivityID
+                     INNER JOIN Project p ON a.ProjectID = p.ProjectID
+                     INNER JOIN Client c ON p.ClientID = c.ClientID
+                     INNER JOIN TaskDescription td ON tc.DescriptionID = td.DescriptionID
+                     INNER JOIN TicketNumber tn on tc.TicketNumberID = tn.TicketNumberID
+            GROUP BY c.ClientName, p.ProjectName, a.ActivityName, tn.TicketNumber, td.TaskDescription
+            ORDER BY MAX(tc.StartTime) DESC
+            LIMIT 10
+        ";
+        var results = conn.Query<RecentlyCapturedListModel>(query)
+            .OrderBy(q => q.ClientName)
+            .ThenBy(q => q.ProjectName)
+            .ThenBy(q => q.ActivityName)
+            .ThenBy(q => q.TicketNumber)
+            .ToList();
+        return results;
     }
 }
