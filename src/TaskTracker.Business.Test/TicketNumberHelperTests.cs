@@ -10,11 +10,13 @@ public class TicketNumberHelperTests
         var processedTicketNumber = TicketNumberHelper.ProcessTicketNumber("PROJECT-1");
         Assert.That("PROJECT-1", Is.EqualTo(processedTicketNumber));
     }
-    
+
     [Test]
     public void TicketWithExtraData()
     {
-        var processedTicketNumber = TicketNumberHelper.ProcessTicketNumber("PROJECT-1 This is the ticket summary");
+        var processedTicketNumber = TicketNumberHelper.ProcessTicketNumber(
+            "PROJECT-1 This is the ticket summary"
+        );
         Assert.That("PROJECT-1", Is.EqualTo(processedTicketNumber));
     }
 }

@@ -21,7 +21,7 @@ public partial class App : Application
     {
         UrlHelper.OpenUrl("http://127.0.0.1:8093");
     }
-    
+
     private void menuHelpClick(object? sender, EventArgs e)
     {
         UrlHelper.OpenUrl("https://wolfyreload.github.io/time-tracker-user-documentation/");

@@ -70,7 +70,7 @@ public class CaptureTimeService
         projectName ??= "";
         activityName ??= "";
         ticketNumber = TicketNumberHelper.ProcessTicketNumber(ticketNumber);
-        
+
         var lastDescription = _dbContext.TimeCapture
             .Where(
                 t =>

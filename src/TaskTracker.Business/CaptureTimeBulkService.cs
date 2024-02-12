@@ -18,7 +18,7 @@ public class CaptureTimeBulkService
         var oldValues = model.OldValues;
         var newValues = model.NewValues;
         newValues.CleanupModel();
-        
+
         var startDate = DateTime.Parse(model.Date);
         var endDate = startDate.AddDays(1);
         var dbTimeList = _dbContext.TimeCapture

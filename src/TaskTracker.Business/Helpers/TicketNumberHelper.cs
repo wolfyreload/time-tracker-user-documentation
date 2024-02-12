@@ -10,7 +10,7 @@ public static class TicketNumberHelper
         ticketNumber = ticketNumber.Replace("\t", " ");
         ticketNumber = ticketNumber.Trim();
         ticketNumber = ticketNumber.Split()[0];
-        
+
         return ticketNumber;
     }
 }

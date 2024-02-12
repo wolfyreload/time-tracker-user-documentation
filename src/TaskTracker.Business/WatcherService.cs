@@ -126,8 +126,11 @@ public class WatcherService : IDisposable
         return captureID;
     }
 
-    private long captureIdleTime(long captureID,
-        ref bool wasIdle, WindowInformationModel? oldWindowInformation)
+    private long captureIdleTime(
+        long captureID,
+        ref bool wasIdle,
+        WindowInformationModel? oldWindowInformation
+    )
     {
         if (!wasIdle)
         {
@@ -196,7 +199,7 @@ public class WatcherService : IDisposable
         {
             oldWindowInformation.WindowTitle += " (IDLE)";
         }
-        
+
         var captureModel = new TimeCaptureModel()
         {
             TimeCaptureID = captureID,

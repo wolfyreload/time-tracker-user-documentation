@@ -9,7 +9,7 @@ public class TimeCaptureBulkItemModel
     public string ActivityName { get; set; } = null!;
     public string TicketNumber { get; set; } = null!;
     public string TaskDescription { get; set; } = null!;
-    
+
     public void CleanupModel()
     {
         ClientName ??= "";

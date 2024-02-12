@@ -92,8 +92,9 @@ public static class Program
         Log.Information("Starting Time Tracker");
         var build = CreateWebHostBuilder(args).Build();
         build.RunAsync();
-        
-        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args, shutdownMode: ShutdownMode.OnExplicitShutdown);
+
+        BuildAvaloniaApp()
+            .StartWithClassicDesktopLifetime(args, shutdownMode: ShutdownMode.OnExplicitShutdown);
     }
 
     private static IWebHostBuilder CreateWebHostBuilder(string[] args)
@@ -103,9 +104,6 @@ public static class Program
 
     public static AppBuilder BuildAvaloniaApp()
     {
-        return AppBuilder.Configure<App>()
-            .UsePlatformDetect()
-            .WithInterFont()
-            .LogToTrace();
+        return AppBuilder.Configure<App>().UsePlatformDetect().WithInterFont().LogToTrace();
     }
 }
