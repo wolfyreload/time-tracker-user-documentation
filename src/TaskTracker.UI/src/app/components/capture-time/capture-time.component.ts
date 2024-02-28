@@ -190,7 +190,7 @@ export class CaptureTimeComponent implements OnInit {
   cleanupTicketNumber() {
     let newTicketNumber: string = this.formGroup.controls['ticketNumber'].value.toString();
     if (!newTicketNumber) return;
-    const tokens = newTicketNumber.trim().split(/[\t\n\s]+/);  
+    const tokens = newTicketNumber.trim().split(/[\t\n\s]+/);
     this.formGroup.controls['ticketNumber'].setValue(tokens[0]);
   }
 }
