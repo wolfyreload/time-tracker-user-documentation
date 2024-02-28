@@ -112,6 +112,7 @@ export class CaptureTimeComponent implements OnInit {
   }
 
   onTicketNumberChangeHandler() {
+    this.cleanupTicketNumber();
     this.populateTaskDescription();
   }
 
@@ -184,5 +185,12 @@ export class CaptureTimeComponent implements OnInit {
     this.formGroup.controls['activityName'].setValue(event.rowData.activityName);
     this.formGroup.controls['ticketNumber'].setValue(event.rowData.ticketNumber);
     this.formGroup.controls['description'].setValue(event.rowData.taskDescription);
+  }
+
+  cleanupTicketNumber() {
+    let newTicketNumber: string = this.formGroup.controls['ticketNumber'].value.toString();
+    if (!newTicketNumber) return;
+    const tokens = newTicketNumber.trim().split(/[\t\n\s]+/);  
+    this.formGroup.controls['ticketNumber'].setValue(tokens[0]);
   }
 }
