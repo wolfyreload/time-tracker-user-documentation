@@ -76,25 +76,27 @@
                         </ng-select>
                     </div>
                 </div>
-            </div>
 
-            <h5>Details</h5>
-            <div class="grid">
-                <div class="field col-6">
-                    <label class="block">Ticket Number</label>
-                    <ng-select
-                        [items]="ticketNumberList"
-                        formControlName="ticketNumber"
-                        [addTag]="true"
-                        [closeOnSelect]="true"
-                        [clearable]="true"
-                        (change)="onTicketNumberChangeHandler()"
-                    >
-                    </ng-select>
+                <div class="col-6">
+                    <div class="field">
+                        <label class="block">Ticket Number</label>
+                        <ng-select
+                            [items]="ticketNumberList"
+                            formControlName="ticketNumber"
+                            [addTag]="true"
+                            [closeOnSelect]="true"
+                            [clearable]="true"
+                            (change)="onTicketNumberChangeHandler()"
+                        >
+                        </ng-select>
+                    </div>
                 </div>
-                <div class="field col-12">
-                    <label class="block">Description</label>
-                    <textarea pInputTextarea rows="5" formControlName="description"></textarea>
+
+                <div class="col-12">
+                    <div class="field">
+                        <label class="block">Description</label>
+                        <textarea pInputTextarea rows="8" formControlName="description"></textarea>
+                    </div>
                 </div>
             </div>
         </div>

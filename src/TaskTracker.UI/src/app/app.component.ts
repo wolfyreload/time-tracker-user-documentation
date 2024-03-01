@@ -11,7 +11,10 @@ export class AppComponent implements OnInit {
   betaEndDate: string;
   versionNumber: string;
 
-  constructor(private _versionService: VersionService, private _primengConfig: PrimeNGConfig) {
+  constructor(
+    private _versionService: VersionService,
+    private _primengConfig: PrimeNGConfig
+  ) {
     this.betaEndDate = '';
     this.versionNumber = '';
   }

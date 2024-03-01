@@ -12,9 +12,9 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { CaptureTimeBulkService } from '../../../modules/client-api/services/capture-time-bulk.service';
 import { TimeCaptureBulkUpdateModel } from '../../../modules/client-api/models/time-capture-bulk-update-model';
 import { TimeCaptureBulkItemModel } from '../../../modules/client-api/models/time-capture-bulk-item-model';
-import { RecentlyCapturedTableComponent } from "../recently-captured-table/recently-captured-table";
-import { ITableRowAction } from "@ui-components/table-wrapper";
-import { RecentlyCapturedListModel } from "../../../modules/client-api/models/recently-captured-list-model";
+import { RecentlyCapturedTableComponent } from '../recently-captured-table/recently-captured-table';
+import { ITableRowAction } from '@ui-components/table-wrapper';
+import { RecentlyCapturedListModel } from '../../../modules/client-api/models/recently-captured-list-model';
 
 @Component({
   selector: 'app-bulk-capture-time',
