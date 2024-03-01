@@ -1,6 +1,6 @@
-<div class="p-fluid p-formgrid p-grid">
+<div class="p-fluid formgrid grid">
     <ng-container *ngFor="let field of fieldList">
-        <div [class]="'p-field p-col-12 p-md-' + field.controlSize">
+        <div [class]="'field col-' + field.controlSize">
             <!-- textbox -->
             <ng-container *ngIf="field.controlType === 0">
                 <label>{{ field.title }}</label>

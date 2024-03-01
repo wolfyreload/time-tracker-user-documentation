@@ -6,9 +6,9 @@
 >
     <form [formGroup]="formGroup">
         <h5>Task Information</h5>
-        <div class="p-grid p-fluid">
-            <div class="p-col-4">
-                <div class="p-field">
+        <div class="grid p-fluid">
+            <div class="col-4">
+                <div class="field">
                     <label class="block">Client</label>
                     <ng-select
                         [items]="clientList"
@@ -22,8 +22,8 @@
                 </div>
             </div>
 
-            <div class="p-col-4">
-                <div class="p-field">
+            <div class="col-4">
+                <div class="field">
                     <label class="block">Project</label>
                     <ng-select
                         [items]="projectList"
@@ -37,8 +37,8 @@
                 </div>
             </div>
 
-            <div class="p-col-4">
-                <div class="p-field">
+            <div class="col-4">
+                <div class="field">
                     <label class="block">Activity</label>
                     <ng-select
                         [items]="activityList"
@@ -53,12 +53,12 @@
         </div>
 
         <h5>Details</h5>
-        <div class="p-grid">
-            <div class="p-field p-col-6">
+        <div class="grid">
+            <div class="field col-6">
                 <label class="block">Ticket Number</label>
                 <input pInputText formControlName="ticketNumber" />
             </div>
-            <div class="p-field p-col-12">
+            <div class="field col-12">
                 <label class="block">Description</label>
                 <textarea pInputTextarea rows="5" formControlName="taskDescription"></textarea>
             </div>

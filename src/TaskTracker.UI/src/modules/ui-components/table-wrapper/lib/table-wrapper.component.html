@@ -24,7 +24,7 @@
             (tableActionsButtons && tableActionsButtons.length > 0)
         "
     >
-        <div class="p-d-flex">
+        <div class="flex">
             <button
                 *ngIf="tableInfo.enableClearFilter"
                 pButton
@@ -33,7 +33,7 @@
                 icon="pi pi-filter-slash"
                 (click)="clearFilters(dt)"
             ></button>
-            <div class="p-ml-auto">
+            <div class="ml-auto">
                 <ng-container *ngFor="let button of tableActionsButtons">
                     <p-button
                         [label]="button.title ?? ''"

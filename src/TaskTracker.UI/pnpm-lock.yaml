@@ -33,8 +33,8 @@ dependencies:
     specifier: ^12.0.7
     version: 12.0.7(@angular/common@17.2.3)(@angular/core@17.2.3)(@angular/forms@17.2.3)
   primeflex:
-    specifier: ^2.0.0
-    version: 2.0.0
+    specifier: ^3.3.1
+    version: 3.3.1
   primeicons:
     specifier: ^6.0.1
     version: 6.0.1
@@ -5655,8 +5655,8 @@ packages:
     engines: {node: '>=6'}
     dev: true
 
-  /primeflex@2.0.0:
-    resolution: {integrity: sha512-t6AG3iRI1rh04uI+9nC4JSlbKfA8PnpRDFtjyqi3rDSLRgdfOuhIiunJbjVQ4alnnCfuQAAbVyde1AKN9QxT/w==}
+  /primeflex@3.3.1:
+    resolution: {integrity: sha512-zaOq3YvcOYytbAmKv3zYc+0VNS9Wg5d37dfxZnveKBFPr7vEIwfV5ydrpiouTft8MVW6qNjfkaQphHSnvgQbpQ==}
     dev: false
 
   /primeicons@6.0.1:
