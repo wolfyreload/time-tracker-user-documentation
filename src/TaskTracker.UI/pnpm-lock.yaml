@@ -39,8 +39,8 @@ dependencies:
     specifier: ^6.0.1
     version: 6.0.1
   primeng:
-    specifier: ^17.0.0
-    version: 17.0.0(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/forms@17.0.6)(rxjs@7.8.1)(zone.js@0.14.2)
+    specifier: ^17.9.0
+    version: 17.9.0(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/forms@17.0.6)(rxjs@7.8.1)(zone.js@0.14.2)
   rxjs:
     specifier: ~7.8.1
     version: 7.8.1
@@ -5802,8 +5802,8 @@ packages:
     resolution: {integrity: sha512-KDeO94CbWI4pKsPnYpA1FPjo79EsY9I+M8ywoPBSf9XMXoe/0crjbUK7jcQEDHuc0ZMRIZsxH3TYLv4TUtHmAA==}
     dev: false
 
-  /primeng@17.0.0(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/forms@17.0.6)(rxjs@7.8.1)(zone.js@0.14.2):
-    resolution: {integrity: sha512-6ja5koKWaENKr2C1o8N5xqRII/yA0Byy9AHeb25f4vQ9gEivkRit8O9tqoiaG9fncZUL8gLVjbImUtZj2kw4gQ==}
+  /primeng@17.9.0(@angular/common@17.0.6)(@angular/core@17.0.6)(@angular/forms@17.0.6)(rxjs@7.8.1)(zone.js@0.14.2):
+    resolution: {integrity: sha512-XGeyponzYKpBYj2vD/H+vKPgnl4v8RQSEZmZEbo6Nr8NU4PZiDSvHRhqkOChsmqegmGvS8cLal1R2YedKcYykg==}
     peerDependencies:
       '@angular/common': ^17.0.0
       '@angular/core': ^17.0.0
