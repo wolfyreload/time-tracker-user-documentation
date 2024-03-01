@@ -25,7 +25,7 @@ export class AutoCaptureEditComponent implements OnInit {
   showDialog: boolean = true;
 
   tableInfo: ITable<AutoCaptureListModel> = {
-    stateKey: 'exclusion-edit-table',
+    stateKey: 'auto-capture-edit-table',
     columnList: [
       { name: 'windowName', title: 'Window Name' },
       { name: 'applicationName', title: 'Application Name' },
@@ -36,7 +36,7 @@ export class AutoCaptureEditComponent implements OnInit {
       { name: 'description', title: 'Description' }
     ],
     rowButtonList: [{ name: 'Edit' }, { name: 'Clone' }, { name: 'Delete' }],
-    tableActionButtonList: [{ name: 'Add' }]
+    tableActionButtonList: [{ name: 'Add' }],
   };
   tableData: Array<AutoCaptureListModel> = [];
   form: IForm<AutoCaptureEditModel> = {
