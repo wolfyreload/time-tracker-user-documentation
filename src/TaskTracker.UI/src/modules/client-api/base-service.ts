@@ -29,7 +29,10 @@ const PARAMETER_CODEC = new ParameterCodec();
  * Base class for API services
  */
 export class BaseService {
-  constructor(protected config: ApiConfiguration, protected http: HttpClient) {}
+  constructor(
+    protected config: ApiConfiguration,
+    protected http: HttpClient
+  ) {}
 
   private _rootUrl: string = '';
 
