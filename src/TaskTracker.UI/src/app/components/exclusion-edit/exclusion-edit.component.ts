@@ -33,7 +33,7 @@ export class ExclusionEditComponent implements OnInit {
       { name: 'isHideWindowName', title: 'Hide Window' },
       { name: 'isHideScreenshot', title: 'Hide Screenshot' }
     ],
-    rowButtonList: [{ name: 'Edit' }, { name: 'Delete' }],
+    rowButtonList: [{ name: 'Edit' }, { name: 'Clone' }, { name: 'Delete' }],
     tableActionButtonList: [{ name: 'Add' }]
   };
   tableData: Array<ExclusionListModel> = [];
@@ -73,6 +73,9 @@ export class ExclusionEditComponent implements OnInit {
     switch (event.action.name) {
       case 'Edit':
         this.formData = event.rowData;
+        break;
+      case 'Clone':
+        this.formData = { ...event.rowData, exclusionID: 0 };
         break;
       case 'Delete':
         this._exclusionService.DeleteExclusion(event.rowData.exclusionID).subscribe(() => {
