@@ -18,19 +18,18 @@ namespace TaskTracker.Database.Migrations
 
             migrationBuilder.CreateTable(
                 name: "TaskDescription",
-                columns: table =>
-                    new
-                    {
-                        DescriptionID = table
-                            .Column<int>(type: "INTEGER", nullable: false)
-                            .Annotation("Sqlite:Autoincrement", true),
-                        Hash = table.Column<string>(
-                            type: "varchar(32)",
-                            maxLength: 32,
-                            nullable: false
-                        ),
-                        TaskDescription = table.Column<string>(type: "TEXT", nullable: false)
-                    },
+                columns: table => new
+                {
+                    DescriptionID = table
+                        .Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Hash = table.Column<string>(
+                        type: "varchar(32)",
+                        maxLength: 32,
+                        nullable: false
+                    ),
+                    TaskDescription = table.Column<string>(type: "TEXT", nullable: false)
+                },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_TaskDescription", x => x.DescriptionID);

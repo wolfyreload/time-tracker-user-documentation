@@ -15,28 +15,22 @@ public class CaptureViewService
     public CaptureViewListModel[] GetCaptureList(DateTime startDate)
     {
         var endDate = startDate.AddDays(1);
-        var list = _dbContext.TimeCapture
-            .Where(t => startDate <= t.StartTime && t.EndTime <= endDate)
-            .Select(
-                t =>
-                    new CaptureViewListModel()
-                    {
-                        TimeCaptureID = t.TimeCaptureID,
-                        StartTime = t.StartTime,
-                        EndTime = t.EndTime,
-                        TimeInMinutes = (t.EndTime - t.StartTime).TotalMinutes,
-                        ApplicationName = t.ApplicationInformationNavigation.ApplicationPath,
-                        WindowName = t.WindowInformationNavigation.WindowName,
-                        ClientName = t.ActivityNavigation!
-                            .ProjectNavigation
-                            .ClientNavigation
-                            .ClientName,
-                        ProjectName = t.ActivityNavigation.ProjectNavigation.ProjectName,
-                        ActivityName = t.ActivityNavigation.ActivityName,
-                        TicketNumber = t.TicketNumberNavigation.TicketNumber,
-                        Description = t.DescriptionNavigation.TaskDescription,
-                    }
-            )
+        var list = _dbContext
+            .TimeCapture.Where(t => startDate <= t.StartTime && t.EndTime <= endDate)
+            .Select(t => new CaptureViewListModel()
+            {
+                TimeCaptureID = t.TimeCaptureID,
+                StartTime = t.StartTime,
+                EndTime = t.EndTime,
+                TimeInMinutes = (t.EndTime - t.StartTime).TotalMinutes,
+                ApplicationName = t.ApplicationInformationNavigation.ApplicationPath,
+                WindowName = t.WindowInformationNavigation.WindowName,
+                ClientName = t.ActivityNavigation!.ProjectNavigation.ClientNavigation.ClientName,
+                ProjectName = t.ActivityNavigation.ProjectNavigation.ProjectName,
+                ActivityName = t.ActivityNavigation.ActivityName,
+                TicketNumber = t.TicketNumberNavigation.TicketNumber,
+                Description = t.DescriptionNavigation.TaskDescription,
+            })
             .AsEnumerable()
             .Where(t => t.TimeInMinutes >= 1.0)
             .ToList();
@@ -60,8 +54,8 @@ public class CaptureViewService
 
     public ScreenshotModel? GetScreenshot(long timeCaptureID)
     {
-        var dbCaptureTime = _dbContext.TimeCapture.FirstOrDefault(
-            t => t.TimeCaptureID == timeCaptureID
+        var dbCaptureTime = _dbContext.TimeCapture.FirstOrDefault(t =>
+            t.TimeCaptureID == timeCaptureID
         );
 
         if (dbCaptureTime?.ScreenshotPath == null)
@@ -86,8 +80,8 @@ public class CaptureViewService
 
     public void DeleteScreenshot(long timeCaptureID)
     {
-        var dbCaptureTime = _dbContext.TimeCapture.FirstOrDefault(
-            t => t.TimeCaptureID == timeCaptureID
+        var dbCaptureTime = _dbContext.TimeCapture.FirstOrDefault(t =>
+            t.TimeCaptureID == timeCaptureID
         );
 
         if (dbCaptureTime?.ScreenshotPath == null)

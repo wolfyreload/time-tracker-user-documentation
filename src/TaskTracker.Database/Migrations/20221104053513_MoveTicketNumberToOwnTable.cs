@@ -18,14 +18,13 @@ namespace TaskTracker.Database.Migrations
 
             migrationBuilder.CreateTable(
                 name: "TicketNumber",
-                columns: table =>
-                    new
-                    {
-                        TicketNumberID = table
-                            .Column<int>(type: "INTEGER", nullable: false)
-                            .Annotation("Sqlite:Autoincrement", true),
-                        TicketNumber = table.Column<string>(type: "TEXT", nullable: false)
-                    },
+                columns: table => new
+                {
+                    TicketNumberID = table
+                        .Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    TicketNumber = table.Column<string>(type: "TEXT", nullable: false)
+                },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_TicketNumber", x => x.TicketNumberID);

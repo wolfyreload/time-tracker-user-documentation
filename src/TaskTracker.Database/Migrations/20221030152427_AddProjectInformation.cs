@@ -31,14 +31,13 @@ namespace TaskTracker.Database.Migrations
 
             migrationBuilder.CreateTable(
                 name: "Client",
-                columns: table =>
-                    new
-                    {
-                        ClientID = table
-                            .Column<int>(type: "INTEGER", nullable: false)
-                            .Annotation("Sqlite:Autoincrement", true),
-                        ClientName = table.Column<string>(type: "TEXT", nullable: false)
-                    },
+                columns: table => new
+                {
+                    ClientID = table
+                        .Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    ClientName = table.Column<string>(type: "TEXT", nullable: false)
+                },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Client", x => x.ClientID);
@@ -47,15 +46,14 @@ namespace TaskTracker.Database.Migrations
 
             migrationBuilder.CreateTable(
                 name: "Project",
-                columns: table =>
-                    new
-                    {
-                        ProjectID = table
-                            .Column<int>(type: "INTEGER", nullable: false)
-                            .Annotation("Sqlite:Autoincrement", true),
-                        ClientID = table.Column<int>(type: "INTEGER", nullable: false),
-                        ProjectName = table.Column<string>(type: "TEXT", nullable: false)
-                    },
+                columns: table => new
+                {
+                    ProjectID = table
+                        .Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    ClientID = table.Column<int>(type: "INTEGER", nullable: false),
+                    ProjectName = table.Column<string>(type: "TEXT", nullable: false)
+                },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Project", x => x.ProjectID);

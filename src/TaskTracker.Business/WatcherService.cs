@@ -251,8 +251,8 @@ public class WatcherService : IDisposable
 
     private static DateTime getMaxLastEndTimeForToday(TrackerDBContext dbContext)
     {
-        var lastCapturedValue = dbContext.TimeCapture
-            .OrderByDescending(t => t.TimeCaptureID)
+        var lastCapturedValue = dbContext
+            .TimeCapture.OrderByDescending(t => t.TimeCaptureID)
             .FirstOrDefault();
         return lastCapturedValue == null ? DateTime.Now : lastCapturedValue.EndTime;
     }

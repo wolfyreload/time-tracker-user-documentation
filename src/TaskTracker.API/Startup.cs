@@ -23,8 +23,8 @@ public class Startup
     // This method gets called by the runtime. Use this method to add services to the container.
     public void ConfigureServices(IServiceCollection services)
     {
-        services.AddDbContext<TrackerDBContext>(
-            options => options.UseSqlite(GlobalConfigurationSettings.ConnectionString)
+        services.AddDbContext<TrackerDBContext>(options =>
+            options.UseSqlite(GlobalConfigurationSettings.ConnectionString)
         );
 
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
@@ -81,8 +81,8 @@ public class Startup
             app.UseOpenApi();
             app.UseSwaggerUi3();
 
-            app.UseCors(
-                x => x.AllowAnyHeader().AllowAnyMethod().WithOrigins("http://localhost:4200")
+            app.UseCors(x =>
+                x.AllowAnyHeader().AllowAnyMethod().WithOrigins("http://localhost:4200")
             );
         }
 
@@ -113,8 +113,8 @@ public class Startup
                     );
                     ctx.Context.Response.Headers.Add(
                         "Expires",
-                        DateTime.UtcNow
-                            .AddHours(cacheTime)
+                        DateTime
+                            .UtcNow.AddHours(cacheTime)
                             .ToString("R", CultureInfo.InvariantCulture)
                     );
                 }

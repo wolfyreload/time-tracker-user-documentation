@@ -92,8 +92,8 @@ public static class GlobalConfigurationSettings
         int newSettingValue
     )
     {
-        var dbSetting = dbContext.GlobalConfiguration.FirstOrDefault(
-            s => s.ConfigurationName == settingName
+        var dbSetting = dbContext.GlobalConfiguration.FirstOrDefault(s =>
+            s.ConfigurationName == settingName
         );
         if (dbSetting == null)
         {

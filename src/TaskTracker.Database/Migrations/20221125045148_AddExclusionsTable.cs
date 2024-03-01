@@ -10,21 +10,17 @@ namespace TaskTracker.Database.Migrations
         {
             migrationBuilder.CreateTable(
                 name: "Exclusion",
-                columns: table =>
-                    new
-                    {
-                        ExclusionID = table
-                            .Column<int>(type: "INTEGER", nullable: false)
-                            .Annotation("Sqlite:Autoincrement", true),
-                        WindowNameLike = table.Column<string>(type: "TEXT", nullable: false),
-                        ApplicationNameLike = table.Column<string>(type: "TEXT", nullable: false),
-                        IsHideWindowName = table.Column<bool>(type: "INTEGER", nullable: false),
-                        IsHideApplicationName = table.Column<bool>(
-                            type: "INTEGER",
-                            nullable: false
-                        ),
-                        IsHideScreenshot = table.Column<bool>(type: "INTEGER", nullable: false)
-                    },
+                columns: table => new
+                {
+                    ExclusionID = table
+                        .Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    WindowNameLike = table.Column<string>(type: "TEXT", nullable: false),
+                    ApplicationNameLike = table.Column<string>(type: "TEXT", nullable: false),
+                    IsHideWindowName = table.Column<bool>(type: "INTEGER", nullable: false),
+                    IsHideApplicationName = table.Column<bool>(type: "INTEGER", nullable: false),
+                    IsHideScreenshot = table.Column<bool>(type: "INTEGER", nullable: false)
+                },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Exclusion", x => x.ExclusionID);

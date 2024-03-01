@@ -16,24 +16,18 @@ public class AutoCaptureService
 
     public List<AutoCaptureListModel> GetAutoCaptureList()
     {
-        var list = _dbContext.AutoCaptureTemplate
-            .Select(
-                a =>
-                    new AutoCaptureListModel()
-                    {
-                        AutoCaptureID = a.AutoCaptureTemplateID,
-                        WindowName = a.WindowNameLike,
-                        ApplicationName = a.ApplicationNameLike,
-                        ClientName = a.ActivityNavigation
-                            .ProjectNavigation
-                            .ClientNavigation
-                            .ClientName,
-                        ProjectName = a.ActivityNavigation.ProjectNavigation.ProjectName,
-                        ActivityName = a.ActivityNavigation.ActivityName,
-                        TicketNumber = a.TicketNumberNavigation.TicketNumber,
-                        Description = a.DescriptionNavigation.TaskDescription
-                    }
-            )
+        var list = _dbContext
+            .AutoCaptureTemplate.Select(a => new AutoCaptureListModel()
+            {
+                AutoCaptureID = a.AutoCaptureTemplateID,
+                WindowName = a.WindowNameLike,
+                ApplicationName = a.ApplicationNameLike,
+                ClientName = a.ActivityNavigation.ProjectNavigation.ClientNavigation.ClientName,
+                ProjectName = a.ActivityNavigation.ProjectNavigation.ProjectName,
+                ActivityName = a.ActivityNavigation.ActivityName,
+                TicketNumber = a.TicketNumberNavigation.TicketNumber,
+                Description = a.DescriptionNavigation.TaskDescription
+            })
             .OrderBy(a => a.WindowName)
             .ThenBy(a => a.ApplicationName)
             .ThenBy(a => a.ClientName)
@@ -54,8 +48,8 @@ public class AutoCaptureService
         model.TicketNumber ??= "";
         model.Description ??= "";
 
-        var dbModel = _dbContext.AutoCaptureTemplate.FirstOrDefault(
-            a => a.AutoCaptureTemplateID == model.AutoCaptureID
+        var dbModel = _dbContext.AutoCaptureTemplate.FirstOrDefault(a =>
+            a.AutoCaptureTemplateID == model.AutoCaptureID
         );
         if (dbModel == null)
         {

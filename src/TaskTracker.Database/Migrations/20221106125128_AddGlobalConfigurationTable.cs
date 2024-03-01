@@ -10,12 +10,11 @@ namespace TaskTracker.Database.Migrations
         {
             migrationBuilder.CreateTable(
                 name: "GlobalConfiguration",
-                columns: table =>
-                    new
-                    {
-                        ConfigurationName = table.Column<string>(type: "TEXT", nullable: false),
-                        ConfigurationValue = table.Column<string>(type: "TEXT", nullable: false)
-                    },
+                columns: table => new
+                {
+                    ConfigurationName = table.Column<string>(type: "TEXT", nullable: false),
+                    ConfigurationValue = table.Column<string>(type: "TEXT", nullable: false)
+                },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_GlobalConfiguration", x => x.ConfigurationName);

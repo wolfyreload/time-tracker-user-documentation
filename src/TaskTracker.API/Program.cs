@@ -1,6 +1,6 @@
-using Avalonia;
 using System.Reflection;
 using System.Runtime.InteropServices;
+using Avalonia;
 using Avalonia.Controls;
 using Microsoft.AspNetCore;
 using Serilog;
@@ -58,8 +58,8 @@ public static class Program
         GlobalConfigurationSettings.MacAddress = TelemetryHelper.GetDefaultMacAddress();
         GlobalConfigurationSettings.TimeZoneName = TelemetryHelper.GetTimeZoneName();
 
-        Log.Logger = new LoggerConfiguration().MinimumLevel
-            .Information()
+        Log.Logger = new LoggerConfiguration()
+            .MinimumLevel.Information()
             .WriteTo.Console()
             .WriteTo.File(
                 $"{GlobalConfigurationSettings.UserDataPath}/logs/log.txt",

@@ -11,8 +11,8 @@ public static class CaptureHelper
 {
     public static long CaptureTime(TrackerDBContext dbContext, TimeCaptureModel captureModel)
     {
-        var dbCaptureModel = dbContext.TimeCapture.FirstOrDefault(
-            c => c.TimeCaptureID == captureModel.TimeCaptureID
+        var dbCaptureModel = dbContext.TimeCapture.FirstOrDefault(c =>
+            c.TimeCaptureID == captureModel.TimeCaptureID
         );
 
         if (dbCaptureModel == null)
@@ -34,11 +34,11 @@ public static class CaptureHelper
 
             if (captureModel.ActivityID != null)
             {
-                dbDescription = dbContext.TaskDescription.First(
-                    a => a.DescriptionID == captureModel.DescriptionID
+                dbDescription = dbContext.TaskDescription.First(a =>
+                    a.DescriptionID == captureModel.DescriptionID
                 );
-                dbTicketNumber = dbContext.TicketNumber.First(
-                    a => a.TicketNumberID == captureModel.TicketNumberID
+                dbTicketNumber = dbContext.TicketNumber.First(a =>
+                    a.TicketNumberID == captureModel.TicketNumberID
                 );
                 dbActivity = dbContext.Activity.First(a => a.ActivityID == captureModel.ActivityID);
             }
@@ -79,16 +79,11 @@ public static class CaptureHelper
         var applicationPath = captureModel.WindowInformation.ApplicationPath;
         var windowTitle = captureModel.WindowInformation.WindowTitle;
         var dbExclusionList = dbContext.Exclusion.ToArray();
-        var dbExclude = dbExclusionList.FirstOrDefault(
-            e =>
-                applicationPath.Contains(
-                    e.ApplicationNameLike,
-                    StringComparison.InvariantCultureIgnoreCase
-                )
-                && windowTitle.Contains(
-                    e.WindowNameLike,
-                    StringComparison.InvariantCultureIgnoreCase
-                )
+        var dbExclude = dbExclusionList.FirstOrDefault(e =>
+            applicationPath.Contains(
+                e.ApplicationNameLike,
+                StringComparison.InvariantCultureIgnoreCase
+            ) && windowTitle.Contains(e.WindowNameLike, StringComparison.InvariantCultureIgnoreCase)
         );
         if (dbExclude == null)
             return;
@@ -106,16 +101,11 @@ public static class CaptureHelper
         var autoCaptureList = dbContext.AutoCaptureTemplate.ToArray();
         var applicationPath = captureModel.WindowInformation.ApplicationPath;
         var windowTitle = captureModel.WindowInformation.WindowTitle;
-        var dbAutoCapture = autoCaptureList.FirstOrDefault(
-            e =>
-                applicationPath.Contains(
-                    e.ApplicationNameLike,
-                    StringComparison.InvariantCultureIgnoreCase
-                )
-                && windowTitle.Contains(
-                    e.WindowNameLike,
-                    StringComparison.InvariantCultureIgnoreCase
-                )
+        var dbAutoCapture = autoCaptureList.FirstOrDefault(e =>
+            applicationPath.Contains(
+                e.ApplicationNameLike,
+                StringComparison.InvariantCultureIgnoreCase
+            ) && windowTitle.Contains(e.WindowNameLike, StringComparison.InvariantCultureIgnoreCase)
         );
 
         if (dbAutoCapture != null)
@@ -134,8 +124,8 @@ public static class CaptureHelper
         var fileName = new FileInfo(applicationPath).Name;
         var applicationHash = HashHelper.GetStringHash(applicationPath);
 
-        var dbApplication = dbContext.ApplicationInformation.FirstOrDefault(
-            a => a.Hash == applicationHash
+        var dbApplication = dbContext.ApplicationInformation.FirstOrDefault(a =>
+            a.Hash == applicationHash
         );
         if (dbApplication != null)
             return dbApplication;
@@ -172,8 +162,8 @@ public static class CaptureHelper
 
     public static ClientDatabaseModel GetDBClient(TrackerDBContext dbContext, string clientName)
     {
-        var dbClient = dbContext.Client
-            .Include(p => p.ProjectNavigationList)
+        var dbClient = dbContext
+            .Client.Include(p => p.ProjectNavigationList)
             .ThenInclude(p => p.ActivityNavigationList)
             .FirstOrDefault(c => c.ClientName == clientName);
         if (dbClient != null)
@@ -189,8 +179,8 @@ public static class CaptureHelper
         string projectName
     )
     {
-        var dbProject = dbClient.ProjectNavigationList.FirstOrDefault(
-            p => p.ProjectName == projectName && p.ClientNavigation == dbClient
+        var dbProject = dbClient.ProjectNavigationList.FirstOrDefault(p =>
+            p.ProjectName == projectName && p.ClientNavigation == dbClient
         );
         if (dbProject != null)
             return dbProject;
@@ -210,11 +200,10 @@ public static class CaptureHelper
         string activityName
     )
     {
-        var dbActivity = dbProject.ActivityNavigationList.FirstOrDefault(
-            a =>
-                a.ActivityName == activityName
-                && a.ProjectNavigation == dbProject
-                && a.ProjectNavigation.ClientNavigation == dbClient
+        var dbActivity = dbProject.ActivityNavigationList.FirstOrDefault(a =>
+            a.ActivityName == activityName
+            && a.ProjectNavigation == dbProject
+            && a.ProjectNavigation.ClientNavigation == dbClient
         );
         if (dbActivity != null)
             return dbActivity;
@@ -232,8 +221,8 @@ public static class CaptureHelper
         string ticketNumber
     )
     {
-        var dbTicketNumber = dbContext.TicketNumber.FirstOrDefault(
-            t => t.TicketNumber == ticketNumber
+        var dbTicketNumber = dbContext.TicketNumber.FirstOrDefault(t =>
+            t.TicketNumber == ticketNumber
         );
 
         if (dbTicketNumber != null)
@@ -250,8 +239,8 @@ public static class CaptureHelper
     )
     {
         var taskDescriptionHash = HashHelper.GetStringHash(taskDescription);
-        var dbTaskDescription = dbContext.TaskDescription.FirstOrDefault(
-            t => t.Hash == taskDescriptionHash
+        var dbTaskDescription = dbContext.TaskDescription.FirstOrDefault(t =>
+            t.Hash == taskDescriptionHash
         );
 
         if (dbTaskDescription != null)

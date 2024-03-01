@@ -15,19 +15,16 @@ public class ExclusionService
 
     public List<ExclusionListModel> GetExclusionList()
     {
-        var list = _dbContext.Exclusion
-            .Select(
-                e =>
-                    new ExclusionListModel()
-                    {
-                        ExclusionID = e.ExclusionID,
-                        ApplicationNameLike = e.ApplicationNameLike,
-                        WindowNameLike = e.WindowNameLike,
-                        IsHideApplicationName = e.IsHideApplicationName,
-                        IsHideWindowName = e.IsHideWindowName,
-                        IsHideScreenshot = e.IsHideScreenshot
-                    }
-            )
+        var list = _dbContext
+            .Exclusion.Select(e => new ExclusionListModel()
+            {
+                ExclusionID = e.ExclusionID,
+                ApplicationNameLike = e.ApplicationNameLike,
+                WindowNameLike = e.WindowNameLike,
+                IsHideApplicationName = e.IsHideApplicationName,
+                IsHideWindowName = e.IsHideWindowName,
+                IsHideScreenshot = e.IsHideScreenshot
+            })
             .OrderBy(a => a.WindowNameLike)
             .ThenBy(a => a.ApplicationNameLike)
             .ToList();

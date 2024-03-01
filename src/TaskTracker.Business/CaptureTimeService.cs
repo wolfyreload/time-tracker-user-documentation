@@ -18,16 +18,13 @@ public class CaptureTimeService
 
     public List<ProjectInformationList> GetProjectInformationList()
     {
-        var list = _dbContext.Activity
-            .Select(
-                p =>
-                    new ProjectInformationList()
-                    {
-                        ClientName = p.ProjectNavigation.ClientNavigation.ClientName,
-                        ProjectName = p.ProjectNavigation.ProjectName,
-                        ActivityName = p.ActivityName
-                    }
-            )
+        var list = _dbContext
+            .Activity.Select(p => new ProjectInformationList()
+            {
+                ClientName = p.ProjectNavigation.ClientNavigation.ClientName,
+                ProjectName = p.ProjectNavigation.ProjectName,
+                ActivityName = p.ActivityName
+            })
             .OrderBy(a => a.ClientName)
             .ThenBy(b => b.ProjectName)
             .ThenBy(b => b.ActivityName)
@@ -45,13 +42,11 @@ public class CaptureTimeService
         clientName ??= "";
         projectName ??= "";
         activityName ??= "";
-        var list = _dbContext.TimeCapture
-            .Where(
-                t =>
-                    t.ActivityNavigation!.ProjectNavigation.ClientNavigation.ClientName
-                        == clientName
-                    && t.ActivityNavigation.ProjectNavigation.ProjectName == projectName
-                    && t.ActivityNavigation.ActivityName == activityName
+        var list = _dbContext
+            .TimeCapture.Where(t =>
+                t.ActivityNavigation!.ProjectNavigation.ClientNavigation.ClientName == clientName
+                && t.ActivityNavigation.ProjectNavigation.ProjectName == projectName
+                && t.ActivityNavigation.ActivityName == activityName
             )
             .Select(t => t.TicketNumberNavigation.TicketNumber)
             .Distinct()
@@ -73,14 +68,12 @@ public class CaptureTimeService
         activityName ??= "";
         ticketNumber = TicketNumberHelper.ProcessTicketNumber(ticketNumber);
 
-        var lastDescription = _dbContext.TimeCapture
-            .Where(
-                t =>
-                    t.ActivityNavigation!.ProjectNavigation.ClientNavigation.ClientName
-                        == clientName
-                    && t.ActivityNavigation.ProjectNavigation.ProjectName == projectName
-                    && t.ActivityNavigation.ActivityName == activityName
-                    && t.TicketNumberNavigation.TicketNumber == ticketNumber
+        var lastDescription = _dbContext
+            .TimeCapture.Where(t =>
+                t.ActivityNavigation!.ProjectNavigation.ClientNavigation.ClientName == clientName
+                && t.ActivityNavigation.ProjectNavigation.ProjectName == projectName
+                && t.ActivityNavigation.ActivityName == activityName
+                && t.TicketNumberNavigation.TicketNumber == ticketNumber
             )
             .OrderByDescending(t => t.StartTime)
             .Take(1)
@@ -106,11 +99,10 @@ public class CaptureTimeService
         var dbDescription = CaptureHelper.GetDBTaskDescription(_dbContext, model.Description);
         var dbTicketNumber = CaptureHelper.GetDBTicketNumber(_dbContext, model.TicketNumber);
 
-        var timeEntryList = _dbContext.TimeCapture
-            .Where(
-                t =>
-                    t.TimeCaptureID >= model.StartTimeCaptureID
-                    && t.TimeCaptureID <= model.EndTimeCaptureID
+        var timeEntryList = _dbContext
+            .TimeCapture.Where(t =>
+                t.TimeCaptureID >= model.StartTimeCaptureID
+                && t.TimeCaptureID <= model.EndTimeCaptureID
             )
             .ToList();
 

@@ -32,15 +32,14 @@ namespace TaskTracker.Database.Migrations
 
             migrationBuilder.CreateTable(
                 name: "Activity",
-                columns: table =>
-                    new
-                    {
-                        ActivityID = table
-                            .Column<int>(type: "INTEGER", nullable: false)
-                            .Annotation("Sqlite:Autoincrement", true),
-                        ProjectID = table.Column<int>(type: "INTEGER", nullable: false),
-                        ActivityName = table.Column<string>(type: "TEXT", nullable: false)
-                    },
+                columns: table => new
+                {
+                    ActivityID = table
+                        .Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    ProjectID = table.Column<int>(type: "INTEGER", nullable: false),
+                    ActivityName = table.Column<string>(type: "TEXT", nullable: false)
+                },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Activity", x => x.ActivityID);
