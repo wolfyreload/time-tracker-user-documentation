@@ -3,5 +3,6 @@ export enum IControlType {
   editableDropdown,
   dropdown,
   switch,
-  blank
+  blank,
+  textarea,
 }

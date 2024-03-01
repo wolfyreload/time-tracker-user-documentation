@@ -1,17 +1,12 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { DialogModule } from 'primeng/dialog';
-import { ReactiveFormsModule } from '@angular/forms';
-import { FormWrapperModule, IButtonAction, IForm } from '@ui-components/form-wrapper';
-import {
-  ITable,
-  ITableAction,
-  ITableRowAction,
-  TableWrapperModule
-} from '@ui-components/table-wrapper';
-import { NgIf } from '@angular/common';
-import { AutoCaptureService } from '../../../modules/client-api/services/auto-capture.service';
-import { AutoCaptureListModel } from '../../../modules/client-api/models/auto-capture-list-model';
-import { AutoCaptureEditModel } from '../../../modules/client-api/models/auto-capture-edit-model';
+import { Component, EventEmitter, OnInit, Output } from "@angular/core";
+import { DialogModule } from "primeng/dialog";
+import { ReactiveFormsModule } from "@angular/forms";
+import { FormWrapperModule, IButtonAction, IControlType, IForm } from "@ui-components/form-wrapper";
+import { ITable, ITableAction, ITableRowAction, TableWrapperModule } from "@ui-components/table-wrapper";
+import { NgIf } from "@angular/common";
+import { AutoCaptureService } from "../../../modules/client-api/services/auto-capture.service";
+import { AutoCaptureListModel } from "../../../modules/client-api/models/auto-capture-list-model";
+import { AutoCaptureEditModel } from "../../../modules/client-api/models/auto-capture-edit-model";
 
 @Component({
   selector: 'app-auto-capture-edit',
@@ -50,7 +45,8 @@ export class AutoCaptureEditComponent implements OnInit {
       {
         name: 'description',
         title: 'Description',
-        controlSize: 12
+        controlSize: 12,
+        controlType: IControlType.textarea
       }
     ],
     buttonList: [{ name: 'Back' }, { name: 'Save' }]

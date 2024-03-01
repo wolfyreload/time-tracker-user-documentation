@@ -57,6 +57,19 @@
                 ></p-inputSwitch>
             </ng-container>
 
+          <!-- textarea -->
+          <ng-container *ngIf="field.controlType === 5">
+            <label>{{ field.title }}</label>
+            <textarea
+              pInputTextarea
+              [(ngModel)]="formData[field.name]"
+              [required]="field.required!"
+              [readonly]="field.disabled!"
+              [maxlength]="field.maxlength!"
+              rows="5"
+            ></textarea>
+          </ng-container>
+
             <!-- blank -->
             <ng-container *ngIf="field.controlType === 4"> </ng-container>
         </div>

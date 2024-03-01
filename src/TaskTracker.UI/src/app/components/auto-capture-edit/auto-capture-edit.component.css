@@ -1,3 +1,8 @@
 :host ::ng-deep .p-dialog {
   height: 70vh;
 }
+
+:host ::ng-deep .dialog {
+  width: 90%;
+  min-width: 800px;
+}

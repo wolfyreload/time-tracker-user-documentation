@@ -10,6 +10,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { FormWrapperComponent } from './form-wrapper.component';
 import { ToolbarModule } from 'primeng/toolbar';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { InputTextareaModule } from "primeng/inputtextarea";
 
 @NgModule({
   imports: [
@@ -22,7 +23,8 @@ import { NgSelectModule } from '@ng-select/ng-select';
     ButtonModule,
     InputTextModule,
     ToolbarModule,
-    NgSelectModule
+    NgSelectModule,
+    InputTextareaModule
   ],
   declarations: [FormWrapperComponent],
   exports: [FormWrapperComponent]
