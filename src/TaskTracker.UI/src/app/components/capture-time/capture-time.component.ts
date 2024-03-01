@@ -185,6 +185,10 @@ export class CaptureTimeComponent implements OnInit {
     this.formGroup.controls['activityName'].setValue(event.rowData.activityName);
     this.formGroup.controls['ticketNumber'].setValue(event.rowData.ticketNumber);
     this.formGroup.controls['description'].setValue(event.rowData.taskDescription);
+
+    this.populateProjectList(event.rowData.clientName);
+    this.populateActivityList(event.rowData.projectName);
+    this.populateTicketNumberList();
   }
 
   cleanupTicketNumber() {
