@@ -35,7 +35,7 @@ export class AutoCaptureEditComponent implements OnInit {
       { name: 'ticketNumber', title: 'Ticket Number' },
       { name: 'description', title: 'Description' }
     ],
-    rowButtonList: [{ name: 'Edit' }, { name: 'Delete' }],
+    rowButtonList: [{ name: 'Edit' }, { name: 'Clone' }, { name: 'Delete' }],
     tableActionButtonList: [{ name: 'Add' }]
   };
   tableData: Array<AutoCaptureListModel> = [];
@@ -77,6 +77,9 @@ export class AutoCaptureEditComponent implements OnInit {
     switch (event.action.name) {
       case 'Edit':
         this.formData = event.rowData;
+        break;
+      case 'Clone':
+        this.formData = { ...event.rowData, autoCaptureID: 0 };
         break;
       case 'Delete':
         this._autoCaptureService
