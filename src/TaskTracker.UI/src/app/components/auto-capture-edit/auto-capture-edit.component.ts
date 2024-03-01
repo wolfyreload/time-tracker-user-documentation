@@ -38,7 +38,7 @@ export class AutoCaptureEditComponent implements OnInit {
     rowButtonList: [{ name: 'Edit' }, { name: 'Clone' }, { name: 'Delete' }],
     tableActionButtonList: [{ name: 'Add' }],
   };
-  tableData: Array<AutoCaptureListModel> = [];
+  tableData: AutoCaptureListModel[] | undefined;
   form: IForm<AutoCaptureEditModel> = {
     fieldList: [
       { name: 'windowName', title: 'Window Name Like' },
