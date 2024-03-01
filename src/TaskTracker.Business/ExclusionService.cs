@@ -28,6 +28,8 @@ public class ExclusionService
                         IsHideScreenshot = e.IsHideScreenshot
                     }
             )
+            .OrderBy(a => a.WindowNameLike)
+            .ThenBy(a => a.ApplicationNameLike)
             .ToList();
         return list;
     }

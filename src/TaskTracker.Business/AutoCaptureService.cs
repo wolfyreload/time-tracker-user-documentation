@@ -34,6 +34,11 @@ public class AutoCaptureService
                         Description = a.DescriptionNavigation.TaskDescription
                     }
             )
+            .OrderBy(a => a.WindowName)
+            .ThenBy(a => a.ApplicationName)
+            .ThenBy(a => a.ClientName)
+            .ThenBy(a => a.ProjectName)
+            .ThenBy(a => a.ActivityName)
             .ToList();
 
         return list;
