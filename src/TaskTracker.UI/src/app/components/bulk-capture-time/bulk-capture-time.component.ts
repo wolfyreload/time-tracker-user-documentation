@@ -12,6 +12,9 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { CaptureTimeBulkService } from '../../../modules/client-api/services/capture-time-bulk.service';
 import { TimeCaptureBulkUpdateModel } from '../../../modules/client-api/models/time-capture-bulk-update-model';
 import { TimeCaptureBulkItemModel } from '../../../modules/client-api/models/time-capture-bulk-item-model';
+import { RecentlyCapturedTableComponent } from "../recently-captured-table/recently-captured-table";
+import { ITableRowAction } from "@ui-components/table-wrapper";
+import { RecentlyCapturedListModel } from "../../../modules/client-api/models/recently-captured-list-model";
 
 @Component({
   selector: 'app-bulk-capture-time',
@@ -26,7 +29,8 @@ import { TimeCaptureBulkItemModel } from '../../../modules/client-api/models/tim
     ToolbarModule,
     NgIf,
     DatePipe,
-    NgSelectModule
+    NgSelectModule,
+    RecentlyCapturedTableComponent
   ],
   standalone: true
 })
@@ -123,5 +127,13 @@ export class BulkCaptureTimeComponent {
 
   onHideHandler() {
     this.closed.emit();
+  }
+
+  onRecentlyCapturedClickedHandler(event: ITableRowAction<RecentlyCapturedListModel>) {
+    this.formGroup.controls['clientName'].setValue(event.rowData.clientName);
+    this.formGroup.controls['projectName'].setValue(event.rowData.projectName);
+    this.formGroup.controls['activityName'].setValue(event.rowData.activityName);
+    this.formGroup.controls['ticketNumber'].setValue(event.rowData.ticketNumber);
+    this.formGroup.controls['taskDescription'].setValue(event.rowData.taskDescription);
   }
 }

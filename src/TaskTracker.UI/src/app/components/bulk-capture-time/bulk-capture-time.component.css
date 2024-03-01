@@ -15,6 +15,20 @@
 }
 
 :host ::ng-deep .dialog {
-  width: 50%;
+  width: 90%;
   min-width: 800px;
+}
+
+.recently-captured-table {
+  width: 47%;
+}
+
+.capture-time-container {
+  width: 49%;
+}
+
+.inline-block {
+  display: inline-block;
+  margin-right: 20px;
+  vertical-align: top;
 }

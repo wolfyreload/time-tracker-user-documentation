@@ -5,6 +5,15 @@
     styleClass="dialog"
 >
     <form [formGroup]="formGroup">
+      <div class="recently-captured-table inline-block">
+        <h5>Recently Captured</h5>
+        <app-recently-captured-table
+          class="recently-captured-table"
+          (onRecentlyCapturedClicked)="onRecentlyCapturedClickedHandler($event)"
+        ></app-recently-captured-table>
+      </div>
+
+      <div class="capture-time-container inline-block">
         <h5>Task Information</h5>
         <div class="grid p-fluid">
             <div class="col-4">
@@ -64,6 +73,7 @@
             </div>
         </div>
 
+      </div>
         <p-toolbar>
             <div class="p-toolbar-group-left"></div>
             <div class="p-toolbar-group-right">
