@@ -1,10 +1,14 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
+# Format frontend code
 cd ./src/TaskTracker.UI/
 npm run format
 
+# Format backend code
 cd ../
 dotnet tool restore
 dotnet csharpier ./
 
+# re-index the staged files
+git diff --name-only --cached | xargs -l git add
