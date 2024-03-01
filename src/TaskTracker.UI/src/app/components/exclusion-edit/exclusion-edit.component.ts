@@ -27,8 +27,8 @@ export class ExclusionEditComponent implements OnInit {
   tableInfo: ITable<ExclusionListModel> = {
     stateKey: 'exclusion-edit-table',
     columnList: [
-      { name: 'applicationNameLike', title: 'Application Name' },
       { name: 'windowNameLike', title: 'Window Name' },
+      { name: 'applicationNameLike', title: 'Application Name' },
       { name: 'isHideApplicationName', title: 'Hide Application' },
       { name: 'isHideWindowName', title: 'Hide Window' },
       { name: 'isHideScreenshot', title: 'Hide Screenshot' }
@@ -39,8 +39,8 @@ export class ExclusionEditComponent implements OnInit {
   tableData: Array<ExclusionListModel> = [];
   form: IForm<ExclusionEditModel> = {
     fieldList: [
-      { name: 'applicationNameLike', title: 'Application Name' },
       { name: 'windowNameLike', title: 'Window Name' },
+      { name: 'applicationNameLike', title: 'Application Name' },
       {
         name: 'isHideApplicationName',
         title: 'Hide Application',

@@ -27,8 +27,8 @@ export class AutoCaptureEditComponent implements OnInit {
   tableInfo: ITable<AutoCaptureListModel> = {
     stateKey: 'exclusion-edit-table',
     columnList: [
-      { name: 'applicationName', title: 'Application Name' },
       { name: 'windowName', title: 'Window Name' },
+      { name: 'applicationName', title: 'Application Name' },
       { name: 'clientName', title: 'Client Name' },
       { name: 'projectName', title: 'Project Name' },
       { name: 'activityName', title: 'Activity Name' },
@@ -41,8 +41,8 @@ export class AutoCaptureEditComponent implements OnInit {
   tableData: Array<AutoCaptureListModel> = [];
   form: IForm<AutoCaptureEditModel> = {
     fieldList: [
-      { name: 'applicationName', title: 'Application Name Like' },
       { name: 'windowName', title: 'Window Name Like' },
+      { name: 'applicationName', title: 'Application Name Like' },
       { name: 'clientName', title: 'Client Name', controlSize: 3 },
       { name: 'projectName', title: 'Project Name', controlSize: 3 },
       { name: 'activityName', title: 'Activity Name', controlSize: 3 },
