@@ -113,6 +113,7 @@ export class CaptureTimeComponent implements OnInit {
 
   onTicketNumberChangeHandler() {
     this.cleanupTicketNumber();
+    this.getTicketNumberFromUrl();
     this.populateTaskDescription();
   }
 
@@ -196,5 +197,33 @@ export class CaptureTimeComponent implements OnInit {
     if (!newTicketNumber) return;
     const tokens = newTicketNumber.trim().split(/[\t\n\s]+/);
     this.formGroup.controls['ticketNumber'].setValue(tokens[0]);
+  }
+
+  getTicketNumberFromUrl() {
+    let url: string = this.formGroup.controls['ticketNumber'].value.toString();
+    if (!url) return;
+
+    if (url.lastIndexOf('/') + 1 == url.length) {
+      url = url.substring(0, url.length - 1);
+    }
+    
+    // e.g. handle urls like this selectedIssue=HOURGLASS-1
+    // and extract the Jira code
+    const searchCode = 'selectedIssue=';
+    const searchCodeLength = searchCode.length;
+    if (url.indexOf(searchCode) > -1) {
+      const slicePosition = url.indexOf(searchCode) + searchCodeLength;
+      url = url.slice(slicePosition);
+      this.formGroup.controls['ticketNumber'].setValue(url);
+      return;
+    }
+
+    // e.g. normal case where ticket number is at the end of the URL
+    url = url.slice(url.lastIndexOf('/') + 1);
+
+    // If we just have numbers, we going to assume that it's a FRESHDESK ticket
+    if (Number(url))
+      url = "FRESHDESK-"+url;
+    this.formGroup.controls['ticketNumber'].setValue(url);
   }
 }
