@@ -29,6 +29,7 @@ obfuscate () {
 
 build_api () {
   pushd ./TaskTracker.API/ || exit
+  dotnet tool restore
   dotnet clean --verbosity quiet
   dotnet restore --verbosity quiet
   echo "Creating normal version of backend that needs .net 6 installed"
