@@ -70,8 +70,8 @@ build_frontend () {
   pushd ./TaskTracker.UI || exit
   pnpm i
   npm run build:prod
-  cp -R ./dist/* ../Release/Windows/App/ClientApp/
-  cp -R ./dist/* ../Release/Linux/App/ClientApp/
+  cp -R ./dist/browser/* ../Release/Windows/App/ClientApp/
+  cp -R ./dist/browser/* ../Release/Linux/App/ClientApp/
   popd || exit
 }
 
