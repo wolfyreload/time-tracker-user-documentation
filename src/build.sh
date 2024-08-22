@@ -21,7 +21,7 @@ set -e
 obfuscate () {
   path=$1
   pushd "${path}" || exit
-  dotnet dotnet obfuscar.console ../../../obfuscar.xml -s
+  dotnet dotnet obfuscar.console ../../../obfuscar.xml
   mv ./Obfuscated/*.dll ./
   rm -r Obfuscated
   popd || exit
@@ -32,7 +32,7 @@ build_api () {
   dotnet tool restore
   dotnet clean --verbosity quiet
   dotnet restore --verbosity quiet
-  echo "Creating normal version of backend that needs .net 6 installed"
+  echo "Creating normal version of backend that needs .net 8 installed"
   dotnet publish \
     --configuration Release \
     --output ../Release/Linux/App \

@@ -15,7 +15,7 @@
       ]
     },
     "obfuscar.globaltool": {
-      "version": "2.2.35",
+      "version": "2.2.39",
       "commands": [
         "obfuscar.console"
       ]
