@@ -15,7 +15,6 @@ export class RecentlyCapturedTableComponent implements OnInit {
   >();
 
   tableInfo: ITable<RecentlyCapturedListModel> = {
-    stateKey: 'recently-captured-table',
     columnList: [
       { name: 'clientName', title: 'Client Name', maxCharacters: 17 },
       { name: 'projectName', title: 'Project Name', maxCharacters: 17 },
@@ -28,7 +27,7 @@ export class RecentlyCapturedTableComponent implements OnInit {
     enablePaging: true,
     enableClearFilter: false,
     enableGlobalFilter: true,
-    enableHeadingFilters: false,
+    enableHeadingFilters: true,
     enableSorting: false
   };
   tableData!: RecentlyCapturedListModel[];
