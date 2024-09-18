@@ -25,9 +25,9 @@ export class RecentlyCapturedTableComponent implements OnInit {
     ],
     rowButtonList: [{ name: 'Select', title: 'Select' }],
     enableFilterRow: false,
-    enablePaging: false,
+    enablePaging: true,
     enableClearFilter: false,
-    enableGlobalFilter: false,
+    enableGlobalFilter: true,
     enableHeadingFilters: false,
     enableSorting: false
   };

@@ -136,14 +136,9 @@ public class CaptureTimeService
             WHERE ActivityName <> ''
             GROUP BY c.ClientName, p.ProjectName, a.ActivityName, tn.TicketNumber, td.TaskDescription
             ORDER BY MAX(tc.StartTime) DESC
-            LIMIT 10
+            LIMIT 100
         ";
         var results = conn.Query<RecentlyCapturedListModel>(query)
-            .OrderBy(q => q.ClientName)
-            .ThenBy(q => q.ProjectName)
-            .ThenBy(q => q.ActivityName)
-            .ThenBy(q => q.TicketNumber)
-            .ThenBy(q => q.TaskDescription)
             .ToList();
         return results;
     }
