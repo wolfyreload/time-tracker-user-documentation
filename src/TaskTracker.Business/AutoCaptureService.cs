@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using TaskTracker.Business.Helpers;
 using TaskTracker.Business.Model.AutoCapture;
 using TaskTracker.Database;
@@ -84,7 +85,67 @@ public class AutoCaptureService
         dbModel.TicketNumberNavigation = ticketNumberNavigation;
         dbModel.DescriptionNavigation = descriptionNavigation;
 
+        captureUncapturedTimeWithAutoCaptureData(
+            model,
+            activityNavigation,
+            ticketNumberNavigation,
+            descriptionNavigation
+        );
+
         _dbContext.SaveChanges();
+    }
+
+    private void captureUncapturedTimeWithAutoCaptureData(
+        AutoCaptureEditModel model,
+        ActivityDatabaseModel activityNavigation,
+        TicketNumberDatabaseModel ticketNumberNavigation,
+        TaskDescriptionDatabaseModel descriptionNavigation
+    )
+    {
+        if (!string.IsNullOrWhiteSpace(model.FromDate))
+        {
+            var startDate = DateTime.Parse(model.FromDate);
+
+            var blankActivity = _dbContext
+                .Activity.Where(a =>
+                    a.ActivityName == ""
+                    && a.ProjectNavigation.ProjectName == ""
+                    && a.ProjectNavigation.ClientNavigation.ClientName == ""
+                )
+                .FirstOrDefault();
+
+            var dbTimeEntriesQuery = _dbContext
+                .TimeCapture.Include(t => t.ActivityNavigation)
+                .Include(t => t.WindowInformationNavigation)
+                .Include(t => t.ApplicationInformationNavigation)
+                .AsQueryable();
+
+            dbTimeEntriesQuery = dbTimeEntriesQuery.Where(t => t.StartTime >= startDate);
+
+            dbTimeEntriesQuery = dbTimeEntriesQuery.Where(t =>
+                t.ActivityNavigation == null || t.ActivityNavigation == blankActivity
+            );
+
+            if (!string.IsNullOrWhiteSpace(model.WindowName))
+                dbTimeEntriesQuery = dbTimeEntriesQuery.Where(t =>
+                    t.WindowInformationNavigation.WindowName.Contains(model.WindowName)
+                );
+
+            if (!string.IsNullOrWhiteSpace(model.ApplicationName))
+                dbTimeEntriesQuery = dbTimeEntriesQuery.Where(t =>
+                    t.ApplicationInformationNavigation.ApplicationName.Contains(
+                        model.ApplicationName
+                    )
+                );
+
+            var dbTimeEntries = dbTimeEntriesQuery.ToArray();
+            foreach (var entry in dbTimeEntries)
+            {
+                entry.ActivityNavigation = activityNavigation;
+                entry.TicketNumberNavigation = ticketNumberNavigation;
+                entry.DescriptionNavigation = descriptionNavigation;
+            }
+        }
     }
 
     public void DeleteAutoCaptureItem(int id)

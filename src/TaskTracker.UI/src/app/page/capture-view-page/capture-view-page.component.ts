@@ -143,6 +143,10 @@ export class CaptureViewPageComponent implements OnInit {
     this.refreshTasks(this.selectedDate);
   }
 
+  refreshTasksAfterAutoCapture() {
+    this.refreshTasks(this.selectedDate);
+  }
+
   refreshTasks(date: string) {
     let startTaskID = this.selectedStartTask?.timeCaptureID;
     let endTaskID = this.selectedEndTask?.timeCaptureID;

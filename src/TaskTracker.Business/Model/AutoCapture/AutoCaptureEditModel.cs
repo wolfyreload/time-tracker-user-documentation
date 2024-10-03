@@ -10,4 +10,5 @@ public class AutoCaptureEditModel
     public string? ActivityName { get; set; }
     public string? TicketNumber { get; set; }
     public string? Description { get; set; }
+    public string? FromDate { get; set; }
 }

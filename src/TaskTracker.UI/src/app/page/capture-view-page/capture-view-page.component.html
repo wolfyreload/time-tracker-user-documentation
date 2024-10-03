@@ -141,6 +141,7 @@
 <app-auto-capture-edit
     *ngIf="showAutoCaptureSettings"
     (onClosedEvent)="showAutoCaptureSettings = false"
+    (onEditEvent)="refreshTasksAfterAutoCapture()"
 >
 </app-auto-capture-edit>
 

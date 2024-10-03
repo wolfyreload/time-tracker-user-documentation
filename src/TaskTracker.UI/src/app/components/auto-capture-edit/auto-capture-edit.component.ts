@@ -17,6 +17,7 @@ import { AutoCaptureEditModel } from "../../../modules/client-api/models/auto-ca
 })
 export class AutoCaptureEditComponent implements OnInit {
   @Output() onClosedEvent = new EventEmitter<void>();
+  @Output() onEditEvent = new EventEmitter<void>();
   showDialog: boolean = true;
 
   tableInfo: ITable<AutoCaptureListModel> = {
@@ -47,6 +48,12 @@ export class AutoCaptureEditComponent implements OnInit {
         title: 'Description',
         controlSize: 12,
         controlType: IControlType.textarea
+      },
+      {
+        name: 'fromDate',
+        title: 'From Date',
+        controlSize: 2,
+        controlType: IControlType.textbox
       }
     ],
     buttonList: [{ name: 'Back' }, { name: 'Save' }]
@@ -70,12 +77,14 @@ export class AutoCaptureEditComponent implements OnInit {
   }
 
   onTableRowActionClickedHandler(event: ITableRowAction<AutoCaptureEditModel>) {
+    const currentDate = new Date();
+    const dateString = currentDate.toISOString().slice(0, 10);
     switch (event.action.name) {
       case 'Edit':
-        this.formData = event.rowData;
+        this.formData = { ...event.rowData, fromDate: dateString }
         break;
       case 'Clone':
-        this.formData = { ...event.rowData, autoCaptureID: 0 };
+        this.formData = { ...event.rowData, fromDate: dateString, autoCaptureID: 0 };
         break;
       case 'Delete':
         this._autoCaptureService
@@ -110,6 +119,7 @@ export class AutoCaptureEditComponent implements OnInit {
         this._autoCaptureService.UpdateAutoCaptureItem(event.formData).subscribe(() => {
           this.formData = undefined;
           this.refreshList();
+          this.onEditEvent.emit();
         });
     }
   }
