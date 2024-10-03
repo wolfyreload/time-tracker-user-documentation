@@ -15,19 +15,23 @@ import { VersionService } from './services/version.service';
 /**
  * Provider for all Api services, plus ApiConfiguration
  */
-@NgModule({ exports: [HttpClientModule],
-    declarations: [], imports: [], providers: [
-        ApiConfiguration,
-        AutoCaptureService,
-        CaptureTimeBulkService,
-        CaptureTimeService,
-        CaptureViewService,
-        ExclusionService,
-        GlobalConfigurationService,
-        TimeSummaryService,
-        VersionService,
-        provideHttpClient(withInterceptorsFromDi())
-    ] })
+@NgModule({
+  exports: [HttpClientModule],
+  declarations: [],
+  imports: [],
+  providers: [
+    ApiConfiguration,
+    AutoCaptureService,
+    CaptureTimeBulkService,
+    CaptureTimeService,
+    CaptureViewService,
+    ExclusionService,
+    GlobalConfigurationService,
+    TimeSummaryService,
+    VersionService,
+    provideHttpClient(withInterceptorsFromDi())
+  ]
+})
 export class ApiModule {
   static forRoot(customParams: ApiConfigurationInterface): ModuleWithProviders<ApiModule> {
     return {

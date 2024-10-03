@@ -206,7 +206,7 @@ export class CaptureTimeComponent implements OnInit {
     if (url.lastIndexOf('/') + 1 == url.length) {
       url = url.substring(0, url.length - 1);
     }
-    
+
     // e.g. handle urls like this selectedIssue=HOURGLASS-1
     // and extract the Jira code
     const searchCode = 'selectedIssue=';
@@ -222,8 +222,7 @@ export class CaptureTimeComponent implements OnInit {
     url = url.slice(url.lastIndexOf('/') + 1);
 
     // If we just have numbers, we going to assume that it's a FRESHDESK ticket
-    if (Number(url))
-      url = "FRESHDESK-"+url;
+    if (Number(url)) url = 'FRESHDESK-' + url;
     this.formGroup.controls['ticketNumber'].setValue(url);
   }
 }

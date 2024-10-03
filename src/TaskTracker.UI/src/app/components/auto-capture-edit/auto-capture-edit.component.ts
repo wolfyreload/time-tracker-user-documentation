@@ -1,12 +1,17 @@
-import { Component, EventEmitter, OnInit, Output } from "@angular/core";
-import { DialogModule } from "primeng/dialog";
-import { ReactiveFormsModule } from "@angular/forms";
-import { FormWrapperModule, IButtonAction, IControlType, IForm } from "@ui-components/form-wrapper";
-import { ITable, ITableAction, ITableRowAction, TableWrapperModule } from "@ui-components/table-wrapper";
-import { NgIf } from "@angular/common";
-import { AutoCaptureService } from "../../../modules/client-api/services/auto-capture.service";
-import { AutoCaptureListModel } from "../../../modules/client-api/models/auto-capture-list-model";
-import { AutoCaptureEditModel } from "../../../modules/client-api/models/auto-capture-edit-model";
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { DialogModule } from 'primeng/dialog';
+import { ReactiveFormsModule } from '@angular/forms';
+import { FormWrapperModule, IButtonAction, IControlType, IForm } from '@ui-components/form-wrapper';
+import {
+  ITable,
+  ITableAction,
+  ITableRowAction,
+  TableWrapperModule
+} from '@ui-components/table-wrapper';
+import { NgIf } from '@angular/common';
+import { AutoCaptureService } from '../../../modules/client-api/services/auto-capture.service';
+import { AutoCaptureListModel } from '../../../modules/client-api/models/auto-capture-list-model';
+import { AutoCaptureEditModel } from '../../../modules/client-api/models/auto-capture-edit-model';
 
 @Component({
   selector: 'app-auto-capture-edit',
@@ -81,7 +86,7 @@ export class AutoCaptureEditComponent implements OnInit {
     const dateString = currentDate.toISOString().slice(0, 10);
     switch (event.action.name) {
       case 'Edit':
-        this.formData = { ...event.rowData, fromDate: dateString }
+        this.formData = { ...event.rowData, fromDate: dateString };
         break;
       case 'Clone':
         this.formData = { ...event.rowData, fromDate: dateString, autoCaptureID: 0 };

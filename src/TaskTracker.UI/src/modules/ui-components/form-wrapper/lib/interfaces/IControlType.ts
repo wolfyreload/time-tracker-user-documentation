@@ -4,5 +4,5 @@ export enum IControlType {
   dropdown,
   switch,
   blank,
-  textarea,
+  textarea
 }

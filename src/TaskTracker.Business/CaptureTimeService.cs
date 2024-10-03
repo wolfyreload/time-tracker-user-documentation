@@ -138,8 +138,7 @@ public class CaptureTimeService
             ORDER BY MAX(tc.StartTime) DESC
             LIMIT 100
         ";
-        var results = conn.Query<RecentlyCapturedListModel>(query)
-            .ToList();
+        var results = conn.Query<RecentlyCapturedListModel>(query).ToList();
         return results;
     }
 }
