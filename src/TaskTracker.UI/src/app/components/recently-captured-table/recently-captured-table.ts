@@ -27,7 +27,7 @@ export class RecentlyCapturedTableComponent implements OnInit {
     enablePaging: true,
     enableClearFilter: false,
     enableGlobalFilter: true,
-    enableHeadingFilters: true,
+    enableHeadingFilters: false,
     enableSorting: false
   };
   tableData!: RecentlyCapturedListModel[];
