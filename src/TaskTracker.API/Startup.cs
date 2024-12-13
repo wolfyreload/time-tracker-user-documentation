@@ -29,8 +29,19 @@ public class Startup
 
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
         {
-            services.AddScoped<IIdleTracker, LinuxIdleTracker>();
-            services.AddScoped<IWindowTracker, LinuxWindowTracker>();
+            var compositor = Environment.GetEnvironmentVariable("XDG_SESSION_TYPE");
+            switch (compositor)
+            {
+                case "x11":
+                    services.AddScoped<IIdleTracker, LinuxIdleTracker>();
+                    services.AddScoped<IWindowTracker, LinuxWaylandWindowTracker>();
+                    break;
+                case "wayland":
+                    services.AddScoped<IIdleTracker, LinuxWaylandIdleTracker>();
+                    services.AddScoped<IWindowTracker, LinuxWaylandWindowTracker>();
+                    break;
+                    
+            }
         }
         else
         {
