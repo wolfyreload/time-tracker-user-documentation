@@ -54,7 +54,7 @@ public static class Program
             isUpdateShortcut = false;
         }
 
-        GlobalConfigurationSettings.BetaEndDate = new DateTime(2025, 03, 31, 23, 59, 59);
+        GlobalConfigurationSettings.BetaEndDate = new DateTime(2025, 06, 30, 23, 59, 59);
         GlobalConfigurationSettings.MacAddress = TelemetryHelper.GetDefaultMacAddress();
         GlobalConfigurationSettings.TimeZoneName = TelemetryHelper.GetTimeZoneName();
 
@@ -72,12 +72,12 @@ public static class Program
         if (DateTime.Now >= GlobalConfigurationSettings.BetaEndDate)
         {
             Log.Error(
-                $"Beta version has expired on {betaEndDate:yyyy-MM-dd} application will now exit"
+                $"Beta version has expired on {betaEndDate:yyyy-MM-dd hh:MM} application will now exit"
             );
         }
         else
         {
-            Log.Warning($"This beta edition will expire on {betaEndDate:yyyy-MM-dd}");
+            Log.Warning($"This beta edition will expire on {betaEndDate:yyyy-MM-dd hh:MM}");
         }
 
         GlobalConfigurationSettings.Load(
