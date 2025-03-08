@@ -44,7 +44,7 @@ public class GlobalConfigurationService
         GlobalConfigurationSettings.SaveSettings(_dbContext);
     }
 
-        public RetentionSettingsEditModel GetRetentionSettings()
+    public RetentionSettingsEditModel GetRetentionSettings()
     {
         return new RetentionSettingsEditModel
         {
@@ -62,6 +62,5 @@ public class GlobalConfigurationService
         RetentionConfig.DeleteScreenshots = model.DeleteScreenshots;
         RetentionConfig.DeleteTimeEntries = model.DeleteTimeEntries;
         RetentionConfig.SaveSettings(_dbContext);
-        
     }
 }

@@ -20,9 +20,7 @@ public static class RetentionConfig
         DeleteTimeEntries = GetSettingString("DeleteTimeEntries", "1") == "1";
     }
 
-     public static string GetSettingString(
-        string settingName,
-        string defaultValue)
+    public static string GetSettingString(string settingName, string defaultValue)
     {
         var connectionString = GlobalConfigurationSettings.ConnectionString;
         using var conn = new SqliteConnection(connectionString);
@@ -50,7 +48,7 @@ public static class RetentionConfig
         dbContext.SaveChanges();
     }
 
-     private static void updateSetting(
+    private static void updateSetting(
         TrackerDBContext dbContext,
         string settingName,
         int newSettingValue
