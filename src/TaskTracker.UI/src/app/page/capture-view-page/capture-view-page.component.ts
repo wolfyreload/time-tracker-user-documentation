@@ -21,6 +21,7 @@ import { AutoCaptureEditComponent } from '../../components/auto-capture-edit/aut
 import { MenuModule } from 'primeng/menu';
 import { CaptureTaskPreviewComponent } from '../../components/capture-task-preview/capture-task-preview.component';
 import { TaskItemListComponent } from '../../components/task-item-list/task-item-list.component';
+import { RetentionSettingsEditComponent } from 'src/app/components/retention-settings-edit/retention-settings-edit.component';
 
 @Component({
   selector: 'app-capture-view-page-page',
@@ -42,7 +43,8 @@ import { TaskItemListComponent } from '../../components/task-item-list/task-item
     AutoCaptureEditComponent,
     MenuModule,
     CaptureTaskPreviewComponent,
-    TaskItemListComponent
+    TaskItemListComponent,
+    RetentionSettingsEditComponent
   ],
   standalone: true
 })
@@ -62,6 +64,7 @@ export class CaptureViewPageComponent implements OnInit {
   contextMenuItems: MenuItem[] = [];
   showExclusionSettings: boolean = false;
   showAutoCaptureSettings: boolean = false;
+  showRetentionSettings: boolean = false;
   private readonly AUTO_REFRESH_INTERVAL = 30 * 1000;
 
   constructor(
@@ -88,6 +91,12 @@ export class CaptureViewPageComponent implements OnInit {
     {
       label: 'Global Settings',
       command: () => (this.showGlobalSettings = true)
+    },
+    {
+      label: 'Retention Settings',
+      command: () => {
+        this.showRetentionSettings = true;
+      }
     }
   ];
 

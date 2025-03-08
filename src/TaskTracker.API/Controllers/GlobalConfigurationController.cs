@@ -26,4 +26,16 @@ public class GlobalConfigurationController : ControllerBase
     {
         _service.UpdateGlobalConfigurationSettings(model);
     }
+
+    [HttpGet]
+    public RetentionSettingsEditModel GetRetentionSettings()
+    {
+        return _service.GetRetentionSettings();
+    }
+
+    [HttpPost]
+    public void UpdateRetentionSettings([FromBody] RetentionSettingsEditModel model)
+    {
+        _service.UpdateRetentionSettings(model);
+    }
 }

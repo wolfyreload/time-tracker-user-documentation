@@ -1,0 +1,14 @@
+<p-dialog
+    [header]="'Edit Retention Settings'"
+    [(visible)]="showDialog"
+    (onHide)="onHideHandler()"
+    styleClass="dialog"
+>
+    <ui-form-wrapper
+        *ngIf="formData"
+        [formInfo]="formInfo"
+        [formData]="formData"
+        (onFormActionClicked)="onFormActionClickedHandler($event)"
+    >
+    </ui-form-wrapper>
+</p-dialog>

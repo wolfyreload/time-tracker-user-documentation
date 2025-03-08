@@ -2,6 +2,7 @@ using Dapper;
 using Microsoft.Data.Sqlite;
 using Serilog;
 using TaskTracker.Business;
+using TaskTracker.Database;
 using TaskTracker.Database.Model;
 
 public static class RetentionConfig
@@ -38,5 +39,31 @@ public static class RetentionConfig
             Log.Error(ex, $"Failed to read setting '{settingName}' from database");
             return defaultValue;
         }
+    }
+
+    public static void SaveSettings(TrackerDBContext dbContext)
+    {
+        updateSetting(dbContext, "DatabaseRetentionDays", DatabaseRetentionDays);
+        updateSetting(dbContext, "ScreenshotRetentionDays", ScreenshotRetentionDays);
+        updateSetting(dbContext, "DeleteScreenshots", DeleteScreenshots ? 1 : 0);
+        updateSetting(dbContext, "DeleteTimeEntries", DeleteTimeEntries ? 1 : 0);
+        dbContext.SaveChanges();
+    }
+
+     private static void updateSetting(
+        TrackerDBContext dbContext,
+        string settingName,
+        int newSettingValue
+    )
+    {
+        var dbSetting = dbContext.GlobalConfiguration.FirstOrDefault(s =>
+            s.ConfigurationName == settingName
+        );
+        if (dbSetting == null)
+        {
+            dbSetting = new GlobalConfigurationDatabaseModel() { ConfigurationName = settingName, };
+            dbContext.GlobalConfiguration.Add(dbSetting);
+        }
+        dbSetting.ConfigurationValue = newSettingValue.ToString();
     }
 }

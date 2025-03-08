@@ -11,6 +11,7 @@ export { ScreenshotModel } from './models/screenshot-model';
 export { ExclusionListModel } from './models/exclusion-list-model';
 export { ExclusionEditModel } from './models/exclusion-edit-model';
 export { GlobalConfigurationEditModel } from './models/global-configuration-edit-model';
+export { RetentionSettingsEditModel } from './models/retention-settings-edit-model';
 export { TimeSummaryItemModel } from './models/time-summary-item-model';
 export { TimeSummaryListModel } from './models/time-summary-list-model';
 export { TimeSummaryMonthItemModel } from './models/time-summary-month-item-model';

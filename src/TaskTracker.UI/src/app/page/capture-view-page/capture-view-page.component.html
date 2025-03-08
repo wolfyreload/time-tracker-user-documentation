@@ -145,6 +145,11 @@
 >
 </app-auto-capture-edit>
 
+<app-retention-settings-edit
+    *ngIf="showRetentionSettings"
+    (onClosedEvent)="showRetentionSettings = false"
+></app-retention-settings-edit>
+
 <p-contextMenu
     [model]="contextMenuItems"
     [target]="taskbarWrapper"
