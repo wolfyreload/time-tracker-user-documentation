@@ -16,8 +16,8 @@ public static class RetentionConfig
     {
         DatabaseRetentionDays = int.Parse(GetSettingString("DatabaseRetentionDays", "365"));
         ScreenshotRetentionDays = int.Parse(GetSettingString("ScreenshotRetentionDays", "30"));
-        DeleteScreenshots = GetSettingString("DeleteScreenshots", "1") == "1";
-        DeleteTimeEntries = GetSettingString("DeleteTimeEntries", "1") == "1";
+        DeleteScreenshots = GetSettingString("DeleteScreenshots", "0") == "1";
+        DeleteTimeEntries = GetSettingString("DeleteTimeEntries", "0") == "1";
     }
 
     public static string GetSettingString(string settingName, string defaultValue)
