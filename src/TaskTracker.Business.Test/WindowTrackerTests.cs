@@ -5,9 +5,10 @@ namespace TaskTracker.Business.Test;
 public class Tests
 {
     [SetUp]
-    public void Setup() {
+    public void Setup()
+    {
         GlobalConfigurationSettings.UserDataPath = "/tmp";
-     }
+    }
 
     [Test]
     public void TestWindowTrackingOnX11Linux()

@@ -13,7 +13,7 @@ namespace TaskTracker.Database.Migrations
             migrationBuilder.InsertData(
                 table: "GlobalConfiguration",
                 columns: new[] { "ConfigurationName", "ConfigurationValue" },
-                values: new object[,] 
+                values: new object[,]
                 {
                     { "DatabaseRetentionDays", "365" },
                     { "ScreenshotRetentionDays", "30" },
@@ -29,8 +29,8 @@ namespace TaskTracker.Database.Migrations
             migrationBuilder.DeleteData(
                 table: "GlobalConfiguration",
                 keyColumn: "ConfigurationName",
-                keyValues: new object[] 
-                { 
+                keyValues: new object[]
+                {
                     "DatabaseRetentionDays",
                     "ScreenshotRetentionDays",
                     "DeleteScreenshots",

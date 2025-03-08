@@ -51,7 +51,8 @@ public class LinuxWaylandWindowTracker : IWindowTracker
         {
             var tempFilePath = $"{GlobalConfigurationSettings.UserDataPath}/temp.jpeg";
             var executable = "/usr/bin/spectacle";
-            var arguments = $"--activewindow --background --output {tempFilePath} --new-instance --nonotify";
+            var arguments =
+                $"--activewindow --background --output {tempFilePath} --new-instance --nonotify";
             TerminalHelper.RunTerminalAndGetOutput(executable, arguments);
             var tempFile = new FileInfo(tempFilePath);
 

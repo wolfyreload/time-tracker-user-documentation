@@ -6,7 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "build:prod": "ng build --configuration production --optimization --output-hashing bundles --extract-licenses --subresource-integrity",
-    "format": "prettier --config .prettierrc src/**/*.{ts,js,json,scss,css,html} --write",
+    "format": "prettier --config .prettierrc src/**/*.{ts,css,html} --write",
     "format:api-prettier": "prettier --config .prettierrc src/modules/client-api/*.ts --write",
     "ng-swagger-gen": "ng-swagger-gen",
     "generate-api": "npm run ng-swagger-gen && npm run format:api-prettier",

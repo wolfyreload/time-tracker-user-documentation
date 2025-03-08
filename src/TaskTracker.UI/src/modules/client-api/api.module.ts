@@ -1,6 +1,6 @@
 /* tslint:disable */
 import { NgModule, ModuleWithProviders } from '@angular/core';
-import { HttpClientModule, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { HttpClientModule } from '@angular/common/http';
 import { ApiConfiguration, ApiConfigurationInterface } from './api-configuration';
 
 import { AutoCaptureService } from './services/auto-capture.service';
@@ -16,9 +16,9 @@ import { VersionService } from './services/version.service';
  * Provider for all Api services, plus ApiConfiguration
  */
 @NgModule({
+  imports: [HttpClientModule],
   exports: [HttpClientModule],
   declarations: [],
-  imports: [],
   providers: [
     ApiConfiguration,
     AutoCaptureService,
@@ -28,8 +28,7 @@ import { VersionService } from './services/version.service';
     ExclusionService,
     GlobalConfigurationService,
     TimeSummaryService,
-    VersionService,
-    provideHttpClient(withInterceptorsFromDi())
+    VersionService
   ]
 })
 export class ApiModule {

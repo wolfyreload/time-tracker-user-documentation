@@ -40,7 +40,6 @@ public class Startup
                     services.AddScoped<IIdleTracker, LinuxWaylandIdleTracker>();
                     services.AddScoped<IWindowTracker, LinuxWaylandWindowTracker>();
                     break;
-                    
             }
         }
         else

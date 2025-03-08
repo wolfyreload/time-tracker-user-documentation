@@ -18,15 +18,17 @@ public class DataRetentionService : IHostedService
     public async Task StartAsync(CancellationToken cancellationToken)
     {
         Log.Information("Data Retention Service starting");
-        
+
         // Run cleanup immediately on startup
         await DoCleanupAsync();
-        
+
         // Schedule cleanup every hour
-        _timer = new Timer(async _ => await DoCleanupAsync(), 
-            null, 
+        _timer = new Timer(
+            async _ => await DoCleanupAsync(),
+            null,
             TimeSpan.FromMinutes(60), // Initial delay of 60 minutes
-            TimeSpan.FromMinutes(60)); // Repeat every 60 minutes
+            TimeSpan.FromMinutes(60)
+        ); // Repeat every 60 minutes
 
         return;
     }
@@ -37,11 +39,13 @@ public class DataRetentionService : IHostedService
         {
             using var scope = _scopeFactory.CreateScope();
             using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>();
-            
+
             // Use different cutoff dates for database and screenshots
             var dbCutoffDate = DateTime.Now.AddDays(-RetentionConfig.DatabaseRetentionDays);
-            var screenshotCutoffDate = DateTime.Now.AddDays(-RetentionConfig.ScreenshotRetentionDays);
-            
+            var screenshotCutoffDate = DateTime.Now.AddDays(
+                -RetentionConfig.ScreenshotRetentionDays
+            );
+
             // Delete old time entries
             if (RetentionConfig.DeleteTimeEntries)
             {
@@ -55,11 +59,12 @@ public class DataRetentionService : IHostedService
             }
 
             await dbContext!.SaveChangesAsync();
-            
+
             Log.Information(
-                "Completed cleanup. Database entries older than {DbCutoffDate}, Screenshots older than {ScreenshotCutoffDate}", 
+                "Completed cleanup. Database entries older than {DbCutoffDate}, Screenshots older than {ScreenshotCutoffDate}",
                 dbCutoffDate,
-                screenshotCutoffDate);
+                screenshotCutoffDate
+            );
         }
         catch (Exception ex)
         {
@@ -69,13 +74,13 @@ public class DataRetentionService : IHostedService
 
     private void DeleteOldTimeEntries(TrackerDBContext dbContext, DateTime cutoffDate)
     {
-        var oldEntries = dbContext.TimeCapture
-            .Where(tc => tc.StartTime < cutoffDate)
-            .ToList();
+        var oldEntries = dbContext.TimeCapture.Where(tc => tc.StartTime < cutoffDate).ToList();
 
         Log.Information(
-            "Deleting {Count} time entries older than {CutoffDate}", 
-            oldEntries.Count, cutoffDate);
+            "Deleting {Count} time entries older than {CutoffDate}",
+            oldEntries.Count,
+            cutoffDate
+        );
 
         dbContext.TimeCapture.RemoveRange(oldEntries);
     }
@@ -87,8 +92,15 @@ public class DataRetentionService : IHostedService
 
         foreach (var dir in directories)
         {
-            if (DateTime.TryParseExact(Path.GetFileName(dir), "yyyy-MM-dd",
-                CultureInfo.InvariantCulture, DateTimeStyles.None, out var dirDate))
+            if (
+                DateTime.TryParseExact(
+                    Path.GetFileName(dir),
+                    "yyyy-MM-dd",
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None,
+                    out var dirDate
+                )
+            )
             {
                 if (dirDate < cutoffDate)
                 {
