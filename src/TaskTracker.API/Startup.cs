@@ -58,6 +58,8 @@ public class Startup
         services.AddSingleton<WatcherService>();
         services.AddScoped<AutoCaptureService>();
 
+        services.AddHostedService<DataRetentionService>();
+
         services.AddMvc(options =>
         {
             options.EnableEndpointRouting = false;

@@ -83,6 +83,7 @@ public static class Program
         GlobalConfigurationSettings.Load(
             $"Data Source={GlobalConfigurationSettings.UserDataPath}/time-tracker.db"
         );
+        RetentionConfig.LoadFromGlobalSettings();
 
         if (isUpdateShortcut && GlobalConfigurationSettings.IsAutoStartEnabled)
         {
