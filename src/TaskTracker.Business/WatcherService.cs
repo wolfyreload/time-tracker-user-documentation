@@ -54,19 +54,17 @@ public class WatcherService : IDisposable
 
     private void monitorWindowChanges(IIdleTracker idleTracker, IWindowTracker windowTracker)
     {
-        WindowInformationModel? oldWindowInformation = null;
         long captureID = 0;
         var wasIdle = false;
         while (true)
         {
             try
             {
-                captureID = monitorWindowChangesInternal(
+                captureID = captureWindowPeriodically(
                     idleTracker,
                     windowTracker,
                     captureID,
-                    ref wasIdle,
-                    ref oldWindowInformation
+                    ref wasIdle
                 );
             }
             catch (Exception ex)
@@ -80,49 +78,35 @@ public class WatcherService : IDisposable
         // ReSharper disable once FunctionNeverReturns
     }
 
-    private long monitorWindowChangesInternal(
+    private long captureWindowPeriodically(
         IIdleTracker idleTracker,
         IWindowTracker windowTracker,
         long captureID,
-        ref bool wasIdle,
-        ref WindowInformationModel? oldWindowInformation
+        ref bool wasIdle
     )
     {
         if (capturePowerOffOrSleepActivityTime(ref captureID))
         {
-            oldWindowInformation = null;
             return captureID;
         }
 
         if (idleTracker.IsUserIdle())
         {
-            captureID = captureIdleTime(captureID, ref wasIdle, oldWindowInformation);
+            captureID = captureIdleTime(captureID, ref wasIdle, null);
             return captureID;
         }
 
         wasIdle = false;
 
-        if (oldWindowInformation != null)
-        {
-            captureID = captureWindowInfo(captureID, oldWindowInformation);
-            Log.Debug($"Captured ID: {captureID} Updated {oldWindowInformation.ApplicationPath}");
-        }
+        // Always capture the current window information
+        var windowInformation = windowTracker.GetWindowInformation();
+        Log.Information($"Capturing current window title: '{windowInformation.WindowTitle}' and current application: '{windowInformation.ApplicationPath}'");
+        
+        captureID = captureCurrentWindowInfo(windowInformation);
+        Log.Information($"Captured ID: {captureID}");
 
-        var newWindowInformation = windowTracker.GetWindowInformation();
-        if (!Equals(newWindowInformation, oldWindowInformation))
-        {
-            Log.Debug($"New application focus detected: {newWindowInformation.ApplicationPath}");
-
-            captureID = captureNewWindowInfo(newWindowInformation);
-            Log.Debug($"New Captured ID: {captureID}");
-        }
-        else
-        {
-            Log.Debug($"Application focus hasn't changed: {oldWindowInformation.ApplicationPath}");
-        }
-
-        Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
-        oldWindowInformation = newWindowInformation;
+        // Sleep for one minute (60 seconds)
+        Thread.Sleep(60 * 1000);
         return captureID;
     }
 
@@ -144,26 +128,7 @@ public class WatcherService : IDisposable
         return captureID;
     }
 
-    private long captureWindowInfo(long captureID, WindowInformationModel? oldWindowInformation)
-    {
-        using var scope = _scopeFactory.CreateScope();
-        using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
-        var endTime = DateTime.Now;
-        if (oldWindowInformation == null)
-            return captureID;
-        var captureModel = new TimeCaptureModel()
-        {
-            TimeCaptureID = captureID,
-            StartTime = getMaxLastEndTimeForToday(dbContext),
-            EndTime = endTime,
-            WindowInformation = oldWindowInformation
-        };
-
-        captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
-        return captureID;
-    }
-
-    private long captureNewWindowInfo(WindowInformationModel newWindowInformation)
+    private long captureCurrentWindowInfo(WindowInformationModel windowInformation)
     {
         using var scope = _scopeFactory.CreateScope();
         using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
@@ -174,7 +139,7 @@ public class WatcherService : IDisposable
             TimeCaptureID = 0,
             StartTime = getMaxLastEndTimeForToday(dbContext),
             EndTime = endTime,
-            WindowInformation = newWindowInformation
+            WindowInformation = windowInformation
         };
 
         var captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
