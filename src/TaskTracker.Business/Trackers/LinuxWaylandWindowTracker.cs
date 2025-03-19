@@ -49,7 +49,7 @@ public class LinuxWaylandWindowTracker : IWindowTracker
     {
         try
         {
-            var tempFilePath = $"{GlobalConfigurationSettings.UserDataPath}/temp.jpeg";
+            var tempFilePath = $"{GlobalConfigurationSettings.UserDataPath}/temp_{Guid.NewGuid()}.jpeg";
             var executable = "/usr/bin/spectacle";
             var arguments =
                 $"--activewindow --background --output {tempFilePath} --new-instance --nonotify";
@@ -59,7 +59,25 @@ public class LinuxWaylandWindowTracker : IWindowTracker
             if (!tempFile.Exists)
                 return null!;
 
-            var fileBytes = File.ReadAllBytes(tempFilePath);
+            // Compress the image using ImageMagick (make sure it's installed)
+            var compressedFilePath = $"{GlobalConfigurationSettings.UserDataPath}/temp_compressed_{Guid.NewGuid()}.jpeg";
+            var compressExecutable = "/usr/bin/convert";
+            var compressArguments = $"{tempFilePath} -quality 50 {compressedFilePath}";
+            TerminalHelper.RunTerminalAndGetOutput(compressExecutable, compressArguments);
+            
+            var compressedFile = new FileInfo(compressedFilePath);
+            byte[] fileBytes;
+            
+            if (compressedFile.Exists)
+            {
+                fileBytes = File.ReadAllBytes(compressedFilePath);
+                compressedFile.Delete();
+            }
+            else
+            {
+                fileBytes = File.ReadAllBytes(tempFilePath);
+            }
+            
             tempFile.Delete();
             return fileBytes;
         }
