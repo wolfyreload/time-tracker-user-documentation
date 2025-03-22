@@ -11,6 +11,14 @@ public static class CaptureHelper
 {
     public static long CaptureTime(TrackerDBContext dbContext, TimeCaptureModel captureModel)
     {
+        // Check if time difference is less than 1 minute (60 seconds)
+        var timeDifferenceInSeconds = (captureModel.EndTime - captureModel.StartTime).TotalSeconds;
+        if (timeDifferenceInSeconds < 60)
+        {
+            // Don't create a capture entry if less than 1 minute
+            return 0;
+        }
+
         var dbCaptureModel = dbContext.TimeCapture.FirstOrDefault(c =>
             c.TimeCaptureID == captureModel.TimeCaptureID
         );

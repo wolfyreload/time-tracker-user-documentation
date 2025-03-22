@@ -4,6 +4,7 @@ using TaskTracker.Business.Helpers;
 using TaskTracker.Business.Model;
 using TaskTracker.Business.Trackers;
 using TaskTracker.Database;
+using TaskTracker.Database.Model;
 
 namespace TaskTracker.Business;
 
@@ -221,6 +222,62 @@ public class WatcherService : IDisposable
         var lastCapturedValue = dbContext
             .TimeCapture.OrderByDescending(t => t.TimeCaptureID)
             .FirstOrDefault();
-        return lastCapturedValue == null ? DateTime.Now : lastCapturedValue.EndTime;
+            
+        // If no entries exist, create a dummy initial entry
+        if (lastCapturedValue == null)
+        {
+            var now = DateTime.Now;
+             // Truncate seconds and milliseconds
+            now = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, 0);
+            // Create dummy window and application entries
+            var dummyWindow = new WindowInformationDatabaseModel
+            {
+                Hash = "initial",
+                WindowName = "First Entry"
+            };
+            dbContext.WindowInformation.Add(dummyWindow);
+            
+            var dummyApp = new ApplicationInformationDatabaseModel
+            {
+                Hash = "initial",
+                ApplicationName = "First Entry",
+                ApplicationPath = "First Entry"
+            };
+            dbContext.ApplicationInformation.Add(dummyApp);
+            
+            // Create dummy task description and ticket
+            var dummyDesc = new TaskDescriptionDatabaseModel
+            {
+                Hash = "initial",
+                TaskDescription = "First Entry"
+            };
+            dbContext.TaskDescription.Add(dummyDesc);
+            
+            var dummyTicket = new TicketNumberDatabaseModel
+            {
+                TicketNumber = "First Entry"
+            };
+            dbContext.TicketNumber.Add(dummyTicket);
+            
+            // Save to get IDs
+            dbContext.SaveChanges();
+            
+            // Create initial time capture entry
+            var initialEntry = new TimeCaptureDatabaseModel
+            {
+                StartTime = now.AddMinutes(-1),
+                EndTime = now,
+                WindowInformationNavigation = dummyWindow,
+                ApplicationInformationNavigation = dummyApp,
+                DescriptionNavigation = dummyDesc,
+                TicketNumberNavigation = dummyTicket
+            };
+            dbContext.TimeCapture.Add(initialEntry);
+            dbContext.SaveChanges();
+            
+            return now;
+        }
+        
+        return lastCapturedValue.EndTime;
     }
 }
