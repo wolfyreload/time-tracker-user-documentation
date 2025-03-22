@@ -133,6 +133,8 @@ public class WatcherService : IDisposable
         using var scope = _scopeFactory.CreateScope();
         using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
         var endTime = DateTime.Now;
+        // Truncate seconds and milliseconds
+        endTime = new DateTime(endTime.Year, endTime.Month, endTime.Day, endTime.Hour, endTime.Minute, 0);
 
         var captureModel = new TimeCaptureModel()
         {
