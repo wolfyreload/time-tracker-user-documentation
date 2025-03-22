@@ -25,6 +25,7 @@ public class CaptureViewController : ControllerBase
 
     [HttpGet]
     [Route("{timeCaptureID}")]
+    [ResponseCache(Duration = 86400, Location = ResponseCacheLocation.Any)]
     public ScreenshotModel? GetScreenshot(long timeCaptureID)
     {
         var model = _service.GetScreenshot(timeCaptureID);
