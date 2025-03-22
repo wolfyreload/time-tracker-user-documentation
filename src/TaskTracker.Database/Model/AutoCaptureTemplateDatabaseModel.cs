@@ -15,11 +15,11 @@ public class AutoCaptureTemplateDatabaseModel
     public int DescriptionID { get; set; }
 
     [ForeignKey(nameof(ActivityID))]
-    public ActivityDatabaseModel ActivityNavigation { get; set; }
+    public virtual ActivityDatabaseModel ActivityNavigation { get; set; } = null!;
 
     [ForeignKey(nameof(TicketNumberID))]
-    public TicketNumberDatabaseModel TicketNumberNavigation { get; set; }
+    public virtual TicketNumberDatabaseModel TicketNumberNavigation { get; set; } = null!;
 
     [ForeignKey(nameof(DescriptionID))]
-    public TaskDescriptionDatabaseModel DescriptionNavigation { get; set; }
+    public virtual TaskDescriptionDatabaseModel DescriptionNavigation { get; set; } = null!;
 }
