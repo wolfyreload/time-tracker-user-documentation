@@ -6,8 +6,18 @@ set -e
 # Function to kill processes on exit
 cleanup() {
     echo "Shutting down services..."
-    kill $BACKEND_PID 2>/dev/null || true
-    kill $FRONTEND_PID 2>/dev/null || true
+    # Kill process groups instead of just the processes
+    pkill -P $BACKEND_PID 2>/dev/null || true
+    kill -TERM $BACKEND_PID 2>/dev/null || true
+    pkill -P $FRONTEND_PID 2>/dev/null || true
+    kill -TERM $FRONTEND_PID 2>/dev/null || true
+    
+    # Wait briefly to ensure processes terminate
+    sleep 1
+    
+    # Force kill if still running
+    kill -9 $BACKEND_PID 2>/dev/null || true
+    kill -9 $FRONTEND_PID 2>/dev/null || true
     exit 0
 }
 
