@@ -119,11 +119,12 @@ public class Startup
                 {
                     // Cache static files for 3 hours
                     const int cacheTime = 3;
-                    ctx.Context.Response.Headers.Add(
+                    // Use Append instead of Add to avoid ASP0019 warning
+                    ctx.Context.Response.Headers.Append(
                         "Cache-Control",
                         "max-age=" + (cacheTime * 60 * 60).ToString()
                     );
-                    ctx.Context.Response.Headers.Add(
+                    ctx.Context.Response.Headers.Append(
                         "Expires",
                         DateTime
                             .UtcNow.AddHours(cacheTime)
@@ -137,6 +138,7 @@ public class Startup
         app.Use(
             async (httpContext, next) =>
             {
+                // Use indexer instead of Add to avoid ASP0019 warning
                 httpContext.Response.Headers[HeaderNames.CacheControl] = "no-cache";
                 await next();
             }
