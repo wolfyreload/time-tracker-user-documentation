@@ -32,26 +32,55 @@ export class CaptureTaskPreviewComponent implements OnInit, OnChanges {
       command: () => this.deleteScreenshot()
     }
   ];
+  private screenshotTimer: any;
+  private readonly HOVER_DELAY_MS = 50;
 
   constructor(private _captureViewService: CaptureViewService) {}
 
   ngOnChanges(changes: SimpleChanges) {
-    this.getScreenshot();
+    // Clear any existing timer when task changes
+    this.clearScreenshotTimer();
     let timeInMinutes = this.task?.timeInMinutes ?? 0;
     this.activityTimeInHours = DateHelpers.ConvertMinutesToHoursFormat(timeInMinutes);
+    // Start a new timer instead of immediately fetching
+    this.startScreenshotTimer();
   }
 
   ngOnInit(): void {
-    this.getScreenshot();
+    this.startScreenshotTimer();
+  }
+
+  private startScreenshotTimer() {
+    this.clearScreenshotTimer();
+    if (this.task === undefined) return;
+    
+    this.screenshotTimer = setTimeout(() => {
+      this.getScreenshot();
+    }, this.HOVER_DELAY_MS);
+  }
+
+  private clearScreenshotTimer() {
+    if (this.screenshotTimer) {
+      clearTimeout(this.screenshotTimer);
+      this.screenshotTimer = null;
+    }
+  }
+
+  ngOnDestroy() {
+    this.clearScreenshotTimer();
   }
 
   private getScreenshot() {
     if (this.task === undefined) return;
     this.screenshot = undefined;
-    this._captureViewService.GetScreenshot(this.task.timeCaptureID!).subscribe((screenshot) => {
-      this.screenshot = undefined;
-      if (screenshot !== null) {
-        this.screenshot = 'data:image/jpeg;base64,' + screenshot.screenshotData;
+    this._captureViewService.GetScreenshot(this.task.timeCaptureID!).subscribe({
+      next: (screenshot) => {
+        if (screenshot !== null) {
+          this.screenshot = 'data:image/jpeg;base64,' + screenshot.screenshotData;
+        }
+      },
+      error: () => {
+        // Handle error if needed
       }
     });
   }
