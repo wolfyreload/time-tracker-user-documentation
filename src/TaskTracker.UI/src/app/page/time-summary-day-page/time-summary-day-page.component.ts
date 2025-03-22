@@ -19,22 +19,21 @@ import { TimeSummaryListModel } from '../../../modules/client-api/models/time-su
 import { TimeHelpers } from '../../../helpers/time-helpers';
 
 @Component({
-  selector: 'app-time-summary-day-page',
-  templateUrl: './time-summary-day-page.component.html',
-  styleUrls: ['./time-summary-day-page.component.css'],
-  imports: [
-    ToolbarModule,
-    CalendarModule,
-    FormsModule,
-    CardModule,
-    TableModule,
-    NgForOf,
-    ConfirmPopupModule,
-    BulkCaptureTimeComponent,
-    NgIf,
-    RouterLink
-  ],
-  standalone: true
+    selector: 'app-time-summary-day-page',
+    templateUrl: './time-summary-day-page.component.html',
+    styleUrls: ['./time-summary-day-page.component.css'],
+    imports: [
+        ToolbarModule,
+        CalendarModule,
+        FormsModule,
+        CardModule,
+        TableModule,
+        NgForOf,
+        ConfirmPopupModule,
+        BulkCaptureTimeComponent,
+        NgIf,
+        RouterLink
+    ]
 })
 export class TimeSummaryDayPageComponent implements OnInit {
   items!: TimeSummaryListModel[];

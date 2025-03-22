@@ -9,11 +9,10 @@ import { ContextMenuModule } from 'primeng/contextmenu';
 import { MenuItem } from 'primeng/api';
 
 @Component({
-  selector: 'app-capture-task-view-component',
-  templateUrl: './capture-task-view.component.html',
-  styleUrls: ['./capture-task-view.component.css'],
-  imports: [CardModule, NgIf, DialogModule, DatePipe, ContextMenuModule],
-  standalone: true
+    selector: 'app-capture-task-view-component',
+    templateUrl: './capture-task-view.component.html',
+    styleUrls: ['./capture-task-view.component.css'],
+    imports: [CardModule, NgIf, DialogModule, DatePipe, ContextMenuModule]
 })
 export class CaptureTaskViewComponent implements OnInit, OnChanges {
   @Input() task!: CaptureViewListModel | undefined;

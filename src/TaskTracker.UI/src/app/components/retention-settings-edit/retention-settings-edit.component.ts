@@ -7,15 +7,14 @@ import { NgIf } from '@angular/common';
 import { RetentionSettingsEditModel } from '../../../modules/client-api/models/retention-settings-edit-model';
 
 @Component({
-  selector: 'app-retention-settings-edit',
-  templateUrl: './retention-settings-edit.component.html',
-  imports: [
-    DialogModule,
-    ReactiveFormsModule,
-    FormWrapperModule,
-    NgIf
-  ],
-  standalone: true
+    selector: 'app-retention-settings-edit',
+    templateUrl: './retention-settings-edit.component.html',
+    imports: [
+        DialogModule,
+        ReactiveFormsModule,
+        FormWrapperModule,
+        NgIf
+    ]
 })
 export class RetentionSettingsEditComponent implements OnInit {
   @Output() onClosedEvent = new EventEmitter<void>();

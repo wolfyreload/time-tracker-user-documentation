@@ -14,11 +14,10 @@ import { AutoCaptureListModel } from '../../../modules/client-api/models/auto-ca
 import { AutoCaptureEditModel } from '../../../modules/client-api/models/auto-capture-edit-model';
 
 @Component({
-  selector: 'app-auto-capture-edit',
-  templateUrl: './auto-capture-edit.component.html',
-  styleUrls: ['./auto-capture-edit.component.css'],
-  imports: [DialogModule, ReactiveFormsModule, FormWrapperModule, TableWrapperModule, NgIf],
-  standalone: true
+    selector: 'app-auto-capture-edit',
+    templateUrl: './auto-capture-edit.component.html',
+    styleUrls: ['./auto-capture-edit.component.css'],
+    imports: [DialogModule, ReactiveFormsModule, FormWrapperModule, TableWrapperModule, NgIf]
 })
 export class AutoCaptureEditComponent implements OnInit {
   @Output() onClosedEvent = new EventEmitter<void>();

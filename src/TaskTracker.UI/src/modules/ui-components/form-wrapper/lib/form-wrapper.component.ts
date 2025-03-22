@@ -14,10 +14,11 @@ import { IForm } from './interfaces/IForm';
 import { IFormField } from './interfaces/IFormField';
 
 @Component({
-  selector: 'ui-form-wrapper',
-  templateUrl: './form-wrapper.component.html',
-  styleUrls: ['./form-wrapper.component.css'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+    selector: 'ui-form-wrapper',
+    templateUrl: './form-wrapper.component.html',
+    styleUrls: ['./form-wrapper.component.css'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class FormWrapperComponent<T> implements OnInit {
   @Input() formInfo!: IForm<T>;

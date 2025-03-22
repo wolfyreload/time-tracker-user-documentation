@@ -17,22 +17,21 @@ import { RecentlyCapturedListModel } from 'src/modules/client-api/models';
 import { RecentlyCapturedTableComponent } from '../recently-captured-table/recently-captured-table';
 
 @Component({
-  selector: 'app-capture-time',
-  templateUrl: './capture-time.component.html',
-  styleUrls: ['./capture-time.component.css'],
-  imports: [
-    DialogModule,
-    ReactiveFormsModule,
-    InputTextModule,
-    ButtonModule,
-    InputTextareaModule,
-    ToolbarModule,
-    NgIf,
-    DatePipe,
-    NgSelectModule,
-    RecentlyCapturedTableComponent
-  ],
-  standalone: true
+    selector: 'app-capture-time',
+    templateUrl: './capture-time.component.html',
+    styleUrls: ['./capture-time.component.css'],
+    imports: [
+        DialogModule,
+        ReactiveFormsModule,
+        InputTextModule,
+        ButtonModule,
+        InputTextareaModule,
+        ToolbarModule,
+        NgIf,
+        DatePipe,
+        NgSelectModule,
+        RecentlyCapturedTableComponent
+    ]
 })
 export class CaptureTimeComponent implements OnInit {
   @Input() showDialog: boolean = true;

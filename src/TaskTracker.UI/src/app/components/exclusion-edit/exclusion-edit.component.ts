@@ -14,11 +14,10 @@ import { ExclusionService } from '../../../modules/client-api/services/exclusion
 import { NgIf } from '@angular/common';
 
 @Component({
-  selector: 'app-exclusion-edit',
-  templateUrl: './exclusion-edit.component.html',
-  styleUrls: ['./exclusion-edit.component.css'],
-  imports: [DialogModule, ReactiveFormsModule, FormWrapperModule, TableWrapperModule, NgIf],
-  standalone: true
+    selector: 'app-exclusion-edit',
+    templateUrl: './exclusion-edit.component.html',
+    styleUrls: ['./exclusion-edit.component.css'],
+    imports: [DialogModule, ReactiveFormsModule, FormWrapperModule, TableWrapperModule, NgIf]
 })
 export class ExclusionEditComponent implements OnInit {
   @Output() onClosedEvent = new EventEmitter<void>();

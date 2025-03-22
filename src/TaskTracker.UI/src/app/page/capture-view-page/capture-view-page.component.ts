@@ -4,7 +4,7 @@ import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
 import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
 import { ActivatedRoute, Router } from '@angular/router';
-import { formatDate, NgForOf, NgIf, NgStyle } from '@angular/common';
+import { formatDate, NgForOf, NgIf } from '@angular/common';
 import { interval } from 'rxjs';
 import { DateHelpers } from '../../../helpers/date-helpers';
 import { ToolbarModule } from 'primeng/toolbar';
@@ -24,29 +24,27 @@ import { TaskItemListComponent } from '../../components/task-item-list/task-item
 import { RetentionSettingsEditComponent } from 'src/app/components/retention-settings-edit/retention-settings-edit.component';
 
 @Component({
-  selector: 'app-capture-view-page-page',
-  templateUrl: './capture-view-page.component.html',
-  styleUrls: ['./capture-view-page.component.css'],
-  imports: [
-    ToolbarModule,
-    CalendarModule,
-    FormsModule,
-    NgIf,
-    InputTextModule,
-    NgForOf,
-    CaptureTimeComponent,
-    CaptureTaskViewComponent,
-    GlobalConfigurationEditComponent,
-    NgStyle,
-    ContextMenuModule,
-    ExclusionEditComponent,
-    AutoCaptureEditComponent,
-    MenuModule,
-    CaptureTaskPreviewComponent,
-    TaskItemListComponent,
-    RetentionSettingsEditComponent
-  ],
-  standalone: true
+    selector: 'app-capture-view-page-page',
+    templateUrl: './capture-view-page.component.html',
+    styleUrls: ['./capture-view-page.component.css'],
+    imports: [
+        ToolbarModule,
+        CalendarModule,
+        FormsModule,
+        NgIf,
+        InputTextModule,
+        NgForOf,
+        CaptureTimeComponent,
+        CaptureTaskViewComponent,
+        GlobalConfigurationEditComponent,
+        ContextMenuModule,
+        ExclusionEditComponent,
+        AutoCaptureEditComponent,
+        MenuModule,
+        CaptureTaskPreviewComponent,
+        TaskItemListComponent,
+        RetentionSettingsEditComponent
+    ]
 })
 export class CaptureViewPageComponent implements OnInit {
   taskList: Array<CaptureViewListModel> = [];

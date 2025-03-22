@@ -10,19 +10,18 @@ import { FormWrapperModule, IButtonAction, IControlType, IForm } from '@ui-compo
 import { NgIf } from '@angular/common';
 
 @Component({
-  selector: 'app-global-configuration-edit',
-  templateUrl: './global-configuration-edit.component.html',
-  styleUrls: ['./global-configuration-edit.component.css'],
-  imports: [
-    DialogModule,
-    ReactiveFormsModule,
-    InputTextModule,
-    ToolbarModule,
-    ButtonModule,
-    FormWrapperModule,
-    NgIf
-  ],
-  standalone: true
+    selector: 'app-global-configuration-edit',
+    templateUrl: './global-configuration-edit.component.html',
+    styleUrls: ['./global-configuration-edit.component.css'],
+    imports: [
+        DialogModule,
+        ReactiveFormsModule,
+        InputTextModule,
+        ToolbarModule,
+        ButtonModule,
+        FormWrapperModule,
+        NgIf
+    ]
 })
 export class GlobalConfigurationEditComponent implements OnInit {
   @Output() onClosedEvent = new EventEmitter<void>();

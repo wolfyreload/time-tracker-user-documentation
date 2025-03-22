@@ -2,7 +2,7 @@
 
 import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { formatDate, NgForOf, NgIf } from '@angular/common';
+import { formatDate, NgForOf } from '@angular/common';
 import { ToolbarModule } from 'primeng/toolbar';
 import { CalendarModule } from 'primeng/calendar';
 import { FormsModule } from '@angular/forms';
@@ -13,11 +13,10 @@ import { TimeSummaryListModel } from '../../../modules/client-api/models/time-su
 import { TimeHelpers } from '../../../helpers/time-helpers';
 
 @Component({
-  selector: 'app-time-summary-month-page',
-  templateUrl: './time-summary-month-page.component.html',
-  styleUrls: ['./time-summary-month-page.component.css'],
-  imports: [ToolbarModule, CalendarModule, FormsModule, CardModule, TableModule, NgForOf, NgIf],
-  standalone: true
+    selector: 'app-time-summary-month-page',
+    templateUrl: './time-summary-month-page.component.html',
+    styleUrls: ['./time-summary-month-page.component.css'],
+    imports: [ToolbarModule, CalendarModule, FormsModule, CardModule, TableModule, NgForOf]
 })
 export class TimeSummaryMonthPageComponent implements OnInit {
   items!: TimeSummaryListModel[];

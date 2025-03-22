@@ -7,7 +7,6 @@ import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
 import { InputTextareaModule } from 'primeng/inputtextarea';
 import { ToolbarModule } from 'primeng/toolbar';
-import { DatePipe, NgIf } from '@angular/common';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { CaptureTimeBulkService } from '../../../modules/client-api/services/capture-time-bulk.service';
 import { TimeCaptureBulkUpdateModel } from '../../../modules/client-api/models/time-capture-bulk-update-model';
@@ -17,22 +16,19 @@ import { ITableRowAction } from '@ui-components/table-wrapper';
 import { RecentlyCapturedListModel } from '../../../modules/client-api/models/recently-captured-list-model';
 
 @Component({
-  selector: 'app-bulk-capture-time',
-  templateUrl: './bulk-capture-time.component.html',
-  styleUrls: ['./bulk-capture-time.component.css'],
-  imports: [
-    DialogModule,
-    ReactiveFormsModule,
-    InputTextModule,
-    ButtonModule,
-    InputTextareaModule,
-    ToolbarModule,
-    NgIf,
-    DatePipe,
-    NgSelectModule,
-    RecentlyCapturedTableComponent
-  ],
-  standalone: true
+    selector: 'app-bulk-capture-time',
+    templateUrl: './bulk-capture-time.component.html',
+    styleUrls: ['./bulk-capture-time.component.css'],
+    imports: [
+        DialogModule,
+        ReactiveFormsModule,
+        InputTextModule,
+        ButtonModule,
+        InputTextareaModule,
+        ToolbarModule,
+        NgSelectModule,
+        RecentlyCapturedTableComponent
+    ]
 })
 export class BulkCaptureTimeComponent {
   @Input() selectedDate!: string;
