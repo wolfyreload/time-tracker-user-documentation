@@ -112,7 +112,6 @@ public class TimeSummaryService
             )
             .ToList();
 
-        long totalMinutes = 0;
         var returnList = new List<TimeSummaryMonthListModel>();
         foreach (var item in list)
         {
