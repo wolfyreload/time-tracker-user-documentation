@@ -19,7 +19,7 @@ public class TimeSummaryService
                 TicketNumber,
                 TaskDescription,
                 MIN(StartTime) AS StartTime,
-                SUM(TimeTakenInMinutes) AS TimeTakenInMinutes
+                CAST(SUM(TimeTakenInSeconds)/60 AS INTEGER) AS TimeTakenInMinutes
             FROM
             (
                 SELECT c.ClientName,
@@ -28,7 +28,7 @@ public class TimeSummaryService
                        tn.TicketNumber,
                        td.TaskDescription,
                        t.StartTime,
-                       CAST((JulianDay(t.EndTime) - JulianDay(t.StartTime)) * 24 * 60 AS INTEGER) AS TimeTakenInMinutes
+                       CAST((JulianDay(t.EndTime) - JulianDay(t.StartTime)) * 24 * 60 * 60 AS INTEGER)+1 AS TimeTakenInSeconds
                 FROM TimeCapture t
                 INNER JOIN Activity a ON t.ActivityID = a.ActivityID
                 INNER JOIN Project p ON a.ProjectID = p.ProjectID
@@ -92,7 +92,7 @@ public class TimeSummaryService
                 SELECT c.ClientName,
                        p.ProjectName,
                        a.ActivityName,
-                       CAST((JulianDay(t.EndTime) - JulianDay(t.StartTime)) * 24 * 60 AS INTEGER) AS TimeTakenInMinutes
+                       (CAST((JulianDay(t.EndTime) - JulianDay(t.StartTime)) * 24 * 60 * 60 AS INTEGER)+1)/60 AS TimeTakenInMinutes
                 FROM TimeCapture t
                 INNER JOIN Activity a ON t.ActivityID = a.ActivityID
                 INNER JOIN Project p ON a.ProjectID = p.ProjectID
