@@ -278,7 +278,7 @@ public static class CaptureHelper
         var query =
             $@"
                 DELETE FROM TimeCapture
-                WHERE (JulianDay(EndTime) - JulianDay(StartTime)) * 24 * 60 * 60  < {GlobalConfigurationSettings.ScreenPollIntervalInSeconds}
+                WHERE (CAST((JulianDay(EndTime) - JulianDay(StartTime)) * 24 * 60 * 60 AS INTEGER)+1)  < {GlobalConfigurationSettings.ScreenPollIntervalInSeconds}
             ";
         var conn = new SqliteConnection(GlobalConfigurationSettings.ConnectionString);
         conn.Execute(query);
