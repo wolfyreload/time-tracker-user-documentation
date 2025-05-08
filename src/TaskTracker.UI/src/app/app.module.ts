@@ -8,6 +8,9 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ConfirmationService } from 'primeng/api';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { ErrorInterceptor } from './services/error.interceptor';
+import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { providePrimeNG } from 'primeng/config';
+import Aura from '@primeng/themes/aura';
 
 export const ERROR_INTERCEPTOR: Provider = {
   provide: HTTP_INTERCEPTORS,
@@ -22,7 +25,12 @@ export const ERROR_INTERCEPTOR: Provider = {
     AppRoutingModule,
     ApiModule.forRoot({ rootUrl: environment.baseUrl })
   ],
-  providers: [ConfirmationService, ERROR_INTERCEPTOR],
+  providers: [ConfirmationService, ERROR_INTERCEPTOR,  provideAnimationsAsync(),
+    providePrimeNG({ 
+        theme: {
+            preset: Aura
+        }
+    })],
   exports: [],
   bootstrap: [AppComponent]
 })
