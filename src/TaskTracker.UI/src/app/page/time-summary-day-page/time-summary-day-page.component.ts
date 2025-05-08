@@ -17,6 +17,7 @@ import { TimeCaptureBulkItemModel } from '../../../modules/client-api/models/tim
 import { TimeSummaryService } from '../../../modules/client-api/services/time-summary.service';
 import { TimeSummaryListModel } from '../../../modules/client-api/models/time-summary-list-model';
 import { TimeHelpers } from '../../../helpers/time-helpers';
+import { ButtonModule } from 'primeng/button';
 
 @Component({
     selector: 'app-time-summary-day-page',
@@ -32,7 +33,8 @@ import { TimeHelpers } from '../../../helpers/time-helpers';
         ConfirmPopupModule,
         BulkCaptureTimeComponent,
         NgIf,
-        RouterLink
+        RouterLink,
+        ButtonModule
     ]
 })
 export class TimeSummaryDayPageComponent implements OnInit {

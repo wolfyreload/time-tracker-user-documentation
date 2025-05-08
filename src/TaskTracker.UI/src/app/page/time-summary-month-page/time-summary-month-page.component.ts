@@ -11,12 +11,13 @@ import { TableModule } from 'primeng/table';
 import { TimeSummaryService } from '../../../modules/client-api/services/time-summary.service';
 import { TimeSummaryListModel } from '../../../modules/client-api/models/time-summary-list-model';
 import { TimeHelpers } from '../../../helpers/time-helpers';
+import { ButtonModule } from 'primeng/button';
 
 @Component({
     selector: 'app-time-summary-month-page',
     templateUrl: './time-summary-month-page.component.html',
     styleUrls: ['./time-summary-month-page.component.css'],
-    imports: [ToolbarModule, CalendarModule, FormsModule, CardModule, TableModule, NgForOf]
+    imports: [ToolbarModule, CalendarModule, FormsModule, CardModule, TableModule, NgForOf, ButtonModule]
 })
 export class TimeSummaryMonthPageComponent implements OnInit {
   items!: TimeSummaryListModel[];

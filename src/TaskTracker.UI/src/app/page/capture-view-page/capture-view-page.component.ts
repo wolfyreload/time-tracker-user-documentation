@@ -22,6 +22,7 @@ import { MenuModule } from 'primeng/menu';
 import { CaptureTaskPreviewComponent } from '../../components/capture-task-preview/capture-task-preview.component';
 import { TaskItemListComponent } from '../../components/task-item-list/task-item-list.component';
 import { RetentionSettingsEditComponent } from 'src/app/components/retention-settings-edit/retention-settings-edit.component';
+import { ButtonModule } from 'primeng/button';
 
 @Component({
     selector: 'app-capture-view-page-page',
@@ -43,7 +44,8 @@ import { RetentionSettingsEditComponent } from 'src/app/components/retention-set
         MenuModule,
         CaptureTaskPreviewComponent,
         TaskItemListComponent,
-        RetentionSettingsEditComponent
+        RetentionSettingsEditComponent,
+        ButtonModule
     ]
 })
 export class CaptureViewPageComponent implements OnInit {
