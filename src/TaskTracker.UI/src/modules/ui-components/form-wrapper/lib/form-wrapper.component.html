@@ -61,7 +61,7 @@
             <ng-container *ngIf="field.controlType === 5">
                 <label>{{ field.title }}</label>
                 <textarea
-                    pInputTextarea
+                    pTextarea
                     [(ngModel)]="formData[field.name]"
                     [required]="field.required!"
                     [readonly]="field.disabled!"

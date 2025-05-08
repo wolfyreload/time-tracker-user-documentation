@@ -5,7 +5,7 @@ import { ProjectInformationList } from '../../../modules/client-api/models/proje
 import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
-import { InputTextareaModule } from 'primeng/inputtextarea';
+import { TextareaModule } from 'primeng/textarea';
 import { ToolbarModule } from 'primeng/toolbar';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { CaptureTimeBulkService } from '../../../modules/client-api/services/capture-time-bulk.service';
@@ -24,7 +24,7 @@ import { RecentlyCapturedListModel } from '../../../modules/client-api/models/re
         ReactiveFormsModule,
         InputTextModule,
         ButtonModule,
-        InputTextareaModule,
+        TextareaModule,
         ToolbarModule,
         NgSelectModule,
         RecentlyCapturedTableComponent
