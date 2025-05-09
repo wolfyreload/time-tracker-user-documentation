@@ -49,3 +49,7 @@
 .grid-button-container {
   white-space: nowrap;
 }
+
+.search-field {
+  width: 250px;
+}

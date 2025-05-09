@@ -56,9 +56,9 @@
                 >
                 </p-multiSelect>
                 <span *ngIf="tableInfo.enableGlobalFilter" class="relative">
-                    <i class="pi pi-search"></i>
                     <input
                         pInputText
+                        class="search-field"
                         type="text"
                         [(ngModel)]="globalFilterString"
                         (input)="globalFilterTable(dt, $event)"
