@@ -1,12 +1,13 @@
 /* You can add global styles to this file, and also import other style files */
 
+/* PrimeNG 18+ button styling */
 .p-button {
-  padding: 0.25rem 0.5rem;
+  padding: 0.25rem 0.5rem !important;
 }
 
 /*make table entries much smaller*/
 .p-datatable .p-datatable-tbody > tr > td {
-  padding: 0.3rem 1rem;
+  padding: 0.3rem 1rem !important;
 }
 
 .ng-select .ng-select-container {
@@ -58,21 +59,32 @@ h5 {
   margin-block-end: 0.7rem;
 }
 
-.col-1,
-.col-2,
-.col-3,
-.col-4,
-.col-5,
-.col-6,
-.col-7,
-.col-8,
-.col-9,
-.col-10,
-.col-11,
-.col-12 {
-  padding: 0.3rem;
-}
-
+/* PrimeFlex 4 grid classes */
 .field {
   margin-bottom: 0.3rem;
+}
+
+/* Add some additional utility classes for form controls */
+.p-inputtext,
+.p-dropdown,
+.p-multiselect,
+.p-textarea {
+  width: 100% !important;
+}
+
+/* Ensure form controls have consistent sizing */
+.p-input,
+.p-inputtext,
+.p-inputnumber,
+.p-inputmask,
+.p-password,
+.p-dropdown,
+.p-multiselect,
+.p-listbox,
+.p-calendar,
+.p-autocomplete,
+.p-chips,
+.p-textarea {
+  width: 100% !important;
+  box-sizing: border-box !important;
 }

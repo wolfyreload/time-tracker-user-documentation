@@ -2,9 +2,9 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { TableModule } from 'primeng/table';
 import { TableWrapperComponent } from './table-wrapper.component';
-import { InputSwitchModule } from 'primeng/inputswitch';
+import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { FormsModule } from '@angular/forms';
-import { DropdownModule } from 'primeng/dropdown';
+import { SelectModule } from 'primeng/select';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
@@ -14,9 +14,9 @@ import { ToolbarModule } from 'primeng/toolbar';
   imports: [
     CommonModule,
     TableModule,
-    InputSwitchModule,
+    ToggleSwitchModule,
     FormsModule,
-    DropdownModule,
+    SelectModule,
     MultiSelectModule,
     ButtonModule,
     InputTextModule,
