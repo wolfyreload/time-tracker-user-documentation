@@ -64,3 +64,12 @@
 .search-field {
   width: 250px;
 }
+
+.capture-buttons {
+  margin: 0 auto;
+  margin-top: 6px;
+}
+
+.capture-buttons > p-button {
+  margin-left: 8px;
+}
