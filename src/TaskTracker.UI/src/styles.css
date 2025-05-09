@@ -69,7 +69,7 @@ h5 {
 .p-dropdown,
 .p-multiselect,
 .p-textarea {
-  width: 100% !important;
+  width: 100%;
 }
 
 /* Ensure form controls have consistent sizing */
@@ -85,6 +85,6 @@ h5 {
 .p-autocomplete,
 .p-chips,
 .p-textarea {
-  width: 100% !important;
+  width: 100%;
   box-sizing: border-box !important;
 }
