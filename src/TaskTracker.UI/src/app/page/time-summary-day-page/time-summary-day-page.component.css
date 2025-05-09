@@ -7,7 +7,7 @@
 }
 
 .button-group {
-  width: 120px;
+  width: 140px;
 }
 
 :host ::ng-deep .button-group .p-button {
