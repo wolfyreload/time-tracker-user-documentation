@@ -3,7 +3,7 @@
         <p-button label="<" (onClick)="onBackClick()"></p-button>
         <p-calendar
             [(ngModel)]="selectedDate"
-            [style.width]="'100px'"
+            class="date-picker"
             dateFormat="yy-mm-dd"
             dataType="string"
             [showButtonBar]="true"

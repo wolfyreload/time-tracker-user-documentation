@@ -99,3 +99,7 @@ h5 {
   width: 100%;
   box-sizing: border-box !important;
 }
+
+.date-picker > span {
+  width: 100px;
+}
