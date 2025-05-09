@@ -19,6 +19,8 @@
   background: #121212;
   border: 1px solid #383838;
   color: rgba(255, 255, 255, 0.87);
+  min-height: 36px; /* Set minimum height for the select container */
+  height: 36px; /* Fixed height for consistency */
 }
 
 .ng-select.ng-select-opened > .ng-select-container {
@@ -32,11 +34,15 @@
   position: relative;
   display: block;
   -webkit-overflow-scrolling: touch;
+  max-height: 200px; /* Set maximum height for dropdown panel */
 }
 
 .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
   background-color: #121212;
   color: rgba(255, 255, 255, 0.87);
+  padding: 6px 10px; /* Consistent padding for dropdown options */
+  height: auto; /* Allow height to adjust based on content */
+  min-height: 30px; /* Minimum height for dropdown options */
 }
 
 .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked {
