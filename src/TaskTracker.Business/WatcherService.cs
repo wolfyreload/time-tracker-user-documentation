@@ -93,7 +93,7 @@ public class WatcherService : IDisposable
 
         if (idleTracker.IsUserIdle())
         {
-            captureID = captureIdleTime(captureID, ref wasIdle, null);
+            captureID = captureIdleTime(windowTracker);
             return captureID;
         }
 
@@ -107,25 +107,40 @@ public class WatcherService : IDisposable
         Log.Information($"Captured ID: {captureID}");
 
         // Sleep for one minute (60 seconds)
-        Thread.Sleep(60 * 1000);
+        Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
         return captureID;
     }
 
     private long captureIdleTime(
-        long captureID,
-        ref bool wasIdle,
-        WindowInformationModel? oldWindowInformation
+        IWindowTracker windowTracker
     )
     {
-        if (!wasIdle)
+        using var scope = _scopeFactory.CreateScope();
+        using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
+        var endTime = DateTime.Now;
+        
+        var windowInformation = windowTracker.GetWindowInformation();
+        
+        if (string.IsNullOrWhiteSpace(windowInformation.WindowTitle))
         {
-            captureID = 0;
+            windowInformation.WindowTitle = "IDLE";
+        }
+        else
+        {
+            windowInformation.WindowTitle += " (IDLE)";
         }
 
-        captureID = captureIdleTime(captureID, oldWindowInformation);
-        Log.Debug($"Captured ID: {captureID} Updated IDLE time");
+        var captureModel = new TimeCaptureModel()
+        {
+            TimeCaptureID = 0,
+            StartTime = getMaxLastEndTimeForToday(dbContext),
+            EndTime = endTime,
+            WindowInformation = windowInformation
+        };
+
+        var captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
+        Log.Debug($"Captured ID: {captureID} IDLE time");
         Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
-        wasIdle = true;
         return captureID;
     }
 
@@ -146,37 +161,6 @@ public class WatcherService : IDisposable
         };
 
         var captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
-        return captureID;
-    }
-
-    private long captureIdleTime(long captureID, WindowInformationModel? oldWindowInformation)
-    {
-        using var scope = _scopeFactory.CreateScope();
-        using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
-        var endTime = DateTime.Now;
-        if (oldWindowInformation == null)
-        {
-            oldWindowInformation = new WindowInformationModel()
-            {
-                Screenshot = null,
-                ApplicationPath = "IDLE",
-                WindowTitle = "IDLE"
-            };
-        }
-        else
-        {
-            oldWindowInformation.WindowTitle += " (IDLE)";
-        }
-
-        var captureModel = new TimeCaptureModel()
-        {
-            TimeCaptureID = captureID,
-            StartTime = getMaxLastEndTimeForToday(dbContext),
-            EndTime = endTime,
-            WindowInformation = oldWindowInformation
-        };
-
-        captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
         return captureID;
     }
 
