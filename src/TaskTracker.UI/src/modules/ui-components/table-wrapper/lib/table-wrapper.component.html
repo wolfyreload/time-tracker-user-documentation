@@ -130,7 +130,6 @@
             </td>
             <ng-container *ngFor="let col of columns">
                 <td *ngIf="col.isVisible">
-                    <span class="p-column-title">{{ col.title }}</span>
                     <ng-container
                         *ngIf="
                             checkPropertyType(col.name, 'string') ||

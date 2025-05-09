@@ -6,6 +6,7 @@ import { CaptureTimeService } from 'src/modules/client-api/services';
 @Component({
     selector: 'app-recently-captured-table',
     templateUrl: './recently-captured-table.html',
+    styleUrls: ['./recently-captured-table.css'],
     imports: [TableWrapperModule]
 })
 export class RecentlyCapturedTableComponent implements OnInit {
@@ -15,11 +16,11 @@ export class RecentlyCapturedTableComponent implements OnInit {
 
   tableInfo: ITable<RecentlyCapturedListModel> = {
     columnList: [
-      { name: 'clientName', title: 'Client Name', maxCharacters: 17 },
-      { name: 'projectName', title: 'Project Name', maxCharacters: 17 },
-      { name: 'activityName', title: 'Activity Name', maxCharacters: 17 },
+      { name: 'clientName', title: 'Client Name', maxCharacters: 20 },
+      { name: 'projectName', title: 'Project Name', maxCharacters: 20 },
+      { name: 'activityName', title: 'Activity Name', maxCharacters: 20 },
       { name: 'ticketNumber', title: 'Ticket Number', maxCharacters: 20 },
-      { name: 'taskDescription', title: 'Description', maxCharacters: 17 }
+      { name: 'taskDescription', title: 'Description', maxCharacters: 20 }
     ],
     rowButtonList: [{ name: 'Select', title: 'Select' }],
     enableFilterRow: false,
