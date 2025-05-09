@@ -37,7 +37,7 @@
                 <ng-container *ngFor="let button of tableActionsButtons">
                     <p-button
                         [label]="button.title ?? ''"
-                        class="p-mr-2"
+                        class="mr-2"
                         (onClick)="actionButtonClickHandler(button, $event)"
                     >
                     </p-button>
@@ -55,10 +55,10 @@
                     (onChange)="onVisibleColumnsChange()"
                 >
                 </p-multiSelect>
-                <span *ngIf="tableInfo.enableGlobalFilter" class="p-input-icon-left">
-                    <i class="pi pi-search"></i>
+                <span *ngIf="tableInfo.enableGlobalFilter" class="relative">
                     <input
                         pInputText
+                        class="search-field"
                         type="text"
                         [(ngModel)]="globalFilterString"
                         (input)="globalFilterTable(dt, $event)"
@@ -109,16 +109,14 @@
                         class="ui-column-filter"
                         [value]="col.initialValue !== undefined ? col.initialValue : ''"
                     />
-                    <p-dropdown
+                    <p-select
                         *ngIf="checkPropertyType(col.name, 'boolean')"
                         [options]="booleanFilters"
                         optionLabel="name"
                         optionValue="id"
                         (onChange)="dt.filter($event.value, col.name, 'equals')"
                         [style]="{ width: '100%' }"
-                        [appendTo]="'body'"
-                    >
-                    </p-dropdown>
+                    ></p-select>
                 </th>
             </ng-container>
 
@@ -151,10 +149,10 @@
                     </ng-container>
 
                     <ng-container *ngIf="checkPropertyType(col.name, 'boolean')">
-                        <p-inputSwitch
+                        <p-toggleSwitch
                             [(ngModel)]="model[col.name]"
                             [disabled]="true"
-                        ></p-inputSwitch>
+                        ></p-toggleSwitch>
                     </ng-container>
                 </td>
             </ng-container>

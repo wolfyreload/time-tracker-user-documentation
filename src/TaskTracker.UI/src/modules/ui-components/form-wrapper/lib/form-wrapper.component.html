@@ -1,12 +1,13 @@
-<div class="p-fluid formgrid grid">
+<div class="flex flex-wrap">
     <ng-container *ngFor="let field of fieldList">
-        <div [class]="'field col-' + field.controlSize">
+        <div [ngClass]="'field mb-3 px-3 col-12 md:col-' + (field.controlSize || 6)">
             <!-- textbox -->
             <ng-container *ngIf="field.controlType === 0">
                 <label>{{ field.title }}</label>
                 <input
                     [type]="field.fieldType"
                     pInputText
+                    class="w-full"
                     [(ngModel)]="formData[field.name]"
                     [required]="field.required!"
                     [readonly]="field.disabled!"
@@ -51,17 +52,18 @@
             <!-- toggle -->
             <ng-container *ngIf="field.controlType === 3">
                 <label>{{ field.title }}</label>
-                <p-inputSwitch
+                <p-toggleSwitch
                     [(ngModel)]="formData[field.name]"
                     [readonly]="field.disabled!"
-                ></p-inputSwitch>
+                ></p-toggleSwitch>
             </ng-container>
 
             <!-- textarea -->
             <ng-container *ngIf="field.controlType === 5">
                 <label>{{ field.title }}</label>
                 <textarea
-                    pInputTextarea
+                    pTextarea
+                    class="w-full"
                     [(ngModel)]="formData[field.name]"
                     [required]="field.required!"
                     [readonly]="field.disabled!"
@@ -85,7 +87,7 @@
         <ng-container *ngFor="let button of buttonList">
             <p-button
                 [label]="button.title ?? ''"
-                class="p-mr-2"
+                class="mr-2"
                 (onClick)="buttonClickHandler(button, $event)"
             ></p-button>
         </ng-container>

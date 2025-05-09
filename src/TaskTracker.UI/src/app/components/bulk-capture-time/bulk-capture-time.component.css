@@ -21,6 +21,7 @@
 
 .recently-captured-table {
   width: 47%;
+  overflow-x: hidden; /* Prevent horizontal scrolling */
 }
 
 .capture-time-container {

@@ -1,3 +1,4 @@
+/* PrimeNG 18+ column filter styling */
 .p-column-filter {
   width: 100%;
 }
@@ -47,4 +48,8 @@
 
 .grid-button-container {
   white-space: nowrap;
+}
+
+.search-field {
+  width: 250px;
 }

@@ -7,7 +7,7 @@ import { ProjectInformationList } from '../../../modules/client-api/models/proje
 import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
 import { ButtonModule } from 'primeng/button';
-import { InputTextareaModule } from 'primeng/inputtextarea';
+import { TextareaModule } from 'primeng/textarea';
 import { ToolbarModule } from 'primeng/toolbar';
 import { DatePipe, NgIf } from '@angular/common';
 import { DateHelpers } from '../../../helpers/date-helpers';
@@ -25,7 +25,7 @@ import { RecentlyCapturedTableComponent } from '../recently-captured-table/recen
         ReactiveFormsModule,
         InputTextModule,
         ButtonModule,
-        InputTextareaModule,
+        TextareaModule,
         ToolbarModule,
         NgIf,
         DatePipe,
