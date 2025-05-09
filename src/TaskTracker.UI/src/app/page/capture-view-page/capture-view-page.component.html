@@ -22,7 +22,7 @@
             label="Clear Selected Time"
             (click)="clearSelectedTime()"
         ></p-button>
-        <p-button icon="pi pi-bars" label="Administration" (click)="menu.toggle($event)"></p-button>
+        <p-button label="Administration" (click)="menu.toggle($event)"></p-button>
         <p-menu #menu [popup]="true" [model]="menuItems"></p-menu>
         <p-button label="Summary" (onClick)="exportClickEventHandler()"></p-button>
         <p-button
@@ -32,6 +32,7 @@
         ></p-button>
         <input
             pInputText
+            class="search-field"
             placeholder="Search"
             [(ngModel)]="searchField"
             (keyup)="onSearchChange()"

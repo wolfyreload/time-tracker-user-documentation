@@ -60,3 +60,7 @@
   height: 75vh;
   overflow-y: auto;
 }
+
+.search-field {
+  width: 250px;
+}
