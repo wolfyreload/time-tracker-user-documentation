@@ -66,8 +66,8 @@
 }
 
 .capture-buttons {
-  margin: 0 auto;
-  margin-top: 6px;
+  position: absolute;
+  margin-top: 5px;
 }
 
 .capture-buttons > p-button {
