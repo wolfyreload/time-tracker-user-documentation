@@ -68,7 +68,7 @@ build_api () {
 build_frontend () {
   echo "Building frontend"
   pushd ./TaskTracker.UI || exit
-  pnpm i
+  npm i
   npm run build:prod
   cp -R ./dist/browser/* ../Release/Windows/App/ClientApp/
   cp -R ./dist/browser/* ../Release/Linux/App/ClientApp/
