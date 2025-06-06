@@ -6,6 +6,7 @@ using TaskTracker.Business.Models;
 using TaskTracker.Database;
 using TaskTracker.Database.Model;
 using Microsoft.EntityFrameworkCore;
+using TaskTracker.Business.ExceptionModels;
 
 namespace TaskTracker.Business;
 
@@ -64,27 +65,7 @@ public class HourglassIntegrationService
             var testUrl = url.TrimEnd('/') + "/api/Auth/LoginWithApiKey";
             var response = await client.PostAsync(testUrl, content);
 
-            if (response.IsSuccessStatusCode)
-            {
-                var responseContent = await response.Content.ReadAsStringAsync();
-                if (!string.IsNullOrWhiteSpace(responseContent))
-                {
-                    return new HourglassApiTestResult
-                    {
-                        IsSuccess = true,
-                        Message = "API Key is valid and connection successful"
-                    };
-                }
-                else
-                {
-                    return new HourglassApiTestResult
-                    {
-                        IsSuccess = false,
-                        Message = "Invalid response from Hourglass API"
-                    };
-                }
-            }
-            else if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
+            if (response.StatusCode == System.Net.HttpStatusCode.Unauthorized)
             {
                 return new HourglassApiTestResult
                 {
@@ -92,14 +73,32 @@ public class HourglassIntegrationService
                     Message = "Invalid API Key"
                 };
             }
-            else
+
+            if (!response.IsSuccessStatusCode)
             {
                 return new HourglassApiTestResult
                 {
                     IsSuccess = false,
-                    Message = $"Connection failed: {response.StatusCode}"
+                    Message = "Invalid response from Hourglass API"
                 };
             }
+            
+            var responseContent = await response.Content.ReadAsStringAsync();
+            if (string.IsNullOrWhiteSpace(responseContent))
+            {
+                return new HourglassApiTestResult
+                {
+                    IsSuccess = false,
+                    Message = "Invalid response from Hourglass API"
+                };
+            }
+            
+            return new HourglassApiTestResult
+            {
+                IsSuccess = true,
+                Message = "API Key is valid and connection successful"
+            };
+  
         }
         catch (HttpRequestException ex)
         {
@@ -145,32 +144,9 @@ public class HourglassIntegrationService
             // First authenticate to get JWT token
             using var client = GetHttpClient();
 
-            var (jwtToken, hourglassImportResult) = await GetJwtToken(settings, client);
-            if (hourglassImportResult != null)
-                return hourglassImportResult;
-            
-            if (string.IsNullOrWhiteSpace(jwtToken))
-            {
-                return new HourglassImportResult
-                {
-                    IsSuccess = false,
-                    Message = "Invalid authentication response from Hourglass API"
-                };
-            }
+            var jwtToken = await GetJwtToken(settings, client);
 
-            var (projectData, importHourglassProjectData1) = await GetHourglassProjectData(client, jwtToken, settings);
-            if (importHourglassProjectData1 != null)
-                return importHourglassProjectData1;
-
-            if (projectData == null || projectData.Length == 0)
-            {
-                return new HourglassImportResult
-                {
-                    IsSuccess = true,
-                    Message = "No project data found to import",
-                    ImportedCount = 0
-                };
-            }
+            var projectData = await GetHourglassProjectData(client, jwtToken, settings);
 
             var importedCount = await ImportHourglassProjectsInternal(projectData);
 
@@ -179,6 +155,14 @@ public class HourglassIntegrationService
                 IsSuccess = true,
                 Message = $"Successfully imported {importedCount} project combinations",
                 ImportedCount = importedCount
+            };
+        }
+        catch (HourglassApiException hae)
+        {
+            return new HourglassImportResult
+            {
+                IsSuccess = false,
+                Message = hae.Message
             };
         }
         catch (HttpRequestException ex)
@@ -223,7 +207,7 @@ public class HourglassIntegrationService
         }
     }
     
-    private static async Task<(string? jwtToken, HourglassImportResult? hourglassImportResult)> GetJwtToken(HourglassIntegrationEditModel settings, HttpClient client)
+    private static async Task<string> GetJwtToken(HourglassIntegrationEditModel settings, HttpClient client)
     {
         var authRequestBody = new { ApiKey = settings.HourglassApiKey };
         var authJson = JsonSerializer.Serialize(authRequestBody);
@@ -231,21 +215,23 @@ public class HourglassIntegrationService
 
         var authUrl = settings.HourglassUrl.TrimEnd('/') + "/api/Auth/LoginWithApiKey";
         var authResponse = await client.PostAsync(authUrl, authContent);
-
+        
         if (!authResponse.IsSuccessStatusCode)
         {
-            return (null, new HourglassImportResult
-            {
-                IsSuccess = false,
-                Message = "Failed to authenticate with Hourglass API"
-            });
+            throw new HourglassApiException("Failed to authenticate with Hourglass API");
         }
 
         var jwtToken = await authResponse.Content.ReadAsStringAsync();
-        return (jwtToken, null);
+
+        if (string.IsNullOrWhiteSpace(jwtToken))
+        {
+            throw new HourglassApiException("Blank token returned from Hourglass API");
+        }
+        
+        return jwtToken;
     }
     
-    private static async Task<(HourglassProjectDataModel[]? projectData, HourglassImportResult? importHourglassProjectData1)> GetHourglassProjectData(HttpClient client, string jwtToken, HourglassIntegrationEditModel settings)
+    private static async Task<HourglassProjectDataModel[]> GetHourglassProjectData(HttpClient client, string jwtToken, HourglassIntegrationEditModel settings)
     {
         // Set authorization header for subsequent requests
         client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", jwtToken.Trim('"'));
@@ -257,11 +243,7 @@ public class HourglassIntegrationService
 
         if (!dataResponse.IsSuccessStatusCode)
         {
-            return (null, new HourglassImportResult
-            {
-                IsSuccess = false,
-                Message = $"Failed to retrieve project data from Hourglass API: {dataResponse.StatusCode}"
-            });
+            throw new HourglassApiException($"Failed to retrieve project data from Hourglass API: {dataResponse.StatusCode}");
         }
 
         var jsonData = await dataResponse.Content.ReadAsStringAsync();
@@ -269,7 +251,13 @@ public class HourglassIntegrationService
         {
             PropertyNameCaseInsensitive = true
         });
-        return (projectData, null);
+        
+        if (projectData == null || projectData.Length == 0)
+        {
+            throw new HourglassApiException($"No project data found to import");
+        }
+        
+        return projectData;
     }
     
     private async Task<int> ImportHourglassProjectsInternal(HourglassProjectDataModel[] projectData)
