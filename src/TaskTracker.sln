@@ -8,6 +8,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskTracker.Database", "Tas
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskTracker.Business.Test", "TaskTracker.Business.Test\TaskTracker.Business.Test.csproj", "{F5E57CD6-10AC-468F-9602-1CB6F63BBF1D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskTracker.API.Test", "TaskTracker.API.Test\TaskTracker.API.Test.csproj", "{28081DC7-0C9C-4241-A4FE-FE3BAEC57068}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -30,5 +32,9 @@ Global
 		{F5E57CD6-10AC-468F-9602-1CB6F63BBF1D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F5E57CD6-10AC-468F-9602-1CB6F63BBF1D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F5E57CD6-10AC-468F-9602-1CB6F63BBF1D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{28081DC7-0C9C-4241-A4FE-FE3BAEC57068}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{28081DC7-0C9C-4241-A4FE-FE3BAEC57068}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{28081DC7-0C9C-4241-A4FE-FE3BAEC57068}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{28081DC7-0C9C-4241-A4FE-FE3BAEC57068}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
