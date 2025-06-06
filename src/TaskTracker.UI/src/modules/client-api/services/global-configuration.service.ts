@@ -11,6 +11,7 @@ import { GlobalConfigurationEditModel } from '../models/global-configuration-edi
 import { RetentionSettingsEditModel } from '../models/retention-settings-edit-model';
 import { HourglassIntegrationEditModel } from '../models/hourglass-integration-edit-model';
 import { HourglassApiTestResult } from '../models/hourglass-api-test-result';
+import { HourglassImportResult } from '../models/hourglass-import-result';
 @Injectable({
   providedIn: 'root',
 })
@@ -22,6 +23,7 @@ class GlobalConfigurationService extends __BaseService {
   static readonly GetHourglassIntegrationSettingsPath = '/api/GlobalConfiguration/GetHourglassIntegrationSettings';
   static readonly UpdateHourglassIntegrationSettingsPath = '/api/GlobalConfiguration/UpdateHourglassIntegrationSettings';
   static readonly TestHourglassApiKeyPath = '/api/GlobalConfiguration/TestHourglassApiKey';
+  static readonly ImportHourglassProjectDataPath = '/api/GlobalConfiguration/ImportHourglassProjectData';
 
   constructor(
     config: __Configuration,
@@ -238,6 +240,31 @@ class GlobalConfigurationService extends __BaseService {
   TestHourglassApiKey(model: HourglassIntegrationEditModel): __Observable<HourglassApiTestResult> {
     return this.TestHourglassApiKeyResponse(model).pipe(
       __map(_r => _r.body as HourglassApiTestResult)
+    );
+  }
+  ImportHourglassProjectDataResponse(): __Observable<__StrictHttpResponse<HourglassImportResult>> {
+    let __params = this.newParams();
+    let __headers = new HttpHeaders();
+    let __body: any = null;
+    let req = new HttpRequest<any>(
+      'POST',
+      this.rootUrl + `/api/GlobalConfiguration/ImportHourglassProjectData`,
+      __body,
+      {
+        headers: __headers,
+        params: __params,
+        responseType: 'json'
+      });
+
+    return this.http.request<any>(req).pipe(
+      __filter(_r => _r instanceof HttpResponse),
+      __map((_r) => {
+        return _r as __StrictHttpResponse<HourglassImportResult>;
+      })
+    );
+  }  ImportHourglassProjectData(): __Observable<HourglassImportResult> {
+    return this.ImportHourglassProjectDataResponse().pipe(
+      __map(_r => _r.body as HourglassImportResult)
     );
   }
 }

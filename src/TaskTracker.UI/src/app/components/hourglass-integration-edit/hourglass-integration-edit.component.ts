@@ -24,6 +24,7 @@ export class HourglassIntegrationEditComponent implements OnInit {
   @Output() onClosedEvent = new EventEmitter<void>();
   showDialog: boolean = true;
   isTestingApiKey: boolean = false;
+  isImportingData: boolean = false;
 
   formInfo: IForm<HourglassIntegrationEditModel> = {
     fieldList: [
@@ -95,6 +96,36 @@ export class HourglassIntegrationEditComponent implements OnInit {
       error: (error) => {
         this.isTestingApiKey = false;
         this._messageServiceWrapper.AddErrorMessage('Failed to test API key: ' + error.message);
+      }
+    });
+  }
+
+  onImportProjectDataClick() {
+    if (!this.formData) return;
+
+    if (!this.formData.enableIntegration) {
+      this._messageServiceWrapper.AddWarningMessage('Please enable Hourglass integration first');
+      return;
+    }
+
+    if (!this.formData.hourglassUrl || !this.formData.hourglassApiKey) {
+      this._messageServiceWrapper.AddWarningMessage('Please configure URL and API Key before importing');
+      return;
+    }
+
+    this.isImportingData = true;
+    this._globalConfigurationService.ImportHourglassProjectData().subscribe({
+      next: (result) => {
+        this.isImportingData = false;
+        if (result.isSuccess) {
+          this._messageServiceWrapper.AddSuccessMessage(result.message);
+        } else {
+          this._messageServiceWrapper.AddErrorMessage(result.message);
+        }
+      },
+      error: (error) => {
+        this.isImportingData = false;
+        this._messageServiceWrapper.AddErrorMessage('Failed to import project data: ' + error.message);
       }
     });
   }

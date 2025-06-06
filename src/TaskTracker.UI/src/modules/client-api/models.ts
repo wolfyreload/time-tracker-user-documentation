@@ -14,6 +14,7 @@ export { GlobalConfigurationEditModel } from './models/global-configuration-edit
 export { RetentionSettingsEditModel } from './models/retention-settings-edit-model';
 export { HourglassIntegrationEditModel } from './models/hourglass-integration-edit-model';
 export { HourglassApiTestResult } from './models/hourglass-api-test-result';
+export { HourglassImportResult } from './models/hourglass-import-result';
 export { TimeSummaryItemModel } from './models/time-summary-item-model';
 export { TimeSummaryListModel } from './models/time-summary-list-model';
 export { TimeSummaryMonthItemModel } from './models/time-summary-month-item-model';

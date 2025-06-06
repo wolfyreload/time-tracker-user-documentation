@@ -4,6 +4,8 @@ using TaskTracker.Business.Helpers;
 using TaskTracker.Business.Model.GlobalConfiguration;
 using TaskTracker.Business.Models;
 using TaskTracker.Database;
+using TaskTracker.Database.Model;
+using Microsoft.EntityFrameworkCore;
 
 namespace TaskTracker.Business;
 
@@ -169,6 +171,143 @@ public class GlobalConfigurationService
         catch (Exception ex)
         {
             return new HourglassApiTestResult
+            {
+                IsSuccess = false,
+                Message = $"Unexpected error: {ex.Message}"
+            };
+        }
+    }
+
+    public async Task<HourglassImportResult> ImportHourglassProjectData()
+    {
+        try
+        {
+            var settings = GetHourglassIntegrationSettings();
+
+            if (!settings.EnableIntegration || string.IsNullOrWhiteSpace(settings.HourglassUrl) || string.IsNullOrWhiteSpace(settings.HourglassApiKey))
+            {
+                return new HourglassImportResult
+                {
+                    IsSuccess = false,
+                    Message = "Hourglass integration is not properly configured"
+                };
+            }
+
+            // First authenticate to get JWT token
+            using var client = new HttpClient();
+            client.Timeout = TimeSpan.FromSeconds(60);
+
+            var authRequestBody = new { ApiKey = settings.HourglassApiKey };
+            var authJson = JsonSerializer.Serialize(authRequestBody);
+            var authContent = new StringContent(authJson, Encoding.UTF8, "application/json");
+
+            var authUrl = settings.HourglassUrl.TrimEnd('/') + "/api/Auth/LoginWithApiKey";
+            var authResponse = await client.PostAsync(authUrl, authContent);
+
+            if (!authResponse.IsSuccessStatusCode)
+            {
+                return new HourglassImportResult
+                {
+                    IsSuccess = false,
+                    Message = "Failed to authenticate with Hourglass API"
+                };
+            }
+
+            var jwtToken = await authResponse.Content.ReadAsStringAsync();
+            if (string.IsNullOrWhiteSpace(jwtToken))
+            {
+                return new HourglassImportResult
+                {
+                    IsSuccess = false,
+                    Message = "Invalid authentication response from Hourglass API"
+                };
+            }
+
+            // Set authorization header for subsequent requests
+            client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", jwtToken.Trim('"'));
+
+            // Get project data from Hourglass
+            var today = DateTime.Now.ToString("yyyy-MM-dd");
+            var dataUrl = settings.HourglassUrl.TrimEnd('/') + $"/api/TimeCapture/GetEmployeeProjectInformation?date={today}";
+            var dataResponse = await client.GetAsync(dataUrl);
+
+            if (!dataResponse.IsSuccessStatusCode)
+            {
+                return new HourglassImportResult
+                {
+                    IsSuccess = false,
+                    Message = $"Failed to retrieve project data from Hourglass API: {dataResponse.StatusCode}"
+                };
+            }
+
+            var jsonData = await dataResponse.Content.ReadAsStringAsync();
+            var projectData = JsonSerializer.Deserialize<HourglassProjectDataModel[]>(jsonData, new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            });
+
+            if (projectData == null || projectData.Length == 0)
+            {
+                return new HourglassImportResult
+                {
+                    IsSuccess = true,
+                    Message = "No project data found to import",
+                    ImportedCount = 0
+                };
+            }
+
+            // Import unique combinations of Client/Project/Activity
+            var uniqueCombinations = projectData
+                .GroupBy(p => new { p.ClientName, p.ProjectName, p.ActivityName })
+                .Select(g => g.First())
+                .ToList();
+
+            int importedCount = 0;
+            foreach (var item in uniqueCombinations)
+            {
+                if (string.IsNullOrWhiteSpace(item.ClientName) ||
+                    string.IsNullOrWhiteSpace(item.ProjectName) ||
+                    string.IsNullOrWhiteSpace(item.ActivityName))
+                {
+                    continue;
+                }
+
+                // Use existing helper methods to create/get entities
+                var dbClient = CaptureHelper.GetDBClient(_dbContext, item.ClientName);
+                var dbProject = CaptureHelper.GetDBProject(_dbContext, dbClient, item.ProjectName);
+                var dbActivity = CaptureHelper.GetDBActivity(_dbContext, dbClient, dbProject, item.ActivityName);
+
+                importedCount++;
+            }
+
+            await _dbContext.SaveChangesAsync();
+
+            return new HourglassImportResult
+            {
+                IsSuccess = true,
+                Message = $"Successfully imported {importedCount} project combinations",
+                ImportedCount = importedCount
+            };
+        }
+        catch (HttpRequestException ex)
+        {
+            return new HourglassImportResult
+            {
+                IsSuccess = false,
+                Message = $"Connection error: {ex.Message}"
+            };
+        }
+        catch (TaskCanceledException)
+        {
+            return new HourglassImportResult
+            {
+                IsSuccess = false,
+                Message = "Request timed out"
+            };
+        }
+        catch (Exception ex)
+        {
+            return new HourglassImportResult
             {
                 IsSuccess = false,
                 Message = $"Unexpected error: {ex.Message}"

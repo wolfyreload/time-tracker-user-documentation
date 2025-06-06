@@ -56,4 +56,10 @@ public class GlobalConfigurationController : ControllerBase
     {
         return await _service.TestHourglassApiKey(model.HourglassUrl, model.HourglassApiKey);
     }
+
+    [HttpPost]
+    public async Task<HourglassImportResult> ImportHourglassProjectData()
+    {
+        return await _service.ImportHourglassProjectData();
+    }
 }
