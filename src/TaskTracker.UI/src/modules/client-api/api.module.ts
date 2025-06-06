@@ -9,6 +9,7 @@ import { CaptureTimeService } from './services/capture-time.service';
 import { CaptureViewService } from './services/capture-view.service';
 import { ExclusionService } from './services/exclusion.service';
 import { GlobalConfigurationService } from './services/global-configuration.service';
+import { HourglassIntegrationService } from './services/hourglass-integration.service';
 import { RetentionSettingsService } from './services/retention-settings.service';
 import { TimeSummaryService } from './services/time-summary.service';
 import { VersionService } from './services/version.service';
@@ -28,6 +29,7 @@ import { VersionService } from './services/version.service';
     CaptureViewService,
     ExclusionService,
     GlobalConfigurationService,
+    HourglassIntegrationService,
     RetentionSettingsService,
     TimeSummaryService,
     VersionService

@@ -1,12 +1,12 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { DialogModule } from 'primeng/dialog';
 import { ReactiveFormsModule } from '@angular/forms';
-import { GlobalConfigurationService } from '../../../modules/client-api/services/global-configuration.service';
 import { FormWrapperModule, IButtonAction, IControlType, IForm } from '@ui-components/form-wrapper';
 import { NgIf } from '@angular/common';
 import { HourglassIntegrationEditModel } from '../../../modules/client-api/models/hourglass-integration-edit-model';
 import { ButtonModule } from 'primeng/button';
 import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
+import { HourglassIntegrationService } from 'src/modules/client-api/services';
 
 @Component({
     selector: 'app-hourglass-integration-edit',
@@ -53,12 +53,12 @@ export class HourglassIntegrationEditComponent implements OnInit {
   formData: HourglassIntegrationEditModel | undefined;
 
   constructor(
-    private _globalConfigurationService: GlobalConfigurationService,
+    private _hourglassIntegrationService: HourglassIntegrationService,
     private _messageServiceWrapper: MessageServiceWrapper
   ) {}
 
   ngOnInit(): void {
-    this._globalConfigurationService.GetHourglassIntegrationSettings().subscribe((settings) => {
+    this._hourglassIntegrationService.GetHourglassIntegrationSettings().subscribe((settings) => {
       this.formData = settings;
     });
   }
@@ -69,7 +69,7 @@ export class HourglassIntegrationEditComponent implements OnInit {
 
   onFormActionClickedHandler(event: IButtonAction<HourglassIntegrationEditModel>) {
     let model = event.formData;
-    this._globalConfigurationService.UpdateHourglassIntegrationSettings(model).subscribe(() => {
+    this._hourglassIntegrationService.UpdateHourglassIntegrationSettings(model).subscribe(() => {
       this._messageServiceWrapper.AddSuccessMessage('Hourglass integration settings saved successfully');
       this.onClosedEvent.emit();
     });
@@ -84,7 +84,7 @@ export class HourglassIntegrationEditComponent implements OnInit {
     }
 
     this.isTestingApiKey = true;
-    this._globalConfigurationService.TestHourglassApiKey(this.formData).subscribe({
+    this._hourglassIntegrationService.TestHourglassApiKey(this.formData).subscribe({
       next: (result) => {
         this.isTestingApiKey = false;
         if (result.isSuccess) {
@@ -114,7 +114,7 @@ export class HourglassIntegrationEditComponent implements OnInit {
     }
 
     this.isImportingData = true;
-    this._globalConfigurationService.ImportHourglassProjectData().subscribe({
+    this._hourglassIntegrationService.ImportHourglassProjectData().subscribe({
       next: (result) => {
         this.isImportingData = false;
         if (result.isSuccess) {

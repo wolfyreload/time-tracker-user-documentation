@@ -1,4 +1,4 @@
-namespace TaskTracker.Business.Model.GlobalConfiguration;
+namespace TaskTracker.Business.Model.HourglassIntegration;
 
 public class HourglassApiTestResult
 {
