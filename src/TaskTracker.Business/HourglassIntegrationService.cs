@@ -143,26 +143,12 @@ public class HourglassIntegrationService
             }
 
             // First authenticate to get JWT token
-            using var client = new HttpClient();
-            client.Timeout = TimeSpan.FromSeconds(60);
+            using var client = GetHttpClient();
 
-            var authRequestBody = new { ApiKey = settings.HourglassApiKey };
-            var authJson = JsonSerializer.Serialize(authRequestBody);
-            var authContent = new StringContent(authJson, Encoding.UTF8, "application/json");
-
-            var authUrl = settings.HourglassUrl.TrimEnd('/') + "/api/Auth/LoginWithApiKey";
-            var authResponse = await client.PostAsync(authUrl, authContent);
-
-            if (!authResponse.IsSuccessStatusCode)
-            {
-                return new HourglassImportResult
-                {
-                    IsSuccess = false,
-                    Message = "Failed to authenticate with Hourglass API"
-                };
-            }
-
-            var jwtToken = await authResponse.Content.ReadAsStringAsync();
+            var (jwtToken, hourglassImportResult) = await GetJwtToken(settings, client);
+            if (hourglassImportResult != null)
+                return hourglassImportResult;
+            
             if (string.IsNullOrWhiteSpace(jwtToken))
             {
                 return new HourglassImportResult
@@ -172,28 +158,9 @@ public class HourglassIntegrationService
                 };
             }
 
-            // Set authorization header for subsequent requests
-            client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", jwtToken.Trim('"'));
-
-            // Get project data from Hourglass
-            var today = DateTime.Now.ToString("yyyy-MM-dd");
-            var dataUrl = settings.HourglassUrl.TrimEnd('/') + $"/api/TimeCapture/GetEmployeeProjectInformation?date={today}";
-            var dataResponse = await client.GetAsync(dataUrl);
-
-            if (!dataResponse.IsSuccessStatusCode)
-            {
-                return new HourglassImportResult
-                {
-                    IsSuccess = false,
-                    Message = $"Failed to retrieve project data from Hourglass API: {dataResponse.StatusCode}"
-                };
-            }
-
-            var jsonData = await dataResponse.Content.ReadAsStringAsync();
-            var projectData = JsonSerializer.Deserialize<HourglassProjectDataModel[]>(jsonData, new JsonSerializerOptions
-            {
-                PropertyNameCaseInsensitive = true
-            });
+            var (projectData, importHourglassProjectData1) = await GetHourglassProjectData(client, jwtToken, settings);
+            if (importHourglassProjectData1 != null)
+                return importHourglassProjectData1;
 
             if (projectData == null || projectData.Length == 0)
             {
@@ -205,31 +172,7 @@ public class HourglassIntegrationService
                 };
             }
 
-            // Import unique combinations of Client/Project/Activity
-            var uniqueCombinations = projectData
-                .GroupBy(p => new { p.ClientName, p.ProjectName, p.ActivityName })
-                .Select(g => g.First())
-                .ToList();
-
-            int importedCount = 0;
-            foreach (var item in uniqueCombinations)
-            {
-                if (string.IsNullOrWhiteSpace(item.ClientName) ||
-                    string.IsNullOrWhiteSpace(item.ProjectName) ||
-                    string.IsNullOrWhiteSpace(item.ActivityName))
-                {
-                    continue;
-                }
-
-                // Use existing helper methods to create/get entities
-                var dbClient = CaptureHelper.GetDBClient(_dbContext, item.ClientName);
-                var dbProject = CaptureHelper.GetDBProject(_dbContext, dbClient, item.ProjectName);
-                var dbActivity = CaptureHelper.GetDBActivity(_dbContext, dbClient, dbProject, item.ActivityName);
-
-                importedCount++;
-            }
-
-            await _dbContext.SaveChangesAsync();
+            var importedCount = await ImportHourglassProjectsInternal(projectData);
 
             return new HourglassImportResult
             {
@@ -263,4 +206,100 @@ public class HourglassIntegrationService
             };
         }
     }
+
+    private static HttpClient GetHttpClient()
+    {
+        HttpClient? client = null;
+        try
+        {
+            client = new HttpClient();
+            client.Timeout = TimeSpan.FromSeconds(60);
+            return client;
+        }
+        catch
+        {
+            client?.Dispose();
+            throw;
+        }
+    }
+    
+    private static async Task<(string? jwtToken, HourglassImportResult? hourglassImportResult)> GetJwtToken(HourglassIntegrationEditModel settings, HttpClient client)
+    {
+        var authRequestBody = new { ApiKey = settings.HourglassApiKey };
+        var authJson = JsonSerializer.Serialize(authRequestBody);
+        var authContent = new StringContent(authJson, Encoding.UTF8, "application/json");
+
+        var authUrl = settings.HourglassUrl.TrimEnd('/') + "/api/Auth/LoginWithApiKey";
+        var authResponse = await client.PostAsync(authUrl, authContent);
+
+        if (!authResponse.IsSuccessStatusCode)
+        {
+            return (null, new HourglassImportResult
+            {
+                IsSuccess = false,
+                Message = "Failed to authenticate with Hourglass API"
+            });
+        }
+
+        var jwtToken = await authResponse.Content.ReadAsStringAsync();
+        return (jwtToken, null);
+    }
+    
+    private static async Task<(HourglassProjectDataModel[]? projectData, HourglassImportResult? importHourglassProjectData1)> GetHourglassProjectData(HttpClient client, string jwtToken, HourglassIntegrationEditModel settings)
+    {
+        // Set authorization header for subsequent requests
+        client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", jwtToken.Trim('"'));
+
+        // Get project data from Hourglass
+        var today = DateTime.Now.ToString("yyyy-MM-dd");
+        var dataUrl = settings.HourglassUrl.TrimEnd('/') + $"/api/TimeCapture/GetEmployeeProjectInformation?date={today}";
+        var dataResponse = await client.GetAsync(dataUrl);
+
+        if (!dataResponse.IsSuccessStatusCode)
+        {
+            return (null, new HourglassImportResult
+            {
+                IsSuccess = false,
+                Message = $"Failed to retrieve project data from Hourglass API: {dataResponse.StatusCode}"
+            });
+        }
+
+        var jsonData = await dataResponse.Content.ReadAsStringAsync();
+        var projectData = JsonSerializer.Deserialize<HourglassProjectDataModel[]>(jsonData, new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        });
+        return (projectData, null);
+    }
+    
+    private async Task<int> ImportHourglassProjectsInternal(HourglassProjectDataModel[] projectData)
+    {
+        // Import unique combinations of Client/Project/Activity
+        var uniqueCombinations = projectData
+            .GroupBy(p => new { p.ClientName, p.ProjectName, p.ActivityName })
+            .Select(g => g.First())
+            .ToList();
+
+        int importedCount = 0;
+        foreach (var item in uniqueCombinations)
+        {
+            if (string.IsNullOrWhiteSpace(item.ClientName) ||
+                string.IsNullOrWhiteSpace(item.ProjectName) ||
+                string.IsNullOrWhiteSpace(item.ActivityName))
+            {
+                continue;
+            }
+
+            // Use existing helper methods to create/get entities
+            var dbClient = CaptureHelper.GetDBClient(_dbContext, item.ClientName);
+            var dbProject = CaptureHelper.GetDBProject(_dbContext, dbClient, item.ProjectName);
+            var dbActivity = CaptureHelper.GetDBActivity(_dbContext, dbClient, dbProject, item.ActivityName);
+
+            importedCount++;
+        }
+
+        await _dbContext.SaveChangesAsync();
+        return importedCount;
+    }
+    
 }
