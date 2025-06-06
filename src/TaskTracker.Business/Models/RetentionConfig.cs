@@ -5,6 +5,8 @@ using TaskTracker.Business;
 using TaskTracker.Database;
 using TaskTracker.Database.Model;
 
+namespace TaskTracker.Business.Models;
+
 public static class RetentionConfig
 {
     public static int DatabaseRetentionDays { get; set; }
@@ -45,6 +47,20 @@ public static class RetentionConfig
         updateSetting(dbContext, "ScreenshotRetentionDays", ScreenshotRetentionDays);
         updateSetting(dbContext, "DeleteScreenshots", DeleteScreenshots ? 1 : 0);
         updateSetting(dbContext, "DeleteTimeEntries", DeleteTimeEntries ? 1 : 0);
+        dbContext.SaveChanges();
+    }
+
+    public static void SaveSettingString(TrackerDBContext dbContext, string settingName, string settingValue)
+    {
+        var dbSetting = dbContext.GlobalConfiguration.FirstOrDefault(s =>
+            s.ConfigurationName == settingName
+        );
+        if (dbSetting == null)
+        {
+            dbSetting = new GlobalConfigurationDatabaseModel() { ConfigurationName = settingName, };
+            dbContext.GlobalConfiguration.Add(dbSetting);
+        }
+        dbSetting.ConfigurationValue = settingValue;
         dbContext.SaveChanges();
     }
 

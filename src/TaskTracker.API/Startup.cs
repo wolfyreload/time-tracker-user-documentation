@@ -6,6 +6,7 @@ using Serilog;
 using TaskTracker.API.Middleware;
 using TaskTracker.Business;
 using TaskTracker.Business.Helpers;
+using TaskTracker.Business.Services;
 using TaskTracker.Business.Trackers;
 using TaskTracker.Database;
 

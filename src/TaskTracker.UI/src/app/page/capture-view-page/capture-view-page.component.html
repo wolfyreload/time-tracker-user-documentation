@@ -157,6 +157,11 @@
     (onClosedEvent)="showRetentionSettings = false"
 ></app-retention-settings-edit>
 
+<app-hourglass-integration-edit
+    *ngIf="showHourglassIntegrationSettings"
+    (onClosedEvent)="showHourglassIntegrationSettings = false"
+></app-hourglass-integration-edit>
+
 <p-contextMenu
     [model]="contextMenuItems"
     [target]="taskbarWrapper"

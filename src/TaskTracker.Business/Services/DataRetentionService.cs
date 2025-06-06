@@ -3,7 +3,10 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Serilog;
 using TaskTracker.Business;
+using TaskTracker.Business.Models;
 using TaskTracker.Database;
+
+namespace TaskTracker.Business.Services;
 
 public class DataRetentionService : IHostedService
 {

@@ -38,4 +38,22 @@ public class GlobalConfigurationController : ControllerBase
     {
         _service.UpdateRetentionSettings(model);
     }
+
+    [HttpGet]
+    public HourglassIntegrationEditModel GetHourglassIntegrationSettings()
+    {
+        return _service.GetHourglassIntegrationSettings();
+    }
+
+    [HttpPost]
+    public void UpdateHourglassIntegrationSettings([FromBody] HourglassIntegrationEditModel model)
+    {
+        _service.UpdateHourglassIntegrationSettings(model);
+    }
+
+    [HttpPost]
+    public async Task<HourglassApiTestResult> TestHourglassApiKey([FromBody] HourglassIntegrationEditModel model)
+    {
+        return await _service.TestHourglassApiKey(model.HourglassUrl, model.HourglassApiKey);
+    }
 }

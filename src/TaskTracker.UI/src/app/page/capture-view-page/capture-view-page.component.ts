@@ -22,6 +22,7 @@ import { MenuModule } from 'primeng/menu';
 import { CaptureTaskPreviewComponent } from '../../components/capture-task-preview/capture-task-preview.component';
 import { TaskItemListComponent } from '../../components/task-item-list/task-item-list.component';
 import { RetentionSettingsEditComponent } from 'src/app/components/retention-settings-edit/retention-settings-edit.component';
+import { HourglassIntegrationEditComponent } from '../../components/hourglass-integration-edit/hourglass-integration-edit.component';
 import { ButtonModule } from 'primeng/button';
 
 @Component({
@@ -45,6 +46,7 @@ import { ButtonModule } from 'primeng/button';
         CaptureTaskPreviewComponent,
         TaskItemListComponent,
         RetentionSettingsEditComponent,
+        HourglassIntegrationEditComponent,
         ButtonModule
     ]
 })
@@ -65,6 +67,7 @@ export class CaptureViewPageComponent implements OnInit {
   showExclusionSettings: boolean = false;
   showAutoCaptureSettings: boolean = false;
   showRetentionSettings: boolean = false;
+  showHourglassIntegrationSettings: boolean = false;
   private readonly AUTO_REFRESH_INTERVAL = 30 * 1000;
 
   constructor(
@@ -91,6 +94,10 @@ export class CaptureViewPageComponent implements OnInit {
     {
       label: 'Global Settings',
       command: () => (this.showGlobalSettings = true)
+    },
+    {
+      label: 'Hourglass Integration',
+      command: () => (this.showHourglassIntegrationSettings = true)
     },
     {
       label: 'Retention Settings',

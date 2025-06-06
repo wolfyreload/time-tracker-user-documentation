@@ -1,0 +1,26 @@
+<p-dialog
+    [header]="'Hourglass Integration'"
+    [(visible)]="showDialog"
+    (onHide)="onHideHandler()"
+    styleClass="dialog"
+>
+    <ui-form-wrapper
+        *ngIf="formData"
+        [formInfo]="formInfo"
+        [formData]="formData"
+        (onFormActionClicked)="onFormActionClickedHandler($event)"
+    >
+    </ui-form-wrapper>
+    
+    <div class="test-button-container" *ngIf="formData">
+        <p-button 
+            label="Test Key" 
+            icon="pi pi-check" 
+            [loading]="isTestingApiKey"
+            (onClick)="onTestApiKeyClick()"
+            severity="secondary">
+        </p-button>
+    </div>
+</p-dialog>
+
+<p-toast></p-toast>

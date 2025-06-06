@@ -6,6 +6,7 @@ using Microsoft.AspNetCore;
 using Serilog;
 using TaskTracker.Business;
 using TaskTracker.Business.Helpers;
+using TaskTracker.Business.Models;
 
 namespace TaskTracker.API;
 
