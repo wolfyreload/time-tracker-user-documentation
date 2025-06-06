@@ -28,18 +28,6 @@ public class GlobalConfigurationController : ControllerBase
     }
 
     [HttpGet]
-    public RetentionSettingsEditModel GetRetentionSettings()
-    {
-        return _service.GetRetentionSettings();
-    }
-
-    [HttpPost]
-    public void UpdateRetentionSettings([FromBody] RetentionSettingsEditModel model)
-    {
-        _service.UpdateRetentionSettings(model);
-    }
-
-    [HttpGet]
     public HourglassIntegrationEditModel GetHourglassIntegrationSettings()
     {
         return _service.GetHourglassIntegrationSettings();

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { DialogModule } from 'primeng/dialog';
 import { ReactiveFormsModule } from '@angular/forms';
-import { GlobalConfigurationService } from '../../../modules/client-api/services/global-configuration.service';
+import { RetentionSettingsService } from 'src/modules/client-api/services';
 import { FormWrapperModule, IButtonAction, IControlType, IForm } from '@ui-components/form-wrapper';
 import { NgIf } from '@angular/common';
 import { RetentionSettingsEditModel } from '../../../modules/client-api/models/retention-settings-edit-model';
@@ -49,12 +49,12 @@ export class RetentionSettingsEditComponent implements OnInit {
   formData: RetentionSettingsEditModel | undefined;
 
   constructor(
-    private _globalConfigurationService: GlobalConfigurationService,
+    private _retensionSettingsService: RetentionSettingsService,
     private _messageServiceWrapper: MessageServiceWrapper
   ) {}
 
   ngOnInit(): void {
-    this._globalConfigurationService.GetRetentionSettings().subscribe((settings) => {
+    this._retensionSettingsService.GetRetentionSettings().subscribe((settings) => {
       this.formData = settings;
     });
   }
@@ -64,7 +64,7 @@ export class RetentionSettingsEditComponent implements OnInit {
   }
 
   onFormActionClickedHandler(event: IButtonAction<RetentionSettingsEditModel>) {
-    this._globalConfigurationService.UpdateRetentionSettings(event.formData).subscribe({
+    this._retensionSettingsService.UpdateRetentionSettings(event.formData).subscribe({
       next: () => {
         this._messageServiceWrapper.AddSuccessMessage('Retention settings saved successfully');
         this.onClosedEvent.emit();

@@ -54,6 +54,7 @@ public class Startup
         services.AddScoped<CaptureViewService>();
         services.AddScoped<TimeSummaryService>();
         services.AddScoped<GlobalConfigurationService>();
+        services.AddScoped<RetentionSettingsService>();
         services.AddScoped<ExclusionService>();
         services.AddSingleton<WatcherService>();
         services.AddScoped<AutoCaptureService>();

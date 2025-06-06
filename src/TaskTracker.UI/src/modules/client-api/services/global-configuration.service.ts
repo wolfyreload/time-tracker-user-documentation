@@ -8,7 +8,6 @@ import { Observable as __Observable } from 'rxjs';
 import { map as __map, filter as __filter } from 'rxjs/operators';
 
 import { GlobalConfigurationEditModel } from '../models/global-configuration-edit-model';
-import { RetentionSettingsEditModel } from '../models/retention-settings-edit-model';
 import { HourglassIntegrationEditModel } from '../models/hourglass-integration-edit-model';
 import { HourglassApiTestResult } from '../models/hourglass-api-test-result';
 import { HourglassImportResult } from '../models/hourglass-import-result';
@@ -18,8 +17,6 @@ import { HourglassImportResult } from '../models/hourglass-import-result';
 class GlobalConfigurationService extends __BaseService {
   static readonly GetGlobalConfigurationSettingsPath = '/api/GlobalConfiguration/GetGlobalConfigurationSettings';
   static readonly UpdateGlobalConfigurationSettingsPath = '/api/GlobalConfiguration/UpdateGlobalConfigurationSettings';
-  static readonly GetRetentionSettingsPath = '/api/GlobalConfiguration/GetRetentionSettings';
-  static readonly UpdateRetentionSettingsPath = '/api/GlobalConfiguration/UpdateRetentionSettings';
   static readonly GetHourglassIntegrationSettingsPath = '/api/GlobalConfiguration/GetHourglassIntegrationSettings';
   static readonly UpdateHourglassIntegrationSettingsPath = '/api/GlobalConfiguration/UpdateHourglassIntegrationSettings';
   static readonly TestHourglassApiKeyPath = '/api/GlobalConfiguration/TestHourglassApiKey';
@@ -87,65 +84,6 @@ class GlobalConfigurationService extends __BaseService {
    */
   UpdateGlobalConfigurationSettings(model: GlobalConfigurationEditModel): __Observable<null> {
     return this.UpdateGlobalConfigurationSettingsResponse(model).pipe(
-      __map(_r => _r.body as null)
-    );
-  }
-  GetRetentionSettingsResponse(): __Observable<__StrictHttpResponse<RetentionSettingsEditModel>> {
-    let __params = this.newParams();
-    let __headers = new HttpHeaders();
-    let __body: any = null;
-    let req = new HttpRequest<any>(
-      'GET',
-      this.rootUrl + `/api/GlobalConfiguration/GetRetentionSettings`,
-      __body,
-      {
-        headers: __headers,
-        params: __params,
-        responseType: 'json'
-      });
-
-    return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
-      __map((_r) => {
-        return _r as __StrictHttpResponse<RetentionSettingsEditModel>;
-      })
-    );
-  }  GetRetentionSettings(): __Observable<RetentionSettingsEditModel> {
-    return this.GetRetentionSettingsResponse().pipe(
-      __map(_r => _r.body as RetentionSettingsEditModel)
-    );
-  }
-
-  /**
-   * @param model undefined
-   */
-  UpdateRetentionSettingsResponse(model: RetentionSettingsEditModel): __Observable<__StrictHttpResponse<null>> {
-    let __params = this.newParams();
-    let __headers = new HttpHeaders();
-    let __body: any = null;
-    __body = model;
-    let req = new HttpRequest<any>(
-      'POST',
-      this.rootUrl + `/api/GlobalConfiguration/UpdateRetentionSettings`,
-      __body,
-      {
-        headers: __headers,
-        params: __params,
-        responseType: 'json'
-      });
-
-    return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
-      __map((_r) => {
-        return _r as __StrictHttpResponse<null>;
-      })
-    );
-  }
-  /**
-   * @param model undefined
-   */
-  UpdateRetentionSettings(model: RetentionSettingsEditModel): __Observable<null> {
-    return this.UpdateRetentionSettingsResponse(model).pipe(
       __map(_r => _r.body as null)
     );
   }

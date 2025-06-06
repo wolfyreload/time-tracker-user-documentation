@@ -49,26 +49,6 @@ public class GlobalConfigurationService
         GlobalConfigurationSettings.SaveSettings(_dbContext);
     }
 
-    public RetentionSettingsEditModel GetRetentionSettings()
-    {
-        return new RetentionSettingsEditModel
-        {
-            DatabaseRetentionDays = RetentionConfig.DatabaseRetentionDays,
-            ScreenshotRetentionDays = RetentionConfig.ScreenshotRetentionDays,
-            DeleteScreenshots = RetentionConfig.DeleteScreenshots,
-            DeleteTimeEntries = RetentionConfig.DeleteTimeEntries
-        };
-    }
-
-    public void UpdateRetentionSettings(RetentionSettingsEditModel model)
-    {
-        RetentionConfig.DatabaseRetentionDays = model.DatabaseRetentionDays;
-        RetentionConfig.ScreenshotRetentionDays = model.ScreenshotRetentionDays;
-        RetentionConfig.DeleteScreenshots = model.DeleteScreenshots;
-        RetentionConfig.DeleteTimeEntries = model.DeleteTimeEntries;
-        RetentionConfig.SaveSettings(_dbContext);
-    }
-
     public HourglassIntegrationEditModel GetHourglassIntegrationSettings()
     {
         var enableIntegration = RetentionConfig.GetSettingString("HourglassEnableIntegration", "false");
