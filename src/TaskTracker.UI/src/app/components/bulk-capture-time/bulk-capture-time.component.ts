@@ -14,6 +14,7 @@ import { TimeCaptureBulkItemModel } from '../../../modules/client-api/models/tim
 import { RecentlyCapturedTableComponent } from '../recently-captured-table/recently-captured-table';
 import { ITableRowAction } from '@ui-components/table-wrapper';
 import { RecentlyCapturedListModel } from '../../../modules/client-api/models/recently-captured-list-model';
+import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 
 @Component({
     selector: 'app-bulk-capture-time',
@@ -52,7 +53,8 @@ export class BulkCaptureTimeComponent {
 
   constructor(
     private _captureTimeService: CaptureTimeService,
-    private _bulkCaptureTimeService: CaptureTimeBulkService
+    private _bulkCaptureTimeService: CaptureTimeBulkService,
+    private _messageServiceWrapper: MessageServiceWrapper
   ) {}
 
   ngOnInit(): void {
@@ -118,6 +120,12 @@ export class BulkCaptureTimeComponent {
     };
     this._bulkCaptureTimeService.BulkUpdateTimeCapture(model).subscribe(() => {
       this.updated.emit();
+
+      // Show success toast message
+      const formValues = this.formGroup.value;
+      const ticketPart = formValues.ticketNumber ? `-"${formValues.ticketNumber}"` : '';
+      const message = `Time captured against "${formValues.clientName}"-"${formValues.projectName}"-"${formValues.activityName}"${ticketPart}`;
+      this._messageServiceWrapper.AddSuccessMessage(message);
     });
   }
 

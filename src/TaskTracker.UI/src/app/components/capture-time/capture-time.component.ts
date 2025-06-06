@@ -15,6 +15,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { ITableRowAction } from '@ui-components/table-wrapper';
 import { RecentlyCapturedListModel } from 'src/modules/client-api/models';
 import { RecentlyCapturedTableComponent } from '../recently-captured-table/recently-captured-table';
+import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 
 @Component({
     selector: 'app-capture-time',
@@ -79,7 +80,10 @@ export class CaptureTimeComponent implements OnInit {
     }
   }
 
-  constructor(private _captureTimeService: CaptureTimeService) {}
+  constructor(
+    private _captureTimeService: CaptureTimeService,
+    private _messageServiceWrapper: MessageServiceWrapper
+  ) {}
 
   ngOnInit(): void {
     this.refreshClientProjectActivityList();
@@ -164,6 +168,11 @@ export class CaptureTimeComponent implements OnInit {
     this._captureTimeService.UpdateTimeCapture(model).subscribe(() => {
       this.refreshClientProjectActivityList();
       this.updated.emit();
+
+      // Show success toast message
+      const ticketPart = model.ticketNumber ? `-"${model.ticketNumber}"` : '';
+      const message = `Time captured against "${model.clientName}"-"${model.projectName}"-"${model.activityName}"${ticketPart}`;
+      this._messageServiceWrapper.AddSuccessMessage(message);
     });
   }
 
