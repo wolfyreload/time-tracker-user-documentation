@@ -35,7 +35,7 @@ cd ..
 # Start frontend
 echo "Starting frontend..."
 cd TaskTracker.UI
-pnpm i
+npm i
 npm start &
 FRONTEND_PID=$!
 cd ..
