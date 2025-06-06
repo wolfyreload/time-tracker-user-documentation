@@ -5,6 +5,7 @@ import { GlobalConfigurationService } from '../../../modules/client-api/services
 import { FormWrapperModule, IButtonAction, IControlType, IForm } from '@ui-components/form-wrapper';
 import { NgIf } from '@angular/common';
 import { RetentionSettingsEditModel } from '../../../modules/client-api/models/retention-settings-edit-model';
+import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 
 @Component({
     selector: 'app-retention-settings-edit',
@@ -47,7 +48,10 @@ export class RetentionSettingsEditComponent implements OnInit {
   };
   formData: RetentionSettingsEditModel | undefined;
 
-  constructor(private _globalConfigurationService: GlobalConfigurationService) {}
+  constructor(
+    private _globalConfigurationService: GlobalConfigurationService,
+    private _messageServiceWrapper: MessageServiceWrapper
+  ) {}
 
   ngOnInit(): void {
     this._globalConfigurationService.GetRetentionSettings().subscribe((settings) => {
@@ -60,8 +64,14 @@ export class RetentionSettingsEditComponent implements OnInit {
   }
 
   onFormActionClickedHandler(event: IButtonAction<RetentionSettingsEditModel>) {
-    this._globalConfigurationService.UpdateRetentionSettings(event.formData).subscribe(() => {
-      this.onClosedEvent.emit();
+    this._globalConfigurationService.UpdateRetentionSettings(event.formData).subscribe({
+      next: () => {
+        this._messageServiceWrapper.AddSuccessMessage('Retention settings saved successfully');
+        this.onClosedEvent.emit();
+      },
+      error: (error) => {
+        this._messageServiceWrapper.AddErrorMessage('Failed to save retention settings: ' + error.message);
+      }
     });
   }
 }

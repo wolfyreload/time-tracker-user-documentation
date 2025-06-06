@@ -8,6 +8,7 @@ import { ButtonModule } from 'primeng/button';
 import { GlobalConfigurationEditModel } from '../../../modules/client-api/models/global-configuration-edit-model';
 import { FormWrapperModule, IButtonAction, IControlType, IForm } from '@ui-components/form-wrapper';
 import { NgIf } from '@angular/common';
+import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 
 @Component({
     selector: 'app-global-configuration-edit',
@@ -64,7 +65,10 @@ export class GlobalConfigurationEditComponent implements OnInit {
   };
   formData: GlobalConfigurationEditModel | undefined;
 
-  constructor(private _globalConfigurationService: GlobalConfigurationService) {}
+  constructor(
+    private _globalConfigurationService: GlobalConfigurationService,
+    private _messageServiceWrapper: MessageServiceWrapper
+  ) {}
 
   ngOnInit(): void {
     this._globalConfigurationService.GetGlobalConfigurationSettings().subscribe((settings) => {
@@ -78,8 +82,14 @@ export class GlobalConfigurationEditComponent implements OnInit {
 
   onFormActionClickedHandler(event: IButtonAction<GlobalConfigurationEditModel>) {
     let model = event.formData;
-    this._globalConfigurationService.UpdateGlobalConfigurationSettings(model).subscribe(() => {
-      this.onClosedEvent.emit();
+    this._globalConfigurationService.UpdateGlobalConfigurationSettings(model).subscribe({
+      next: () => {
+        this._messageServiceWrapper.AddSuccessMessage('Global settings saved successfully');
+        this.onClosedEvent.emit();
+      },
+      error: (error) => {
+        this._messageServiceWrapper.AddErrorMessage('Failed to save global settings: ' + error.message);
+      }
     });
   }
 }

@@ -12,6 +12,7 @@ import { NgIf } from '@angular/common';
 import { AutoCaptureService } from '../../../modules/client-api/services/auto-capture.service';
 import { AutoCaptureListModel } from '../../../modules/client-api/models/auto-capture-list-model';
 import { AutoCaptureEditModel } from '../../../modules/client-api/models/auto-capture-edit-model';
+import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 
 @Component({
     selector: 'app-auto-capture-edit',
@@ -64,7 +65,10 @@ export class AutoCaptureEditComponent implements OnInit {
   };
   formData: AutoCaptureEditModel | undefined;
 
-  constructor(private _autoCaptureService: AutoCaptureService) {}
+  constructor(
+    private _autoCaptureService: AutoCaptureService,
+    private _messageServiceWrapper: MessageServiceWrapper
+  ) {}
 
   ngOnInit(): void {
     this.refreshList();
@@ -120,10 +124,16 @@ export class AutoCaptureEditComponent implements OnInit {
         break;
       case 'Save':
         if (!event.formValid) return;
-        this._autoCaptureService.UpdateAutoCaptureItem(event.formData).subscribe(() => {
-          this.formData = undefined;
-          this.refreshList();
-          this.onEditEvent.emit();
+        this._autoCaptureService.UpdateAutoCaptureItem(event.formData).subscribe({
+          next: () => {
+            this._messageServiceWrapper.AddSuccessMessage('Auto capture settings saved successfully');
+            this.formData = undefined;
+            this.refreshList();
+            this.onEditEvent.emit();
+          },
+          error: (error) => {
+            this._messageServiceWrapper.AddErrorMessage('Failed to save auto capture settings: ' + error.message);
+          }
         });
     }
   }

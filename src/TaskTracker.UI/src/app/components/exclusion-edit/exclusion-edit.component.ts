@@ -12,6 +12,7 @@ import {
 import { ExclusionListModel } from '../../../modules/client-api/models/exclusion-list-model';
 import { ExclusionService } from '../../../modules/client-api/services/exclusion.service';
 import { NgIf } from '@angular/common';
+import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 
 @Component({
     selector: 'app-exclusion-edit',
@@ -52,7 +53,10 @@ export class ExclusionEditComponent implements OnInit {
   };
   formData: ExclusionEditModel | undefined;
 
-  constructor(private _exclusionService: ExclusionService) {}
+  constructor(
+    private _exclusionService: ExclusionService,
+    private _messageServiceWrapper: MessageServiceWrapper
+  ) {}
 
   ngOnInit(): void {
     this.refreshList();
@@ -102,9 +106,15 @@ export class ExclusionEditComponent implements OnInit {
         break;
       case 'Save':
         if (!event.formValid) return;
-        this._exclusionService.UpdateExclusion(event.formData).subscribe(() => {
-          this.formData = undefined;
-          this.refreshList();
+        this._exclusionService.UpdateExclusion(event.formData).subscribe({
+          next: () => {
+            this._messageServiceWrapper.AddSuccessMessage('Exclusion settings saved successfully');
+            this.formData = undefined;
+            this.refreshList();
+          },
+          error: (error) => {
+            this._messageServiceWrapper.AddErrorMessage('Failed to save exclusion settings: ' + error.message);
+          }
         });
     }
   }
