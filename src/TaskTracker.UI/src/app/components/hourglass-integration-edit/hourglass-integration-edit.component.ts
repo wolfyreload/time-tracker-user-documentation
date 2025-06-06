@@ -6,8 +6,7 @@ import { FormWrapperModule, IButtonAction, IControlType, IForm } from '@ui-compo
 import { NgIf } from '@angular/common';
 import { HourglassIntegrationEditModel } from '../../../modules/client-api/models/hourglass-integration-edit-model';
 import { ButtonModule } from 'primeng/button';
-import { MessageService } from 'primeng/api';
-import { ToastModule } from 'primeng/toast';
+import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 
 @Component({
     selector: 'app-hourglass-integration-edit',
@@ -18,10 +17,8 @@ import { ToastModule } from 'primeng/toast';
         ReactiveFormsModule,
         FormWrapperModule,
         NgIf,
-        ButtonModule,
-        ToastModule
-    ],
-    providers: [MessageService]
+        ButtonModule
+    ]
 })
 export class HourglassIntegrationEditComponent implements OnInit {
   @Output() onClosedEvent = new EventEmitter<void>();
@@ -56,7 +53,7 @@ export class HourglassIntegrationEditComponent implements OnInit {
 
   constructor(
     private _globalConfigurationService: GlobalConfigurationService,
-    private _messageService: MessageService
+    private _messageServiceWrapper: MessageServiceWrapper
   ) {}
 
   ngOnInit(): void {
@@ -72,11 +69,7 @@ export class HourglassIntegrationEditComponent implements OnInit {
   onFormActionClickedHandler(event: IButtonAction<HourglassIntegrationEditModel>) {
     let model = event.formData;
     this._globalConfigurationService.UpdateHourglassIntegrationSettings(model).subscribe(() => {
-      this._messageService.add({
-        severity: 'success',
-        summary: 'Success',
-        detail: 'Hourglass integration settings saved successfully'
-      });
+      this._messageServiceWrapper.AddSuccessMessage('Hourglass integration settings saved successfully');
       this.onClosedEvent.emit();
     });
   }
@@ -85,11 +78,7 @@ export class HourglassIntegrationEditComponent implements OnInit {
     if (!this.formData) return;
 
     if (!this.formData.hourglassUrl || !this.formData.hourglassApiKey) {
-      this._messageService.add({
-        severity: 'warn',
-        summary: 'Warning',
-        detail: 'Please enter both URL and API Key before testing'
-      });
+      this._messageServiceWrapper.AddWarningMessage('Please enter both URL and API Key before testing');
       return;
     }
 
@@ -98,26 +87,14 @@ export class HourglassIntegrationEditComponent implements OnInit {
       next: (result) => {
         this.isTestingApiKey = false;
         if (result.isSuccess) {
-          this._messageService.add({
-            severity: 'success',
-            summary: 'Success',
-            detail: result.message
-          });
+          this._messageServiceWrapper.AddSuccessMessage(result.message);
         } else {
-          this._messageService.add({
-            severity: 'error',
-            summary: 'Error',
-            detail: result.message
-          });
+          this._messageServiceWrapper.AddErrorMessage(result.message);
         }
       },
       error: (error) => {
         this.isTestingApiKey = false;
-        this._messageService.add({
-          severity: 'error',
-          summary: 'Error',
-          detail: 'Failed to test API key: ' + error.message
-        });
+        this._messageServiceWrapper.AddErrorMessage('Failed to test API key: ' + error.message);
       }
     });
   }
