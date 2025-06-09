@@ -360,39 +360,30 @@ public class HourglassIntegrationService
                 resultsToRemove.Add(row);
                 continue;
             }
-            
+
             var currentHourglassEntry = currentHourglassEntries.FirstOrDefault(p =>
                 p.ClientName == row.ClientName && p.ProjectName == row.ProjectName &&
-                p.ActivityName == row.ActivityName);
+                p.ActivityName == row.ActivityName && p.Comment == row.Comment && p.ExternalReferenceCode == row.ExternalReferenceCode);
 
             if (currentHourglassEntry != null)
             {
                 row.EntryID = currentHourglassEntry.EntryID;
             }
-            
+
             row.AllocationName = matchingHourglassProjectData.AllocationName;
             if (matchingHourglassProjectData.MinimumTime > row.Minutes)
                 row.Minutes = matchingHourglassProjectData.MinimumTime;
             row.Minutes = (row.Minutes / matchingHourglassProjectData.MinimumTimeIncrement) * matchingHourglassProjectData.MinimumTimeIncrement;
             if (!matchingHourglassProjectData.IsBillable)
                 row.Billable = "N";
-        }
-
-        // Remove entries with no matching hourglass data
-        foreach (var row in resultsToRemove)
-        {
-            newHourglassEntries.Remove(row);
-        }
-        
-        // Remove entries where all fields match currentHourglassEntries
-        var alreadyCapturedEntries = new List<HourglassBulkTimeCaptureModel>();
-        foreach (var row in newHourglassEntries)
-        {
+                
+            // Remove entries where all fields match currentHourglassEntries
             if (currentHourglassEntries.Any(c => Equals(c, row)))
-                alreadyCapturedEntries.Add(row);
+                resultsToRemove.Add(row);
         }
 
-        foreach (var row in alreadyCapturedEntries)
+        // Remove entries we don't want to send to hourglass
+        foreach (var row in resultsToRemove)
         {
             newHourglassEntries.Remove(row);
         }

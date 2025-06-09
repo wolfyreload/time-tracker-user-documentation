@@ -17,7 +17,7 @@ public class HourglassBulkTimeCaptureModel
     {
         if (obj == null || GetType() != obj.GetType())
             return false;
-        
+
         var other = (HourglassBulkTimeCaptureModel)obj;
         return EntryID == other.EntryID &&
                ClientName == other.ClientName &&
@@ -35,5 +35,9 @@ public class HourglassBulkTimeCaptureModel
     {
         return HashCode.Combine(EntryID, ClientName, ProjectName, AllocationName,
                HashCode.Combine(ActivityName, Billable, ExternalReferenceCode, Comment, Minutes, IsAfterHours));
+    }
+    public override string ToString()
+    {
+        return $"{ClientName}/{ProjectName}/{ActivityName}/{ExternalReferenceCode}/{Minutes}";
     }
 }

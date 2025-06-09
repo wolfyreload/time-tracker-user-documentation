@@ -22,6 +22,6 @@ public class ScratchPadIntegrationTest : BaseIntegrationTest
     //[Ignore("Comment out to tinker")]
     public void ScratchPad()
     {
-        _service.CaptureHourglassTimeForDay(new DateTime(2025, 6, 6));
+        _service.CaptureHourglassTimeForDay(new DateTime(2025, 6, 9));
     }
 }
