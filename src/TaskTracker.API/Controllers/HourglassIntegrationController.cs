@@ -38,4 +38,11 @@ public class HourglassIntegrationController : ControllerBase
     {
         return await _service.ImportHourglassProjectData();
     }
+
+    [HttpPost]
+    public void CaptureHourglassTimeForDay(string date)
+    {
+        var dataConverted = DateTime.Parse(date);
+        _service.CaptureHourglassTimeForDay(dataConverted);
+    }
 }

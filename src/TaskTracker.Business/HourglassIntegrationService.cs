@@ -1,11 +1,10 @@
+using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using TaskTracker.Business.Helpers;
 using TaskTracker.Business.Model.HourglassIntegration;
 using TaskTracker.Business.Models;
 using TaskTracker.Database;
-using TaskTracker.Database.Model;
-using Microsoft.EntityFrameworkCore;
 using TaskTracker.Business.ExceptionModels;
 
 namespace TaskTracker.Business;
@@ -13,10 +12,12 @@ namespace TaskTracker.Business;
 public class HourglassIntegrationService
 {
     private readonly TrackerDBContext _dbContext;
+    private readonly TimeSummaryService _timeSummaryService;
 
-    public HourglassIntegrationService(TrackerDBContext dbContext)
+    public HourglassIntegrationService(TrackerDBContext dbContext, TimeSummaryService timeSummaryService)
     {
         _dbContext = dbContext;
+        _timeSummaryService = timeSummaryService;
     }
 
     public HourglassIntegrationEditModel GetHourglassIntegrationSettings()
@@ -289,5 +290,137 @@ public class HourglassIntegrationService
         await _dbContext.SaveChangesAsync();
         return importedCount;
     }
+
+    public void CaptureHourglassTimeForDay(DateTime date)
+    {
+        using var client = GetHttpClient();
+        var settings = GetHourglassIntegrationSettings();
+        var jwtToken = GetJwtToken(settings, client).Result;
+
+        var projectData = GetHourglassProjectData(client, jwtToken, settings).Result;
+        var currentHourglassEntries = GetHourglassTimeEntries(client, jwtToken, settings, date);
+        var timeTrackerEntries = GetTimeTrackerEntries(projectData, currentHourglassEntries, date);
+
+        CallHourglassBulkCaptureTime(client, jwtToken, date, settings, timeTrackerEntries);
+    }
+
+
+
+    private HourglassBulkTimeCaptureModel[] GetHourglassTimeEntries(HttpClient client, string jwtToken, HourglassIntegrationEditModel settings, DateTime date)
+    {
+        // Set authorization header for subsequent requests
+        client.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", jwtToken.Trim('"'));
+
+        // Get project data from Hourglass
+        var stringDate = date.ToString("yyyy-MM-dd");
+        var dataUrl = settings.HourglassUrl.TrimEnd('/') + $"/api/BulkTimeCapture/BulkExportTime?date={stringDate}";
+        var dataResponse = client.GetAsync(dataUrl).Result;
+
+        if (!dataResponse.IsSuccessStatusCode)
+        {
+            throw new HourglassApiException($"Failed to retrieve BulkTimeCapture/BulkExportTime from Hourglass API: {dataResponse.StatusCode}");
+        }
+
+        var jsonData = dataResponse.Content.ReadAsStringAsync().Result;
+        var hourglassTimeData = JsonSerializer.Deserialize<HourglassBulkTimeCaptureModel[]>(jsonData, new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        }) ?? [];
+
+        return hourglassTimeData;
+    }
     
+    private HourglassBulkTimeCaptureModel[] GetTimeTrackerEntries(HourglassProjectDataModel[] projectData, HourglassBulkTimeCaptureModel[] currentHourglassEntries, DateTime date)
+    {
+        var timeSummary = _timeSummaryService.GetTimeSummaryForDay(date);
+        // Format the results in the way that hourglass requires it
+        var newHourglassEntries = timeSummary.ItemList.Select(t => new HourglassBulkTimeCaptureModel()
+        {
+            EntryID = 0,
+            ClientName = t.ClientName,
+            ProjectName = t.ProjectName,
+            AllocationName = "",
+            ActivityName = t.ActivityName,
+            Billable = "Y",
+            ExternalReferenceCode = t.TicketNumber,
+            Comment = t.TaskDescription,
+            IsAfterHours = false,
+            Minutes = t.TimeTakenInMinutesRounded
+        }).ToList();
+        
+        var resultsToRemove = new List<HourglassBulkTimeCaptureModel>();
+        foreach (var row in newHourglassEntries)
+        {
+            var matchingHourglassProjectData = projectData.FirstOrDefault(p =>
+                p.ClientName == row.ClientName && p.ProjectName == row.ProjectName &&
+                p.ActivityName == row.ActivityName);
+
+            if (matchingHourglassProjectData == null)
+            {
+                resultsToRemove.Add(row);
+                continue;
+            }
+            
+            var currentHourglassEntry = currentHourglassEntries.FirstOrDefault(p =>
+                p.ClientName == row.ClientName && p.ProjectName == row.ProjectName &&
+                p.ActivityName == row.ActivityName);
+
+            if (currentHourglassEntry != null)
+            {
+                row.EntryID = currentHourglassEntry.EntryID;
+            }
+            
+            row.AllocationName = matchingHourglassProjectData.AllocationName;
+            if (matchingHourglassProjectData.MinimumTime > row.Minutes)
+                row.Minutes = matchingHourglassProjectData.MinimumTime;
+            row.Minutes = (row.Minutes / matchingHourglassProjectData.MinimumTimeIncrement) * matchingHourglassProjectData.MinimumTimeIncrement;
+            if (!matchingHourglassProjectData.IsBillable)
+                row.Billable = "N";
+        }
+
+        // Remove entries with no matching hourglass data
+        foreach (var row in resultsToRemove)
+        {
+            newHourglassEntries.Remove(row);
+        }
+        
+        // Remove entries where all fields match currentHourglassEntries
+        var alreadyCapturedEntries = new List<HourglassBulkTimeCaptureModel>();
+        foreach (var row in newHourglassEntries)
+        {
+            if (currentHourglassEntries.Any(c => Equals(c, row)))
+                alreadyCapturedEntries.Add(row);
+        }
+
+        foreach (var row in alreadyCapturedEntries)
+        {
+            newHourglassEntries.Remove(row);
+        }
+
+        return newHourglassEntries.ToArray();
+    }
+    
+    private void CallHourglassBulkCaptureTime(HttpClient client, string jwtToken, DateTime date, HourglassIntegrationEditModel settings, HourglassBulkTimeCaptureModel[] timeTrackerEntries)
+    {
+        if (timeTrackerEntries.Length == 0)
+            return;
+        
+        var stringDate = date.ToString("yyyy-MM-dd");
+        // Set authorization header for subsequent requests
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", jwtToken.Trim('"'));
+
+        // Get project data from Hourglass
+        var dataUrl = settings.HourglassUrl.TrimEnd('/') + $"/api/BulkTimeCapture/BulkImportTime?date={stringDate}";
+        var messageJson = JsonSerializer.Serialize(timeTrackerEntries);
+        var buffer = Encoding.UTF8.GetBytes(messageJson);
+        var byteContent = new ByteArrayContent(buffer);
+        byteContent.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+        var dataResponse = client.PostAsync(dataUrl, byteContent).Result;
+
+        if (!dataResponse.IsSuccessStatusCode)
+        {
+            var apiErrorMessage = dataResponse.Content.ReadAsStringAsync().Result;
+            throw new HourglassApiException($"Failed to capture time on Hourglass API: {apiErrorMessage}");
+        }
+    }
 }

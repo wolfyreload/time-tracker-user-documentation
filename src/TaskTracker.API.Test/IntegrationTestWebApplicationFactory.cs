@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
+using TaskTracker.Business;
 
 namespace TaskTracker.API.Test;
 
@@ -10,5 +11,6 @@ public class IntegrationTestWebApplicationFactory : WebApplicationFactory<Startu
     {
         // Hardcode the environment to Development
         builder.UseEnvironment("Development");
+
     }
 }

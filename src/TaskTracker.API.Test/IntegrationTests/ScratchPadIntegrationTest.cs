@@ -13,12 +13,15 @@ public class ScratchPadIntegrationTest : BaseIntegrationTest
         BaseSetup();
         var service = _scope.ServiceProvider.GetService<HourglassIntegrationService>();
         _service = service ?? throw new NullReferenceException("Service not found");
+        
+        GlobalConfigurationSettings.RoundByMinutes = 15;
+        GlobalConfigurationSettings.RoundUpMinutes = 7;
     }
 
     [Test]
     //[Ignore("Comment out to tinker")]
     public void ScratchPad()
     {
-        var data = _service.ImportHourglassProjectData().Result;
+        _service.CaptureHourglassTimeForDay(new DateTime(2025, 6, 6));
     }
 }

@@ -18,6 +18,8 @@ import { TimeSummaryService } from '../../../modules/client-api/services/time-su
 import { TimeSummaryListModel } from '../../../modules/client-api/models/time-summary-list-model';
 import { TimeHelpers } from '../../../helpers/time-helpers';
 import { ButtonModule } from 'primeng/button';
+import { HourglassIntegrationService } from '../../../modules/client-api/services/hourglass-integration.service';
+import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 
 @Component({
     selector: 'app-time-summary-day-page',
@@ -45,6 +47,8 @@ export class TimeSummaryDayPageComponent implements OnInit {
   totalHours!: string;
   totalHoursRounded!: string;
   bulkUpdateData: TimeCaptureBulkItemModel | undefined;
+  isHourglassIntegrationEnabled: boolean = false;
+  isCapturingHourglassTime: boolean = false;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
@@ -52,7 +56,9 @@ export class TimeSummaryDayPageComponent implements OnInit {
     private _captureTimeBulkService: CaptureTimeBulkService,
     private _activatedRoute: ActivatedRoute,
     private _router: Router,
-    private _confirmationService: ConfirmationService
+    private _confirmationService: ConfirmationService,
+    private _hourglassIntegrationService: HourglassIntegrationService,
+    private _messageServiceWrapper: MessageServiceWrapper
   ) {
     this.selectedDate = this._activatedRoute.snapshot.params['date'];
     if (this.selectedDate === undefined) {
@@ -70,10 +76,17 @@ export class TimeSummaryDayPageComponent implements OnInit {
       { field: 'timeTakenInHoursRoundedFormat', header: 'Time Taken Round Up' }
     ];
     this.refreshTasks();
+    this.checkHourglassIntegration();
   }
 
   private refreshTasks() {
     this.refreshList();
+  }
+
+  private checkHourglassIntegration() {
+    this._hourglassIntegrationService.GetHourglassIntegrationSettings().subscribe((settings) => {
+      this.isHourglassIntegrationEnabled = settings.enableIntegration;
+    });
   }
 
   private refreshList() {
@@ -145,5 +158,31 @@ export class TimeSummaryDayPageComponent implements OnInit {
     let totalMinutesRoundUp = TimeHelpers.GetTotalMinutesRounded(filteredRows);
     this.totalHours = TimeHelpers.MinutesToHoursFormat(totalMinutes);
     this.totalHoursRounded = TimeHelpers.MinutesToHoursFormat(totalMinutesRoundUp);
+  }
+
+  onCaptureHourglassClick() {
+    if (!this.isHourglassIntegrationEnabled) {
+      this._messageServiceWrapper.AddWarningMessage('Hourglass integration is not enabled');
+      return;
+    }
+
+    this.isCapturingHourglassTime = true;
+    this._hourglassIntegrationService.CaptureHourglassTimeForDay(this.selectedDate).subscribe({
+      next: (result) => {
+        this.isCapturingHourglassTime = false;
+        if (result.isSuccess) {
+          this._messageServiceWrapper.AddSuccessMessage(result.message);
+          if (result.capturedCount > 0) {
+            this.refreshList(); // Refresh the list to show newly captured items
+          }
+        } else {
+          this._messageServiceWrapper.AddErrorMessage(result.message);
+        }
+      },
+      error: (error) => {
+        this.isCapturingHourglassTime = false;
+        this._messageServiceWrapper.AddErrorMessage('Failed to capture Hourglass time: ' + error.message);
+      }
+    });
   }
 }
