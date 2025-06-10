@@ -371,12 +371,10 @@ public class HourglassIntegrationService
             }
 
             row.AllocationName = matchingHourglassProjectData.AllocationName;
-            if (matchingHourglassProjectData.MinimumTime > row.Minutes)
-                row.Minutes = matchingHourglassProjectData.MinimumTime;
-            row.Minutes = (row.Minutes / matchingHourglassProjectData.MinimumTimeIncrement) * matchingHourglassProjectData.MinimumTimeIncrement;
+            row.Minutes = CalculateTaskMinutes(row.Minutes, matchingHourglassProjectData, currentHourglassEntry);
             if (!matchingHourglassProjectData.IsBillable)
                 row.Billable = "N";
-                
+
             // Remove entries where all fields match currentHourglassEntries
             if (currentHourglassEntries.Any(c => Equals(c, row)))
                 resultsToRemove.Add(row);
@@ -390,7 +388,24 @@ public class HourglassIntegrationService
 
         return newHourglassEntries.ToArray();
     }
-    
+
+    private static int CalculateTaskMinutes(int timeTrackerRowMinutes, HourglassProjectDataModel matchingHourglassProjectData, HourglassBulkTimeCaptureModel? currentHourglassEntry)
+    {
+        if (currentHourglassEntry != null && timeTrackerRowMinutes < currentHourglassEntry.Minutes)
+        {
+            // If there is a current entry that is higher than what we have here, use that value
+            timeTrackerRowMinutes = currentHourglassEntry.Minutes;
+        }
+        else
+        {
+            // Round up to the nearest increment
+            if (matchingHourglassProjectData.MinimumTime > timeTrackerRowMinutes)
+                timeTrackerRowMinutes = matchingHourglassProjectData.MinimumTime;
+            timeTrackerRowMinutes = timeTrackerRowMinutes / matchingHourglassProjectData.MinimumTimeIncrement * matchingHourglassProjectData.MinimumTimeIncrement;
+        }
+        return timeTrackerRowMinutes;
+    }
+
     private void CallHourglassBulkCaptureTime(HttpClient client, string jwtToken, DateTime date, HourglassIntegrationEditModel settings, HourglassBulkTimeCaptureModel[] timeTrackerEntries)
     {
         if (timeTrackerEntries.Length == 0)
