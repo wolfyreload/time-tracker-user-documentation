@@ -170,14 +170,10 @@ export class TimeSummaryDayPageComponent implements OnInit {
     this._hourglassIntegrationService.CaptureHourglassTimeForDay(this.selectedDate).subscribe({
       next: (result) => {
         this.isCapturingHourglassTime = false;
-        if (result.isSuccess) {
-          this._messageServiceWrapper.AddSuccessMessage(result.message);
-          if (result.capturedCount > 0) {
-            this.refreshList(); // Refresh the list to show newly captured items
+        if (result) {
+          this._messageServiceWrapper.AddSuccessMessage(result);
+          this.refreshList(); // Refresh the list to show newly captured items
           }
-        } else {
-          this._messageServiceWrapper.AddErrorMessage(result.message);
-        }
       },
       error: (error) => {
         this.isCapturingHourglassTime = false;

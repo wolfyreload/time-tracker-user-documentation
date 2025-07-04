@@ -291,7 +291,7 @@ public class HourglassIntegrationService
         return importedCount;
     }
 
-    public void CaptureHourglassTimeForDay(DateTime date)
+    public string CaptureHourglassTimeForDay(DateTime date)
     {
         using var client = GetHttpClient();
         var settings = GetHourglassIntegrationSettings();
@@ -302,6 +302,7 @@ public class HourglassIntegrationService
         var timeTrackerEntries = GetTimeTrackerEntries(projectData, currentHourglassEntries, date);
 
         CallHourglassBulkCaptureTime(client, jwtToken, date, settings, timeTrackerEntries);
+        return @$"Ignored {timeTrackerEntries.CountNotFoundInHourglass} entries, already captured {timeTrackerEntries.CountAlreadyInHourglass} entries, added/updated {timeTrackerEntries.CountInsertedInHourglass} entries";
     }
 
 
@@ -330,8 +331,11 @@ public class HourglassIntegrationService
         return hourglassTimeData;
     }
     
-    private HourglassBulkTimeCaptureModel[] GetTimeTrackerEntries(HourglassProjectDataModel[] projectData, HourglassBulkTimeCaptureModel[] currentHourglassEntries, DateTime date)
+    private TrimeTrackerEntryModel GetTimeTrackerEntries(HourglassProjectDataModel[] projectData, HourglassBulkTimeCaptureModel[] currentHourglassEntries, DateTime date)
     {
+        var countNotFoundInHourglass = 0;
+        var countAlreadyInHourglass = 0;
+        var countUpdatedInHourglass = 0;
         var timeSummary = _timeSummaryService.GetTimeSummaryForDay(date);
         // Format the results in the way that hourglass requires it
         var newHourglassEntries = timeSummary.ItemList.Select(t => new HourglassBulkTimeCaptureModel()
@@ -357,6 +361,7 @@ public class HourglassIntegrationService
 
             if (matchingHourglassProjectData == null)
             {
+                countNotFoundInHourglass++;
                 resultsToRemove.Add(row);
                 continue;
             }
@@ -383,10 +388,21 @@ public class HourglassIntegrationService
         // Remove entries we don't want to send to hourglass
         foreach (var row in resultsToRemove)
         {
+            countAlreadyInHourglass++;
             newHourglassEntries.Remove(row);
         }
 
-        return newHourglassEntries.ToArray();
+        countUpdatedInHourglass = newHourglassEntries.Count;
+
+        var model = new TrimeTrackerEntryModel()
+        {
+            ModelList = newHourglassEntries.ToArray(),
+            CountNotFoundInHourglass = countNotFoundInHourglass,
+            CountAlreadyInHourglass = countAlreadyInHourglass,
+            CountInsertedInHourglass = countUpdatedInHourglass
+        };
+
+        return model;
     }
 
     private static int CalculateTaskMinutes(int timeTrackerRowMinutes, HourglassProjectDataModel matchingHourglassProjectData, HourglassBulkTimeCaptureModel? currentHourglassEntry)
@@ -406,8 +422,9 @@ public class HourglassIntegrationService
         return timeTrackerRowMinutes;
     }
 
-    private void CallHourglassBulkCaptureTime(HttpClient client, string jwtToken, DateTime date, HourglassIntegrationEditModel settings, HourglassBulkTimeCaptureModel[] timeTrackerEntries)
+    private void CallHourglassBulkCaptureTime(HttpClient client, string jwtToken, DateTime date, HourglassIntegrationEditModel settings, TrimeTrackerEntryModel entryModel)
     {
+        var timeTrackerEntries = entryModel.ModelList;
         if (timeTrackerEntries.Length == 0)
             return;
         

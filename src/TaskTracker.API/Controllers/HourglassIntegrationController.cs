@@ -40,9 +40,10 @@ public class HourglassIntegrationController : ControllerBase
     }
 
     [HttpPost]
-    public void CaptureHourglassTimeForDay(string date)
+    public string CaptureHourglassTimeForDay(string date)
     {
         var dataConverted = DateTime.Parse(date);
-        _service.CaptureHourglassTimeForDay(dataConverted);
+        var results = _service.CaptureHourglassTimeForDay(dataConverted);
+        return results;
     }
 }
