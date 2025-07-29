@@ -30,7 +30,10 @@ export const ERROR_INTERCEPTOR: Provider = {
   providers: [ConfirmationService, MessageService, ERROR_INTERCEPTOR,  provideAnimationsAsync(),
     providePrimeNG({ 
         theme: {
-            preset: Aura
+            preset: Aura,
+            options: { 
+              darkModeSelector: true
+            }
         }
     })],
   exports: [],
