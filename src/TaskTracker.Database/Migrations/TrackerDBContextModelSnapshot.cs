@@ -15,7 +15,7 @@ namespace TaskTracker.Database.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "8.0.8");
+            modelBuilder.HasAnnotation("ProductVersion", "8.0.14");
 
             modelBuilder.Entity("TaskTracker.Database.Model.ActivityDatabaseModel", b =>
                 {
@@ -25,6 +25,9 @@ namespace TaskTracker.Database.Migrations
 
                     b.Property<string>("ActivityName")
                         .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("DateAdded")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("ProjectID")
@@ -109,6 +112,9 @@ namespace TaskTracker.Database.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime>("DateAdded")
+                        .HasColumnType("TEXT");
+
                     b.HasKey("ClientID");
 
                     b.HasIndex("ClientName");
@@ -189,6 +195,9 @@ namespace TaskTracker.Database.Migrations
                     b.Property<int>("ClientID")
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateTime>("DateAdded")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("ProjectName")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -207,6 +216,9 @@ namespace TaskTracker.Database.Migrations
                     b.Property<int>("DescriptionID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("DateAdded")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("Hash")
                         .IsRequired()
@@ -229,6 +241,9 @@ namespace TaskTracker.Database.Migrations
                     b.Property<int>("TicketNumberID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("DateAdded")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("TicketNumber")
                         .IsRequired()

@@ -17,6 +17,7 @@ public class ProjectDatabaseModel
     public int ProjectID { get; set; }
     public int ClientID { get; set; }
     public string ProjectName { get; set; } = null!;
+    public DateTime DateAdded { get; set; } = DateTime.Now;
 
     [ForeignKey((nameof(ClientID)))]
     public virtual ClientDatabaseModel ClientNavigation { get; set; } = null!;

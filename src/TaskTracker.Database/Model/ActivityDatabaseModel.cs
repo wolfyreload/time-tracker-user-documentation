@@ -12,6 +12,7 @@ public class ActivityDatabaseModel
     public int ActivityID { get; set; }
     public int ProjectID { get; set; }
     public string ActivityName { get; set; } = null!;
+    public DateTime DateAdded { get; set; } = DateTime.Now;
 
     [ForeignKey((nameof(ProjectID)))]
     public virtual ProjectDatabaseModel ProjectNavigation { get; set; } = null!;

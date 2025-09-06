@@ -18,4 +18,6 @@ public class TaskDescriptionDatabaseModel
 
     [Required]
     public string TaskDescription { get; set; } = null!;
+
+    public DateTime DateAdded { get; set; } = DateTime.Now;
 }

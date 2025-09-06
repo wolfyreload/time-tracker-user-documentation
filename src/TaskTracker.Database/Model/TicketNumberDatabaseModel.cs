@@ -13,4 +13,6 @@ public class TicketNumberDatabaseModel
 
     [Required]
     public string TicketNumber { get; set; } = null!;
+
+    public DateTime DateAdded { get; set; } = DateTime.Now;
 }
