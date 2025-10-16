@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build --configuration production --optimization --output-hashing bundles --extract-licenses --subresource-integrity --output-path ../TaskTracker.API/ClientApp/dist",
     "build:prod": "ng build --configuration production --optimization --output-hashing bundles --extract-licenses --subresource-integrity",
     "format": "prettier --config .prettierrc src/**/*.{ts,css,html} --write",
     "format:api-prettier": "prettier --config .prettierrc src/modules/client-api/*.ts --write",

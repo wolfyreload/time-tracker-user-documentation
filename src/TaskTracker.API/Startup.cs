@@ -83,7 +83,7 @@ public class Startup
 
         services.AddSpaStaticFiles(configuration =>
         {
-            configuration.RootPath = "ClientApp";
+            configuration.RootPath = "ClientApp/dist/browser";
         });
     }
 
@@ -151,7 +151,7 @@ public class Startup
 
         app.UseSpa(spa =>
         {
-            spa.Options.SourcePath = "ClientApp";
+            spa.Options.SourcePath = "ClientApp/dist/browser";
         });
 
         var watcherService = app.ApplicationServices.GetService<WatcherService>()!;
