@@ -81,11 +81,21 @@ public static class CaptureHelper
         var windowTitle = captureModel.WindowInformation.WindowTitle;
         var dbExclusionList = dbContext.Exclusion.ToArray();
         var dbExclude = dbExclusionList.FirstOrDefault(e =>
-            applicationPath.Contains(
-                e.ApplicationNameLike,
-                StringComparison.InvariantCultureIgnoreCase
-            ) && windowTitle.Contains(e.WindowNameLike, StringComparison.InvariantCultureIgnoreCase)
-        );
+        {
+            // At least one field must be specified
+            if (string.IsNullOrEmpty(e.ApplicationNameLike) && string.IsNullOrEmpty(e.WindowNameLike))
+                return false;
+
+            // Check ApplicationNameLike if specified
+            bool applicationMatches = string.IsNullOrEmpty(e.ApplicationNameLike) ||
+                applicationPath.Contains(e.ApplicationNameLike, StringComparison.InvariantCultureIgnoreCase);
+
+            // Check WindowNameLike if specified
+            bool windowMatches = string.IsNullOrEmpty(e.WindowNameLike) ||
+                windowTitle.Contains(e.WindowNameLike, StringComparison.InvariantCultureIgnoreCase);
+
+            return applicationMatches && windowMatches;
+        });
         if (dbExclude == null)
             return;
 
