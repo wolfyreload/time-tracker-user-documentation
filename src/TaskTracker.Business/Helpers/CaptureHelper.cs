@@ -20,7 +20,7 @@ public static class CaptureHelper
         {
             removeSensitiveCaptureInformation(dbContext, captureModel);
 
-            autoCaptureTime(dbContext, captureModel);
+            AutoCaptureTime(dbContext, captureModel);
 
             var dbApplication = getDBApplication(
                 dbContext,
@@ -97,17 +97,27 @@ public static class CaptureHelper
             captureModel.WindowInformation.WindowTitle = "HIDDEN";
     }
 
-    private static void autoCaptureTime(TrackerDBContext dbContext, TimeCaptureModel captureModel)
+    internal static void AutoCaptureTime(TrackerDBContext dbContext, TimeCaptureModel captureModel)
     {
         var autoCaptureList = dbContext.AutoCaptureTemplate.ToArray();
         var applicationPath = captureModel.WindowInformation.ApplicationPath;
         var windowTitle = captureModel.WindowInformation.WindowTitle;
         var dbAutoCapture = autoCaptureList.FirstOrDefault(e =>
-            applicationPath.Contains(
-                e.ApplicationNameLike,
-                StringComparison.InvariantCultureIgnoreCase
-            ) && windowTitle.Contains(e.WindowNameLike, StringComparison.InvariantCultureIgnoreCase)
-        );
+        {
+            // At least one field must be specified
+            if (string.IsNullOrEmpty(e.ApplicationNameLike) && string.IsNullOrEmpty(e.WindowNameLike))
+                return false;
+
+            // Check ApplicationNameLike if specified
+            bool applicationMatches = string.IsNullOrEmpty(e.ApplicationNameLike) ||
+                applicationPath.Contains(e.ApplicationNameLike, StringComparison.InvariantCultureIgnoreCase);
+
+            // Check WindowNameLike if specified
+            bool windowMatches = string.IsNullOrEmpty(e.WindowNameLike) ||
+                windowTitle.Contains(e.WindowNameLike, StringComparison.InvariantCultureIgnoreCase);
+
+            return applicationMatches && windowMatches;
+        });
 
         if (dbAutoCapture != null)
         {
