@@ -356,8 +356,8 @@ public class HourglassIntegrationService
         foreach (var row in newHourglassEntries)
         {
             var matchingHourglassProjectData = projectData.FirstOrDefault(p =>
-                p.ClientName == row.ClientName && p.ProjectName == row.ProjectName &&
-                p.ActivityName == row.ActivityName);
+                p.ClientName.Trim() == row.ClientName.Trim() && p.ProjectName.Trim() == row.ProjectName.Trim() &&
+                p.ActivityName.Trim() == row.ActivityName.Trim());
 
             if (matchingHourglassProjectData == null)
             {

@@ -15,4 +15,9 @@ public class HourglassProjectDataModel
     public int MinimumTimeIncrement { get; set; }
     public bool IsBillable { get; set; }
     public bool IsAfterHoursAvailable { get; set; }
+    
+    public override string ToString()
+    {
+        return $"{ClientName}/{ProjectName}/{ActivityName}";
+    }
 }
