@@ -8,7 +8,7 @@ import { formatDate, NgForOf, NgIf } from '@angular/common';
 import { interval } from 'rxjs';
 import { DateHelpers } from '../../../helpers/date-helpers';
 import { ToolbarModule } from 'primeng/toolbar';
-import { CalendarModule } from 'primeng/calendar';
+import { DatePickerModule } from 'primeng/datepicker';
 import { FormsModule } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { CaptureTimeComponent } from '../../components/capture-time/capture-time.component';
@@ -31,7 +31,7 @@ import { ButtonModule } from 'primeng/button';
     styleUrls: ['./capture-view-page.component.css'],
     imports: [
         ToolbarModule,
-        CalendarModule,
+        DatePickerModule,
         FormsModule,
         NgIf,
         InputTextModule,

@@ -14,13 +14,18 @@
     "sourceMap": true,
     "declaration": false,
     "experimentalDecorators": true,
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "importHelpers": true,
     "target": "es2022",
     "module": "es2022",
-    "lib": ["es2022", "dom"],
+    "lib": [
+      "es2022",
+      "dom"
+    ],
     "paths": {
-      "@ui-components/*": ["src/modules/ui-components/*"]
+      "@ui-components/*": [
+        "src/modules/ui-components/*"
+      ]
     }
   },
   "angularCompilerOptions": {

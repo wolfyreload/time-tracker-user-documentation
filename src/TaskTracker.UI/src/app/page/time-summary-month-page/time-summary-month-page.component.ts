@@ -4,7 +4,7 @@ import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { formatDate, NgForOf } from '@angular/common';
 import { ToolbarModule } from 'primeng/toolbar';
-import { CalendarModule } from 'primeng/calendar';
+import { DatePickerModule } from 'primeng/datepicker';
 import { FormsModule } from '@angular/forms';
 import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
@@ -17,7 +17,7 @@ import { ButtonModule } from 'primeng/button';
     selector: 'app-time-summary-month-page',
     templateUrl: './time-summary-month-page.component.html',
     styleUrls: ['./time-summary-month-page.component.css'],
-    imports: [ToolbarModule, CalendarModule, FormsModule, CardModule, TableModule, NgForOf, ButtonModule]
+    imports: [ToolbarModule, DatePickerModule, FormsModule, CardModule, TableModule, NgForOf, ButtonModule]
 })
 export class TimeSummaryMonthPageComponent implements OnInit {
   items!: TimeSummaryListModel[];
