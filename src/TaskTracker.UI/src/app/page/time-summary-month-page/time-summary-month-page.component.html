@@ -1,22 +1,22 @@
 <p-toolbar>
     <div class="p-toolbar-group-left">
-        <p-calendar
+        <p-datepicker
             [(ngModel)]="startDate"
             [style.width]="'100px'"
             dateFormat="yy-mm-dd"
             dataType="string"
             (onClose)="calendarChangeEventHandler()"
         >
-        </p-calendar>
+        </p-datepicker>
 
-        <p-calendar
+        <p-datepicker
             [(ngModel)]="endDate"
             [style.width]="'100px'"
             dateFormat="yy-mm-dd"
             dataType="string"
             (onClose)="calendarChangeEventHandler()"
         >
-        </p-calendar>
+        </p-datepicker>
     </div>
     <div class="p-toolbar-group-right">
         <p-button label="Back" (onClick)="backEventHandler()"></p-button>

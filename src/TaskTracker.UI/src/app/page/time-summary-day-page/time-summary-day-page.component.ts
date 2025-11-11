@@ -4,7 +4,7 @@ import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { formatDate, NgForOf, NgIf } from '@angular/common';
 import { ToolbarModule } from 'primeng/toolbar';
-import { CalendarModule } from 'primeng/calendar';
+import { DatePickerModule } from 'primeng/datepicker';
 import { FormsModule } from '@angular/forms';
 import { CardModule } from 'primeng/card';
 import { TableModule } from 'primeng/table';
@@ -27,7 +27,7 @@ import { MessageServiceWrapper } from '../../services/message-service-wrapper.se
     styleUrls: ['./time-summary-day-page.component.css'],
     imports: [
         ToolbarModule,
-        CalendarModule,
+        DatePickerModule,
         FormsModule,
         CardModule,
         TableModule,
