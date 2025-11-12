@@ -327,6 +327,15 @@ public class HourglassIntegrationService
         {
             PropertyNameCaseInsensitive = true
         }) ?? [];
+        
+        foreach (var item in hourglassTimeData)
+        {
+            item.ClientName = item.ClientName.Trim();
+            item.ProjectName = item.ProjectName.Trim();
+            item.ActivityName = item.ActivityName.Trim();
+            item.ExternalReferenceCode = item.ExternalReferenceCode.Trim();
+            item.Comment = item.Comment.Trim();
+        }
 
         return hourglassTimeData;
     }
@@ -341,13 +350,13 @@ public class HourglassIntegrationService
         var newHourglassEntries = timeSummary.ItemList.Select(t => new HourglassBulkTimeCaptureModel()
         {
             EntryID = 0,
-            ClientName = t.ClientName,
-            ProjectName = t.ProjectName,
+            ClientName = t.ClientName.Trim(),
+            ProjectName = t.ProjectName.Trim(),
             AllocationName = "",
-            ActivityName = t.ActivityName,
+            ActivityName = t.ActivityName.Trim(),
             Billable = "Y",
-            ExternalReferenceCode = t.TicketNumber,
-            Comment = t.TaskDescription,
+            ExternalReferenceCode = t.TicketNumber.Trim(),
+            Comment = t.TaskDescription.Trim(),
             IsAfterHours = false,
             Minutes = t.TimeTakenInMinutesRounded
         }).ToList();
@@ -367,8 +376,8 @@ public class HourglassIntegrationService
             }
 
             var currentHourglassEntry = currentHourglassEntries.FirstOrDefault(p =>
-                p.ClientName == row.ClientName && p.ProjectName == row.ProjectName &&
-                p.ActivityName == row.ActivityName && p.Comment == row.Comment && p.ExternalReferenceCode == row.ExternalReferenceCode);
+                p.ClientName.Trim() == row.ClientName.Trim() && p.ProjectName.Trim() == row.ProjectName.Trim() &&
+                p.ActivityName.Trim() == row.ActivityName.Trim() && p.Comment.Trim() == row.Comment.Trim() && p.ExternalReferenceCode.Trim() == row.ExternalReferenceCode.Trim());
 
             if (currentHourglassEntry != null)
             {
