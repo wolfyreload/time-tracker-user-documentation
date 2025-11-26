@@ -1,14 +1,38 @@
-#!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
+# Get the repository root directory
+REPO_ROOT=$(git rev-parse --show-toplevel)
 
-# Format frontend code
-cd ./src/TaskTracker.UI/
-npm run format
+# Check if there are any staged files
+STAGED_FILES=$(git diff --cached --name-only)
+if [ -z "$STAGED_FILES" ]; then
+  echo "ℹ️  No staged files to format"
+  exit 0
+fi
 
-# Format backend code
-cd ../
-dotnet tool restore
-dotnet csharpier ./
+# Check for frontend files (TypeScript, CSS, HTML)
+FRONTEND_FILES=$(echo "$STAGED_FILES" | grep -E '\.(ts|css|html)$' | grep "src/TaskTracker.UI" || true)
+if [ -n "$FRONTEND_FILES" ]; then
+  echo "🎨 Formatting frontend code with Prettier..."
+  cd "$REPO_ROOT/src/TaskTracker.UI"
+  npm run format
+fi
 
-# re-index the staged files
-git diff --name-only --cached | xargs -l git add
+# Check for backend files (C#)
+BACKEND_FILES=$(echo "$STAGED_FILES" | grep -E '\.cs$' || true)
+if [ -n "$BACKEND_FILES" ]; then
+  echo "🎨 Formatting backend code with CSharpier..."
+  cd "$REPO_ROOT/src"
+  dotnet tool restore
+  dotnet csharpier "$REPO_ROOT"
+fi
+
+# Re-index the staged files that were modified
+if [ -n "$FRONTEND_FILES" ] || [ -n "$BACKEND_FILES" ]; then
+  echo "📝 Re-staging formatted files..."
+  git diff --name-only --cached | while read -r file; do
+    if [ -f "$file" ]; then
+      git add "$file"
+    fi
+  done
+fi
+
+echo "✅ Pre-commit formatting complete!"

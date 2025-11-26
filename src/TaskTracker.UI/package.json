@@ -10,7 +10,7 @@
     "format:api-prettier": "prettier --config .prettierrc src/modules/client-api/*.ts --write",
     "ng-swagger-gen": "ng-swagger-gen",
     "generate-api": "npm run ng-swagger-gen && npm run format:api-prettier",
-    "prepare": "cd ../../ && husky install ./src/TaskTracker.UI/.husky"
+    "prepare": "cd ../../ && husky ./src/TaskTracker.UI/.husky"
   },
   "private": true,
   "dependencies": {
@@ -36,7 +36,7 @@
     "@angular/build": "^20.3.9",
     "@angular/cli": "~20.3.9",
     "@angular/compiler-cli": "^20.3.10",
-    "husky": "9.1.5",
+    "husky": "^9.1.7",
     "ng-swagger-gen": "^2.3.1",
     "prettier": "3.5.3",
     "typescript": "~5.9.3"
