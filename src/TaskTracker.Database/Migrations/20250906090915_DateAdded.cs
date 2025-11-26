@@ -16,59 +16,54 @@ namespace TaskTracker.Database.Migrations
                 table: "TicketNumber",
                 type: "TEXT",
                 nullable: false,
-                defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified));
+                defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+            );
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "DateAdded",
                 table: "TaskDescription",
                 type: "TEXT",
                 nullable: false,
-                defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified));
+                defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+            );
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "DateAdded",
                 table: "Project",
                 type: "TEXT",
                 nullable: false,
-                defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified));
+                defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+            );
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "DateAdded",
                 table: "Client",
                 type: "TEXT",
                 nullable: false,
-                defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified));
+                defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+            );
 
             migrationBuilder.AddColumn<DateTime>(
                 name: "DateAdded",
                 table: "Activity",
                 type: "TEXT",
                 nullable: false,
-                defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified));
+                defaultValue: new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+            );
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropColumn(
-                name: "DateAdded",
-                table: "TicketNumber");
+            migrationBuilder.DropColumn(name: "DateAdded", table: "TicketNumber");
 
-            migrationBuilder.DropColumn(
-                name: "DateAdded",
-                table: "TaskDescription");
+            migrationBuilder.DropColumn(name: "DateAdded", table: "TaskDescription");
 
-            migrationBuilder.DropColumn(
-                name: "DateAdded",
-                table: "Project");
+            migrationBuilder.DropColumn(name: "DateAdded", table: "Project");
 
-            migrationBuilder.DropColumn(
-                name: "DateAdded",
-                table: "Client");
+            migrationBuilder.DropColumn(name: "DateAdded", table: "Client");
 
-            migrationBuilder.DropColumn(
-                name: "DateAdded",
-                table: "Activity");
+            migrationBuilder.DropColumn(name: "DateAdded", table: "Activity");
         }
     }
 }

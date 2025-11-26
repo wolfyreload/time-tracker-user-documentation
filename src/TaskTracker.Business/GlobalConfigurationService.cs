@@ -43,6 +43,4 @@ public class GlobalConfigurationService
         AutoStartHelper.SetAutoStart(model.IsAutoStartEnabled);
         GlobalConfigurationSettings.SaveSettings(_dbContext);
     }
-
-
 }

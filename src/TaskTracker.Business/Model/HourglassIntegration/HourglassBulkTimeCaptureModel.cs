@@ -19,23 +19,36 @@ public class HourglassBulkTimeCaptureModel
             return false;
 
         var other = (HourglassBulkTimeCaptureModel)obj;
-        return EntryID == other.EntryID &&
-               ClientName == other.ClientName &&
-               ProjectName == other.ProjectName &&
-               AllocationName == other.AllocationName &&
-               ActivityName == other.ActivityName &&
-               Billable == other.Billable &&
-               ExternalReferenceCode == other.ExternalReferenceCode &&
-               Comment == other.Comment &&
-               Minutes == other.Minutes &&
-               IsAfterHours == other.IsAfterHours;
+        return EntryID == other.EntryID
+            && ClientName == other.ClientName
+            && ProjectName == other.ProjectName
+            && AllocationName == other.AllocationName
+            && ActivityName == other.ActivityName
+            && Billable == other.Billable
+            && ExternalReferenceCode == other.ExternalReferenceCode
+            && Comment == other.Comment
+            && Minutes == other.Minutes
+            && IsAfterHours == other.IsAfterHours;
     }
 
     public override int GetHashCode()
     {
-        return HashCode.Combine(EntryID, ClientName, ProjectName, AllocationName,
-               HashCode.Combine(ActivityName, Billable, ExternalReferenceCode, Comment, Minutes, IsAfterHours));
+        return HashCode.Combine(
+            EntryID,
+            ClientName,
+            ProjectName,
+            AllocationName,
+            HashCode.Combine(
+                ActivityName,
+                Billable,
+                ExternalReferenceCode,
+                Comment,
+                Minutes,
+                IsAfterHours
+            )
+        );
     }
+
     public override string ToString()
     {
         return $"{ClientName}/{ProjectName}/{ActivityName}/{ExternalReferenceCode}/{Minutes}";

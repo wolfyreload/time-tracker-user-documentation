@@ -101,8 +101,10 @@ public class WatcherService : IDisposable
 
         // Always capture the current window information
         var windowInformation = windowTracker.GetWindowInformation();
-        Log.Information($"Capturing current window title: '{windowInformation.WindowTitle}' and current application: '{windowInformation.ApplicationPath}'");
-        
+        Log.Information(
+            $"Capturing current window title: '{windowInformation.WindowTitle}' and current application: '{windowInformation.ApplicationPath}'"
+        );
+
         captureID = captureCurrentWindowInfo(windowInformation);
         Log.Information($"Captured ID: {captureID}");
 
@@ -111,16 +113,14 @@ public class WatcherService : IDisposable
         return captureID;
     }
 
-    private long captureIdleTime(
-        IWindowTracker windowTracker
-    )
+    private long captureIdleTime(IWindowTracker windowTracker)
     {
         using var scope = _scopeFactory.CreateScope();
         using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
         var endTime = DateTime.Now;
-        
+
         var windowInformation = windowTracker.GetWindowInformation();
-        
+
         if (string.IsNullOrWhiteSpace(windowInformation.WindowTitle))
         {
             windowInformation.WindowTitle = "IDLE";
@@ -150,7 +150,14 @@ public class WatcherService : IDisposable
         using var dbContext = scope.ServiceProvider.GetService<TrackerDBContext>()!;
         var endTime = DateTime.Now;
         // Truncate seconds and milliseconds
-        endTime = new DateTime(endTime.Year, endTime.Month, endTime.Day, endTime.Hour, endTime.Minute, 0);
+        endTime = new DateTime(
+            endTime.Year,
+            endTime.Month,
+            endTime.Day,
+            endTime.Hour,
+            endTime.Minute,
+            0
+        );
 
         var captureModel = new TimeCaptureModel()
         {
@@ -206,12 +213,12 @@ public class WatcherService : IDisposable
         var lastCapturedValue = dbContext
             .TimeCapture.OrderByDescending(t => t.TimeCaptureID)
             .FirstOrDefault();
-            
+
         // If no entries exist, create a dummy initial entry
         if (lastCapturedValue == null)
         {
             var now = DateTime.Now;
-             // Truncate seconds and milliseconds
+            // Truncate seconds and milliseconds
             now = new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, 0);
             // Create dummy window and application entries
             var dummyWindow = new WindowInformationDatabaseModel
@@ -220,7 +227,7 @@ public class WatcherService : IDisposable
                 WindowName = "First Entry"
             };
             dbContext.WindowInformation.Add(dummyWindow);
-            
+
             var dummyApp = new ApplicationInformationDatabaseModel
             {
                 Hash = "initial",
@@ -228,7 +235,7 @@ public class WatcherService : IDisposable
                 ApplicationPath = "First Entry"
             };
             dbContext.ApplicationInformation.Add(dummyApp);
-            
+
             // Create dummy task description and ticket
             var dummyDesc = new TaskDescriptionDatabaseModel
             {
@@ -236,16 +243,13 @@ public class WatcherService : IDisposable
                 TaskDescription = "First Entry"
             };
             dbContext.TaskDescription.Add(dummyDesc);
-            
-            var dummyTicket = new TicketNumberDatabaseModel
-            {
-                TicketNumber = "First Entry"
-            };
+
+            var dummyTicket = new TicketNumberDatabaseModel { TicketNumber = "First Entry" };
             dbContext.TicketNumber.Add(dummyTicket);
-            
+
             // Save to get IDs
             dbContext.SaveChanges();
-            
+
             // Create initial time capture entry
             var initialEntry = new TimeCaptureDatabaseModel
             {
@@ -258,10 +262,10 @@ public class WatcherService : IDisposable
             };
             dbContext.TimeCapture.Add(initialEntry);
             dbContext.SaveChanges();
-            
+
             return now;
         }
-        
+
         return lastCapturedValue.EndTime;
     }
 }

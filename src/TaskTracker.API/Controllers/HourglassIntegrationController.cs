@@ -28,7 +28,9 @@ public class HourglassIntegrationController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<HourglassApiTestResult> TestHourglassApiKey([FromBody] HourglassIntegrationEditModel model)
+    public async Task<HourglassApiTestResult> TestHourglassApiKey(
+        [FromBody] HourglassIntegrationEditModel model
+    )
     {
         return await _service.TestHourglassApiKey(model.HourglassUrl, model.HourglassApiKey);
     }

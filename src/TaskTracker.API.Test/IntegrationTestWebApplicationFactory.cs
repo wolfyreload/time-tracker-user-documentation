@@ -11,6 +11,5 @@ public class IntegrationTestWebApplicationFactory : WebApplicationFactory<Startu
     {
         // Hardcode the environment to Development
         builder.UseEnvironment("Development");
-
     }
 }

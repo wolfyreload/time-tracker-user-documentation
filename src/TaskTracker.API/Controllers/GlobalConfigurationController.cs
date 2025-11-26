@@ -26,6 +26,4 @@ public class GlobalConfigurationController : ControllerBase
     {
         _service.UpdateGlobalConfigurationSettings(model);
     }
-
-
 }

@@ -94,70 +94,95 @@ public class DataRetentionService : IHostedService
     private static void CleanupOrphanedRecords(TrackerDBContext dbContext, DateTime cutoffDate)
     {
         // Clean up TaskDescriptions that are not linked to any TimeCapture entries and are older than cutoff date
-        var orphanedTaskDescriptions = dbContext.TaskDescription
-            .Where(td => td.DateAdded < cutoffDate &&
-                        !dbContext.TimeCapture.Any(tc => tc.DescriptionID == td.DescriptionID) &&
-                        !dbContext.AutoCaptureTemplate.Any(act => act.DescriptionID == td.DescriptionID))
+        var orphanedTaskDescriptions = dbContext
+            .TaskDescription.Where(td =>
+                td.DateAdded < cutoffDate
+                && !dbContext.TimeCapture.Any(tc => tc.DescriptionID == td.DescriptionID)
+                && !dbContext.AutoCaptureTemplate.Any(act => act.DescriptionID == td.DescriptionID)
+            )
             .ToList();
 
         if (orphanedTaskDescriptions.Any())
         {
-            Log.Information("Deleting {Count} orphaned task descriptions older than {CutoffDate}",
-                orphanedTaskDescriptions.Count, cutoffDate);
+            Log.Information(
+                "Deleting {Count} orphaned task descriptions older than {CutoffDate}",
+                orphanedTaskDescriptions.Count,
+                cutoffDate
+            );
             dbContext.TaskDescription.RemoveRange(orphanedTaskDescriptions);
         }
 
         // Clean up TicketNumbers that are not linked to any TimeCapture entries and are older than cutoff date
-        var orphanedTicketNumbers = dbContext.TicketNumber
-            .Where(tn => tn.DateAdded < cutoffDate &&
-                        !dbContext.TimeCapture.Any(tc => tc.TicketNumberID == tn.TicketNumberID) &&
-                        !dbContext.AutoCaptureTemplate.Any(act => act.TicketNumberID == tn.TicketNumberID))
+        var orphanedTicketNumbers = dbContext
+            .TicketNumber.Where(tn =>
+                tn.DateAdded < cutoffDate
+                && !dbContext.TimeCapture.Any(tc => tc.TicketNumberID == tn.TicketNumberID)
+                && !dbContext.AutoCaptureTemplate.Any(act =>
+                    act.TicketNumberID == tn.TicketNumberID
+                )
+            )
             .ToList();
 
         if (orphanedTicketNumbers.Any())
         {
-            Log.Information("Deleting {Count} orphaned ticket numbers older than {CutoffDate}",
-                orphanedTicketNumbers.Count, cutoffDate);
+            Log.Information(
+                "Deleting {Count} orphaned ticket numbers older than {CutoffDate}",
+                orphanedTicketNumbers.Count,
+                cutoffDate
+            );
             dbContext.TicketNumber.RemoveRange(orphanedTicketNumbers);
         }
 
         // Clean up Activities that are not linked to any TimeCapture entries and are older than cutoff date
-        var orphanedActivities = dbContext.Activity
-            .Where(a => a.DateAdded < cutoffDate &&
-                       !dbContext.TimeCapture.Any(tc => tc.ActivityID == a.ActivityID) &&
-                       !dbContext.AutoCaptureTemplate.Any(act => act.ActivityID == a.ActivityID))
+        var orphanedActivities = dbContext
+            .Activity.Where(a =>
+                a.DateAdded < cutoffDate
+                && !dbContext.TimeCapture.Any(tc => tc.ActivityID == a.ActivityID)
+                && !dbContext.AutoCaptureTemplate.Any(act => act.ActivityID == a.ActivityID)
+            )
             .ToList();
 
         if (orphanedActivities.Any())
         {
-            Log.Information("Deleting {Count} orphaned activities older than {CutoffDate}",
-                orphanedActivities.Count, cutoffDate);
+            Log.Information(
+                "Deleting {Count} orphaned activities older than {CutoffDate}",
+                orphanedActivities.Count,
+                cutoffDate
+            );
             dbContext.Activity.RemoveRange(orphanedActivities);
         }
 
         // Clean up Projects that don't have any Activities and are older than cutoff date
-        var orphanedProjects = dbContext.Project
-            .Where(p => p.DateAdded < cutoffDate &&
-                       !dbContext.Activity.Any(a => a.ProjectID == p.ProjectID))
+        var orphanedProjects = dbContext
+            .Project.Where(p =>
+                p.DateAdded < cutoffDate && !dbContext.Activity.Any(a => a.ProjectID == p.ProjectID)
+            )
             .ToList();
 
         if (orphanedProjects.Any())
         {
-            Log.Information("Deleting {Count} orphaned projects older than {CutoffDate}",
-                orphanedProjects.Count, cutoffDate);
+            Log.Information(
+                "Deleting {Count} orphaned projects older than {CutoffDate}",
+                orphanedProjects.Count,
+                cutoffDate
+            );
             dbContext.Project.RemoveRange(orphanedProjects);
         }
 
         // Clean up Clients that don't have any Projects and are older than cutoff date
-        var orphanedClients = dbContext.Client
-            .Where(c => c.DateAdded < cutoffDate &&
-                       !dbContext.Project.Any(p => p.ClientID == c.ClientID))
+        var orphanedClients = dbContext
+            .Client.Where(c =>
+                c.DateAdded < cutoffDate && !dbContext.Project.Any(p => p.ClientID == c.ClientID)
+            )
             .ToList();
 
         if (orphanedClients.Any())
         {
-            Log.Information("Deleting {Count} orphaned clients older than {CutoffDate}",
-                orphanedClients.Count, cutoffDate);
+            Log.Information(
+                "Deleting {Count} orphaned clients older than {CutoffDate}",
+                orphanedClients.Count,
+                cutoffDate
+            );
             dbContext.Client.RemoveRange(orphanedClients);
         }
     }

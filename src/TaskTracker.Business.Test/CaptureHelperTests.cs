@@ -22,7 +22,7 @@ public class CaptureHelperTests
     {
         // Arrange
         using var dbContext = CreateInMemoryDbContext();
-        
+
         var captureModel = new TimeCaptureModel
         {
             WindowInformation = new WindowInformationModel
@@ -46,7 +46,7 @@ public class CaptureHelperTests
     {
         // Arrange
         using var dbContext = CreateInMemoryDbContext();
-        
+
         // Create test data
         var activity = new ActivityDatabaseModel
         {
@@ -119,7 +119,7 @@ public class CaptureHelperTests
     {
         // Arrange
         using var dbContext = CreateInMemoryDbContext();
-        
+
         var activity = new ActivityDatabaseModel
         {
             ActivityID = 2,
@@ -191,7 +191,7 @@ public class CaptureHelperTests
     {
         // Arrange
         using var dbContext = CreateInMemoryDbContext();
-        
+
         var activity = new ActivityDatabaseModel
         {
             ActivityID = 3,

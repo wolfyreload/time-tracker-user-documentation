@@ -50,7 +50,11 @@ public static class RetentionConfig
         dbContext.SaveChanges();
     }
 
-    public static void SaveSettingString(TrackerDBContext dbContext, string settingName, string settingValue)
+    public static void SaveSettingString(
+        TrackerDBContext dbContext,
+        string settingName,
+        string settingValue
+    )
     {
         var dbSetting = dbContext.GlobalConfiguration.FirstOrDefault(s =>
             s.ConfigurationName == settingName

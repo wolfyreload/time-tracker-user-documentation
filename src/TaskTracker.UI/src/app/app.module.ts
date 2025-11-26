@@ -27,15 +27,20 @@ export const ERROR_INTERCEPTOR: Provider = {
     ToastModule,
     ApiModule.forRoot({ rootUrl: environment.baseUrl })
   ],
-  providers: [ConfirmationService, MessageService, ERROR_INTERCEPTOR,  provideAnimationsAsync(),
-    providePrimeNG({ 
-        theme: {
-            preset: Aura,
-            options: { 
-              darkModeSelector: true
-            }
+  providers: [
+    ConfirmationService,
+    MessageService,
+    ERROR_INTERCEPTOR,
+    provideAnimationsAsync(),
+    providePrimeNG({
+      theme: {
+        preset: Aura,
+        options: {
+          darkModeSelector: true
         }
-    })],
+      }
+    })
+  ],
   exports: [],
   bootstrap: [AppComponent]
 })

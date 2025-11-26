@@ -83,16 +83,27 @@ public static class CaptureHelper
         var dbExclude = dbExclusionList.FirstOrDefault(e =>
         {
             // At least one field must be specified
-            if (string.IsNullOrEmpty(e.ApplicationNameLike) && string.IsNullOrEmpty(e.WindowNameLike))
+            if (
+                string.IsNullOrEmpty(e.ApplicationNameLike)
+                && string.IsNullOrEmpty(e.WindowNameLike)
+            )
                 return false;
 
             // Check ApplicationNameLike if specified
-            bool applicationMatches = string.IsNullOrEmpty(e.ApplicationNameLike) ||
-                applicationPath.Contains(e.ApplicationNameLike, StringComparison.InvariantCultureIgnoreCase);
+            bool applicationMatches =
+                string.IsNullOrEmpty(e.ApplicationNameLike)
+                || applicationPath.Contains(
+                    e.ApplicationNameLike,
+                    StringComparison.InvariantCultureIgnoreCase
+                );
 
             // Check WindowNameLike if specified
-            bool windowMatches = string.IsNullOrEmpty(e.WindowNameLike) ||
-                windowTitle.Contains(e.WindowNameLike, StringComparison.InvariantCultureIgnoreCase);
+            bool windowMatches =
+                string.IsNullOrEmpty(e.WindowNameLike)
+                || windowTitle.Contains(
+                    e.WindowNameLike,
+                    StringComparison.InvariantCultureIgnoreCase
+                );
 
             return applicationMatches && windowMatches;
         });
@@ -115,16 +126,27 @@ public static class CaptureHelper
         var dbAutoCapture = autoCaptureList.FirstOrDefault(e =>
         {
             // At least one field must be specified
-            if (string.IsNullOrEmpty(e.ApplicationNameLike) && string.IsNullOrEmpty(e.WindowNameLike))
+            if (
+                string.IsNullOrEmpty(e.ApplicationNameLike)
+                && string.IsNullOrEmpty(e.WindowNameLike)
+            )
                 return false;
 
             // Check ApplicationNameLike if specified
-            bool applicationMatches = string.IsNullOrEmpty(e.ApplicationNameLike) ||
-                applicationPath.Contains(e.ApplicationNameLike, StringComparison.InvariantCultureIgnoreCase);
+            bool applicationMatches =
+                string.IsNullOrEmpty(e.ApplicationNameLike)
+                || applicationPath.Contains(
+                    e.ApplicationNameLike,
+                    StringComparison.InvariantCultureIgnoreCase
+                );
 
             // Check WindowNameLike if specified
-            bool windowMatches = string.IsNullOrEmpty(e.WindowNameLike) ||
-                windowTitle.Contains(e.WindowNameLike, StringComparison.InvariantCultureIgnoreCase);
+            bool windowMatches =
+                string.IsNullOrEmpty(e.WindowNameLike)
+                || windowTitle.Contains(
+                    e.WindowNameLike,
+                    StringComparison.InvariantCultureIgnoreCase
+                );
 
             return applicationMatches && windowMatches;
         });
