@@ -1,6 +1,6 @@
 // noinspection JSIgnoredPromiseFromCall
 
-import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
+import { Component, Inject, LOCALE_ID, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { formatDate, NgForOf, NgIf } from '@angular/common';
 import { ToolbarModule } from 'primeng/toolbar';
@@ -58,7 +58,8 @@ export class TimeSummaryDayPageComponent implements OnInit {
     private _router: Router,
     private _confirmationService: ConfirmationService,
     private _hourglassIntegrationService: HourglassIntegrationService,
-    private _messageServiceWrapper: MessageServiceWrapper
+    private _messageServiceWrapper: MessageServiceWrapper,
+    private _cdr: ChangeDetectorRef
   ) {
     this.selectedDate = this._activatedRoute.snapshot.params['date'];
     if (this.selectedDate === undefined) {
@@ -76,7 +77,6 @@ export class TimeSummaryDayPageComponent implements OnInit {
       { field: 'timeTakenInHoursRoundedFormat', header: 'Time Taken Round Up' }
     ];
     this.refreshTasks();
-    this.checkHourglassIntegration();
   }
 
   private refreshTasks() {
@@ -86,6 +86,7 @@ export class TimeSummaryDayPageComponent implements OnInit {
   private checkHourglassIntegration() {
     this._hourglassIntegrationService.GetHourglassIntegrationSettings().subscribe((settings) => {
       this.isHourglassIntegrationEnabled = settings.enableIntegration;
+      this._cdr.detectChanges();
     });
   }
 
@@ -118,7 +119,9 @@ export class TimeSummaryDayPageComponent implements OnInit {
     this.refreshTasks();
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.checkHourglassIntegration();
+  }
 
   backEventHandler() {
     this._router.navigateByUrl('/capture/' + this.selectedDate);
