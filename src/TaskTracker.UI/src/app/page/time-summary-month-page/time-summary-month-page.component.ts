@@ -1,6 +1,6 @@
 // noinspection JSIgnoredPromiseFromCall
 
-import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { formatDate, NgForOf } from '@angular/common';
 import { ToolbarModule } from 'primeng/toolbar';
@@ -30,16 +30,17 @@ import { ButtonModule } from 'primeng/button';
 export class TimeSummaryMonthPageComponent implements OnInit {
   items!: TimeSummaryListModel[];
 
-  cols!: any[];
+  cols: any[];
   startDate: string;
   endDate: string;
-  totalHours!: string;
-  totalHoursRoundUp!: string;
+  totalHours: string = '';
+  totalHoursRoundUp: string = '';
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
     private _timeSummaryService: TimeSummaryService,
-    private _router: Router
+    private _router: Router,
+    private _cdr: ChangeDetectorRef
   ) {
     this.startDate = formatDate(this.getFirstDayOfMonth(), 'yyyy-MM-dd', this.locale);
     this.endDate = formatDate(this.getLastDayOfMonth(), 'yyyy-MM-dd', this.locale);
@@ -51,7 +52,6 @@ export class TimeSummaryMonthPageComponent implements OnInit {
       { field: 'timeTakenInHoursFormat', header: 'Time Taken' },
       { field: 'timeTakenInHoursRoundedFormat', header: 'Time Taken Round Up' }
     ];
-    this.refreshTasks();
   }
 
   private getFirstDayOfMonth(): number {
@@ -83,6 +83,7 @@ export class TimeSummaryMonthPageComponent implements OnInit {
       this.totalHours = TimeHelpers.MinutesToHoursFormat(totalMinutes);
       this.totalHoursRoundUp = TimeHelpers.MinutesToHoursFormat(totalMinutesRoundUp);
       this.items = exportData.itemList;
+      this._cdr.detectChanges();
     });
   }
 
@@ -90,7 +91,9 @@ export class TimeSummaryMonthPageComponent implements OnInit {
     this.refreshTasks();
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.refreshTasks();
+  }
 
   backEventHandler() {
     this._router.navigateByUrl('/capture');
