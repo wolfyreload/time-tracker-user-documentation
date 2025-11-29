@@ -42,10 +42,10 @@ import { MessageServiceWrapper } from '../../services/message-service-wrapper.se
 export class TimeSummaryDayPageComponent implements OnInit {
   items!: TimeSummaryListModel[];
 
-  cols!: any[];
+  cols: any[];
   selectedDate: string;
-  totalHours!: string;
-  totalHoursRounded!: string;
+  totalHours: string = '';
+  totalHoursRounded: string = '';
   bulkUpdateData: TimeCaptureBulkItemModel | undefined;
   isHourglassIntegrationEnabled: boolean = false;
   isCapturingHourglassTime: boolean = false;
@@ -76,7 +76,6 @@ export class TimeSummaryDayPageComponent implements OnInit {
       { field: 'timeTakenInHoursFormat', header: 'Time Taken' },
       { field: 'timeTakenInHoursRoundedFormat', header: 'Time Taken Round Up' }
     ];
-    this.refreshTasks();
   }
 
   private refreshTasks() {
@@ -98,6 +97,7 @@ export class TimeSummaryDayPageComponent implements OnInit {
       this.totalHours = TimeHelpers.MinutesToHoursFormat(totalMinutes);
       this.totalHoursRounded = TimeHelpers.MinutesToHoursFormat(totalMinutesRoundUp);
       this.items = exportData.itemList;
+      this._cdr.detectChanges();
     });
   }
 
@@ -120,6 +120,7 @@ export class TimeSummaryDayPageComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.refreshTasks();
     this.checkHourglassIntegration();
   }
 
