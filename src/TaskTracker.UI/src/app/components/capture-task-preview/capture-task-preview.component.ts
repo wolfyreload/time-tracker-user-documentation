@@ -1,4 +1,11 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  Input,
+  OnChanges,
+  OnInit,
+  SimpleChanges
+} from '@angular/core';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
 import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
 import { DateHelpers } from '../../../helpers/date-helpers';
@@ -34,7 +41,10 @@ export class CaptureTaskPreviewComponent implements OnInit, OnChanges {
   private screenshotTimer: any;
   private readonly HOVER_DELAY_MS = 50;
 
-  constructor(private _captureViewService: CaptureViewService) {}
+  constructor(
+    private _captureViewService: CaptureViewService,
+    private _cdr: ChangeDetectorRef
+  ) {}
 
   ngOnChanges(changes: SimpleChanges) {
     // Clear any existing timer when task changes
@@ -77,6 +87,7 @@ export class CaptureTaskPreviewComponent implements OnInit, OnChanges {
         if (screenshot !== null) {
           this.screenshot = 'data:image/jpeg;base64,' + screenshot.screenshotData;
         }
+        this._cdr.detectChanges();
       },
       error: () => {
         // Handle error if needed

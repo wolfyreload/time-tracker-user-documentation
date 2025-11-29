@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { ITable, ITableRowAction, TableWrapperModule } from '@ui-components/table-wrapper';
 import { RecentlyCapturedListModel } from 'src/modules/client-api/models';
 import { CaptureTimeService } from 'src/modules/client-api/services';
@@ -32,11 +32,15 @@ export class RecentlyCapturedTableComponent implements OnInit {
   };
   tableData!: RecentlyCapturedListModel[];
 
-  constructor(private _service: CaptureTimeService) {}
+  constructor(
+    private _service: CaptureTimeService,
+    private _cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this._service.GetRecentlyCapturedList().subscribe((results) => {
       this.tableData = results;
+      this._cdr.detectChanges();
     });
   }
 

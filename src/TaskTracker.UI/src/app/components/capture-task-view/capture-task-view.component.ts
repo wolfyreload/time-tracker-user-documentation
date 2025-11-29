@@ -1,4 +1,11 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  Input,
+  OnChanges,
+  OnInit,
+  SimpleChanges
+} from '@angular/core';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
 import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
 import { DateHelpers } from '../../../helpers/date-helpers';
@@ -32,7 +39,10 @@ export class CaptureTaskViewComponent implements OnInit, OnChanges {
     }
   ];
 
-  constructor(private _captureViewService: CaptureViewService) {}
+  constructor(
+    private _captureViewService: CaptureViewService,
+    private _cdr: ChangeDetectorRef
+  ) {}
 
   ngOnChanges(changes: SimpleChanges) {
     this.getScreenshot();
@@ -52,6 +62,7 @@ export class CaptureTaskViewComponent implements OnInit, OnChanges {
       if (screenshot !== null) {
         this.screenshot = 'data:image/jpeg;base64,' + screenshot.screenshotData;
       }
+      this._cdr.detectChanges();
     });
   }
 
