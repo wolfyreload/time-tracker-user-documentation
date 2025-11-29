@@ -11,18 +11,18 @@ import { NgIf } from '@angular/common';
 import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 
 @Component({
-    selector: 'app-global-configuration-edit',
-    templateUrl: './global-configuration-edit.component.html',
-    styleUrls: ['./global-configuration-edit.component.css'],
-    imports: [
-        DialogModule,
-        ReactiveFormsModule,
-        InputTextModule,
-        ToolbarModule,
-        ButtonModule,
-        FormWrapperModule,
-        NgIf
-    ]
+  selector: 'app-global-configuration-edit',
+  templateUrl: './global-configuration-edit.component.html',
+  styleUrls: ['./global-configuration-edit.component.css'],
+  imports: [
+    DialogModule,
+    ReactiveFormsModule,
+    InputTextModule,
+    ToolbarModule,
+    ButtonModule,
+    FormWrapperModule,
+    NgIf
+  ]
 })
 export class GlobalConfigurationEditComponent implements OnInit {
   @Output() onClosedEvent = new EventEmitter<void>();
@@ -88,7 +88,9 @@ export class GlobalConfigurationEditComponent implements OnInit {
         this.onClosedEvent.emit();
       },
       error: (error) => {
-        this._messageServiceWrapper.AddErrorMessage('Failed to save global settings: ' + error.message);
+        this._messageServiceWrapper.AddErrorMessage(
+          'Failed to save global settings: ' + error.message
+        );
       }
     });
   }

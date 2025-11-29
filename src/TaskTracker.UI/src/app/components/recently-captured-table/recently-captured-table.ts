@@ -4,10 +4,10 @@ import { RecentlyCapturedListModel } from 'src/modules/client-api/models';
 import { CaptureTimeService } from 'src/modules/client-api/services';
 
 @Component({
-    selector: 'app-recently-captured-table',
-    templateUrl: './recently-captured-table.html',
-    styleUrls: ['./recently-captured-table.css'],
-    imports: [TableWrapperModule]
+  selector: 'app-recently-captured-table',
+  templateUrl: './recently-captured-table.html',
+  styleUrls: ['./recently-captured-table.css'],
+  imports: [TableWrapperModule]
 })
 export class RecentlyCapturedTableComponent implements OnInit {
   @Output() onRecentlyCapturedClicked = new EventEmitter<

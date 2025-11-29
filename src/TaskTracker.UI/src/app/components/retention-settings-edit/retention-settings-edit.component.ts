@@ -8,14 +8,9 @@ import { RetentionSettingsEditModel } from '../../../modules/client-api/models/r
 import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 
 @Component({
-    selector: 'app-retention-settings-edit',
-    templateUrl: './retention-settings-edit.component.html',
-    imports: [
-        DialogModule,
-        ReactiveFormsModule,
-        FormWrapperModule,
-        NgIf
-    ]
+  selector: 'app-retention-settings-edit',
+  templateUrl: './retention-settings-edit.component.html',
+  imports: [DialogModule, ReactiveFormsModule, FormWrapperModule, NgIf]
 })
 export class RetentionSettingsEditComponent implements OnInit {
   @Output() onClosedEvent = new EventEmitter<void>();
@@ -42,7 +37,7 @@ export class RetentionSettingsEditComponent implements OnInit {
         name: 'screenshotRetentionDays',
         title: 'Screenshot Retention (Days)',
         fieldType: 'number'
-      },
+      }
     ],
     buttonList: [{ name: 'Save' }]
   };
@@ -70,7 +65,9 @@ export class RetentionSettingsEditComponent implements OnInit {
         this.onClosedEvent.emit();
       },
       error: (error) => {
-        this._messageServiceWrapper.AddErrorMessage('Failed to save retention settings: ' + error.message);
+        this._messageServiceWrapper.AddErrorMessage(
+          'Failed to save retention settings: ' + error.message
+        );
       }
     });
   }

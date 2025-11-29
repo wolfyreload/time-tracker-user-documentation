@@ -11,22 +11,25 @@ import { HourglassIntegrationEditModel } from '../models/hourglass-integration-e
 import { HourglassApiTestResult } from '../models/hourglass-api-test-result';
 import { HourglassImportResult } from '../models/hourglass-import-result';
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 class HourglassIntegrationService extends __BaseService {
-  static readonly GetHourglassIntegrationSettingsPath = '/api/HourglassIntegration/GetHourglassIntegrationSettings';
-  static readonly UpdateHourglassIntegrationSettingsPath = '/api/HourglassIntegration/UpdateHourglassIntegrationSettings';
+  static readonly GetHourglassIntegrationSettingsPath =
+    '/api/HourglassIntegration/GetHourglassIntegrationSettings';
+  static readonly UpdateHourglassIntegrationSettingsPath =
+    '/api/HourglassIntegration/UpdateHourglassIntegrationSettings';
   static readonly TestHourglassApiKeyPath = '/api/HourglassIntegration/TestHourglassApiKey';
-  static readonly ImportHourglassProjectDataPath = '/api/HourglassIntegration/ImportHourglassProjectData';
-  static readonly CaptureHourglassTimeForDayPath = '/api/HourglassIntegration/CaptureHourglassTimeForDay';
+  static readonly ImportHourglassProjectDataPath =
+    '/api/HourglassIntegration/ImportHourglassProjectData';
+  static readonly CaptureHourglassTimeForDayPath =
+    '/api/HourglassIntegration/CaptureHourglassTimeForDay';
 
-  constructor(
-    config: __Configuration,
-    http: HttpClient
-  ) {
+  constructor(config: __Configuration, http: HttpClient) {
     super(config, http);
   }
-  GetHourglassIntegrationSettingsResponse(): __Observable<__StrictHttpResponse<HourglassIntegrationEditModel>> {
+  GetHourglassIntegrationSettingsResponse(): __Observable<
+    __StrictHttpResponse<HourglassIntegrationEditModel>
+  > {
     let __params = this.newParams();
     let __headers = new HttpHeaders();
     let __body: any = null;
@@ -38,24 +41,28 @@ class HourglassIntegrationService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<HourglassIntegrationEditModel>;
       })
     );
-  }  GetHourglassIntegrationSettings(): __Observable<HourglassIntegrationEditModel> {
+  }
+  GetHourglassIntegrationSettings(): __Observable<HourglassIntegrationEditModel> {
     return this.GetHourglassIntegrationSettingsResponse().pipe(
-      __map(_r => _r.body as HourglassIntegrationEditModel)
+      __map((_r) => _r.body as HourglassIntegrationEditModel)
     );
   }
 
   /**
    * @param model undefined
    */
-  UpdateHourglassIntegrationSettingsResponse(model: HourglassIntegrationEditModel): __Observable<__StrictHttpResponse<null>> {
+  UpdateHourglassIntegrationSettingsResponse(
+    model: HourglassIntegrationEditModel
+  ): __Observable<__StrictHttpResponse<null>> {
     let __params = this.newParams();
     let __headers = new HttpHeaders();
     let __body: any = null;
@@ -68,10 +75,11 @@ class HourglassIntegrationService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<null>;
       })
@@ -82,14 +90,16 @@ class HourglassIntegrationService extends __BaseService {
    */
   UpdateHourglassIntegrationSettings(model: HourglassIntegrationEditModel): __Observable<null> {
     return this.UpdateHourglassIntegrationSettingsResponse(model).pipe(
-      __map(_r => _r.body as null)
+      __map((_r) => _r.body as null)
     );
   }
 
   /**
    * @param model undefined
    */
-  TestHourglassApiKeyResponse(model: HourglassIntegrationEditModel): __Observable<__StrictHttpResponse<HourglassApiTestResult>> {
+  TestHourglassApiKeyResponse(
+    model: HourglassIntegrationEditModel
+  ): __Observable<__StrictHttpResponse<HourglassApiTestResult>> {
     let __params = this.newParams();
     let __headers = new HttpHeaders();
     let __body: any = null;
@@ -102,10 +112,11 @@ class HourglassIntegrationService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<HourglassApiTestResult>;
       })
@@ -116,7 +127,7 @@ class HourglassIntegrationService extends __BaseService {
    */
   TestHourglassApiKey(model: HourglassIntegrationEditModel): __Observable<HourglassApiTestResult> {
     return this.TestHourglassApiKeyResponse(model).pipe(
-      __map(_r => _r.body as HourglassApiTestResult)
+      __map((_r) => _r.body as HourglassApiTestResult)
     );
   }
   ImportHourglassProjectDataResponse(): __Observable<__StrictHttpResponse<HourglassImportResult>> {
@@ -131,17 +142,19 @@ class HourglassIntegrationService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<HourglassImportResult>;
       })
     );
-  }  ImportHourglassProjectData(): __Observable<HourglassImportResult> {
+  }
+  ImportHourglassProjectData(): __Observable<HourglassImportResult> {
     return this.ImportHourglassProjectDataResponse().pipe(
-      __map(_r => _r.body as HourglassImportResult)
+      __map((_r) => _r.body as HourglassImportResult)
     );
   }
 
@@ -161,10 +174,11 @@ class HourglassIntegrationService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'text'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<string>;
       })
@@ -174,13 +188,10 @@ class HourglassIntegrationService extends __BaseService {
    * @param date undefined
    */
   CaptureHourglassTimeForDay(date?: string): __Observable<string> {
-    return this.CaptureHourglassTimeForDayResponse(date).pipe(
-      __map(_r => _r.body as string)
-    );
+    return this.CaptureHourglassTimeForDayResponse(date).pipe(__map((_r) => _r.body as string));
   }
 }
 
-module HourglassIntegrationService {
-}
+module HourglassIntegrationService {}
 
-export { HourglassIntegrationService }
+export { HourglassIntegrationService };

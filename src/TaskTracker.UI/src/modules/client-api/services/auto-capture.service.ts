@@ -10,17 +10,14 @@ import { map as __map, filter as __filter } from 'rxjs/operators';
 import { AutoCaptureListModel } from '../models/auto-capture-list-model';
 import { AutoCaptureEditModel } from '../models/auto-capture-edit-model';
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 class AutoCaptureService extends __BaseService {
   static readonly GetAutoCaptureListPath = '/api/AutoCapture/GetAutoCaptureList';
   static readonly UpdateAutoCaptureItemPath = '/api/AutoCapture/UpdateAutoCaptureItem';
   static readonly DeleteAutoCaptureItemPath = '/api/AutoCapture/DeleteAutoCaptureItem';
 
-  constructor(
-    config: __Configuration,
-    http: HttpClient
-  ) {
+  constructor(config: __Configuration, http: HttpClient) {
     super(config, http);
   }
   GetAutoCaptureListResponse(): __Observable<__StrictHttpResponse<Array<AutoCaptureListModel>>> {
@@ -35,24 +32,28 @@ class AutoCaptureService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<Array<AutoCaptureListModel>>;
       })
     );
-  }  GetAutoCaptureList(): __Observable<Array<AutoCaptureListModel>> {
+  }
+  GetAutoCaptureList(): __Observable<Array<AutoCaptureListModel>> {
     return this.GetAutoCaptureListResponse().pipe(
-      __map(_r => _r.body as Array<AutoCaptureListModel>)
+      __map((_r) => _r.body as Array<AutoCaptureListModel>)
     );
   }
 
   /**
    * @param model undefined
    */
-  UpdateAutoCaptureItemResponse(model: AutoCaptureEditModel): __Observable<__StrictHttpResponse<null>> {
+  UpdateAutoCaptureItemResponse(
+    model: AutoCaptureEditModel
+  ): __Observable<__StrictHttpResponse<null>> {
     let __params = this.newParams();
     let __headers = new HttpHeaders();
     let __body: any = null;
@@ -65,10 +66,11 @@ class AutoCaptureService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<null>;
       })
@@ -78,9 +80,7 @@ class AutoCaptureService extends __BaseService {
    * @param model undefined
    */
   UpdateAutoCaptureItem(model: AutoCaptureEditModel): __Observable<null> {
-    return this.UpdateAutoCaptureItemResponse(model).pipe(
-      __map(_r => _r.body as null)
-    );
+    return this.UpdateAutoCaptureItemResponse(model).pipe(__map((_r) => _r.body as null));
   }
 
   /**
@@ -99,10 +99,11 @@ class AutoCaptureService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<null>;
       })
@@ -112,13 +113,10 @@ class AutoCaptureService extends __BaseService {
    * @param id undefined
    */
   DeleteAutoCaptureItem(id?: number): __Observable<null> {
-    return this.DeleteAutoCaptureItemResponse(id).pipe(
-      __map(_r => _r.body as null)
-    );
+    return this.DeleteAutoCaptureItemResponse(id).pipe(__map((_r) => _r.body as null));
   }
 }
 
-module AutoCaptureService {
-}
+module AutoCaptureService {}
 
-export { AutoCaptureService }
+export { AutoCaptureService };

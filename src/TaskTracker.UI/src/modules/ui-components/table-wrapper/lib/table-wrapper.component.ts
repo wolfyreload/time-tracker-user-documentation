@@ -19,11 +19,11 @@ import { ITableAction } from './interfaces/ITableAction';
 import { FilterMetadata } from 'primeng/api';
 
 @Component({
-    selector: 'ui-table-wrapper',
-    templateUrl: './table-wrapper.component.html',
-    styleUrls: ['./table-wrapper.component.css'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: false
+  selector: 'ui-table-wrapper',
+  templateUrl: './table-wrapper.component.html',
+  styleUrls: ['./table-wrapper.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  standalone: false
 })
 export class TableWrapperComponent<T> implements OnInit, ITableSelection<T> {
   @Input() tableInfo!: ITable<T>;

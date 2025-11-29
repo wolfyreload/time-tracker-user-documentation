@@ -11,7 +11,7 @@ import { ProjectInformationList } from '../models/project-information-list';
 import { TimeCaptureEditModel } from '../models/time-capture-edit-model';
 import { RecentlyCapturedListModel } from '../models/recently-captured-list-model';
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 class CaptureTimeService extends __BaseService {
   static readonly GetProjectInformationListPath = '/api/CaptureTime/GetProjectInformationList';
@@ -20,13 +20,12 @@ class CaptureTimeService extends __BaseService {
   static readonly UpdateTimeCapturePath = '/api/CaptureTime/UpdateTimeCapture';
   static readonly GetRecentlyCapturedListPath = '/api/CaptureTime/GetRecentlyCapturedList';
 
-  constructor(
-    config: __Configuration,
-    http: HttpClient
-  ) {
+  constructor(config: __Configuration, http: HttpClient) {
     super(config, http);
   }
-  GetProjectInformationListResponse(): __Observable<__StrictHttpResponse<Array<ProjectInformationList>>> {
+  GetProjectInformationListResponse(): __Observable<
+    __StrictHttpResponse<Array<ProjectInformationList>>
+  > {
     let __params = this.newParams();
     let __headers = new HttpHeaders();
     let __body: any = null;
@@ -38,17 +37,19 @@ class CaptureTimeService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<Array<ProjectInformationList>>;
       })
     );
-  }  GetProjectInformationList(): __Observable<Array<ProjectInformationList>> {
+  }
+  GetProjectInformationList(): __Observable<Array<ProjectInformationList>> {
     return this.GetProjectInformationListResponse().pipe(
-      __map(_r => _r.body as Array<ProjectInformationList>)
+      __map((_r) => _r.body as Array<ProjectInformationList>)
     );
   }
 
@@ -61,13 +62,18 @@ class CaptureTimeService extends __BaseService {
    *
    * - `activityName`:
    */
-  GetTicketLookupListResponse(params: CaptureTimeService.GetTicketLookupListParams): __Observable<__StrictHttpResponse<Array<string>>> {
+  GetTicketLookupListResponse(
+    params: CaptureTimeService.GetTicketLookupListParams
+  ): __Observable<__StrictHttpResponse<Array<string>>> {
     let __params = this.newParams();
     let __headers = new HttpHeaders();
     let __body: any = null;
-    if (params.projectName != null) __params = __params.set('projectName', params.projectName.toString());
-    if (params.clientName != null) __params = __params.set('clientName', params.clientName.toString());
-    if (params.activityName != null) __params = __params.set('activityName', params.activityName.toString());
+    if (params.projectName != null)
+      __params = __params.set('projectName', params.projectName.toString());
+    if (params.clientName != null)
+      __params = __params.set('clientName', params.clientName.toString());
+    if (params.activityName != null)
+      __params = __params.set('activityName', params.activityName.toString());
     let req = new HttpRequest<any>(
       'GET',
       this.rootUrl + `/api/CaptureTime/GetTicketLookupList`,
@@ -76,10 +82,11 @@ class CaptureTimeService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<Array<string>>;
       })
@@ -94,10 +101,10 @@ class CaptureTimeService extends __BaseService {
    *
    * - `activityName`:
    */
-  GetTicketLookupList(params: CaptureTimeService.GetTicketLookupListParams): __Observable<Array<string>> {
-    return this.GetTicketLookupListResponse(params).pipe(
-      __map(_r => _r.body as Array<string>)
-    );
+  GetTicketLookupList(
+    params: CaptureTimeService.GetTicketLookupListParams
+  ): __Observable<Array<string>> {
+    return this.GetTicketLookupListResponse(params).pipe(__map((_r) => _r.body as Array<string>));
   }
 
   /**
@@ -111,14 +118,20 @@ class CaptureTimeService extends __BaseService {
    *
    * - `activityName`:
    */
-  GetLastDescriptionResponse(params: CaptureTimeService.GetLastDescriptionParams): __Observable<__StrictHttpResponse<string>> {
+  GetLastDescriptionResponse(
+    params: CaptureTimeService.GetLastDescriptionParams
+  ): __Observable<__StrictHttpResponse<string>> {
     let __params = this.newParams();
     let __headers = new HttpHeaders();
     let __body: any = null;
-    if (params.ticketNumber != null) __params = __params.set('ticketNumber', params.ticketNumber.toString());
-    if (params.projectName != null) __params = __params.set('projectName', params.projectName.toString());
-    if (params.clientName != null) __params = __params.set('clientName', params.clientName.toString());
-    if (params.activityName != null) __params = __params.set('activityName', params.activityName.toString());
+    if (params.ticketNumber != null)
+      __params = __params.set('ticketNumber', params.ticketNumber.toString());
+    if (params.projectName != null)
+      __params = __params.set('projectName', params.projectName.toString());
+    if (params.clientName != null)
+      __params = __params.set('clientName', params.clientName.toString());
+    if (params.activityName != null)
+      __params = __params.set('activityName', params.activityName.toString());
     let req = new HttpRequest<any>(
       'GET',
       this.rootUrl + `/api/CaptureTime/GetLastDescription`,
@@ -127,10 +140,11 @@ class CaptureTimeService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'text'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<string>;
       })
@@ -148,9 +162,7 @@ class CaptureTimeService extends __BaseService {
    * - `activityName`:
    */
   GetLastDescription(params: CaptureTimeService.GetLastDescriptionParams): __Observable<string> {
-    return this.GetLastDescriptionResponse(params).pipe(
-      __map(_r => _r.body as string)
-    );
+    return this.GetLastDescriptionResponse(params).pipe(__map((_r) => _r.body as string));
   }
 
   /**
@@ -169,10 +181,11 @@ class CaptureTimeService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<null>;
       })
@@ -182,11 +195,11 @@ class CaptureTimeService extends __BaseService {
    * @param model undefined
    */
   UpdateTimeCapture(model: TimeCaptureEditModel): __Observable<null> {
-    return this.UpdateTimeCaptureResponse(model).pipe(
-      __map(_r => _r.body as null)
-    );
+    return this.UpdateTimeCaptureResponse(model).pipe(__map((_r) => _r.body as null));
   }
-  GetRecentlyCapturedListResponse(): __Observable<__StrictHttpResponse<Array<RecentlyCapturedListModel>>> {
+  GetRecentlyCapturedListResponse(): __Observable<
+    __StrictHttpResponse<Array<RecentlyCapturedListModel>>
+  > {
     let __params = this.newParams();
     let __headers = new HttpHeaders();
     let __body: any = null;
@@ -198,23 +211,24 @@ class CaptureTimeService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<Array<RecentlyCapturedListModel>>;
       })
     );
-  }  GetRecentlyCapturedList(): __Observable<Array<RecentlyCapturedListModel>> {
+  }
+  GetRecentlyCapturedList(): __Observable<Array<RecentlyCapturedListModel>> {
     return this.GetRecentlyCapturedListResponse().pipe(
-      __map(_r => _r.body as Array<RecentlyCapturedListModel>)
+      __map((_r) => _r.body as Array<RecentlyCapturedListModel>)
     );
   }
 }
 
 module CaptureTimeService {
-
   /**
    * Parameters for GetTicketLookupList
    */
@@ -235,4 +249,4 @@ module CaptureTimeService {
   }
 }
 
-export { CaptureTimeService }
+export { CaptureTimeService };

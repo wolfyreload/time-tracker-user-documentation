@@ -15,10 +15,10 @@ import { AutoCaptureEditModel } from '../../../modules/client-api/models/auto-ca
 import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 
 @Component({
-    selector: 'app-auto-capture-edit',
-    templateUrl: './auto-capture-edit.component.html',
-    styleUrls: ['./auto-capture-edit.component.css'],
-    imports: [DialogModule, ReactiveFormsModule, FormWrapperModule, TableWrapperModule, NgIf]
+  selector: 'app-auto-capture-edit',
+  templateUrl: './auto-capture-edit.component.html',
+  styleUrls: ['./auto-capture-edit.component.css'],
+  imports: [DialogModule, ReactiveFormsModule, FormWrapperModule, TableWrapperModule, NgIf]
 })
 export class AutoCaptureEditComponent implements OnInit {
   @Output() onClosedEvent = new EventEmitter<void>();
@@ -126,13 +126,17 @@ export class AutoCaptureEditComponent implements OnInit {
         if (!event.formValid) return;
         this._autoCaptureService.UpdateAutoCaptureItem(event.formData).subscribe({
           next: () => {
-            this._messageServiceWrapper.AddSuccessMessage('Auto capture settings saved successfully');
+            this._messageServiceWrapper.AddSuccessMessage(
+              'Auto capture settings saved successfully'
+            );
             this.formData = undefined;
             this.refreshList();
             this.onEditEvent.emit();
           },
           error: (error) => {
-            this._messageServiceWrapper.AddErrorMessage('Failed to save auto capture settings: ' + error.message);
+            this._messageServiceWrapper.AddErrorMessage(
+              'Failed to save auto capture settings: ' + error.message
+            );
           }
         });
     }

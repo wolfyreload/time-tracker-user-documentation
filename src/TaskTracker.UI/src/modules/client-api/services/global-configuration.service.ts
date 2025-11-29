@@ -9,19 +9,20 @@ import { map as __map, filter as __filter } from 'rxjs/operators';
 
 import { GlobalConfigurationEditModel } from '../models/global-configuration-edit-model';
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 class GlobalConfigurationService extends __BaseService {
-  static readonly GetGlobalConfigurationSettingsPath = '/api/GlobalConfiguration/GetGlobalConfigurationSettings';
-  static readonly UpdateGlobalConfigurationSettingsPath = '/api/GlobalConfiguration/UpdateGlobalConfigurationSettings';
+  static readonly GetGlobalConfigurationSettingsPath =
+    '/api/GlobalConfiguration/GetGlobalConfigurationSettings';
+  static readonly UpdateGlobalConfigurationSettingsPath =
+    '/api/GlobalConfiguration/UpdateGlobalConfigurationSettings';
 
-  constructor(
-    config: __Configuration,
-    http: HttpClient
-  ) {
+  constructor(config: __Configuration, http: HttpClient) {
     super(config, http);
   }
-  GetGlobalConfigurationSettingsResponse(): __Observable<__StrictHttpResponse<GlobalConfigurationEditModel>> {
+  GetGlobalConfigurationSettingsResponse(): __Observable<
+    __StrictHttpResponse<GlobalConfigurationEditModel>
+  > {
     let __params = this.newParams();
     let __headers = new HttpHeaders();
     let __body: any = null;
@@ -33,24 +34,28 @@ class GlobalConfigurationService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<GlobalConfigurationEditModel>;
       })
     );
-  }  GetGlobalConfigurationSettings(): __Observable<GlobalConfigurationEditModel> {
+  }
+  GetGlobalConfigurationSettings(): __Observable<GlobalConfigurationEditModel> {
     return this.GetGlobalConfigurationSettingsResponse().pipe(
-      __map(_r => _r.body as GlobalConfigurationEditModel)
+      __map((_r) => _r.body as GlobalConfigurationEditModel)
     );
   }
 
   /**
    * @param model undefined
    */
-  UpdateGlobalConfigurationSettingsResponse(model: GlobalConfigurationEditModel): __Observable<__StrictHttpResponse<null>> {
+  UpdateGlobalConfigurationSettingsResponse(
+    model: GlobalConfigurationEditModel
+  ): __Observable<__StrictHttpResponse<null>> {
     let __params = this.newParams();
     let __headers = new HttpHeaders();
     let __body: any = null;
@@ -63,10 +68,11 @@ class GlobalConfigurationService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<null>;
       })
@@ -77,12 +83,11 @@ class GlobalConfigurationService extends __BaseService {
    */
   UpdateGlobalConfigurationSettings(model: GlobalConfigurationEditModel): __Observable<null> {
     return this.UpdateGlobalConfigurationSettingsResponse(model).pipe(
-      __map(_r => _r.body as null)
+      __map((_r) => _r.body as null)
     );
   }
 }
 
-module GlobalConfigurationService {
-}
+module GlobalConfigurationService {}
 
-export { GlobalConfigurationService }
+export { GlobalConfigurationService };

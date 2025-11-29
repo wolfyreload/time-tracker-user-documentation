@@ -9,16 +9,10 @@ import { MessageServiceWrapper } from '../../services/message-service-wrapper.se
 import { HourglassIntegrationService } from 'src/modules/client-api/services';
 
 @Component({
-    selector: 'app-hourglass-integration-edit',
-    templateUrl: './hourglass-integration-edit.component.html',
-    styleUrls: ['./hourglass-integration-edit.component.css'],
-    imports: [
-        DialogModule,
-        ReactiveFormsModule,
-        FormWrapperModule,
-        NgIf,
-        ButtonModule
-    ]
+  selector: 'app-hourglass-integration-edit',
+  templateUrl: './hourglass-integration-edit.component.html',
+  styleUrls: ['./hourglass-integration-edit.component.css'],
+  imports: [DialogModule, ReactiveFormsModule, FormWrapperModule, NgIf, ButtonModule]
 })
 export class HourglassIntegrationEditComponent implements OnInit {
   @Output() onClosedEvent = new EventEmitter<void>();
@@ -39,7 +33,6 @@ export class HourglassIntegrationEditComponent implements OnInit {
         title: 'Hourglass URL',
         fieldType: 'text',
         controlSize: 12
-
       },
       {
         name: 'hourglassApiKey',
@@ -70,7 +63,9 @@ export class HourglassIntegrationEditComponent implements OnInit {
   onFormActionClickedHandler(event: IButtonAction<HourglassIntegrationEditModel>) {
     let model = event.formData;
     this._hourglassIntegrationService.UpdateHourglassIntegrationSettings(model).subscribe(() => {
-      this._messageServiceWrapper.AddSuccessMessage('Hourglass integration settings saved successfully');
+      this._messageServiceWrapper.AddSuccessMessage(
+        'Hourglass integration settings saved successfully'
+      );
       this.onClosedEvent.emit();
     });
   }
@@ -79,7 +74,9 @@ export class HourglassIntegrationEditComponent implements OnInit {
     if (!this.formData) return;
 
     if (!this.formData.hourglassUrl || !this.formData.hourglassApiKey) {
-      this._messageServiceWrapper.AddWarningMessage('Please enter both URL and API Key before testing');
+      this._messageServiceWrapper.AddWarningMessage(
+        'Please enter both URL and API Key before testing'
+      );
       return;
     }
 
@@ -109,7 +106,9 @@ export class HourglassIntegrationEditComponent implements OnInit {
     }
 
     if (!this.formData.hourglassUrl || !this.formData.hourglassApiKey) {
-      this._messageServiceWrapper.AddWarningMessage('Please configure URL and API Key before importing');
+      this._messageServiceWrapper.AddWarningMessage(
+        'Please configure URL and API Key before importing'
+      );
       return;
     }
 
@@ -125,7 +124,9 @@ export class HourglassIntegrationEditComponent implements OnInit {
       },
       error: (error) => {
         this.isImportingData = false;
-        this._messageServiceWrapper.AddErrorMessage('Failed to import project data: ' + error.message);
+        this._messageServiceWrapper.AddErrorMessage(
+          'Failed to import project data: ' + error.message
+        );
       }
     });
   }

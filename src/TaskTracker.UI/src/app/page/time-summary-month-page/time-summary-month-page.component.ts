@@ -14,10 +14,18 @@ import { TimeHelpers } from '../../../helpers/time-helpers';
 import { ButtonModule } from 'primeng/button';
 
 @Component({
-    selector: 'app-time-summary-month-page',
-    templateUrl: './time-summary-month-page.component.html',
-    styleUrls: ['./time-summary-month-page.component.css'],
-    imports: [ToolbarModule, DatePickerModule, FormsModule, CardModule, TableModule, NgForOf, ButtonModule]
+  selector: 'app-time-summary-month-page',
+  templateUrl: './time-summary-month-page.component.html',
+  styleUrls: ['./time-summary-month-page.component.css'],
+  imports: [
+    ToolbarModule,
+    DatePickerModule,
+    FormsModule,
+    CardModule,
+    TableModule,
+    NgForOf,
+    ButtonModule
+  ]
 })
 export class TimeSummaryMonthPageComponent implements OnInit {
   items!: TimeSummaryListModel[];

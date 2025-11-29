@@ -11,7 +11,7 @@
         (onFormActionClicked)="onFormActionClickedHandler($event)"
     >
     </ui-form-wrapper>
-    
+
     <div class="test-button-container" *ngIf="formData">
         <p-button
             label="Test Key"
@@ -19,7 +19,8 @@
             [loading]="isTestingApiKey"
             (onClick)="onTestApiKeyClick()"
             severity="secondary"
-            class="mr-2">
+            class="mr-2"
+        >
         </p-button>
 
         <p-button
@@ -27,7 +28,8 @@
             icon="pi pi-download"
             [loading]="isImportingData"
             (onClick)="onImportProjectDataClick()"
-            severity="info">
+            severity="info"
+        >
         </p-button>
     </div>
 </p-dialog>

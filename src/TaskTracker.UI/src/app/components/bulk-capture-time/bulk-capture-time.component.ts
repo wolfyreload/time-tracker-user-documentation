@@ -17,19 +17,19 @@ import { RecentlyCapturedListModel } from '../../../modules/client-api/models/re
 import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 
 @Component({
-    selector: 'app-bulk-capture-time',
-    templateUrl: './bulk-capture-time.component.html',
-    styleUrls: ['./bulk-capture-time.component.css'],
-    imports: [
-        DialogModule,
-        ReactiveFormsModule,
-        InputTextModule,
-        ButtonModule,
-        TextareaModule,
-        ToolbarModule,
-        NgSelectModule,
-        RecentlyCapturedTableComponent
-    ]
+  selector: 'app-bulk-capture-time',
+  templateUrl: './bulk-capture-time.component.html',
+  styleUrls: ['./bulk-capture-time.component.css'],
+  imports: [
+    DialogModule,
+    ReactiveFormsModule,
+    InputTextModule,
+    ButtonModule,
+    TextareaModule,
+    ToolbarModule,
+    NgSelectModule,
+    RecentlyCapturedTableComponent
+  ]
 })
 export class BulkCaptureTimeComponent {
   @Input() selectedDate!: string;

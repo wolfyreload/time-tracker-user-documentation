@@ -10,17 +10,14 @@ import { map as __map, filter as __filter } from 'rxjs/operators';
 import { ExclusionListModel } from '../models/exclusion-list-model';
 import { ExclusionEditModel } from '../models/exclusion-edit-model';
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 class ExclusionService extends __BaseService {
   static readonly GetExclusionListPath = '/api/Exclusion/GetExclusionList';
   static readonly UpdateExclusionPath = '/api/Exclusion/UpdateExclusion';
   static readonly DeleteExclusionPath = '/api/Exclusion/DeleteExclusion';
 
-  constructor(
-    config: __Configuration,
-    http: HttpClient
-  ) {
+  constructor(config: __Configuration, http: HttpClient) {
     super(config, http);
   }
   GetExclusionListResponse(): __Observable<__StrictHttpResponse<Array<ExclusionListModel>>> {
@@ -35,17 +32,19 @@ class ExclusionService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<Array<ExclusionListModel>>;
       })
     );
-  }  GetExclusionList(): __Observable<Array<ExclusionListModel>> {
+  }
+  GetExclusionList(): __Observable<Array<ExclusionListModel>> {
     return this.GetExclusionListResponse().pipe(
-      __map(_r => _r.body as Array<ExclusionListModel>)
+      __map((_r) => _r.body as Array<ExclusionListModel>)
     );
   }
 
@@ -65,10 +64,11 @@ class ExclusionService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<null>;
       })
@@ -78,9 +78,7 @@ class ExclusionService extends __BaseService {
    * @param model undefined
    */
   UpdateExclusion(model: ExclusionEditModel): __Observable<null> {
-    return this.UpdateExclusionResponse(model).pipe(
-      __map(_r => _r.body as null)
-    );
+    return this.UpdateExclusionResponse(model).pipe(__map((_r) => _r.body as null));
   }
 
   /**
@@ -99,10 +97,11 @@ class ExclusionService extends __BaseService {
         headers: __headers,
         params: __params,
         responseType: 'json'
-      });
+      }
+    );
 
     return this.http.request<any>(req).pipe(
-      __filter(_r => _r instanceof HttpResponse),
+      __filter((_r) => _r instanceof HttpResponse),
       __map((_r) => {
         return _r as __StrictHttpResponse<null>;
       })
@@ -112,13 +111,10 @@ class ExclusionService extends __BaseService {
    * @param exclusionID undefined
    */
   DeleteExclusion(exclusionID?: number): __Observable<null> {
-    return this.DeleteExclusionResponse(exclusionID).pipe(
-      __map(_r => _r.body as null)
-    );
+    return this.DeleteExclusionResponse(exclusionID).pipe(__map((_r) => _r.body as null));
   }
 }
 
-module ExclusionService {
-}
+module ExclusionService {}
 
-export { ExclusionService }
+export { ExclusionService };

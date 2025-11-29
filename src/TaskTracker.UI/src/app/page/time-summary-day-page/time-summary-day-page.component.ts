@@ -22,22 +22,22 @@ import { HourglassIntegrationService } from '../../../modules/client-api/service
 import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 
 @Component({
-    selector: 'app-time-summary-day-page',
-    templateUrl: './time-summary-day-page.component.html',
-    styleUrls: ['./time-summary-day-page.component.css'],
-    imports: [
-        ToolbarModule,
-        DatePickerModule,
-        FormsModule,
-        CardModule,
-        TableModule,
-        NgForOf,
-        ConfirmPopupModule,
-        BulkCaptureTimeComponent,
-        NgIf,
-        RouterLink,
-        ButtonModule
-    ]
+  selector: 'app-time-summary-day-page',
+  templateUrl: './time-summary-day-page.component.html',
+  styleUrls: ['./time-summary-day-page.component.css'],
+  imports: [
+    ToolbarModule,
+    DatePickerModule,
+    FormsModule,
+    CardModule,
+    TableModule,
+    NgForOf,
+    ConfirmPopupModule,
+    BulkCaptureTimeComponent,
+    NgIf,
+    RouterLink,
+    ButtonModule
+  ]
 })
 export class TimeSummaryDayPageComponent implements OnInit {
   items!: TimeSummaryListModel[];
@@ -176,11 +176,13 @@ export class TimeSummaryDayPageComponent implements OnInit {
         if (result) {
           this._messageServiceWrapper.AddSuccessMessage(result);
           this.refreshList(); // Refresh the list to show newly captured items
-          }
+        }
       },
       error: (error) => {
         this.isCapturingHourglassTime = false;
-        this._messageServiceWrapper.AddErrorMessage('Failed to capture Hourglass time: ' + error.message);
+        this._messageServiceWrapper.AddErrorMessage(
+          'Failed to capture Hourglass time: ' + error.message
+        );
       }
     });
   }

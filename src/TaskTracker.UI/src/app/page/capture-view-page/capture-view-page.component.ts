@@ -26,29 +26,29 @@ import { HourglassIntegrationEditComponent } from '../../components/hourglass-in
 import { ButtonModule } from 'primeng/button';
 
 @Component({
-    selector: 'app-capture-view-page-page',
-    templateUrl: './capture-view-page.component.html',
-    styleUrls: ['./capture-view-page.component.css'],
-    imports: [
-        ToolbarModule,
-        DatePickerModule,
-        FormsModule,
-        NgIf,
-        InputTextModule,
-        NgForOf,
-        CaptureTimeComponent,
-        CaptureTaskViewComponent,
-        GlobalConfigurationEditComponent,
-        ContextMenuModule,
-        ExclusionEditComponent,
-        AutoCaptureEditComponent,
-        MenuModule,
-        CaptureTaskPreviewComponent,
-        TaskItemListComponent,
-        RetentionSettingsEditComponent,
-        HourglassIntegrationEditComponent,
-        ButtonModule
-    ]
+  selector: 'app-capture-view-page-page',
+  templateUrl: './capture-view-page.component.html',
+  styleUrls: ['./capture-view-page.component.css'],
+  imports: [
+    ToolbarModule,
+    DatePickerModule,
+    FormsModule,
+    NgIf,
+    InputTextModule,
+    NgForOf,
+    CaptureTimeComponent,
+    CaptureTaskViewComponent,
+    GlobalConfigurationEditComponent,
+    ContextMenuModule,
+    ExclusionEditComponent,
+    AutoCaptureEditComponent,
+    MenuModule,
+    CaptureTaskPreviewComponent,
+    TaskItemListComponent,
+    RetentionSettingsEditComponent,
+    HourglassIntegrationEditComponent,
+    ButtonModule
+  ]
 })
 export class CaptureViewPageComponent implements OnInit {
   taskList: Array<CaptureViewListModel> = [];

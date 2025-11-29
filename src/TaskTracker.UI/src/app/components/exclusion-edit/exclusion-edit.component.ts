@@ -15,10 +15,10 @@ import { NgIf } from '@angular/common';
 import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 
 @Component({
-    selector: 'app-exclusion-edit',
-    templateUrl: './exclusion-edit.component.html',
-    styleUrls: ['./exclusion-edit.component.css'],
-    imports: [DialogModule, ReactiveFormsModule, FormWrapperModule, TableWrapperModule, NgIf]
+  selector: 'app-exclusion-edit',
+  templateUrl: './exclusion-edit.component.html',
+  styleUrls: ['./exclusion-edit.component.css'],
+  imports: [DialogModule, ReactiveFormsModule, FormWrapperModule, TableWrapperModule, NgIf]
 })
 export class ExclusionEditComponent implements OnInit {
   @Output() onClosedEvent = new EventEmitter<void>();
@@ -113,7 +113,9 @@ export class ExclusionEditComponent implements OnInit {
             this.refreshList();
           },
           error: (error) => {
-            this._messageServiceWrapper.AddErrorMessage('Failed to save exclusion settings: ' + error.message);
+            this._messageServiceWrapper.AddErrorMessage(
+              'Failed to save exclusion settings: ' + error.message
+            );
           }
         });
     }
