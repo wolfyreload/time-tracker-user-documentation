@@ -1,5 +1,7 @@
 <div class="content">
-    <span class="expire-date">Version {{ versionNumber }} expires {{ betaEndDate }}</span>
+    <span class="expire-date"
+        >Version {{ versionNumber$ | async }} expires {{ betaEndDate$ | async }}</span
+    >
     <router-outlet></router-outlet>
 </div>
 

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { VersionService } from '../modules/client-api/services';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -8,21 +9,13 @@ import { VersionService } from '../modules/client-api/services';
   standalone: false
 })
 export class AppComponent implements OnInit {
-  betaEndDate: string;
-  versionNumber: string;
+  betaEndDate$!: Observable<string>;
+  versionNumber$!: Observable<string>;
 
-  constructor(private _versionService: VersionService) {
-    this.betaEndDate = '';
-    this.versionNumber = '';
-  }
+  constructor(private _versionService: VersionService) {}
 
   ngOnInit(): void {
-    this._versionService
-      .GetBetaEndDate()
-      .subscribe((betaEndDate) => (this.betaEndDate = betaEndDate));
-
-    this._versionService
-      .GetVersionNumber()
-      .subscribe((versionNumber) => (this.versionNumber = versionNumber));
+    this.betaEndDate$ = this._versionService.GetBetaEndDate();
+    this.versionNumber$ = this._versionService.GetVersionNumber();
   }
 }
