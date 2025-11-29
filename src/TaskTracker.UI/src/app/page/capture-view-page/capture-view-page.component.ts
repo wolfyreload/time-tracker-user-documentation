@@ -1,6 +1,6 @@
 // noinspection JSIgnoredPromiseFromCall
 
-import { Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
+import { Component, Inject, LOCALE_ID, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -74,7 +74,8 @@ export class CaptureViewPageComponent implements OnInit {
     @Inject(LOCALE_ID) private locale: string,
     private _captureViewService: CaptureViewService,
     private _activatedRoute: ActivatedRoute,
-    private _router: Router
+    private _router: Router,
+    private _cdr: ChangeDetectorRef
   ) {
     this.selectedDate = this._activatedRoute.snapshot.params['date'];
     if (this.selectedDate === undefined) {
@@ -180,6 +181,9 @@ export class CaptureViewPageComponent implements OnInit {
       if (endTaskID !== undefined) {
         this.selectedEndTask = this.taskList.find((t) => t.timeCaptureID === endTaskID);
       }
+
+      // Manually trigger change detection to ensure view updates
+      this._cdr.detectChanges();
     });
   }
 
@@ -289,10 +293,12 @@ export class CaptureViewPageComponent implements OnInit {
   zoomOut() {
     this.zoom = this.zoom - 0.25;
     if (this.zoom <= 1) this.zoom = 1;
+    this._cdr.detectChanges();
   }
 
   zoomIn() {
     this.zoom = this.zoom + 0.25;
+    this._cdr.detectChanges();
   }
 
   onSearchChange() {
@@ -304,6 +310,7 @@ export class CaptureViewPageComponent implements OnInit {
       for (let task of this.capturedTime) {
         task.searchMatches = false;
       }
+      this._cdr.detectChanges();
       return;
     }
     searchValue = searchValue.toUpperCase();
@@ -315,6 +322,9 @@ export class CaptureViewPageComponent implements OnInit {
     for (let task of this.capturedTime) {
       this.checkForSearchMatchesCapturedTime(task, searchValue);
     }
+
+    // Manually trigger change detection after search changes
+    this._cdr.detectChanges();
   }
 
   private checkForSearchMatchesTasks(task: CaptureViewListModel, searchValue: string) {
