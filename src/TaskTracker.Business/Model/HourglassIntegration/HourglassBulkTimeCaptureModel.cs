@@ -3,13 +3,13 @@ namespace TaskTracker.Business.Model.HourglassIntegration;
 public class HourglassBulkTimeCaptureModel
 {
     public int EntryID { get; set; }
-    public string ClientName { get; set; }
-    public string ProjectName { get; set; }
-    public string AllocationName { get; set; }
-    public string ActivityName { get; set; }
-    public string Billable { get; set; }
-    public string ExternalReferenceCode { get; set; }
-    public string Comment { get; set; }
+    public required string ClientName { get; set; }
+    public required string ProjectName { get; set; }
+    public required string AllocationName { get; set; }
+    public required string ActivityName { get; set; }
+    public required string Billable { get; set; }
+    public required string ExternalReferenceCode { get; set; }
+    public required string Comment { get; set; }
     public int Minutes { get; set; }
     public bool IsAfterHours { get; set; }
 
