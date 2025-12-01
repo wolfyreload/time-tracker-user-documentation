@@ -27,6 +27,14 @@ obfuscate () {
   popd || exit
 }
 
+build_frontend () {
+  echo "Building frontend"
+  pushd ./TaskTracker.UI || exit
+  npm i
+  npm run build:prod
+  popd || exit
+}
+
 build_api () {
   pushd ./TaskTracker.API/ || exit
   dotnet tool restore
@@ -65,19 +73,9 @@ build_api () {
   popd || exit
 }
 
-build_frontend () {
-  echo "Building frontend"
-  pushd ./TaskTracker.UI || exit
-  npm i
-  npm run build:prod
-  cp -R ./dist/browser/* ../Release/Windows/App/ClientApp/
-  cp -R ./dist/browser/* ../Release/Linux/App/ClientApp/
-  popd || exit
-}
-
 write_version () {
-  echo "${gitVersion}" > ./Release/Linux/App/ClientApp/assets/version.txt
-  echo "${gitVersion}" > ./Release/Windows/App/ClientApp/assets/version.txt
+  echo "${gitVersion}" > ./Release/Linux/App/ClientApp/dist/browser/assets/version.txt
+  echo "${gitVersion}" > ./Release/Windows/App/ClientApp/dist/browser/assets/version.txt
 }
 
 make_linux_zip () {
@@ -105,8 +103,8 @@ make_deb () {
     popd || exit
 }
 
-build_api
 build_frontend
+build_api
 write_version
 make_linux_zip
 make_windows_zip
