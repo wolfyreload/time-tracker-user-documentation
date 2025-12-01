@@ -2,7 +2,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Controls;
-using Microsoft.AspNetCore;
+using Microsoft.Extensions.Hosting;
 using Serilog;
 using TaskTracker.Business;
 using TaskTracker.Business.Helpers;
@@ -92,16 +92,20 @@ public static class Program
         }
 
         Log.Information("Starting Time Tracker");
-        var build = CreateWebHostBuilder(args).Build();
-        build.RunAsync();
+        var host = CreateHostBuilder(args).Build();
+        host.RunAsync();
 
         BuildAvaloniaApp()
             .StartWithClassicDesktopLifetime(args, shutdownMode: ShutdownMode.OnExplicitShutdown);
     }
 
-    private static IWebHostBuilder CreateWebHostBuilder(string[] args)
+    private static IHostBuilder CreateHostBuilder(string[] args)
     {
-        return WebHost.CreateDefaultBuilder(args).UseStartup<Startup>();
+        return Host.CreateDefaultBuilder(args)
+            .ConfigureWebHostDefaults(webBuilder =>
+            {
+                webBuilder.UseStartup<Startup>();
+            });
     }
 
     public static AppBuilder BuildAvaloniaApp()
