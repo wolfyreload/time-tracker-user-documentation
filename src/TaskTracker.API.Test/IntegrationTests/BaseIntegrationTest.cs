@@ -1,11 +1,13 @@
 using Microsoft.Extensions.DependencyInjection;
 
+// ReSharper disable InconsistentNaming
+
 namespace TaskTracker.API.Test.IntegrationTests;
 
-public class BaseIntegrationTest : IDisposable
+public abstract class BaseIntegrationTest : IDisposable
 {
     protected IntegrationTestWebApplicationFactory _factory;
-    protected IServiceScope _scope;
+    protected IServiceScope _scope = null!;
 
     [OneTimeSetUp]
     public void OneTimeSetUp()
