@@ -5,7 +5,6 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build --configuration production --output-path ../TaskTracker.API/ClientApp/dist",
-    "build:prod": "ng build --configuration production",
     "format": "prettier --config .prettierrc 'src/**/*.{ts,css,html}' --write",
     "format:api-prettier": "prettier --config .prettierrc 'src/modules/client-api/*.ts' --write",
     "ng-swagger-gen": "ng-swagger-gen",

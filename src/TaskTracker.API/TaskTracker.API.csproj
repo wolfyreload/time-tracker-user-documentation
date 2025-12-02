@@ -37,7 +37,7 @@
     <ItemGroup>
       <None Remove="ClientApp\**" />
       <Content Include="ClientApp\**" Exclude="ClientApp\dist\prerendered-routes.json">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </Content>
       <None Remove="kdotool" />
       <Content Include="kdotool">

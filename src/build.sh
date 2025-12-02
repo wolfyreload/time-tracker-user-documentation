@@ -31,7 +31,7 @@ build_frontend () {
   echo "Building frontend"
   pushd ./TaskTracker.UI || exit
   npm i
-  npm run build:prod
+  npm run build
   popd || exit
 }
 
