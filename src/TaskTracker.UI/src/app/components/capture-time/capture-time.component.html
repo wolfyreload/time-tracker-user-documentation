@@ -95,7 +95,12 @@
                 <div class="col-12">
                     <div class="field">
                         <label class="block">Description</label>
-                        <textarea pTextarea rows="8" formControlName="description"></textarea>
+                        <textarea
+                            pTextarea
+                            rows="8"
+                            formControlName="description"
+                            (blur)="onDescriptionBlur()"
+                        ></textarea>
                     </div>
                 </div>
             </div>

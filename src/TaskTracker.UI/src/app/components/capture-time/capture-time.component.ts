@@ -233,4 +233,16 @@ export class CaptureTimeComponent implements OnInit {
     if (Number(url)) url = 'FRESHDESK-' + url;
     this.formGroup.controls['ticketNumber'].setValue(url);
   }
+
+  onDescriptionBlur() {
+    let description = this.formGroup.controls['description'].value;
+    if (!description) return;
+
+    // Trim and remove newlines, tabs, and extra spaces
+    description = description
+      .trim()
+      .replace(/[\n\r\t]+/g, ' ')
+      .replace(/\s+/g, ' ');
+    this.formGroup.controls['description'].setValue(description);
+  }
 }
