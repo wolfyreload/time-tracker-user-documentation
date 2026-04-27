@@ -133,7 +133,7 @@ public class Startup
                             .UtcNow.AddHours(cacheTime)
                             .ToString("R", CultureInfo.InvariantCulture)
                     );
-                }
+                },
             }
         );
 

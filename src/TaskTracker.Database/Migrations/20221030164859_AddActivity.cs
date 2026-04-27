@@ -38,7 +38,7 @@ namespace TaskTracker.Database.Migrations
                         .Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
                     ProjectID = table.Column<int>(type: "INTEGER", nullable: false),
-                    ActivityName = table.Column<string>(type: "TEXT", nullable: false)
+                    ActivityName = table.Column<string>(type: "TEXT", nullable: false),
                 },
                 constraints: table =>
                 {

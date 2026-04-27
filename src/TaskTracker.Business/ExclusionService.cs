@@ -23,7 +23,7 @@ public class ExclusionService
                 WindowNameLike = e.WindowNameLike,
                 IsHideApplicationName = e.IsHideApplicationName,
                 IsHideWindowName = e.IsHideWindowName,
-                IsHideScreenshot = e.IsHideScreenshot
+                IsHideScreenshot = e.IsHideScreenshot,
             })
             .OrderBy(a => a.WindowNameLike)
             .ThenBy(a => a.ApplicationNameLike)

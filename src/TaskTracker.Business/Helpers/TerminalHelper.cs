@@ -15,7 +15,7 @@ public static class TerminalHelper
             FileName = executable,
             Arguments = arguments,
             RedirectStandardError = true,
-            RedirectStandardOutput = true
+            RedirectStandardOutput = true,
         };
         process.Start();
         Log.Debug($"Running terminal command: {executable} {arguments}");

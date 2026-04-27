@@ -75,7 +75,7 @@ public class LinuxWindowTracker : IWindowTracker
         {
             ApplicationPath = getApplicationPath(),
             WindowTitle = getWindowTitle(),
-            Screenshot = getScreenshot()
+            Screenshot = getScreenshot(),
         };
 
         return model;

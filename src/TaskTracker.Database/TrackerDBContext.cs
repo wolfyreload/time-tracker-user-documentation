@@ -32,19 +32,19 @@ public class TrackerDBContext : DbContext
                     new()
                     {
                         ConfigurationName = "ScreenPollIntervalInSeconds",
-                        ConfigurationValue = "60"
+                        ConfigurationValue = "60",
                     },
                     new()
                     {
                         ConfigurationName = "NoActivityThresholdInSeconds",
-                        ConfigurationValue = "180"
+                        ConfigurationValue = "180",
                     },
                     new()
                     {
                         ConfigurationName = "IdleTimeThresholdSeconds",
-                        ConfigurationValue = "300"
+                        ConfigurationValue = "300",
                     },
-                    new() { ConfigurationName = "IsAutoStartEnabled", ConfigurationValue = "0" }
+                    new() { ConfigurationName = "IsAutoStartEnabled", ConfigurationValue = "0" },
                 }
             );
     }

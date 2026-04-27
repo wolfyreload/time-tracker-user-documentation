@@ -13,7 +13,7 @@ namespace TaskTracker.Database.Migrations
                 columns: table => new
                 {
                     ConfigurationName = table.Column<string>(type: "TEXT", nullable: false),
-                    ConfigurationValue = table.Column<string>(type: "TEXT", nullable: false)
+                    ConfigurationValue = table.Column<string>(type: "TEXT", nullable: false),
                 },
                 constraints: table =>
                 {

@@ -22,7 +22,7 @@ namespace TaskTracker.Database.Migrations
                         nullable: false
                     ),
                     ApplicationName = table.Column<string>(type: "TEXT", nullable: false),
-                    ApplicationPath = table.Column<string>(type: "TEXT", nullable: false)
+                    ApplicationPath = table.Column<string>(type: "TEXT", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -42,7 +42,7 @@ namespace TaskTracker.Database.Migrations
                         maxLength: 32,
                         nullable: false
                     ),
-                    WindowName = table.Column<string>(type: "TEXT", nullable: false)
+                    WindowName = table.Column<string>(type: "TEXT", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -61,7 +61,7 @@ namespace TaskTracker.Database.Migrations
                     EndTime = table.Column<DateTime>(type: "TEXT", nullable: false),
                     WindowTitleInformationID = table.Column<long>(type: "INTEGER", nullable: false),
                     ApplicationInformationID = table.Column<long>(type: "INTEGER", nullable: false),
-                    ScreenshotPath = table.Column<string>(type: "TEXT", nullable: true)
+                    ScreenshotPath = table.Column<string>(type: "TEXT", nullable: true),
                 },
                 constraints: table =>
                 {

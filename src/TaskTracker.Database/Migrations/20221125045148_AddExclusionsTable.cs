@@ -19,7 +19,7 @@ namespace TaskTracker.Database.Migrations
                     ApplicationNameLike = table.Column<string>(type: "TEXT", nullable: false),
                     IsHideWindowName = table.Column<bool>(type: "INTEGER", nullable: false),
                     IsHideApplicationName = table.Column<bool>(type: "INTEGER", nullable: false),
-                    IsHideScreenshot = table.Column<bool>(type: "INTEGER", nullable: false)
+                    IsHideScreenshot = table.Column<bool>(type: "INTEGER", nullable: false),
                 },
                 constraints: table =>
                 {

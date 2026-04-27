@@ -1,5 +1,10 @@
 ﻿<component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="dotnet watch" type="RunNativeExe" factoryName="Native Executable">
+  <configuration
+    default="false"
+    name="dotnet watch"
+    type="RunNativeExe"
+    factoryName="Native Executable"
+  >
     <option name="EXE_PATH" value="C:/Program Files/dotnet/dotnet.exe" />
     <option name="PROGRAM_PARAMETERS" value="watch run" />
     <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/TaskTracker.API/" />

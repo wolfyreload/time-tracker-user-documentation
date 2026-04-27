@@ -132,7 +132,7 @@ public class TimeSummaryService
             returnList.Add(returnItem);
         }
 
-        var model = new TimeSummaryMonthItemModel() { ItemList = returnList, };
+        var model = new TimeSummaryMonthItemModel() { ItemList = returnList };
 
         return model;
     }

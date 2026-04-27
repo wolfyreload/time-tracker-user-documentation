@@ -18,7 +18,7 @@ namespace TaskTracker.Database.Migrations
                     { "DatabaseRetentionDays", "365" },
                     { "ScreenshotRetentionDays", "30" },
                     { "DeleteScreenshots", "0" },
-                    { "DeleteTimeEntries", "0" }
+                    { "DeleteTimeEntries", "0" },
                 }
             );
         }
@@ -34,7 +34,7 @@ namespace TaskTracker.Database.Migrations
                     "DatabaseRetentionDays",
                     "ScreenshotRetentionDays",
                     "DeleteScreenshots",
-                    "DeleteTimeEntries"
+                    "DeleteTimeEntries",
                 }
             );
         }

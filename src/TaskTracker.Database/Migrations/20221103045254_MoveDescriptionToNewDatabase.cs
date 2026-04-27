@@ -28,7 +28,7 @@ namespace TaskTracker.Database.Migrations
                         maxLength: 32,
                         nullable: false
                     ),
-                    TaskDescription = table.Column<string>(type: "TEXT", nullable: false)
+                    TaskDescription = table.Column<string>(type: "TEXT", nullable: false),
                 },
                 constraints: table =>
                 {

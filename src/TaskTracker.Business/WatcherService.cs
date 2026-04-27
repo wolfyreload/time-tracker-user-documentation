@@ -135,7 +135,7 @@ public class WatcherService : IDisposable
             TimeCaptureID = 0,
             StartTime = getMaxLastEndTimeForToday(dbContext),
             EndTime = endTime,
-            WindowInformation = windowInformation
+            WindowInformation = windowInformation,
         };
 
         var captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
@@ -164,7 +164,7 @@ public class WatcherService : IDisposable
             TimeCaptureID = 0,
             StartTime = getMaxLastEndTimeForToday(dbContext),
             EndTime = endTime,
-            WindowInformation = windowInformation
+            WindowInformation = windowInformation,
         };
 
         var captureID = CaptureHelper.CaptureTime(dbContext, captureModel);
@@ -197,8 +197,8 @@ public class WatcherService : IDisposable
             {
                 Screenshot = null,
                 ApplicationPath = "NO ACTIVITY",
-                WindowTitle = "NO ACTIVITY"
-            }
+                WindowTitle = "NO ACTIVITY",
+            },
         };
 
         var noActivityCaptureID = CaptureHelper.CaptureTime(dbContext, captureModel);
@@ -224,7 +224,7 @@ public class WatcherService : IDisposable
             var dummyWindow = new WindowInformationDatabaseModel
             {
                 Hash = "initial",
-                WindowName = "First Entry"
+                WindowName = "First Entry",
             };
             dbContext.WindowInformation.Add(dummyWindow);
 
@@ -232,7 +232,7 @@ public class WatcherService : IDisposable
             {
                 Hash = "initial",
                 ApplicationName = "First Entry",
-                ApplicationPath = "First Entry"
+                ApplicationPath = "First Entry",
             };
             dbContext.ApplicationInformation.Add(dummyApp);
 
@@ -240,7 +240,7 @@ public class WatcherService : IDisposable
             var dummyDesc = new TaskDescriptionDatabaseModel
             {
                 Hash = "initial",
-                TaskDescription = "First Entry"
+                TaskDescription = "First Entry",
             };
             dbContext.TaskDescription.Add(dummyDesc);
 
@@ -258,7 +258,7 @@ public class WatcherService : IDisposable
                 WindowInformationNavigation = dummyWindow,
                 ApplicationInformationNavigation = dummyApp,
                 DescriptionNavigation = dummyDesc,
-                TicketNumberNavigation = dummyTicket
+                TicketNumberNavigation = dummyTicket,
             };
             dbContext.TimeCapture.Add(initialEntry);
             dbContext.SaveChanges();

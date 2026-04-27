@@ -110,7 +110,7 @@ public class WindowsWindowTracker : IWindowTracker
         {
             WindowTitle = getTopWindowTitle(),
             ApplicationPath = getTopWindowApplicationPath(),
-            Screenshot = getScreenshot()
+            Screenshot = getScreenshot(),
         };
         return model;
     }

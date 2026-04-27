@@ -20,7 +20,7 @@ public class RetentionSettingsService
             DatabaseRetentionDays = RetentionConfig.DatabaseRetentionDays,
             ScreenshotRetentionDays = RetentionConfig.ScreenshotRetentionDays,
             DeleteScreenshots = RetentionConfig.DeleteScreenshots,
-            DeleteTimeEntries = RetentionConfig.DeleteTimeEntries
+            DeleteTimeEntries = RetentionConfig.DeleteTimeEntries,
         };
     }
 

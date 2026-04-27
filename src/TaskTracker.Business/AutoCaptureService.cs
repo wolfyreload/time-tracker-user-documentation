@@ -27,7 +27,7 @@ public class AutoCaptureService
                 ProjectName = a.ActivityNavigation.ProjectNavigation.ProjectName,
                 ActivityName = a.ActivityNavigation.ActivityName,
                 TicketNumber = a.TicketNumberNavigation.TicketNumber,
-                Description = a.DescriptionNavigation.TaskDescription
+                Description = a.DescriptionNavigation.TaskDescription,
             })
             .OrderBy(a => a.WindowName)
             .ThenBy(a => a.ApplicationName)

@@ -19,7 +19,7 @@ namespace TaskTracker.Database.Migrations
                     ApplicationNameLike = table.Column<string>(type: "TEXT", nullable: false),
                     ActivityID = table.Column<int>(type: "INTEGER", nullable: false),
                     TicketNumberID = table.Column<int>(type: "INTEGER", nullable: false),
-                    DescriptionID = table.Column<int>(type: "INTEGER", nullable: false)
+                    DescriptionID = table.Column<int>(type: "INTEGER", nullable: false),
                 },
                 constraints: table =>
                 {

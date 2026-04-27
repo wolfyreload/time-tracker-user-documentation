@@ -23,7 +23,7 @@ namespace TaskTracker.Database.Migrations
                     TicketNumberID = table
                         .Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    TicketNumber = table.Column<string>(type: "TEXT", nullable: false)
+                    TicketNumber = table.Column<string>(type: "TEXT", nullable: false),
                 },
                 constraints: table =>
                 {

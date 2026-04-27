@@ -39,7 +39,7 @@ public class HourglassIntegrationService
                 StringComparison.OrdinalIgnoreCase
             ),
             HourglassUrl = hourglassUrl,
-            HourglassApiKey = EncryptionHelper.Decrypt(encryptedApiKey)
+            HourglassApiKey = EncryptionHelper.Decrypt(encryptedApiKey),
         };
     }
 
@@ -65,7 +65,7 @@ public class HourglassIntegrationService
                 return new HourglassApiTestResult
                 {
                     IsSuccess = false,
-                    Message = "URL and API Key are required"
+                    Message = "URL and API Key are required",
                 };
             }
 
@@ -84,7 +84,7 @@ public class HourglassIntegrationService
                 return new HourglassApiTestResult
                 {
                     IsSuccess = false,
-                    Message = "Invalid API Key"
+                    Message = "Invalid API Key",
                 };
             }
 
@@ -93,7 +93,7 @@ public class HourglassIntegrationService
                 return new HourglassApiTestResult
                 {
                     IsSuccess = false,
-                    Message = "Invalid response from Hourglass API"
+                    Message = "Invalid response from Hourglass API",
                 };
             }
 
@@ -103,14 +103,14 @@ public class HourglassIntegrationService
                 return new HourglassApiTestResult
                 {
                     IsSuccess = false,
-                    Message = "Invalid response from Hourglass API"
+                    Message = "Invalid response from Hourglass API",
                 };
             }
 
             return new HourglassApiTestResult
             {
                 IsSuccess = true,
-                Message = "API Key is valid and connection successful"
+                Message = "API Key is valid and connection successful",
             };
         }
         catch (HttpRequestException ex)
@@ -118,7 +118,7 @@ public class HourglassIntegrationService
             return new HourglassApiTestResult
             {
                 IsSuccess = false,
-                Message = $"Connection error: {ex.Message}"
+                Message = $"Connection error: {ex.Message}",
             };
         }
         catch (TaskCanceledException)
@@ -130,7 +130,7 @@ public class HourglassIntegrationService
             return new HourglassApiTestResult
             {
                 IsSuccess = false,
-                Message = $"Unexpected error: {ex.Message}"
+                Message = $"Unexpected error: {ex.Message}",
             };
         }
     }
@@ -150,7 +150,7 @@ public class HourglassIntegrationService
                 return new HourglassImportResult
                 {
                     IsSuccess = false,
-                    Message = "Hourglass integration is not properly configured"
+                    Message = "Hourglass integration is not properly configured",
                 };
             }
 
@@ -167,7 +167,7 @@ public class HourglassIntegrationService
             {
                 IsSuccess = true,
                 Message = $"Successfully imported {importedCount} project combinations",
-                ImportedCount = importedCount
+                ImportedCount = importedCount,
             };
         }
         catch (HourglassApiException hae)
@@ -179,7 +179,7 @@ public class HourglassIntegrationService
             return new HourglassImportResult
             {
                 IsSuccess = false,
-                Message = $"Connection error: {ex.Message}"
+                Message = $"Connection error: {ex.Message}",
             };
         }
         catch (TaskCanceledException)
@@ -191,7 +191,7 @@ public class HourglassIntegrationService
             return new HourglassImportResult
             {
                 IsSuccess = false,
-                Message = $"Unexpected error: {ex.Message}"
+                Message = $"Unexpected error: {ex.Message}",
             };
         }
     }
@@ -285,7 +285,7 @@ public class HourglassIntegrationService
             {
                 p.ClientName,
                 p.ProjectName,
-                p.ActivityName
+                p.ActivityName,
             })
             .Select(g => g.First())
             .ToList();
@@ -400,7 +400,7 @@ public class HourglassIntegrationService
                 ExternalReferenceCode = t.TicketNumber.Trim(),
                 Comment = t.TaskDescription.Trim(),
                 IsAfterHours = false,
-                Minutes = t.TimeTakenInMinutesRounded
+                Minutes = t.TimeTakenInMinutesRounded,
             })
             .ToList();
 
@@ -461,7 +461,7 @@ public class HourglassIntegrationService
             ModelList = newHourglassEntries.ToArray(),
             CountNotFoundInHourglass = countNotFoundInHourglass,
             CountAlreadyInHourglass = countAlreadyInHourglass,
-            CountInsertedInHourglass = countUpdatedInHourglass
+            CountInsertedInHourglass = countUpdatedInHourglass,
         };
 
         return model;

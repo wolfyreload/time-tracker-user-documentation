@@ -36,7 +36,7 @@ namespace TaskTracker.Database.Migrations
                     ClientID = table
                         .Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    ClientName = table.Column<string>(type: "TEXT", nullable: false)
+                    ClientName = table.Column<string>(type: "TEXT", nullable: false),
                 },
                 constraints: table =>
                 {
@@ -52,7 +52,7 @@ namespace TaskTracker.Database.Migrations
                         .Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
                     ClientID = table.Column<int>(type: "INTEGER", nullable: false),
-                    ProjectName = table.Column<string>(type: "TEXT", nullable: false)
+                    ProjectName = table.Column<string>(type: "TEXT", nullable: false),
                 },
                 constraints: table =>
                 {

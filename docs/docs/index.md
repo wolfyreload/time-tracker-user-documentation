@@ -38,9 +38,9 @@ When the application is running you'll see it's icon in the system tray
 
 To use the application either:
 
-* Left-click on the tray icon
-* Right-click on the tray icon and select **Capture Time**
-* Open your browser and navigate to http://localhost:8093 
+-   Left-click on the tray icon
+-   Right-click on the tray icon and select **Capture Time**
+-   Open your browser and navigate to http://localhost:8093
 
 To get started with using the tool have a look at the
 [Capture Screen](capture-screen.md)

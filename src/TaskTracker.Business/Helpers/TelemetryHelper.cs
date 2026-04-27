@@ -51,7 +51,7 @@ public static class TelemetryHelper
         {
             MacAddress = GlobalConfigurationSettings.MacAddress,
             TimeZoneName = GlobalConfigurationSettings.TimeZoneName,
-            ControllerPath = controllerPath
+            ControllerPath = controllerPath,
         };
         var telemetryModelString = JsonSerializer.Serialize(telemetryModel);
         Task.Run(() =>

@@ -23,7 +23,7 @@ public class CaptureTimeService
             {
                 ClientName = p.ProjectNavigation.ClientNavigation.ClientName,
                 ProjectName = p.ProjectNavigation.ProjectName,
-                ActivityName = p.ActivityName
+                ActivityName = p.ActivityName,
             })
             .OrderBy(a => a.ClientName)
             .ThenBy(b => b.ProjectName)

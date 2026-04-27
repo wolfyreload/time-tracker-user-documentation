@@ -176,7 +176,7 @@ public static class CaptureHelper
         {
             Hash = applicationHash,
             ApplicationName = fileName,
-            ApplicationPath = applicationPath
+            ApplicationPath = applicationPath,
         };
         dbContext.ApplicationInformation.Add(dbApplication);
 
@@ -196,7 +196,7 @@ public static class CaptureHelper
         dbWindow = new WindowInformationDatabaseModel()
         {
             Hash = titleHash,
-            WindowName = windowTitle
+            WindowName = windowTitle,
         };
         dbContext.WindowInformation.Add(dbWindow);
 
@@ -207,7 +207,7 @@ public static class CaptureHelper
     {
         var dbClient = dbContext
             .Client.Include(p => p.ProjectNavigationList)
-            .ThenInclude(p => p.ActivityNavigationList)
+                .ThenInclude(p => p.ActivityNavigationList)
             .FirstOrDefault(c => c.ClientName == clientName);
         if (dbClient != null)
             return dbClient;
@@ -230,7 +230,7 @@ public static class CaptureHelper
         dbProject = new ProjectDatabaseModel()
         {
             ProjectName = projectName,
-            ClientNavigation = dbClient
+            ClientNavigation = dbClient,
         };
         dbClient.ProjectNavigationList.Add(dbProject);
         return dbProject;
@@ -253,7 +253,7 @@ public static class CaptureHelper
         dbActivity = new ActivityDatabaseModel()
         {
             ActivityName = activityName,
-            ProjectNavigation = dbProject
+            ProjectNavigation = dbProject,
         };
         dbContext.Activity.Add(dbActivity);
         return dbActivity;

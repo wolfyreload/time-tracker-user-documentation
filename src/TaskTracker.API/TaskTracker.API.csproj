@@ -1,52 +1,54 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SpaRoot>ClientApp\</SpaRoot>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>TimeTrackerService</AssemblyName>
+    <Version>1.7.7</Version>
+  </PropertyGroup>
 
-    <PropertyGroup>
-        <TargetFramework>net10.0</TargetFramework>
-        <Nullable>enable</Nullable>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <SpaRoot>ClientApp\</SpaRoot>
-        <OutputType>WinExe</OutputType>
-        <AssemblyName>TimeTrackerService</AssemblyName>
-        <Version>1.7.7</Version>
-    </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TaskTracker.Business\TaskTracker.Business.csproj" />
+    <ProjectReference Include="..\TaskTracker.Database\TaskTracker.Database.csproj" />
+  </ItemGroup>
 
-    <ItemGroup>
-      <ProjectReference Include="..\TaskTracker.Business\TaskTracker.Business.csproj" />
-      <ProjectReference Include="..\TaskTracker.Database\TaskTracker.Database.csproj" />
-    </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.9" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.9" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.9" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.9" />
+    <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="NSwag.AspNetCore" Version="14.6.3" />
+    <PackageReference Include="Serilog" Version="4.3.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
 
-    <ItemGroup>
-      <PackageReference Include="Avalonia" Version="11.3.9" />
-      <PackageReference Include="Avalonia.Desktop" Version="11.3.9" />
-      <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.9" />
-      <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.9" />
-      <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="10.0.0" />
-      <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.0">
-        <PrivateAssets>all</PrivateAssets>
-        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-      </PackageReference>
-      <PackageReference Include="NSwag.AspNetCore" Version="14.6.3" />
-      <PackageReference Include="Serilog" Version="4.3.0" />
-      <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
-      <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
-      
-        <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
-      <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="Avalonia.Diagnostics" Version="11.3.9" />
-    </ItemGroup>
+    <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
+    <PackageReference
+      Condition="'$(Configuration)' == 'Debug'"
+      Include="Avalonia.Diagnostics"
+      Version="11.3.9"
+    />
+  </ItemGroup>
 
-    <ItemGroup>
-      <None Remove="ClientApp\**" />
-      <Content Include="ClientApp\**" Exclude="ClientApp\dist\prerendered-routes.json">
-        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      </Content>
-      <None Remove="kdotool" />
-      <Content Include="kdotool">
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-    </ItemGroup>
+  <ItemGroup>
+    <None Remove="ClientApp\**" />
+    <Content Include="ClientApp\**" Exclude="ClientApp\dist\prerendered-routes.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Remove="kdotool" />
+    <Content Include="kdotool">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
 
-    <ItemGroup>
-        <AvaloniaResource Include="icon.png"/>
-    </ItemGroup>
-
+  <ItemGroup>
+    <AvaloniaResource Include="icon.png" />
+  </ItemGroup>
 </Project>

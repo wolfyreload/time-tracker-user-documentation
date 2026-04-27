@@ -28,8 +28,8 @@ public class CaptureHelperTests
             WindowInformation = new WindowInformationModel
             {
                 ApplicationPath = "/usr/bin/firefox",
-                WindowTitle = "Google - Mozilla Firefox"
-            }
+                WindowTitle = "Google - Mozilla Firefox",
+            },
         };
 
         // Act
@@ -59,22 +59,22 @@ public class CaptureHelperTests
                 ClientNavigation = new ClientDatabaseModel
                 {
                     ClientID = 1,
-                    ClientName = "Test Client"
-                }
-            }
+                    ClientName = "Test Client",
+                },
+            },
         };
 
         var description = new TaskDescriptionDatabaseModel
         {
             DescriptionID = 1,
             TaskDescription = "Working on feature",
-            Hash = "hash1"
+            Hash = "hash1",
         };
 
         var ticketNumber = new TicketNumberDatabaseModel
         {
             TicketNumberID = 1,
-            TicketNumber = "PROJ-123"
+            TicketNumber = "PROJ-123",
         };
 
         var autoCaptureTemplate = new AutoCaptureTemplateDatabaseModel
@@ -87,7 +87,7 @@ public class CaptureHelperTests
             DescriptionID = 1,
             DescriptionNavigation = description,
             TicketNumberID = 1,
-            TicketNumberNavigation = ticketNumber
+            TicketNumberNavigation = ticketNumber,
         };
 
         dbContext.Activity.Add(activity);
@@ -101,8 +101,8 @@ public class CaptureHelperTests
             WindowInformation = new WindowInformationModel
             {
                 ApplicationPath = "/usr/bin/vscode",
-                WindowTitle = "My Project - Visual Studio Code"
-            }
+                WindowTitle = "My Project - Visual Studio Code",
+            },
         };
 
         // Act
@@ -131,22 +131,22 @@ public class CaptureHelperTests
                 ClientNavigation = new ClientDatabaseModel
                 {
                     ClientID = 2,
-                    ClientName = "Test Client"
-                }
-            }
+                    ClientName = "Test Client",
+                },
+            },
         };
 
         var description = new TaskDescriptionDatabaseModel
         {
             DescriptionID = 2,
             TaskDescription = "Testing feature",
-            Hash = "hash2"
+            Hash = "hash2",
         };
 
         var ticketNumber = new TicketNumberDatabaseModel
         {
             TicketNumberID = 2,
-            TicketNumber = "TEST-456"
+            TicketNumber = "TEST-456",
         };
 
         var autoCaptureTemplate = new AutoCaptureTemplateDatabaseModel
@@ -159,7 +159,7 @@ public class CaptureHelperTests
             DescriptionID = 2,
             DescriptionNavigation = description,
             TicketNumberID = 2,
-            TicketNumberNavigation = ticketNumber
+            TicketNumberNavigation = ticketNumber,
         };
 
         dbContext.Activity.Add(activity);
@@ -173,8 +173,8 @@ public class CaptureHelperTests
             WindowInformation = new WindowInformationModel
             {
                 ApplicationPath = "/usr/bin/google-chrome",
-                WindowTitle = "Jira Dashboard - Google Chrome"
-            }
+                WindowTitle = "Jira Dashboard - Google Chrome",
+            },
         };
 
         // Act
@@ -203,22 +203,22 @@ public class CaptureHelperTests
                 ClientNavigation = new ClientDatabaseModel
                 {
                     ClientID = 3,
-                    ClientName = "Test Client"
-                }
-            }
+                    ClientName = "Test Client",
+                },
+            },
         };
 
         var description = new TaskDescriptionDatabaseModel
         {
             DescriptionID = 3,
             TaskDescription = "Email work",
-            Hash = "hash3"
+            Hash = "hash3",
         };
 
         var ticketNumber = new TicketNumberDatabaseModel
         {
             TicketNumberID = 3,
-            TicketNumber = "EMAIL-789"
+            TicketNumber = "EMAIL-789",
         };
 
         var autoCaptureTemplate = new AutoCaptureTemplateDatabaseModel
@@ -231,7 +231,7 @@ public class CaptureHelperTests
             DescriptionID = 3,
             DescriptionNavigation = description,
             TicketNumberID = 3,
-            TicketNumberNavigation = ticketNumber
+            TicketNumberNavigation = ticketNumber,
         };
 
         dbContext.Activity.Add(activity);
@@ -245,8 +245,8 @@ public class CaptureHelperTests
             WindowInformation = new WindowInformationModel
             {
                 ApplicationPath = "/usr/bin/firefox",
-                WindowTitle = "Inbox - Mozilla Firefox"
-            }
+                WindowTitle = "Inbox - Mozilla Firefox",
+            },
         };
 
         // Act
@@ -275,22 +275,22 @@ public class CaptureHelperTests
                 ClientNavigation = new ClientDatabaseModel
                 {
                     ClientID = 4,
-                    ClientName = "Test Client"
-                }
-            }
+                    ClientName = "Test Client",
+                },
+            },
         };
 
         var description = new TaskDescriptionDatabaseModel
         {
             DescriptionID = 4,
             TaskDescription = "Coding work",
-            Hash = "hash4"
+            Hash = "hash4",
         };
 
         var ticketNumber = new TicketNumberDatabaseModel
         {
             TicketNumberID = 4,
-            TicketNumber = "CODE-999"
+            TicketNumber = "CODE-999",
         };
 
         var autoCaptureTemplate = new AutoCaptureTemplateDatabaseModel
@@ -303,7 +303,7 @@ public class CaptureHelperTests
             DescriptionID = 4,
             DescriptionNavigation = description,
             TicketNumberID = 4,
-            TicketNumberNavigation = ticketNumber
+            TicketNumberNavigation = ticketNumber,
         };
 
         dbContext.Activity.Add(activity);
@@ -317,8 +317,8 @@ public class CaptureHelperTests
             WindowInformation = new WindowInformationModel
             {
                 ApplicationPath = "/usr/bin/vscode",
-                WindowTitle = "frontend-project - Visual Studio Code"
-            }
+                WindowTitle = "frontend-project - Visual Studio Code",
+            },
         };
 
         // Act
@@ -347,22 +347,22 @@ public class CaptureHelperTests
                 ClientNavigation = new ClientDatabaseModel
                 {
                     ClientID = 5,
-                    ClientName = "Test Client"
-                }
-            }
+                    ClientName = "Test Client",
+                },
+            },
         };
 
         var description = new TaskDescriptionDatabaseModel
         {
             DescriptionID = 5,
             TaskDescription = "Research work",
-            Hash = "hash5"
+            Hash = "hash5",
         };
 
         var ticketNumber = new TicketNumberDatabaseModel
         {
             TicketNumberID = 5,
-            TicketNumber = "RES-111"
+            TicketNumber = "RES-111",
         };
 
         var autoCaptureTemplate = new AutoCaptureTemplateDatabaseModel
@@ -375,7 +375,7 @@ public class CaptureHelperTests
             DescriptionID = 5,
             DescriptionNavigation = description,
             TicketNumberID = 5,
-            TicketNumberNavigation = ticketNumber
+            TicketNumberNavigation = ticketNumber,
         };
 
         dbContext.Activity.Add(activity);
@@ -389,8 +389,8 @@ public class CaptureHelperTests
             WindowInformation = new WindowInformationModel
             {
                 ApplicationPath = "/usr/bin/firefox",
-                WindowTitle = "Research Document - Firefox"
-            }
+                WindowTitle = "Research Document - Firefox",
+            },
         };
 
         // Act
@@ -419,22 +419,22 @@ public class CaptureHelperTests
                 ClientNavigation = new ClientDatabaseModel
                 {
                     ClientID = 6,
-                    ClientName = "Test Client"
-                }
-            }
+                    ClientName = "Test Client",
+                },
+            },
         };
 
         var description = new TaskDescriptionDatabaseModel
         {
             DescriptionID = 6,
             TaskDescription = "Documentation work",
-            Hash = "hash6"
+            Hash = "hash6",
         };
 
         var ticketNumber = new TicketNumberDatabaseModel
         {
             TicketNumberID = 6,
-            TicketNumber = "DOC-222"
+            TicketNumber = "DOC-222",
         };
 
         var autoCaptureTemplate = new AutoCaptureTemplateDatabaseModel
@@ -447,7 +447,7 @@ public class CaptureHelperTests
             DescriptionID = 6,
             DescriptionNavigation = description,
             TicketNumberID = 6,
-            TicketNumberNavigation = ticketNumber
+            TicketNumberNavigation = ticketNumber,
         };
 
         dbContext.Activity.Add(activity);
@@ -461,8 +461,8 @@ public class CaptureHelperTests
             WindowInformation = new WindowInformationModel
             {
                 ApplicationPath = "/usr/bin/libreoffice-word",
-                WindowTitle = "Document1.docx"
-            }
+                WindowTitle = "Document1.docx",
+            },
         };
 
         // Act
@@ -491,9 +491,9 @@ public class CaptureHelperTests
                 ClientNavigation = new ClientDatabaseModel
                 {
                     ClientID = 7,
-                    ClientName = "Test Client"
-                }
-            }
+                    ClientName = "Test Client",
+                },
+            },
         };
 
         var activity2 = new ActivityDatabaseModel
@@ -507,35 +507,35 @@ public class CaptureHelperTests
                 ClientNavigation = new ClientDatabaseModel
                 {
                     ClientID = 8,
-                    ClientName = "Test Client 2"
-                }
-            }
+                    ClientName = "Test Client 2",
+                },
+            },
         };
 
         var description1 = new TaskDescriptionDatabaseModel
         {
             DescriptionID = 7,
             TaskDescription = "Description1",
-            Hash = "hash7"
+            Hash = "hash7",
         };
 
         var description2 = new TaskDescriptionDatabaseModel
         {
             DescriptionID = 8,
             TaskDescription = "Description2",
-            Hash = "hash8"
+            Hash = "hash8",
         };
 
         var ticketNumber1 = new TicketNumberDatabaseModel
         {
             TicketNumberID = 7,
-            TicketNumber = "TICK-111"
+            TicketNumber = "TICK-111",
         };
 
         var ticketNumber2 = new TicketNumberDatabaseModel
         {
             TicketNumberID = 8,
-            TicketNumber = "TICK-222"
+            TicketNumber = "TICK-222",
         };
 
         var autoCaptureTemplate1 = new AutoCaptureTemplateDatabaseModel
@@ -548,7 +548,7 @@ public class CaptureHelperTests
             DescriptionID = 7,
             DescriptionNavigation = description1,
             TicketNumberID = 7,
-            TicketNumberNavigation = ticketNumber1
+            TicketNumberNavigation = ticketNumber1,
         };
 
         var autoCaptureTemplate2 = new AutoCaptureTemplateDatabaseModel
@@ -561,7 +561,7 @@ public class CaptureHelperTests
             DescriptionID = 8,
             DescriptionNavigation = description2,
             TicketNumberID = 8,
-            TicketNumberNavigation = ticketNumber2
+            TicketNumberNavigation = ticketNumber2,
         };
 
         dbContext.Activity.AddRange(activity1, activity2);
@@ -575,8 +575,8 @@ public class CaptureHelperTests
             WindowInformation = new WindowInformationModel
             {
                 ApplicationPath = "/usr/bin/google-chrome",
-                WindowTitle = "Google Search - Chrome"
-            }
+                WindowTitle = "Google Search - Chrome",
+            },
         };
 
         // Act
@@ -605,22 +605,22 @@ public class CaptureHelperTests
                 ClientNavigation = new ClientDatabaseModel
                 {
                     ClientID = 9,
-                    ClientName = "Test Client"
-                }
-            }
+                    ClientName = "Test Client",
+                },
+            },
         };
 
         var description = new TaskDescriptionDatabaseModel
         {
             DescriptionID = 9,
             TaskDescription = "Description9",
-            Hash = "hash9"
+            Hash = "hash9",
         };
 
         var ticketNumber = new TicketNumberDatabaseModel
         {
             TicketNumberID = 9,
-            TicketNumber = "TICK-999"
+            TicketNumber = "TICK-999",
         };
 
         var autoCaptureTemplate = new AutoCaptureTemplateDatabaseModel
@@ -633,7 +633,7 @@ public class CaptureHelperTests
             DescriptionID = 9,
             DescriptionNavigation = description,
             TicketNumberID = 9,
-            TicketNumberNavigation = ticketNumber
+            TicketNumberNavigation = ticketNumber,
         };
 
         dbContext.Activity.Add(activity);
@@ -647,8 +647,8 @@ public class CaptureHelperTests
             WindowInformation = new WindowInformationModel
             {
                 ApplicationPath = "/usr/bin/vscode",
-                WindowTitle = "My Project - Visual Studio Code"
-            }
+                WindowTitle = "My Project - Visual Studio Code",
+            },
         };
 
         // Act
@@ -677,22 +677,22 @@ public class CaptureHelperTests
                 ClientNavigation = new ClientDatabaseModel
                 {
                     ClientID = 10,
-                    ClientName = "Test Client"
-                }
-            }
+                    ClientName = "Test Client",
+                },
+            },
         };
 
         var description = new TaskDescriptionDatabaseModel
         {
             DescriptionID = 10,
             TaskDescription = "Description10",
-            Hash = "hash10"
+            Hash = "hash10",
         };
 
         var ticketNumber = new TicketNumberDatabaseModel
         {
             TicketNumberID = 10,
-            TicketNumber = "TICK-1000"
+            TicketNumber = "TICK-1000",
         };
 
         var autoCaptureTemplate = new AutoCaptureTemplateDatabaseModel
@@ -705,7 +705,7 @@ public class CaptureHelperTests
             DescriptionID = 10,
             DescriptionNavigation = description,
             TicketNumberID = 10,
-            TicketNumberNavigation = ticketNumber
+            TicketNumberNavigation = ticketNumber,
         };
 
         dbContext.Activity.Add(activity);
@@ -719,8 +719,8 @@ public class CaptureHelperTests
             WindowInformation = new WindowInformationModel
             {
                 ApplicationPath = "/usr/bin/vscode",
-                WindowTitle = "My Project - Visual Studio Code"
-            }
+                WindowTitle = "My Project - Visual Studio Code",
+            },
         };
 
         // Act

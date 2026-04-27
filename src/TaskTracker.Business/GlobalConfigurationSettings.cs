@@ -97,7 +97,7 @@ public static class GlobalConfigurationSettings
         );
         if (dbSetting == null)
         {
-            dbSetting = new GlobalConfigurationDatabaseModel() { ConfigurationName = settingName, };
+            dbSetting = new GlobalConfigurationDatabaseModel() { ConfigurationName = settingName };
             dbContext.GlobalConfiguration.Add(dbSetting);
         }
         dbSetting.ConfigurationValue = newSettingValue.ToString();
