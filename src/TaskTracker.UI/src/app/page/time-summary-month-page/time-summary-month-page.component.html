@@ -1,17 +1,18 @@
 <p-toolbar>
     <div class="p-toolbar-group-left">
+        From
         <p-datepicker
             [(ngModel)]="startDate"
-            [style.width]="'100px'"
+            [style.width]="'110px'"
             dateFormat="yy-mm-dd"
             dataType="string"
             (onClose)="calendarChangeEventHandler()"
         >
         </p-datepicker>
-
+        To
         <p-datepicker
             [(ngModel)]="endDate"
-            [style.width]="'100px'"
+            [style.width]="'110px'"
             dateFormat="yy-mm-dd"
             dataType="string"
             (onClose)="calendarChangeEventHandler()"
