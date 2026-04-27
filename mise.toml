@@ -1,0 +1,119 @@
+# Time Tracker - mise configuration
+# Configures tools and environment for development
+
+[env]
+# Set common environment variables here if needed
+
+[tools]
+# .NET SDK for backend development
+dotnet = "10.0.201"
+
+# Node.js for frontend and documentation builds
+node = "24.13.0"
+
+# Python for telemetry and other utilities
+python = "3.10.20"
+
+[tasks.build]
+description = "Build the complete project (backend + frontend)"
+run = """
+set -e
+echo "Building TimeTracker backend and frontend..."
+
+# Build backend
+cd src/TaskTracker.API
+dotnet tool restore
+dotnet clean --verbosity quiet
+dotnet restore --verbosity quiet
+echo "Building backend..."
+dotnet build --configuration Release
+
+# Build frontend
+cd ../TaskTracker.UI
+npm install
+echo "Building frontend..."
+npm run build
+
+cd ../..
+echo "Build complete!"
+"""
+
+[tasks.backend]
+description = "Start backend development server"
+run = """
+set -e
+echo "Starting TimeTracker backend..."
+cd src/TaskTracker.API
+dotnet tool restore
+dotnet run
+"""
+
+[tasks.frontend]
+description = "Start frontend development server"
+run = """
+set -e
+echo "Starting TimeTracker frontend..."
+cd src/TaskTracker.UI
+npm install
+npm start
+"""
+
+[tasks.dev]
+description = "Start development servers (backend + frontend)"
+depends = ["backend", "frontend"]
+run = """
+echo "Services started!"
+echo "Backend: http://localhost:5000"
+echo "Frontend: http://localhost:4200"
+echo "Press Ctrl+C to stop"
+"""
+
+[tasks.docs]
+description = "Serve documentation locally"
+run = """
+cd docs
+pip install mkdocs mkdocs-material
+mkdocs serve
+"""
+
+[tasks.format]
+description = "Format code (C#, TypeScript, and Markdown)"
+run = """
+set -e
+echo "Formatting code..."
+
+# Format C# code
+cd src
+dotnet tool restore
+dotnet csharpier .
+cd ..
+
+# Format frontend code
+cd src/TaskTracker.UI
+npm install
+npm run format
+cd ../..
+
+# Format documentation
+cd docs
+npm install
+npm run format
+cd ..
+
+echo "Formatting complete!"
+"""
+
+[tasks.test]
+description = "Run tests"
+run = """
+set -e
+echo "Running tests..."
+
+cd src
+
+# Run .NET tests
+dotnet test
+
+cd ..
+echo "Tests complete!"
+"""
