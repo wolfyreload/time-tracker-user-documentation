@@ -85,7 +85,7 @@ echo "Formatting code..."
 # Format C# code
 cd src
 dotnet tool restore
-dotnet csharpier .
+dotnet csharpier format .
 cd ..
 
 # Format frontend code
