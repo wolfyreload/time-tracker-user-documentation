@@ -27,12 +27,12 @@ public class WatcherService : IDisposable
             {
                 try
                 {
-                    Log.Information(
+                    Log.Debug(
                         "Removing any captured entries that have less time captured that the minimum time allowed"
                     );
                     CaptureHelper.RemoveCapturesTooShort();
 
-                    Log.Information("Starting window monitor");
+                    Log.Debug("Starting window monitor");
                     using var scope = _scopeFactory.CreateScope();
                     var idleTracker = scope.ServiceProvider.GetService<IIdleTracker>()!;
                     var windowTracker = scope.ServiceProvider.GetService<IWindowTracker>()!;
@@ -101,12 +101,14 @@ public class WatcherService : IDisposable
 
         // Always capture the current window information
         var windowInformation = windowTracker.GetWindowInformation();
-        Log.Information(
-            $"Capturing current window title: '{windowInformation.WindowTitle}' and current application: '{windowInformation.ApplicationPath}'"
+        Log.Debug(
+            "Capturing current window title: '{WindowTitle}' and current application: '{ApplicationPath}'",
+            windowInformation.WindowTitle,
+            windowInformation.ApplicationPath
         );
 
         captureID = captureCurrentWindowInfo(windowInformation);
-        Log.Information($"Captured ID: {captureID}");
+        Log.Debug("Captured ID: {CaptureID}", captureID);
 
         // Sleep for one minute (60 seconds)
         Thread.Sleep(GlobalConfigurationSettings.ScreenPollIntervalInSeconds * 1000);
