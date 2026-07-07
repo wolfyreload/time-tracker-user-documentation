@@ -70,6 +70,7 @@ export class CaptureViewPageComponent implements OnInit {
   showRetentionSettings: boolean = false;
   showHourglassIntegrationSettings: boolean = false;
   private readonly AUTO_REFRESH_INTERVAL = 30 * 1000;
+  private readonly MIN_SEARCH_LENGTH = 2;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
@@ -328,7 +329,7 @@ export class CaptureViewPageComponent implements OnInit {
 
   onSearchChange() {
     let searchValue: string = this.searchField;
-    if (searchValue === undefined || searchValue.length <= 2) {
+    if (searchValue === undefined || searchValue.length < this.MIN_SEARCH_LENGTH) {
       for (let task of this.taskList) {
         task.searchMatches = false;
       }
