@@ -57,6 +57,7 @@ export class CaptureViewPageComponent implements OnInit {
   selectedStartTask: CaptureViewListModel | undefined;
   selectedEndTask: CaptureViewListModel | undefined;
   totalActivityLength: string = '';
+  unallocatedTime: string = '0:00';
   selectedDate: string;
   capturedTime: CaptureViewListModel[] = [];
   formData: CaptureViewListModel | undefined;
@@ -238,6 +239,18 @@ export class CaptureViewPageComponent implements OnInit {
     }
 
     this.capturedTime = capturedTime;
+    this.updateUnallocatedTime();
+  }
+
+  private updateUnallocatedTime() {
+    const minutes = this.capturedTime
+      .filter((task) => !task.projectName)
+      .reduce((sum, task) => sum + task.timeInMinutes, 0);
+    this.unallocatedTime = DateHelpers.ConvertMinutesToHoursFormat(minutes);
+  }
+
+  get hasUnallocatedTime(): boolean {
+    return this.unallocatedTime !== '0:00';
   }
 
   onHoverTaskHandler(task: CaptureViewListModel) {
