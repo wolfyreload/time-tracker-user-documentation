@@ -128,6 +128,18 @@ export class CaptureViewPageComponent implements OnInit {
     this.refreshTasks(this.selectedDate);
   }
 
+  get isToday(): boolean {
+    return this.selectedDate === formatDate(Date.now(), 'yyyy-MM-dd', this.locale);
+  }
+
+  onTodayClick() {
+    this.clearSelectedTime();
+    let dateAsString = formatDate(Date.now(), 'yyyy-MM-dd', this.locale);
+    this._router.navigate(['/capture', dateAsString]);
+    this.selectedDate = dateAsString;
+    this.refreshTasks(this.selectedDate);
+  }
+
   get zoom(): number {
     let sessionValue = localStorage.getItem('zoom');
     if (sessionValue === null) return 1;

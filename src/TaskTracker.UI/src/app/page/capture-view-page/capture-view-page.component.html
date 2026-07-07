@@ -11,6 +11,7 @@
         >
         </p-datepicker>
         <p-button label=">" (onClick)="onForwardClick()"></p-button>
+        <p-button label="Today" [disabled]="isToday" (onClick)="onTodayClick()"></p-button>
 
         <p-button label="-" (onClick)="zoomOut()"></p-button>
         <p-button label="+" (onClick)="zoomIn()"></p-button>
