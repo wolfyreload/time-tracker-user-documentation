@@ -35,7 +35,7 @@ public class Startup
             {
                 case "x11":
                     services.AddScoped<IIdleTracker, LinuxIdleTracker>();
-                    services.AddScoped<IWindowTracker, LinuxWaylandWindowTracker>();
+                    services.AddScoped<IWindowTracker, LinuxWindowTracker>();
                     break;
                 case "wayland":
                     services.AddScoped<IIdleTracker, LinuxWaylandIdleTracker>();
