@@ -66,7 +66,7 @@ export class CaptureTimeComponent implements OnInit {
       this.formGroup.controls['ticketNumber'].setValue(newData.ticketNumber ?? '');
       this.formGroup.controls['description'].setValue(newData.description ?? '');
       this.populateProjectList(newData.clientName ?? '');
-      this.populateActivityList(newData.projectName ?? '');
+      this.populateActivityList(newData.clientName ?? '', newData.projectName ?? '');
     } else if (
       (changes['startTask'] || changes['endTask']) &&
       this.startTask !== undefined &&
@@ -100,12 +100,13 @@ export class CaptureTimeComponent implements OnInit {
     this.populateProjectList(clientName);
     this.resetInputIfNotInList(this.projectList, 'projectName');
     let projectName = this.formGroup.controls['projectName'].value;
-    this.populateActivityList(projectName);
+    this.populateActivityList(clientName, projectName);
     this.resetInputIfNotInList(this.activityList, 'activityName');
   }
 
   onProjectChangeHandler(projectName: string) {
-    this.populateActivityList(projectName);
+    let clientName = this.formGroup.controls['clientName'].value;
+    this.populateActivityList(clientName, projectName);
     this.resetInputIfNotInList(this.activityList, 'activityName');
   }
 
@@ -131,9 +132,9 @@ export class CaptureTimeComponent implements OnInit {
     this.projectList = [...new Set(duplicateProjectNames)];
   }
 
-  private populateActivityList(projectName: string) {
+  private populateActivityList(clientName: string, projectName: string) {
     let duplicateActivityNames = this.projectInformation
-      .filter((c) => c.projectName == projectName)
+      .filter((c) => c.clientName == clientName && c.projectName == projectName)
       .map((p) => p.activityName);
     this.activityList = [...new Set(duplicateActivityNames)];
   }
@@ -196,7 +197,7 @@ export class CaptureTimeComponent implements OnInit {
     this.formGroup.controls['description'].setValue(event.rowData.taskDescription);
 
     this.populateProjectList(event.rowData.clientName);
-    this.populateActivityList(event.rowData.projectName);
+    this.populateActivityList(event.rowData.clientName, event.rowData.projectName);
     this.populateTicketNumberList();
   }
 

@@ -68,7 +68,7 @@ export class BulkCaptureTimeComponent {
       this.formGroup.controls['clientName'].setValue(this.formData.clientName ?? '');
       this.populateProjectList(this.formData.clientName ?? '');
       this.formGroup.controls['projectName'].setValue(this.formData.projectName ?? '');
-      this.populateActivityList(this.formData.projectName ?? '');
+      this.populateActivityList(this.formData.clientName ?? '', this.formData.projectName ?? '');
       this.formGroup.controls['activityName'].setValue(this.formData.activityName ?? '');
       this.formGroup.controls['ticketNumber'].setValue(this.formData.ticketNumber ?? '');
       this.formGroup.controls['taskDescription'].setValue(this.formData.taskDescription ?? '');
@@ -79,12 +79,13 @@ export class BulkCaptureTimeComponent {
     this.populateProjectList(clientName);
     this.resetInputIfNotInList(this.projectList, 'projectName');
     let projectName = this.formGroup.controls['projectName'].value;
-    this.populateActivityList(projectName);
+    this.populateActivityList(clientName, projectName);
     this.resetInputIfNotInList(this.activityList, 'activityName');
   }
 
   onProjectChangeHandler(projectName: string) {
-    this.populateActivityList(projectName);
+    let clientName = this.formGroup.controls['clientName'].value;
+    this.populateActivityList(clientName, projectName);
     this.resetInputIfNotInList(this.activityList, 'activityName');
   }
 
@@ -99,9 +100,9 @@ export class BulkCaptureTimeComponent {
     this.projectList = [...new Set(duplicateProjectNames)];
   }
 
-  private populateActivityList(projectName: string) {
+  private populateActivityList(clientName: string, projectName: string) {
     let duplicateActivityNames = this.projectInformation
-      .filter((c) => c.projectName == projectName)
+      .filter((c) => c.clientName == clientName && c.projectName == projectName)
       .map((p) => p.activityName);
     this.activityList = [...new Set(duplicateActivityNames)];
   }
