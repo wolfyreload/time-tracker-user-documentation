@@ -9,11 +9,11 @@ import {
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
 import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
 import { DateHelpers } from '../../../helpers/date-helpers';
-import { CardModule } from 'primeng/card';
+import { CardModule } from '@openng/optimus-ui/card';
 import { DatePipe, NgIf } from '@angular/common';
-import { DialogModule } from 'primeng/dialog';
-import { ContextMenuModule } from 'primeng/contextmenu';
-import { MenuItem } from 'primeng/api';
+import { DialogModule } from '@openng/optimus-ui/dialog';
+import { ContextMenuModule } from '@openng/optimus-ui/contextmenu';
+import { MenuItem } from '@openng/optimus-ui/api';
 
 @Component({
   selector: 'app-capture-task-preview-component',

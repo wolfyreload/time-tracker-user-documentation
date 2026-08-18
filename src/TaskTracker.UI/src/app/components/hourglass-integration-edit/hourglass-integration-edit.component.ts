@@ -1,10 +1,10 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { DialogModule } from 'primeng/dialog';
+import { DialogModule } from '@openng/optimus-ui/dialog';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormWrapperModule, IButtonAction, IControlType, IForm } from '@ui-components/form-wrapper';
 import { NgIf } from '@angular/common';
 import { HourglassIntegrationEditModel } from '../../../modules/client-api/models/hourglass-integration-edit-model';
-import { ButtonModule } from 'primeng/button';
+import { ButtonModule } from '@openng/optimus-ui/button';
 import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 import { HourglassIntegrationService } from 'src/modules/client-api/services';
 

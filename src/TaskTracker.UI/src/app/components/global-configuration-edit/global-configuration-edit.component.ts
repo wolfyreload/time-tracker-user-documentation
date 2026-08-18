@@ -1,10 +1,10 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { DialogModule } from 'primeng/dialog';
+import { DialogModule } from '@openng/optimus-ui/dialog';
 import { ReactiveFormsModule } from '@angular/forms';
 import { GlobalConfigurationService } from '../../../modules/client-api/services/global-configuration.service';
-import { InputTextModule } from 'primeng/inputtext';
-import { ToolbarModule } from 'primeng/toolbar';
-import { ButtonModule } from 'primeng/button';
+import { InputTextModule } from '@openng/optimus-ui/inputtext';
+import { ToolbarModule } from '@openng/optimus-ui/toolbar';
+import { ButtonModule } from '@openng/optimus-ui/button';
 import { GlobalConfigurationEditModel } from '../../../modules/client-api/models/global-configuration-edit-model';
 import { FormWrapperModule, IButtonAction, IControlType, IForm } from '@ui-components/form-wrapper';
 import { NgIf } from '@angular/common';

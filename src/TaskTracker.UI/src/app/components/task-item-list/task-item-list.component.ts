@@ -1,9 +1,9 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
-import { ButtonModule } from 'primeng/button';
+import { ButtonModule } from '@openng/optimus-ui/button';
 import { NgForOf, NgIf } from '@angular/common';
-import { SharedModule } from 'primeng/api';
-import { TableModule } from 'primeng/table';
+import { SharedModule } from '@openng/optimus-ui/api';
+import { TableModule } from '@openng/optimus-ui/table';
 import { CaptureTaskPreviewComponent } from '../capture-task-preview/capture-task-preview.component';
 
 @Component({

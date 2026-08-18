@@ -4,11 +4,11 @@ import { CaptureViewListModel } from '../../../modules/client-api/models/capture
 import { CaptureTimeService } from '../../../modules/client-api/services/capture-time.service';
 import { TimeCaptureEditModel } from '../../../modules/client-api/models/time-capture-edit-model';
 import { ProjectInformationList } from '../../../modules/client-api/models/project-information-list';
-import { DialogModule } from 'primeng/dialog';
-import { InputTextModule } from 'primeng/inputtext';
-import { ButtonModule } from 'primeng/button';
-import { TextareaModule } from 'primeng/textarea';
-import { ToolbarModule } from 'primeng/toolbar';
+import { DialogModule } from '@openng/optimus-ui/dialog';
+import { InputTextModule } from '@openng/optimus-ui/inputtext';
+import { ButtonModule } from '@openng/optimus-ui/button';
+import { TextareaModule } from '@openng/optimus-ui/textarea';
+import { ToolbarModule } from '@openng/optimus-ui/toolbar';
 import { DatePipe, NgIf } from '@angular/common';
 import { DateHelpers } from '../../../helpers/date-helpers';
 import { NgSelectModule } from '@ng-select/ng-select';

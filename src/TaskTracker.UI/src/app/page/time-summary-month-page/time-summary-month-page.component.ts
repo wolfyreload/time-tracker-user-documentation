@@ -3,15 +3,15 @@
 import { ChangeDetectorRef, Component, Inject, LOCALE_ID, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { formatDate, NgForOf } from '@angular/common';
-import { ToolbarModule } from 'primeng/toolbar';
-import { DatePickerModule } from 'primeng/datepicker';
+import { ToolbarModule } from '@openng/optimus-ui/toolbar';
+import { DatePickerModule } from '@openng/optimus-ui/datepicker';
 import { FormsModule } from '@angular/forms';
-import { CardModule } from 'primeng/card';
-import { TableModule } from 'primeng/table';
+import { CardModule } from '@openng/optimus-ui/card';
+import { TableModule } from '@openng/optimus-ui/table';
 import { TimeSummaryService } from '../../../modules/client-api/services/time-summary.service';
 import { TimeSummaryListModel } from '../../../modules/client-api/models/time-summary-list-model';
 import { TimeHelpers } from '../../../helpers/time-helpers';
-import { ButtonModule } from 'primeng/button';
+import { ButtonModule } from '@openng/optimus-ui/button';
 
 @Component({
   selector: 'app-time-summary-month-page',

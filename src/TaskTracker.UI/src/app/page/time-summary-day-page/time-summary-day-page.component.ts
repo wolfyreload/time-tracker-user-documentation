@@ -3,21 +3,21 @@
 import { Component, Inject, LOCALE_ID, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { formatDate, NgForOf, NgIf } from '@angular/common';
-import { ToolbarModule } from 'primeng/toolbar';
-import { DatePickerModule } from 'primeng/datepicker';
+import { ToolbarModule } from '@openng/optimus-ui/toolbar';
+import { DatePickerModule } from '@openng/optimus-ui/datepicker';
 import { FormsModule } from '@angular/forms';
-import { CardModule } from 'primeng/card';
-import { TableModule } from 'primeng/table';
+import { CardModule } from '@openng/optimus-ui/card';
+import { TableModule } from '@openng/optimus-ui/table';
 import { CaptureTimeBulkService } from '../../../modules/client-api/services/capture-time-bulk.service';
 import { TimeCaptureBulkDeleteModel } from '../../../modules/client-api/models/time-capture-bulk-delete-model';
-import { ConfirmPopupModule } from 'primeng/confirmpopup';
-import { ConfirmationService } from 'primeng/api';
+import { ConfirmPopupModule } from '@openng/optimus-ui/confirmpopup';
+import { ConfirmationService } from '@openng/optimus-ui/api';
 import { BulkCaptureTimeComponent } from '../../components/bulk-capture-time/bulk-capture-time.component';
 import { TimeCaptureBulkItemModel } from '../../../modules/client-api/models/time-capture-bulk-item-model';
 import { TimeSummaryService } from '../../../modules/client-api/services/time-summary.service';
 import { TimeSummaryListModel } from '../../../modules/client-api/models/time-summary-list-model';
 import { TimeHelpers } from '../../../helpers/time-helpers';
-import { ButtonModule } from 'primeng/button';
+import { ButtonModule } from '@openng/optimus-ui/button';
 import { HourglassIntegrationService } from '../../../modules/client-api/services/hourglass-integration.service';
 import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 

@@ -8,7 +8,7 @@ import {
   Output,
   ViewChild
 } from '@angular/core';
-import { Table } from 'primeng/table';
+import { Table } from '@openng/optimus-ui/table';
 import { ITable } from './interfaces/ITable';
 import { ITableRowAction } from './interfaces/ITableRowAction';
 import { ITableColumn } from './interfaces/ITableColumn';
@@ -16,7 +16,7 @@ import { ITableRowButton } from './interfaces/ITableRowButton';
 import { ITableSelection } from './interfaces/ITableSelection';
 import { ITableActionButton } from './interfaces/ITableActionButton';
 import { ITableAction } from './interfaces/ITableAction';
-import { FilterMetadata } from 'primeng/api';
+import { FilterMetadata } from '@openng/optimus-ui/api';
 
 @Component({
   selector: 'ui-table-wrapper',

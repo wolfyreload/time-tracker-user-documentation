@@ -7,23 +7,23 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { formatDate, NgForOf, NgIf } from '@angular/common';
 import { interval } from 'rxjs';
 import { DateHelpers } from '../../../helpers/date-helpers';
-import { ToolbarModule } from 'primeng/toolbar';
-import { DatePickerModule } from 'primeng/datepicker';
+import { ToolbarModule } from '@openng/optimus-ui/toolbar';
+import { DatePickerModule } from '@openng/optimus-ui/datepicker';
 import { FormsModule } from '@angular/forms';
-import { InputTextModule } from 'primeng/inputtext';
+import { InputTextModule } from '@openng/optimus-ui/inputtext';
 import { CaptureTimeComponent } from '../../components/capture-time/capture-time.component';
 import { CaptureTaskViewComponent } from '../../components/capture-task-view/capture-task-view.component';
 import { GlobalConfigurationEditComponent } from '../../components/global-configuration-edit/global-configuration-edit.component';
-import { ContextMenuModule } from 'primeng/contextmenu';
-import { MenuItem } from 'primeng/api';
+import { ContextMenuModule } from '@openng/optimus-ui/contextmenu';
+import { MenuItem } from '@openng/optimus-ui/api';
 import { ExclusionEditComponent } from '../../components/exclusion-edit/exclusion-edit.component';
 import { AutoCaptureEditComponent } from '../../components/auto-capture-edit/auto-capture-edit.component';
-import { MenuModule } from 'primeng/menu';
+import { MenuModule } from '@openng/optimus-ui/menu';
 import { CaptureTaskPreviewComponent } from '../../components/capture-task-preview/capture-task-preview.component';
 import { TaskItemListComponent } from '../../components/task-item-list/task-item-list.component';
 import { RetentionSettingsEditComponent } from 'src/app/components/retention-settings-edit/retention-settings-edit.component';
 import { HourglassIntegrationEditComponent } from '../../components/hourglass-integration-edit/hourglass-integration-edit.component';
-import { ButtonModule } from 'primeng/button';
+import { ButtonModule } from '@openng/optimus-ui/button';
 
 @Component({
   selector: 'app-capture-view-page-page',
