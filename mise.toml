@@ -14,6 +14,9 @@ node = "24.13.0"
 # Python for telemetry and other utilities
 python = "3.10.20"
 
+# PowerShell for mise helper scripts
+"dotnet:powershell" = "7.6.4"
+
 [tasks.build]
 description = "Build the complete project (backend + frontend)"
 run = """
@@ -117,3 +120,7 @@ dotnet test
 cd ..
 echo "Tests complete!"
 """
+
+[tasks.cleanup]
+description = "Discard local modifications and delete untracked/ignored files (asks for confirmation)"
+run = "pwsh ./.mise/scripts/cleanup.ps1"
