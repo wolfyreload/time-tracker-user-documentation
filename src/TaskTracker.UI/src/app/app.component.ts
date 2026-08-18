@@ -15,7 +15,7 @@ export class AppComponent implements OnInit {
   constructor(private _versionService: VersionService) {}
 
   ngOnInit(): void {
-    this.betaEndDate$ = this._versionService.GetBetaEndDate();
-    this.versionNumber$ = this._versionService.GetVersionNumber();
+    this.betaEndDate$ = this._versionService.getBetaEndDate();
+    this.versionNumber$ = this._versionService.getVersionNumber();
   }
 }

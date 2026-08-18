@@ -71,7 +71,7 @@ export class GlobalConfigurationEditComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this._globalConfigurationService.GetGlobalConfigurationSettings().subscribe((settings) => {
+    this._globalConfigurationService.getGlobalConfigurationSettings().subscribe((settings) => {
       this.formData = settings;
     });
   }
@@ -82,7 +82,7 @@ export class GlobalConfigurationEditComponent implements OnInit {
 
   onFormActionClickedHandler(event: IButtonAction<GlobalConfigurationEditModel>) {
     let model = event.formData;
-    this._globalConfigurationService.UpdateGlobalConfigurationSettings(model).subscribe({
+    this._globalConfigurationService.updateGlobalConfigurationSettings({ body: model }).subscribe({
       next: () => {
         this._messageServiceWrapper.AddSuccessMessage('Global settings saved successfully');
         this.onClosedEvent.emit();

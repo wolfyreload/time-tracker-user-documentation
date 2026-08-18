@@ -68,8 +68,8 @@ public class Startup
             options.Filters.Add<TelemetryActionFilter>();
         });
 
-        // Register the Swagger services
-        services.AddSwaggerDocument(options =>
+        // Register the OpenAPI 3 services (required by ng-openapi-gen)
+        services.AddOpenApiDocument(options =>
         {
             options.Title = "Time Tracker API";
             options.Version = "v1";

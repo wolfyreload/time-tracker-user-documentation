@@ -12,7 +12,7 @@ export class TimeHelpers {
   static GetTotalMinutes(itemList: Array<TimeSummaryListModel>): number {
     let totalMinutes = 0;
     for (let item of itemList) {
-      totalMinutes += item.timeTakenInMinutes;
+      totalMinutes += item.timeTakenInMinutes ?? 0;
     }
     return totalMinutes;
   }
@@ -20,7 +20,7 @@ export class TimeHelpers {
   static GetTotalMinutesRounded(itemList: Array<TimeSummaryListModel>): number {
     let totalMinutes = 0;
     for (let item of itemList) {
-      totalMinutes += item.timeTakenInMinutesRounded;
+      totalMinutes += item.timeTakenInMinutesRounded ?? 0;
     }
     return totalMinutes;
   }

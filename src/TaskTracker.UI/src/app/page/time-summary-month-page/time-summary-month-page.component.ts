@@ -72,19 +72,20 @@ export class TimeSummaryMonthPageComponent implements OnInit {
   }
 
   private refreshList() {
-    let params: TimeSummaryService.GetTimeSummaryForMonthParams = {
-      startDate: this.startDate,
-      endDate: this.endDate
-    };
-    this._timeSummaryService.GetTimeSummaryForMonth(params).subscribe((exportData) => {
-      if (exportData.itemList === undefined) return;
-      let totalMinutes = TimeHelpers.GetTotalMinutes(exportData.itemList);
-      let totalMinutesRoundUp = TimeHelpers.GetTotalMinutesRounded(exportData.itemList);
-      this.totalHours = TimeHelpers.MinutesToHoursFormat(totalMinutes);
-      this.totalHoursRoundUp = TimeHelpers.MinutesToHoursFormat(totalMinutesRoundUp);
-      this.items = exportData.itemList;
-      this._cdr.detectChanges();
-    });
+    this._timeSummaryService
+      .getTimeSummaryForMonth({
+        startDate: this.startDate,
+        endDate: this.endDate
+      })
+      .subscribe((exportData) => {
+        if (exportData.itemList === undefined) return;
+        let totalMinutes = TimeHelpers.GetTotalMinutes(exportData.itemList);
+        let totalMinutesRoundUp = TimeHelpers.GetTotalMinutesRounded(exportData.itemList);
+        this.totalHours = TimeHelpers.MinutesToHoursFormat(totalMinutes);
+        this.totalHoursRoundUp = TimeHelpers.MinutesToHoursFormat(totalMinutesRoundUp);
+        this.items = exportData.itemList;
+        this._cdr.detectChanges();
+      });
   }
 
   calendarChangeEventHandler() {

@@ -38,7 +38,7 @@ export class RecentlyCapturedTableComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this._service.GetRecentlyCapturedList().subscribe((results) => {
+    this._service.getRecentlyCapturedList().subscribe((results) => {
       this.tableData = results;
       this._cdr.detectChanges();
     });

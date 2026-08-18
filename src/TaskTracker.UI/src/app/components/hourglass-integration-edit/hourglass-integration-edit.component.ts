@@ -51,7 +51,7 @@ export class HourglassIntegrationEditComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this._hourglassIntegrationService.GetHourglassIntegrationSettings().subscribe((settings) => {
+    this._hourglassIntegrationService.getHourglassIntegrationSettings().subscribe((settings) => {
       this.formData = settings;
     });
   }
@@ -62,12 +62,14 @@ export class HourglassIntegrationEditComponent implements OnInit {
 
   onFormActionClickedHandler(event: IButtonAction<HourglassIntegrationEditModel>) {
     let model = event.formData;
-    this._hourglassIntegrationService.UpdateHourglassIntegrationSettings(model).subscribe(() => {
-      this._messageServiceWrapper.AddSuccessMessage(
-        'Hourglass integration settings saved successfully'
-      );
-      this.onClosedEvent.emit();
-    });
+    this._hourglassIntegrationService
+      .updateHourglassIntegrationSettings({ body: model })
+      .subscribe(() => {
+        this._messageServiceWrapper.AddSuccessMessage(
+          'Hourglass integration settings saved successfully'
+        );
+        this.onClosedEvent.emit();
+      });
   }
 
   onTestApiKeyClick() {
@@ -81,13 +83,13 @@ export class HourglassIntegrationEditComponent implements OnInit {
     }
 
     this.isTestingApiKey = true;
-    this._hourglassIntegrationService.TestHourglassApiKey(this.formData).subscribe({
+    this._hourglassIntegrationService.testHourglassApiKey({ body: this.formData }).subscribe({
       next: (result) => {
         this.isTestingApiKey = false;
         if (result.isSuccess) {
-          this._messageServiceWrapper.AddSuccessMessage(result.message);
+          this._messageServiceWrapper.AddSuccessMessage(result.message ?? '');
         } else {
-          this._messageServiceWrapper.AddErrorMessage(result.message);
+          this._messageServiceWrapper.AddErrorMessage(result.message ?? '');
         }
       },
       error: (error) => {
@@ -113,13 +115,13 @@ export class HourglassIntegrationEditComponent implements OnInit {
     }
 
     this.isImportingData = true;
-    this._hourglassIntegrationService.ImportHourglassProjectData().subscribe({
+    this._hourglassIntegrationService.importHourglassProjectData().subscribe({
       next: (result) => {
         this.isImportingData = false;
         if (result.isSuccess) {
-          this._messageServiceWrapper.AddSuccessMessage(result.message);
+          this._messageServiceWrapper.AddSuccessMessage(result.message ?? '');
         } else {
-          this._messageServiceWrapper.AddErrorMessage(result.message);
+          this._messageServiceWrapper.AddErrorMessage(result.message ?? '');
         }
       },
       error: (error) => {

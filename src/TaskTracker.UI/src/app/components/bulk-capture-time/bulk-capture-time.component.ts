@@ -62,7 +62,7 @@ export class BulkCaptureTimeComponent {
   }
 
   private refreshClientProjectActivityList() {
-    this._captureTimeService.GetProjectInformationList().subscribe((projectInformation) => {
+    this._captureTimeService.getProjectInformationList().subscribe((projectInformation) => {
       this.projectInformation = projectInformation;
       this.populateClientList();
       this.formGroup.controls['clientName'].setValue(this.formData.clientName ?? '');
@@ -90,20 +90,20 @@ export class BulkCaptureTimeComponent {
   }
 
   private populateClientList() {
-    this.clientList = [...new Set(this.projectInformation.map((p) => p.clientName))];
+    this.clientList = [...new Set(this.projectInformation.map((p) => p.clientName ?? ''))];
   }
 
   private populateProjectList(clientName: string) {
     let duplicateProjectNames = this.projectInformation
       .filter((c) => c.clientName == clientName)
-      .map((p) => p.projectName);
+      .map((p) => p.projectName ?? '');
     this.projectList = [...new Set(duplicateProjectNames)];
   }
 
   private populateActivityList(clientName: string, projectName: string) {
     let duplicateActivityNames = this.projectInformation
       .filter((c) => c.clientName == clientName && c.projectName == projectName)
-      .map((p) => p.activityName);
+      .map((p) => p.activityName ?? '');
     this.activityList = [...new Set(duplicateActivityNames)];
   }
 
@@ -119,7 +119,7 @@ export class BulkCaptureTimeComponent {
       oldValues: this.formData as any,
       newValues: this.formGroup.value
     };
-    this._bulkCaptureTimeService.BulkUpdateTimeCapture(model).subscribe(() => {
+    this._bulkCaptureTimeService.bulkUpdateTimeCapture({ body: model }).subscribe(() => {
       this.updated.emit();
 
       // Show success toast message

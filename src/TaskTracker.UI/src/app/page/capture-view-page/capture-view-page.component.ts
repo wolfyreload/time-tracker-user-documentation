@@ -182,7 +182,7 @@ export class CaptureViewPageComponent implements OnInit {
     let startTaskID = this.selectedStartTask?.timeCaptureID;
     let endTaskID = this.selectedEndTask?.timeCaptureID;
 
-    this._captureViewService.GetCaptureList(date).subscribe((list) => {
+    this._captureViewService.getCaptureList({ date }).subscribe((list) => {
       this.taskList = list;
 
       this.calculateCapturedTimeGrid(list);
@@ -230,10 +230,13 @@ export class CaptureViewPageComponent implements OnInit {
 
       if (matchesWithPrevious) {
         previousTask.endTime = currentTask.endTime;
-        previousTask.timeInMinutes += Math.floor(
-          (new Date(currentTask.endTime!).getTime() - new Date(currentTask.startTime!).getTime()) /
-            60000
-        );
+        previousTask.timeInMinutes =
+          (previousTask.timeInMinutes ?? 0) +
+          Math.floor(
+            (new Date(currentTask.endTime!).getTime() -
+              new Date(currentTask.startTime!).getTime()) /
+              60000
+          );
       } else {
         capturedTime.push(currentTask);
       }
@@ -246,7 +249,7 @@ export class CaptureViewPageComponent implements OnInit {
   private updateUnallocatedTime() {
     const minutes = this.capturedTime
       .filter((task) => !task.projectName)
-      .reduce((sum, task) => sum + task.timeInMinutes, 0);
+      .reduce((sum, task) => sum + (task.timeInMinutes ?? 0), 0);
     this.unallocatedTime = DateHelpers.ConvertMinutesToHoursFormat(minutes);
   }
 

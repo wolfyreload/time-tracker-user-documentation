@@ -83,22 +83,24 @@ export class TimeSummaryDayPageComponent implements OnInit {
   }
 
   private checkHourglassIntegration() {
-    this._hourglassIntegrationService.GetHourglassIntegrationSettings().subscribe((settings) => {
-      this.isHourglassIntegrationEnabled = settings.enableIntegration;
+    this._hourglassIntegrationService.getHourglassIntegrationSettings().subscribe((settings) => {
+      this.isHourglassIntegrationEnabled = settings.enableIntegration ?? false;
       this._cdr.detectChanges();
     });
   }
 
   private refreshList() {
-    this._timeSummaryService.GetTimeSummaryForDay(this.selectedDate).subscribe((exportData) => {
-      if (exportData.itemList === undefined) return;
-      let totalMinutes = TimeHelpers.GetTotalMinutes(exportData.itemList);
-      let totalMinutesRoundUp = TimeHelpers.GetTotalMinutesRounded(exportData.itemList);
-      this.totalHours = TimeHelpers.MinutesToHoursFormat(totalMinutes);
-      this.totalHoursRounded = TimeHelpers.MinutesToHoursFormat(totalMinutesRoundUp);
-      this.items = exportData.itemList;
-      this._cdr.detectChanges();
-    });
+    this._timeSummaryService
+      .getTimeSummaryForDay({ date: this.selectedDate })
+      .subscribe((exportData) => {
+        if (exportData.itemList === undefined) return;
+        let totalMinutes = TimeHelpers.GetTotalMinutes(exportData.itemList);
+        let totalMinutesRoundUp = TimeHelpers.GetTotalMinutesRounded(exportData.itemList);
+        this.totalHours = TimeHelpers.MinutesToHoursFormat(totalMinutes);
+        this.totalHoursRounded = TimeHelpers.MinutesToHoursFormat(totalMinutesRoundUp);
+        this.items = exportData.itemList;
+        this._cdr.detectChanges();
+      });
   }
 
   onBackClick() {
@@ -140,7 +142,7 @@ export class TimeSummaryDayPageComponent implements OnInit {
       accept: () => {
         let model: TimeCaptureBulkDeleteModel = timeItem as any;
         model.date = this.selectedDate;
-        this._captureTimeBulkService.BulkDeleteTimeCapture(model).subscribe(() => {
+        this._captureTimeBulkService.bulkDeleteTimeCapture({ body: model }).subscribe(() => {
           this.refreshList();
         });
       }
@@ -171,20 +173,22 @@ export class TimeSummaryDayPageComponent implements OnInit {
     }
 
     this.isCapturingHourglassTime = true;
-    this._hourglassIntegrationService.CaptureHourglassTimeForDay(this.selectedDate).subscribe({
-      next: (result) => {
-        this.isCapturingHourglassTime = false;
-        if (result) {
-          this._messageServiceWrapper.AddSuccessMessage(result);
-          this.refreshList(); // Refresh the list to show newly captured items
+    this._hourglassIntegrationService
+      .captureHourglassTimeForDay({ date: this.selectedDate })
+      .subscribe({
+        next: (result) => {
+          this.isCapturingHourglassTime = false;
+          if (result) {
+            this._messageServiceWrapper.AddSuccessMessage(result);
+            this.refreshList(); // Refresh the list to show newly captured items
+          }
+        },
+        error: (error) => {
+          this.isCapturingHourglassTime = false;
+          this._messageServiceWrapper.AddErrorMessage(
+            'Failed to capture Hourglass time: ' + error.message
+          );
         }
-      },
-      error: (error) => {
-        this.isCapturingHourglassTime = false;
-        this._messageServiceWrapper.AddErrorMessage(
-          'Failed to capture Hourglass time: ' + error.message
-        );
-      }
-    });
+      });
   }
 }

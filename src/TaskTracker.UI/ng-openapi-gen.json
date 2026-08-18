@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/ng-openapi-gen/ng-openapi-gen-schema.json",
+  "input": "http://localhost:5000/swagger/v1/swagger.json",
+  "output": "src/modules/client-api",
+  "services": true,
+  "promises": false,
+  "module": "ApiModule",
+  "apiService": false,
+  "ignoreUnusedModels": true,
+  "removeStaleFiles": true,
+  "modelIndex": true,
+  "serviceIndex": true,
+  "enumStyle": "pascal",
+  "enumArray": false,
+  "skipJsonSuffix": true,
+  "fetchTimeout": 20000
+}

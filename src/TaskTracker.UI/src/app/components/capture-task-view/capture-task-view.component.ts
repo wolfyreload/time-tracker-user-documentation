@@ -57,13 +57,15 @@ export class CaptureTaskViewComponent implements OnInit, OnChanges {
   private getScreenshot() {
     if (this.task === undefined) return;
     this.screenshot = undefined;
-    this._captureViewService.GetScreenshot(this.task.timeCaptureID!).subscribe((screenshot) => {
-      this.screenshot = undefined;
-      if (screenshot !== null) {
-        this.screenshot = 'data:image/jpeg;base64,' + screenshot.screenshotData;
-      }
-      this._cdr.detectChanges();
-    });
+    this._captureViewService
+      .getScreenshot({ timeCaptureID: this.task.timeCaptureID! })
+      .subscribe((screenshot) => {
+        this.screenshot = undefined;
+        if (screenshot !== null) {
+          this.screenshot = 'data:image/jpeg;base64,' + screenshot.screenshotData;
+        }
+        this._cdr.detectChanges();
+      });
   }
 
   showImageDialogHandler() {
@@ -75,8 +77,10 @@ export class CaptureTaskViewComponent implements OnInit, OnChanges {
   }
 
   private deleteScreenshot() {
-    this._captureViewService.DeleteScreenshot(this.task?.timeCaptureID!).subscribe(() => {
-      this.screenshot = undefined;
-    });
+    this._captureViewService
+      .deleteScreenshot({ timeCaptureID: this.task?.timeCaptureID! })
+      .subscribe(() => {
+        this.screenshot = undefined;
+      });
   }
 }

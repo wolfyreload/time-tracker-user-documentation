@@ -73,8 +73,8 @@ export class CaptureTimeComponent implements OnInit {
       this.endTask !== undefined
     ) {
       let lengthInMinutes = DateHelpers.GetDateDifferenceInMinutes(
-        new Date(this.startTask.startTime),
-        new Date(this.endTask.endTime)
+        new Date(this.startTask.startTime!),
+        new Date(this.endTask.endTime!)
       );
       this.totalLengthHours = DateHelpers.ConvertMinutesToHoursFormat(lengthInMinutes);
     }
@@ -90,7 +90,7 @@ export class CaptureTimeComponent implements OnInit {
   }
 
   private refreshClientProjectActivityList() {
-    this._captureTimeService.GetProjectInformationList().subscribe((projectInformation) => {
+    this._captureTimeService.getProjectInformationList().subscribe((projectInformation) => {
       this.projectInformation = projectInformation;
       this.populateClientList();
     });
@@ -122,26 +122,26 @@ export class CaptureTimeComponent implements OnInit {
   }
 
   private populateClientList() {
-    this.clientList = [...new Set(this.projectInformation.map((p) => p.clientName))];
+    this.clientList = [...new Set(this.projectInformation.map((p) => p.clientName ?? ''))];
   }
 
   private populateProjectList(clientName: string) {
     let duplicateProjectNames = this.projectInformation
       .filter((c) => c.clientName == clientName)
-      .map((p) => p.projectName);
+      .map((p) => p.projectName ?? '');
     this.projectList = [...new Set(duplicateProjectNames)];
   }
 
   private populateActivityList(clientName: string, projectName: string) {
     let duplicateActivityNames = this.projectInformation
       .filter((c) => c.clientName == clientName && c.projectName == projectName)
-      .map((p) => p.activityName);
+      .map((p) => p.activityName ?? '');
     this.activityList = [...new Set(duplicateActivityNames)];
   }
 
   private populateTicketNumberList() {
     let params = this.formGroup.value;
-    this._captureTimeService.GetTicketLookupList(params).subscribe((ticketNumberList) => {
+    this._captureTimeService.getTicketLookupList(params).subscribe((ticketNumberList) => {
       this.ticketNumberList = ticketNumberList;
     });
   }
@@ -149,7 +149,7 @@ export class CaptureTimeComponent implements OnInit {
   private populateTaskDescription() {
     if (this.formGroup.controls['description'].value !== '') return;
     let params = this.formGroup.value;
-    this._captureTimeService.GetLastDescription(params).subscribe((lastDescription) => {
+    this._captureTimeService.getLastDescription(params).subscribe((lastDescription) => {
       this.formGroup.controls['description'].setValue(lastDescription);
     });
   }
@@ -166,7 +166,7 @@ export class CaptureTimeComponent implements OnInit {
     let model: TimeCaptureEditModel = this.formGroup.value;
     model.startTimeCaptureID = this.startTask.timeCaptureID;
     model.endTimeCaptureID = this.endTask.timeCaptureID;
-    this._captureTimeService.UpdateTimeCapture(model).subscribe(() => {
+    this._captureTimeService.updateTimeCapture({ body: model }).subscribe(() => {
       this.refreshClientProjectActivityList();
       this.updated.emit();
 
@@ -196,8 +196,8 @@ export class CaptureTimeComponent implements OnInit {
     this.formGroup.controls['ticketNumber'].setValue(event.rowData.ticketNumber);
     this.formGroup.controls['description'].setValue(event.rowData.taskDescription);
 
-    this.populateProjectList(event.rowData.clientName);
-    this.populateActivityList(event.rowData.clientName, event.rowData.projectName);
+    this.populateProjectList(event.rowData.clientName ?? '');
+    this.populateActivityList(event.rowData.clientName ?? '', event.rowData.projectName ?? '');
     this.populateTicketNumberList();
   }
 

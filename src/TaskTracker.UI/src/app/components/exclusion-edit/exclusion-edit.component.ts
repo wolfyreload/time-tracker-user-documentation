@@ -63,7 +63,7 @@ export class ExclusionEditComponent implements OnInit {
   }
 
   private refreshList() {
-    this._exclusionService.GetExclusionList().subscribe((list) => {
+    this._exclusionService.getExclusionList().subscribe((list) => {
       this.tableData = list;
     });
   }
@@ -81,9 +81,11 @@ export class ExclusionEditComponent implements OnInit {
         this.formData = { ...event.rowData, exclusionID: 0 };
         break;
       case 'Delete':
-        this._exclusionService.DeleteExclusion(event.rowData.exclusionID).subscribe(() => {
-          this.refreshList();
-        });
+        this._exclusionService
+          .deleteExclusion({ exclusionID: event.rowData.exclusionID })
+          .subscribe(() => {
+            this.refreshList();
+          });
         break;
     }
   }
@@ -106,7 +108,7 @@ export class ExclusionEditComponent implements OnInit {
         break;
       case 'Save':
         if (!event.formValid) return;
-        this._exclusionService.UpdateExclusion(event.formData).subscribe({
+        this._exclusionService.updateExclusion({ body: event.formData }).subscribe({
           next: () => {
             this._messageServiceWrapper.AddSuccessMessage('Exclusion settings saved successfully');
             this.formData = undefined;

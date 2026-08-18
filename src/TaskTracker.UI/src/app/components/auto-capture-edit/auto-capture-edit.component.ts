@@ -75,7 +75,7 @@ export class AutoCaptureEditComponent implements OnInit {
   }
 
   private refreshList() {
-    this._autoCaptureService.GetAutoCaptureList().subscribe((list) => {
+    this._autoCaptureService.getAutoCaptureList().subscribe((list) => {
       this.tableData = list;
     });
   }
@@ -96,7 +96,7 @@ export class AutoCaptureEditComponent implements OnInit {
         break;
       case 'Delete':
         this._autoCaptureService
-          .DeleteAutoCaptureItem(event.rowData.autoCaptureID)
+          .deleteAutoCaptureItem({ id: event.rowData.autoCaptureID })
           .subscribe(() => {
             this.refreshList();
           });
@@ -124,7 +124,7 @@ export class AutoCaptureEditComponent implements OnInit {
         break;
       case 'Save':
         if (!event.formValid) return;
-        this._autoCaptureService.UpdateAutoCaptureItem(event.formData).subscribe({
+        this._autoCaptureService.updateAutoCaptureItem({ body: event.formData }).subscribe({
           next: () => {
             this._messageServiceWrapper.AddSuccessMessage(
               'Auto capture settings saved successfully'

@@ -6,9 +6,8 @@
     "start": "ng serve",
     "build": "ng build --configuration production --output-path ../TaskTracker.API/ClientApp/dist",
     "format": "prettier --config .prettierrc 'src/**/*.{ts,css,html}' --write",
-    "format:api-prettier": "prettier --config .prettierrc 'src/modules/client-api/*.ts' --write",
-    "ng-swagger-gen": "ng-swagger-gen",
-    "generate-api": "npm run ng-swagger-gen && npm run format:api-prettier"
+    "format:api-prettier": "prettier --config .prettierrc 'src/modules/client-api/**/*.ts' --write",
+    "generate-api": "ng-openapi-gen --config ng-openapi-gen.json && npm run format:api-prettier"
   },
   "private": true,
   "dependencies": {
@@ -33,7 +32,7 @@
     "@angular/cli": "~21.2.21",
     "@angular/compiler-cli": "^21.2.20",
     "baseline-browser-mapping": "^2.11.15",
-    "ng-swagger-gen": "^2.3.1",
+    "ng-openapi-gen": "^1.0.5",
     "prettier": "3.7.2",
     "typescript": "~5.9.3"
   }

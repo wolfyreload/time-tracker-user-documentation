@@ -49,7 +49,7 @@ export class RetentionSettingsEditComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this._retensionSettingsService.GetRetentionSettings().subscribe((settings) => {
+    this._retensionSettingsService.getRetentionSettings().subscribe((settings) => {
       this.formData = settings;
     });
   }
@@ -59,7 +59,7 @@ export class RetentionSettingsEditComponent implements OnInit {
   }
 
   onFormActionClickedHandler(event: IButtonAction<RetentionSettingsEditModel>) {
-    this._retensionSettingsService.UpdateRetentionSettings(event.formData).subscribe({
+    this._retensionSettingsService.updateRetentionSettings({ body: event.formData }).subscribe({
       next: () => {
         this._messageServiceWrapper.AddSuccessMessage('Retention settings saved successfully');
         this.onClosedEvent.emit();
