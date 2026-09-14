@@ -41,6 +41,13 @@ cd ../..
 echo "Build complete!"
 """
 
+[tasks.publish]
+description = "publish application"
+run = """
+cd src
+bash build.sh
+"""
+
 [tasks.backend]
 description = "Start backend development server"
 run = """
