@@ -1,0 +1,11 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="TaskTracker.API.CaptureWindow"
+        Title="Capture Time"
+        Width="1200"
+        Height="800"
+        Icon="icon.png">
+    <NativeWebView x:Name="WebView"
+                   Source="http://127.0.0.1:8093/capture"
+                   NavigationCompleted="WebView_NavigationCompleted" />
+</Window>

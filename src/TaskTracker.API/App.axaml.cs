@@ -7,6 +7,8 @@ namespace TaskTracker.API;
 
 public partial class App : Application
 {
+    private CaptureWindow? _captureWindow;
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -19,7 +21,15 @@ public partial class App : Application
 
     private void menuOpenUIClick(object? sender, EventArgs e)
     {
-        UrlHelper.OpenUrl("http://127.0.0.1:8093");
+        if (_captureWindow is { IsVisible: true })
+        {
+            _captureWindow.Activate();
+            return;
+        }
+
+        _captureWindow = new CaptureWindow();
+        _captureWindow.Closed += (_, _) => _captureWindow = null;
+        _captureWindow.Show();
     }
 
     private void menuHelpClick(object? sender, EventArgs e)
