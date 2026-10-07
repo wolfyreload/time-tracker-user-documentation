@@ -3,6 +3,6 @@ Version: ##versionNumber##
 Section: development
 Priority: optional
 Architecture: all
-Depends: scrot, xdotool, xprintidle, libgtk-3-0, libwebkit2gtk-4.1-0, libsoup-3.0-0
+Depends: scrot, xdotool, xprintidle
 Maintainer: open.chords.app@gmail.com
 Description: Time Tracker application for productivity
