@@ -120,7 +120,11 @@
 
     <div class="segment-toggle" *ngIf="selectedTaskList.length > 0">
         <p-button
-            [label]="showSegmentList ? 'Hide segments' : 'Show segments (' + selectedTaskList.length + ')'"
+            [label]="
+                showSegmentList
+                    ? 'Hide segments'
+                    : 'Show segments (' + selectedTaskList.length + ')'
+            "
             (onClick)="toggleSegmentList()"
         ></p-button>
     </div>

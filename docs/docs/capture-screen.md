@@ -10,8 +10,8 @@ doing all day.
 ![](img/capture-screen/application-overview.png)
 
 To track time, hover over the **Activity** row until you find where the work
-started and click that block. Then click the block where the activity ended.
-The selected span is highlighted on the Activity row.
+started and click that block. Then click the block where the activity ended. The
+selected span is highlighted on the Activity row.
 
 ![](img/capture-screen/application-overview-start-and-end.png)
 
