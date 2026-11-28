@@ -33,7 +33,31 @@
         />
     </div>
 </p-toolbar>
-<br />
+
+<div class="color-legend" aria-label="Timeline color legend">
+    <span class="legend-item">
+        <span class="legend-swatch legend-swatch--activity"></span>Activity
+    </span>
+    <span class="legend-item">
+        <span class="legend-swatch legend-swatch--no-activity"></span>No activity
+    </span>
+    <span class="legend-item"> <span class="legend-swatch legend-swatch--idle"></span>Idle </span>
+    <span class="legend-item">
+        <span class="legend-swatch legend-swatch--captured"></span>Allocated
+    </span>
+    <span class="legend-item">
+        <span class="legend-swatch legend-swatch--uncaptured"></span>Unallocated
+    </span>
+    <span class="legend-item">
+        <span class="legend-swatch legend-swatch--selected"></span>Selected
+    </span>
+    <span class="legend-item">
+        <span class="legend-swatch legend-swatch--in-range"></span>In range
+    </span>
+    <span class="legend-item">
+        <span class="legend-swatch legend-swatch--search"></span>Search match
+    </span>
+</div>
 
 <div class="timeline-section" (mouseleave)="onHoverLeaveTaskHandler()">
     <div class="task-bar-wrapper">

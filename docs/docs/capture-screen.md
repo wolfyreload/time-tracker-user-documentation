@@ -13,6 +13,9 @@ To track time, hover over the **Activity** row until you find where the work
 started and click that block. Then click the block where the activity ended. The
 selected span is highlighted on the Activity row.
 
+A color legend above the timelines explains block colors (activity, idle,
+allocated, selected, search matches, and so on).
+
 ![](img/capture-screen/application-overview-start-and-end.png)
 
 !!! Tip
