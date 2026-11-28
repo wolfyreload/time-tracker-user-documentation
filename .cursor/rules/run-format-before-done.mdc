@@ -1,0 +1,16 @@
+---
+description: Run mise format before handing back after backend/frontend code changes
+alwaysApply: true
+---
+
+# Format Before Returning Control
+
+If you changed any backend or frontend code in this turn (C#, TypeScript/HTML/CSS under `src/`, docs tied to UI copy are fine to skip), run:
+
+```bash
+mise run format
+```
+
+Do this **before** your final response to the user—after edits are finished, and after fixing any issues the formatter surfaces if needed.
+
+Do **not** skip this because the change was small. Do **not** treat formatting as a separate follow-up unless the command fails and needs user input.
