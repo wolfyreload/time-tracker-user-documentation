@@ -62,6 +62,9 @@
         <span class="legend-swatch legend-swatch--uncaptured"></span>Unallocated
     </span>
     <span class="legend-item">
+        <span class="legend-swatch legend-swatch--range-anchor"></span>Range start
+    </span>
+    <span class="legend-item">
         <span class="legend-swatch legend-swatch--selected"></span>Selected
     </span>
     <span class="legend-item">
@@ -97,6 +100,7 @@
                         class="task-block"
                         [style.width]="task.timeInMinutes! * zoom + 'px'"
                         [class.selected]="isRangeEndpoint(task)"
+                        [class.range-anchor]="isRangeAnchor(task)"
                         [class.in-range]="isInSelectedRange(task)"
                         [class.no-activity]="task.applicationName === 'NO ACTIVITY'"
                         [class.idle]="task.windowName?.includes('IDLE')"

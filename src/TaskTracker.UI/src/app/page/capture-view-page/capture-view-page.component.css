@@ -2,7 +2,7 @@
   display: inline-block;
   position: relative;
   border: none;
-  background-color: #6abd6e;
+  background-color: #34d399;
   height: 20px;
 }
 
@@ -11,35 +11,47 @@
 }
 
 .no-activity {
-  background-color: #f16c98;
+  background-color: #fb7185;
 }
 
 .idle {
-  background-color: #ffd65c;
+  background-color: #fbbf24;
 }
 
 .captured {
-  background-color: #0044f6;
-  border: 0.25px black solid;
+  background-color: #3b82f6;
+  border: 0.25px solid #93c5fd;
 }
 
 .uncaptured {
-  background-color: grey;
+  background-color: #71717a;
+  border: 0.25px solid #a1a1aa;
 }
 
 .search-matches {
-  background-color: white;
+  outline: 2px solid #fef08a;
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45);
 }
 
 .selected {
-  background-color: #69838f;
-  border-color: #69838f;
+  background-color: #2dd4bf;
+  border-color: #99f6e4;
   border-width: 2px;
 }
 
+.range-anchor {
+  background-color: #f0abfc;
+  border: 2px solid #fff;
+  outline: 2px solid #e879f9;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 3px rgba(232, 121, 249, 0.45);
+  z-index: 2;
+}
+
 .in-range {
-  background-color: #8aa3ad;
-  outline: 1px solid #69838f;
+  background-color: #5eead4;
+  outline: 1px solid #99f6e4;
 }
 
 .color-legend {
@@ -50,7 +62,7 @@
   margin: 8px 0 10px;
   padding: 0 4px;
   font-size: 0.8rem;
-  color: #555;
+  color: #c4c4c4;
 }
 
 .legend-item {
@@ -65,41 +77,47 @@
   height: 12px;
   display: inline-block;
   border-radius: 2px;
-  border: 1px solid rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   flex-shrink: 0;
 }
 
 .legend-swatch--activity {
-  background-color: #6abd6e;
+  background-color: #34d399;
 }
 
 .legend-swatch--no-activity {
-  background-color: #f16c98;
+  background-color: #fb7185;
 }
 
 .legend-swatch--idle {
-  background-color: #ffd65c;
+  background-color: #fbbf24;
 }
 
 .legend-swatch--captured {
-  background-color: #0044f6;
+  background-color: #3b82f6;
 }
 
 .legend-swatch--uncaptured {
-  background-color: grey;
+  background-color: #71717a;
 }
 
 .legend-swatch--selected {
-  background-color: #69838f;
+  background-color: #2dd4bf;
+}
+
+.legend-swatch--range-anchor {
+  background-color: #f0abfc;
+  border: 2px solid #e879f9;
 }
 
 .legend-swatch--in-range {
-  background-color: #8aa3ad;
+  background-color: #5eead4;
 }
 
 .legend-swatch--search {
-  background-color: white;
-  border: 1px solid #888;
+  background-color: #34d399;
+  border: 2px solid #fef08a;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45);
 }
 
 .selection-guidance {

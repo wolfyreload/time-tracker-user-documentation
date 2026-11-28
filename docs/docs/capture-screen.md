@@ -57,7 +57,9 @@ line.
 !!! Tip
 
     You can search for any part of the application path, window title, client name, project name
-    or activity name using the global search box in the top right-hand corner.
+    or activity name using the global search box in the top right-hand corner. Matches are
+    outlined so their original colors stay visible. On the Activity row, Idle and No activity
+    use muted colors so allocated and unallocated blocks stay easier to read.
 
 When you are done for the day you can easily see what activities you have spent
 your day on by simply clicking on the [Summary](summary.md) button.

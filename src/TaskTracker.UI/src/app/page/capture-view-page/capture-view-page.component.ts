@@ -317,6 +317,10 @@ export class CaptureViewPageComponent implements OnInit {
     return task === this.selectedStartTask || task === this.selectedEndTask;
   }
 
+  isRangeAnchor(task: CaptureViewListModel): boolean {
+    return !!this.selectedStartTask && !this.selectedEndTask && task === this.selectedStartTask;
+  }
+
   isInSelectedRange(task: CaptureViewListModel): boolean {
     if (!this.selectedStartTask || !this.selectedEndTask) {
       return false;
