@@ -20,10 +20,9 @@ import { ToolbarModule } from '@openng/optimus-ui/toolbar';
 import { DatePipe, NgIf } from '@angular/common';
 import { DateHelpers } from '../../../helpers/date-helpers';
 import { NgSelectModule } from '@ng-select/ng-select';
-import { ITableRowAction } from '@ui-components/table-wrapper';
 import { RecentlyCapturedListModel } from 'src/modules/client-api/models';
-import { RecentlyCapturedTableComponent } from '../recently-captured-table/recently-captured-table';
 import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
+import { ReuseRecentCapturesComponent } from '../reuse-recent-captures/reuse-recent-captures.component';
 
 @Component({
   selector: 'app-capture-time',
@@ -40,7 +39,7 @@ import { MessageServiceWrapper } from '../../services/message-service-wrapper.se
     NgIf,
     DatePipe,
     NgSelectModule,
-    RecentlyCapturedTableComponent
+    ReuseRecentCapturesComponent
   ]
 })
 export class CaptureTimeComponent implements OnInit {
@@ -55,6 +54,7 @@ export class CaptureTimeComponent implements OnInit {
   projectList: string[] = [];
   activityList: string[] = [];
   ticketNumberList: string[] = [];
+  recentRefreshKey: number = 0;
 
   formGroup: FormGroup = new FormGroup<any>({
     clientName: new FormControl('', [Validators.required]),
@@ -170,6 +170,7 @@ export class CaptureTimeComponent implements OnInit {
   }
 
   onSaveClickHandler() {
+    if (this.formGroup.invalid) return;
     if (this.startTask == undefined) return;
     if (this.endTask == undefined) return;
     let model: TimeCaptureEditModel = this.formGroup.value;
@@ -177,6 +178,7 @@ export class CaptureTimeComponent implements OnInit {
     model.endTimeCaptureID = this.endTask.timeCaptureID;
     this._captureTimeService.updateTimeCapture({ body: model }).subscribe(() => {
       this.refreshClientProjectActivityList();
+      this.recentRefreshKey++;
       this.updated.emit();
 
       // Show success toast message
@@ -198,15 +200,15 @@ export class CaptureTimeComponent implements OnInit {
     this.closed.emit();
   }
 
-  onRecentlyCapturedClickedHandler(event: ITableRowAction<RecentlyCapturedListModel>) {
-    this.formGroup.controls['clientName'].setValue(event.rowData.clientName);
-    this.formGroup.controls['projectName'].setValue(event.rowData.projectName);
-    this.formGroup.controls['activityName'].setValue(event.rowData.activityName);
-    this.formGroup.controls['ticketNumber'].setValue(event.rowData.ticketNumber);
-    this.formGroup.controls['description'].setValue(event.rowData.taskDescription);
+  onReuseRecentClicked(entry: RecentlyCapturedListModel) {
+    this.formGroup.controls['clientName'].setValue(entry.clientName);
+    this.formGroup.controls['projectName'].setValue(entry.projectName);
+    this.formGroup.controls['activityName'].setValue(entry.activityName);
+    this.formGroup.controls['ticketNumber'].setValue(entry.ticketNumber);
+    this.formGroup.controls['description'].setValue(entry.taskDescription);
 
-    this.populateProjectList(event.rowData.clientName ?? '');
-    this.populateActivityList(event.rowData.clientName ?? '', event.rowData.projectName ?? '');
+    this.populateProjectList(entry.clientName ?? '');
+    this.populateActivityList(entry.clientName ?? '', entry.projectName ?? '');
     this.populateTicketNumberList();
   }
 

@@ -5,112 +5,118 @@
     styleClass="dialog"
 >
     <form [formGroup]="formGroup" *ngIf="startTask && endTask">
-        <div class="recently-captured-table inline-block">
-            <h5>Recently Captured</h5>
-            <app-recently-captured-table
-                class="recently-captured-table"
-                (onRecentlyCapturedClicked)="onRecentlyCapturedClickedHandler($event)"
-            ></app-recently-captured-table>
-        </div>
-
-        <div class="capture-time-container inline-block">
-            <h5>Time Information</h5>
-            <div class="grid fluid">
-                <div class="field col-4">
-                    Start Time<br />
-                    {{ startTask.startTime! | date: "HH:mm" }}
-                </div>
-                <div class="field col-4">
-                    End time<br />
-                    {{ endTask.endTime! | date: "HH:mm" }}
-                </div>
-                <div class="field col-4">
-                    Total Time<br />
-                    {{ totalLengthHours }}
-                </div>
+        <div class="time-strip">
+            <div class="time-strip-item">
+                <span class="time-strip-label">Start</span>
+                <span>{{ startTask.startTime! | date: "HH:mm" }}</span>
             </div>
-
-            <h5>Task Information</h5>
-            <div class="grid fluid">
-                <div class="col-4">
-                    <div class="field">
-                        <label class="block">Client</label>
-                        <ng-select
-                            [items]="clientList"
-                            formControlName="clientName"
-                            [addTag]="true"
-                            [closeOnSelect]="true"
-                            [clearable]="true"
-                            (change)="onClientChangeHandler($event)"
-                        >
-                        </ng-select>
-                    </div>
-                </div>
-
-                <div class="col-4">
-                    <div class="field">
-                        <label class="block">Project</label>
-                        <ng-select
-                            [items]="projectList"
-                            formControlName="projectName"
-                            [addTag]="true"
-                            [closeOnSelect]="true"
-                            [clearable]="true"
-                            (change)="onProjectChangeHandler($event)"
-                        >
-                        </ng-select>
-                    </div>
-                </div>
-
-                <div class="col-4">
-                    <div class="field">
-                        <label class="block">Activity</label>
-                        <ng-select
-                            [items]="activityList"
-                            formControlName="activityName"
-                            [addTag]="true"
-                            [closeOnSelect]="true"
-                            [clearable]="true"
-                            (change)="onActivityChangeHandler()"
-                        >
-                        </ng-select>
-                    </div>
-                </div>
-
-                <div class="col-6">
-                    <div class="field">
-                        <label class="block">Ticket Number</label>
-                        <ng-select
-                            [items]="ticketNumberList"
-                            formControlName="ticketNumber"
-                            [addTag]="true"
-                            [closeOnSelect]="true"
-                            [clearable]="true"
-                            (change)="onTicketNumberChangeHandler()"
-                        >
-                        </ng-select>
-                    </div>
-                </div>
-
-                <div class="col-12">
-                    <div class="field">
-                        <label class="block">Description</label>
-                        <textarea
-                            pTextarea
-                            rows="8"
-                            formControlName="description"
-                            (blur)="onDescriptionBlur()"
-                        ></textarea>
-                    </div>
-                </div>
+            <div class="time-strip-item">
+                <span class="time-strip-label">End</span>
+                <span>{{ endTask.endTime! | date: "HH:mm" }}</span>
+            </div>
+            <div class="time-strip-item">
+                <span class="time-strip-label">Total</span>
+                <span>{{ totalLengthHours }}</span>
             </div>
         </div>
+
+        <div class="allocate-layout">
+            <app-reuse-recent-captures
+                class="allocate-recent"
+                [active]="showDialog"
+                [refreshKey]="recentRefreshKey"
+                (entrySelected)="onReuseRecentClicked($event)"
+            ></app-reuse-recent-captures>
+
+            <div class="capture-time-container">
+                <h5>Task Information</h5>
+                <div class="grid fluid">
+                    <div class="col-12">
+                        <div class="field">
+                            <label class="block">Client</label>
+                            <ng-select
+                                [items]="clientList"
+                                formControlName="clientName"
+                                [addTag]="true"
+                                [closeOnSelect]="true"
+                                [clearable]="true"
+                                (change)="onClientChangeHandler($event)"
+                            >
+                            </ng-select>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="field">
+                            <label class="block">Project</label>
+                            <ng-select
+                                [items]="projectList"
+                                formControlName="projectName"
+                                [addTag]="true"
+                                [closeOnSelect]="true"
+                                [clearable]="true"
+                                (change)="onProjectChangeHandler($event)"
+                            >
+                            </ng-select>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="field">
+                            <label class="block">Activity</label>
+                            <ng-select
+                                [items]="activityList"
+                                formControlName="activityName"
+                                [addTag]="true"
+                                [closeOnSelect]="true"
+                                [clearable]="true"
+                                (change)="onActivityChangeHandler()"
+                            >
+                            </ng-select>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="field">
+                            <label class="block">Ticket Number</label>
+                            <ng-select
+                                [items]="ticketNumberList"
+                                formControlName="ticketNumber"
+                                [addTag]="true"
+                                [closeOnSelect]="true"
+                                [clearable]="true"
+                                (change)="onTicketNumberChangeHandler()"
+                            >
+                            </ng-select>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="field">
+                            <label class="block">Description</label>
+                            <textarea
+                                pTextarea
+                                rows="4"
+                                formControlName="description"
+                                (blur)="onDescriptionBlur()"
+                            ></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <p-toolbar>
             <div class="p-toolbar-group-left">
                 <p-button label="Clear" type="button" (click)="onClearClickHandler()"></p-button>
             </div>
             <div class="p-toolbar-group-right">
-                <p-button label="Save" type="submit" (click)="onSaveClickHandler()"></p-button>
+                <p-button
+                    label="Save"
+                    type="submit"
+                    [disabled]="formGroup.invalid"
+                    (click)="onSaveClickHandler()"
+                ></p-button>
             </div>
         </p-toolbar>
     </form>

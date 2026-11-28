@@ -15,21 +15,53 @@
 }
 
 :host ::ng-deep .dialog {
-  width: 90%;
-  min-width: 800px;
+  width: 900px;
+  max-width: calc(100vw - 32px);
+  min-width: 0;
 }
 
-.recently-captured-table {
-  width: 47%;
-  overflow-x: hidden; /* Prevent horizontal scrolling */
+.time-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.time-strip-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.95rem;
+}
+
+.time-strip-label {
+  font-size: 0.75rem;
+  color: #777;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.allocate-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 8px;
+}
+
+.allocate-recent {
+  flex: 0 0 42%;
+  max-width: 42%;
+  max-height: 420px;
+  overflow: hidden;
 }
 
 .capture-time-container {
-  width: 49%;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
-.inline-block {
-  display: inline-block;
-  margin-right: 20px;
-  vertical-align: top;
+.capture-time-container h5 {
+  margin-top: 0;
 }

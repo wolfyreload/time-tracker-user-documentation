@@ -34,7 +34,10 @@ you to finish the range first.
 ![](img/capture-screen/application-overview-capture-line.png)
 
 Fill in what you did during this period. In my case, I worked on the
-documentation for this tool.
+documentation for this tool. On the left, **Reuse recent** cards show client,
+project, activity, ticket, and a short description—click one to fill the form on
+the right. Use the filter box to narrow the list. Client, Project, Activity, and
+Description are required; **Save** stays disabled until those fields are filled.
 
 ![](img/capture-screen/capture-time.png)
 

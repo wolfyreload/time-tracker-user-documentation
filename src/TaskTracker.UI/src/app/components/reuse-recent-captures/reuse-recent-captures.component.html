@@ -1,0 +1,33 @@
+<div class="reuse-recent" *ngIf="allEntries.length > 0">
+    <div class="reuse-recent-header">
+        <div class="reuse-recent-label">Reuse recent</div>
+        <input
+            pInputText
+            class="reuse-search"
+            type="search"
+            placeholder="Filter recent…"
+            [value]="search"
+            (input)="onSearchInput($event)"
+        />
+    </div>
+    <div class="reuse-chips" *ngIf="filteredEntries.length > 0">
+        <button
+            type="button"
+            class="reuse-chip"
+            *ngFor="let entry of filteredEntries"
+            [title]="entryTitle(entry)"
+            (click)="onEntryClick(entry)"
+        >
+            <span class="reuse-chip-primary">{{ primaryLabel(entry) }}</span>
+            <span class="reuse-chip-ticket" *ngIf="entry.ticketNumber">{{
+                entry.ticketNumber
+            }}</span>
+            <span class="reuse-chip-desc" *ngIf="descriptionPreview(entry)">{{
+                descriptionPreview(entry)
+            }}</span>
+        </button>
+    </div>
+    <div class="reuse-empty" *ngIf="filteredEntries.length === 0">
+        No recent entries match “{{ search }}”.
+    </div>
+</div>
