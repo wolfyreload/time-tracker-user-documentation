@@ -9,10 +9,9 @@ doing all day.
 
 ![](img/capture-screen/application-overview.png)
 
-To track time, hover over the **Start** area until you find the time you want to
-track and click the item you want to track. Next, hover over the time in the
-**End** capture area and click the end of the activity for which you want to
-capture time.
+To track time, hover over the **Activity** row until you find where the work
+started and click that block. Then click the block where the activity ended.
+The selected span is highlighted on the Activity row.
 
 ![](img/capture-screen/application-overview-start-and-end.png)
 
@@ -40,7 +39,7 @@ line.
 !!! Tip
 
     You can record additional time to any time you have previously recorded by
-    simply selecting a new **Start** and **End** time and then selecting the blue capture line.
+    selecting a new range on the **Activity** row and then selecting the blue capture line
     of an existing client/project/activity.
 
 !!! Tip

@@ -273,22 +273,50 @@ export class CaptureViewPageComponent implements OnInit {
     this.hoverTask = undefined;
   }
 
-  onStartGridClickHandler(task: CaptureViewListModel) {
-    this.selectedStartTask = task;
-    if (this.selectedStartTask !== undefined && this.selectedEndTask !== undefined) {
-      this.showAllocateTimeButton = true;
+  onActivityGridClickHandler(task: CaptureViewListModel) {
+    if (!this.selectedStartTask || this.selectedEndTask) {
+      // No selection, or both endpoints already set → start a new range
+      this.selectedStartTask = task;
+      this.selectedEndTask = undefined;
+      this.showAllocateTimeButton = false;
+      this.selectedTaskList = [];
+      this.totalActivityLength = '';
+      return;
     }
+
+    // Start set, end not set → complete the range (normalize earlier → later)
+    const startIndex = this.taskList.indexOf(this.selectedStartTask);
+    const endIndex = this.taskList.indexOf(task);
+    if (endIndex < startIndex) {
+      this.selectedEndTask = this.selectedStartTask;
+      this.selectedStartTask = task;
+    } else {
+      this.selectedEndTask = task;
+    }
+
+    this.showAllocateTimeButton = true;
     this.calculateActivityLength();
     this.updateDetailGrid();
   }
 
-  onEndGridClickHandler(task: CaptureViewListModel) {
-    this.selectedEndTask = task;
-    if (this.selectedStartTask !== undefined && this.selectedEndTask !== undefined) {
-      this.showAllocateTimeButton = true;
+  isRangeEndpoint(task: CaptureViewListModel): boolean {
+    return task === this.selectedStartTask || task === this.selectedEndTask;
+  }
+
+  isInSelectedRange(task: CaptureViewListModel): boolean {
+    if (!this.selectedStartTask || !this.selectedEndTask) {
+      return false;
     }
-    this.calculateActivityLength();
-    this.updateDetailGrid();
+    if (this.isRangeEndpoint(task)) {
+      return false;
+    }
+
+    const startIndex = this.taskList.indexOf(this.selectedStartTask);
+    const endIndex = this.taskList.indexOf(this.selectedEndTask);
+    const taskIndex = this.taskList.indexOf(task);
+    const low = Math.min(startIndex, endIndex);
+    const high = Math.max(startIndex, endIndex);
+    return taskIndex > low && taskIndex < high;
   }
 
   private calculateActivityLength() {
@@ -309,7 +337,9 @@ export class CaptureViewPageComponent implements OnInit {
 
     let startIndex = this.taskList.indexOf(this.selectedStartTask);
     let endIndex = this.taskList.indexOf(this.selectedEndTask);
-    let selectedItems = this.taskList.slice(startIndex, endIndex + 1);
+    const low = Math.min(startIndex, endIndex);
+    const high = Math.max(startIndex, endIndex);
+    let selectedItems = this.taskList.slice(low, high + 1);
     this.selectedTaskList = JSON.parse(JSON.stringify(selectedItems));
   }
 
@@ -423,5 +453,7 @@ export class CaptureViewPageComponent implements OnInit {
     this.selectedStartTask = undefined;
     this.selectedEndTask = undefined;
     this.showAllocateTimeButton = false;
+    this.selectedTaskList = [];
+    this.totalActivityLength = '';
   }
 }

@@ -52,33 +52,19 @@
                 ></div>
             </ng-container>
         </div>
-        <div id="start-bar">
-            <div class="grid-label">Start</div>
+        <div id="activity-bar">
+            <div class="grid-label">Activity</div>
             <ng-container *ngFor="let task of taskList">
                 <div
                     class="task-block"
                     [style.width]="task.timeInMinutes! * zoom + 'px'"
-                    [class.selected]="task === selectedStartTask"
+                    [class.selected]="isRangeEndpoint(task)"
+                    [class.in-range]="isInSelectedRange(task)"
                     [class.no-activity]="task.applicationName === 'NO ACTIVITY'"
                     [class.idle]="task.windowName?.includes('IDLE')"
                     [class.search-matches]="task.searchMatches"
                     (mouseenter)="onHoverTaskHandler(task)"
-                    (click)="onStartGridClickHandler(task)"
-                ></div>
-            </ng-container>
-        </div>
-        <div>
-            <div class="grid-label">End</div>
-            <ng-container *ngFor="let task of taskList">
-                <div
-                    class="task-block"
-                    [style.width]="task.timeInMinutes! * zoom + 'px'"
-                    [class.selected]="task === selectedEndTask"
-                    [class.no-activity]="task.applicationName === 'NO ACTIVITY'"
-                    [class.idle]="task.windowName?.includes('IDLE')"
-                    [class.search-matches]="task.searchMatches"
-                    (mouseenter)="onHoverTaskHandler(task)"
-                    (click)="onEndGridClickHandler(task)"
+                    (click)="onActivityGridClickHandler(task)"
                 ></div>
             </ng-container>
         </div>

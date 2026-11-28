@@ -37,6 +37,11 @@
   border-width: 2px;
 }
 
+.in-range {
+  background-color: #8aa3ad;
+  outline: 1px solid #69838f;
+}
+
 .task-bar-wrapper {
   overflow-x: auto;
   white-space: nowrap;
