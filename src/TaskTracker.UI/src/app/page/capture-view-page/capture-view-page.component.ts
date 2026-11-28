@@ -71,6 +71,7 @@ export class CaptureViewPageComponent implements OnInit {
   formData: CaptureViewListModel | undefined;
   showCaptureDialog: boolean = false;
   showAllocateTimeButton: boolean = false;
+  showSegmentList: boolean = false;
   showGlobalSettings: boolean = false;
   contextMenuItems: MenuItem[] = [];
   showExclusionSettings: boolean = false;
@@ -280,6 +281,7 @@ export class CaptureViewPageComponent implements OnInit {
       this.selectedEndTask = undefined;
       this.showAllocateTimeButton = false;
       this.selectedTaskList = [];
+      this.showSegmentList = false;
       this.totalActivityLength = '';
       return;
     }
@@ -341,6 +343,19 @@ export class CaptureViewPageComponent implements OnInit {
     const high = Math.max(startIndex, endIndex);
     let selectedItems = this.taskList.slice(low, high + 1);
     this.selectedTaskList = JSON.parse(JSON.stringify(selectedItems));
+    this.showSegmentList = false;
+  }
+
+  toggleSegmentList() {
+    this.showSegmentList = !this.showSegmentList;
+    // task-item-list mutates times for display; re-clone so reopen stays valid
+    if (this.showSegmentList && this.selectedStartTask && this.selectedEndTask) {
+      const startIndex = this.taskList.indexOf(this.selectedStartTask);
+      const endIndex = this.taskList.indexOf(this.selectedEndTask);
+      const low = Math.min(startIndex, endIndex);
+      const high = Math.max(startIndex, endIndex);
+      this.selectedTaskList = JSON.parse(JSON.stringify(this.taskList.slice(low, high + 1)));
+    }
   }
 
   updatedCaptureTimeHandler() {
@@ -351,6 +366,7 @@ export class CaptureViewPageComponent implements OnInit {
     this.showCaptureDialog = false;
     this.showAllocateTimeButton = false;
     this.selectedTaskList = [];
+    this.showSegmentList = false;
   }
 
   closedCaptureTimeHandler() {
@@ -454,6 +470,7 @@ export class CaptureViewPageComponent implements OnInit {
     this.selectedEndTask = undefined;
     this.showAllocateTimeButton = false;
     this.selectedTaskList = [];
+    this.showSegmentList = false;
     this.totalActivityLength = '';
   }
 }

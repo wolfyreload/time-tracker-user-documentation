@@ -1,27 +1,31 @@
 <p-card [header]="header" [styleClass]="componentStyle">
     <ng-container *ngIf="task">
-        <div>CaptureID: {{ task.timeCaptureID }}</div>
-        <div *ngIf="showStartTime">Start Time: {{ task.startTime | date: "HH:mm" }}</div>
-        <div *ngIf="showEndTime">
-            End Time: {{ task.endTime | date: "HH:mm" }} <ng-content></ng-content>
-        </div>
-        <div *ngIf="showActivityLength">Activity Length: {{ activityTimeInHours }} Hours</div>
-        <div *ngIf="task.windowName">Window Name: {{ task.windowName }}</div>
-        <div *ngIf="task.applicationName">Application Name: {{ task.applicationName }}</div>
-        <div *ngIf="task.clientName">Client Name: {{ task.clientName }}</div>
-        <div *ngIf="task.projectName">Project Name: {{ task.projectName }}</div>
-        <div *ngIf="task.activityName">Activity Name: {{ task.activityName }}</div>
-        <div *ngIf="task.ticketNumber">Ticket Number: {{ task.ticketNumber }}</div>
-        <div *ngIf="task.description">Task Description: {{ task.description }}</div>
+        <div class="preview-body">
+            <div class="preview-meta">
+                <div>CaptureID: {{ task.timeCaptureID }}</div>
+                <div *ngIf="showStartTime">Start Time: {{ task.startTime | date: "HH:mm" }}</div>
+                <div *ngIf="showEndTime">
+                    End Time: {{ task.endTime | date: "HH:mm" }} <ng-content></ng-content>
+                </div>
+                <div *ngIf="showActivityLength">Activity Length: {{ activityTimeInHours }} Hours</div>
+                <div *ngIf="task.windowName">Window Name: {{ task.windowName }}</div>
+                <div *ngIf="task.applicationName">Application Name: {{ task.applicationName }}</div>
+                <div *ngIf="task.clientName">Client Name: {{ task.clientName }}</div>
+                <div *ngIf="task.projectName">Project Name: {{ task.projectName }}</div>
+                <div *ngIf="task.activityName">Activity Name: {{ task.activityName }}</div>
+                <div *ngIf="task.ticketNumber">Ticket Number: {{ task.ticketNumber }}</div>
+                <div *ngIf="task.description">Task Description: {{ task.description }}</div>
+            </div>
 
-        <div #screenshotTag *ngIf="screenshot">
-            <img
-                alt="screenshot"
-                class="screenshot"
-                [src]="screenshot"
-                (click)="showImageDialogHandler()"
-            />
-            <p-contextMenu [model]="contextMenuItems" [target]="screenshotTag"></p-contextMenu>
+            <div class="preview-screenshot" #screenshotTag *ngIf="screenshot">
+                <img
+                    alt="screenshot"
+                    class="screenshot"
+                    [src]="screenshot"
+                    (click)="showImageDialogHandler()"
+                />
+                <p-contextMenu [model]="contextMenuItems" [target]="screenshotTag"></p-contextMenu>
+            </div>
         </div>
     </ng-container>
 </p-card>

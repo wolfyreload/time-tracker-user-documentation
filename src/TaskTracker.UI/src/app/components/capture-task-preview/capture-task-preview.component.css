@@ -4,6 +4,18 @@
   cursor: pointer;
 }
 
+.preview-body {
+  display: block;
+}
+
+.preview-meta {
+  min-width: 0;
+}
+
+.preview-screenshot {
+  margin-top: 8px;
+}
+
 :host ::ng-deep .p-card {
   display: inline-block;
   margin-right: 10px;
@@ -16,4 +28,38 @@
 
 :host ::ng-deep .full-width {
   width: 70vw;
+}
+
+:host ::ng-deep .floating {
+  width: 100%;
+  box-shadow: none;
+  border: none;
+  margin: 0;
+}
+
+:host ::ng-deep .floating .preview-body {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+:host ::ng-deep .floating .preview-meta {
+  flex: 0 0 260px;
+  white-space: normal;
+  word-break: break-word;
+  font-size: 0.95rem;
+}
+
+:host ::ng-deep .floating .preview-screenshot {
+  flex: 1 1 auto;
+  margin-top: 0;
+  min-width: 0;
+}
+
+:host ::ng-deep .floating .screenshot {
+  width: 100%;
+  max-height: min(720px, 70vh);
+  object-fit: contain;
+  object-position: top left;
 }

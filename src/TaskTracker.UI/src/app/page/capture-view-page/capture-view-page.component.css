@@ -42,10 +42,34 @@
   outline: 1px solid #69838f;
 }
 
+.timeline-section {
+  position: relative;
+  width: 99vw;
+  min-height: 56px;
+  padding-bottom: 48px;
+}
+
 .task-bar-wrapper {
   overflow-x: auto;
   white-space: nowrap;
-  width: 99vw;
+  width: 100%;
+}
+
+.floating-preview {
+  position: absolute;
+  left: 72px;
+  top: 52px;
+  z-index: 20;
+  width: calc(100vw - 96px);
+  max-width: 1400px;
+  background: #fff;
+  border: 1px solid #c5c5c5;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.segment-toggle {
+  margin: 12px 0;
 }
 
 :host ::ng-deep .p-toolbar .p-button {

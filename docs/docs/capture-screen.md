@@ -17,7 +17,10 @@ The selected span is highlighted on the Activity row.
 
 !!! Tip
 
-    Use the screenshots to see what you have done.
+    Use the screenshots to see what you have done. Hovering a timeline block shows a
+    floating preview; once you select a range, the Start and End screenshots stay
+    visible underneath while you continue hovering. Use **Show segments** to expand
+    the detailed list of windows in that range.
 
 Now that you have selected the start and end time for the activity, either click
 the **Allocate Time** button or select any area in the Capture line.
