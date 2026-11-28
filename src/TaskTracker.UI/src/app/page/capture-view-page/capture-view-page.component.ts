@@ -6,7 +6,8 @@ import {
   LOCALE_ID,
   OnInit,
   ChangeDetectorRef,
-  ChangeDetectionStrategy
+  ChangeDetectionStrategy,
+  HostListener
 } from '@angular/core';
 import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
@@ -81,6 +82,10 @@ export class CaptureViewPageComponent implements OnInit {
   showHourglassIntegrationSettings: boolean = false;
   private readonly AUTO_REFRESH_INTERVAL = 30 * 1000;
   private readonly MIN_SEARCH_LENGTH = 2;
+  private isDraggingRange = false;
+  private dragMoved = false;
+  private dragAnchorTask: CaptureViewListModel | undefined;
+  private suppressNextActivityClick = false;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
@@ -270,7 +275,7 @@ export class CaptureViewPageComponent implements OnInit {
 
   get selectionGuidance(): string {
     if (!this.selectedStartTask && !this.selectedEndTask) {
-      return 'Click a block on the Activity row to set the start, then click another block to set the end.';
+      return 'Click a start and end on the Activity row, or drag across blocks to select a range.';
     }
     if (this.selectedStartTask && !this.selectedEndTask) {
       return 'Click another Activity block to set the end of the range.';
@@ -286,7 +291,50 @@ export class CaptureViewPageComponent implements OnInit {
     this.hoverTask = undefined;
   }
 
+  onActivityMouseDown(task: CaptureViewListModel, event: MouseEvent) {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    this.isDraggingRange = true;
+    this.dragMoved = false;
+    this.dragAnchorTask = task;
+  }
+
+  onActivityMouseEnter(task: CaptureViewListModel) {
+    this.onHoverTaskHandler(task);
+    if (!this.isDraggingRange || !this.dragAnchorTask) return;
+    if (task === this.dragAnchorTask && !this.dragMoved) return;
+
+    this.dragMoved = true;
+    this.applySelectedRange(this.dragAnchorTask, task);
+  }
+
+  @HostListener('document:mouseup')
+  onDocumentMouseUp() {
+    this.finishActivityDrag();
+  }
+
+  private finishActivityDrag() {
+    if (!this.isDraggingRange) return;
+    this.isDraggingRange = false;
+    if (this.dragMoved) {
+      // Drag mouseup usually lands on a different block than mousedown, so the
+      // browser often never fires click. Only suppress that immediate click if it
+      // does fire; clear the flag afterward so the next user click works.
+      this.suppressNextActivityClick = true;
+      setTimeout(() => {
+        this.suppressNextActivityClick = false;
+      }, 0);
+    }
+    this.dragAnchorTask = undefined;
+    this.dragMoved = false;
+  }
+
   onActivityGridClickHandler(task: CaptureViewListModel) {
+    if (this.suppressNextActivityClick) {
+      this.suppressNextActivityClick = false;
+      return;
+    }
+
     if (!this.selectedStartTask || this.selectedEndTask) {
       // No selection, or both endpoints already set → start a new range
       this.selectedStartTask = task;
@@ -298,14 +346,18 @@ export class CaptureViewPageComponent implements OnInit {
       return;
     }
 
-    // Start set, end not set → complete the range (normalize earlier → later)
-    const startIndex = this.taskList.indexOf(this.selectedStartTask);
-    const endIndex = this.taskList.indexOf(task);
+    this.applySelectedRange(this.selectedStartTask, task);
+  }
+
+  private applySelectedRange(startTask: CaptureViewListModel, endTask: CaptureViewListModel) {
+    const startIndex = this.taskList.indexOf(startTask);
+    const endIndex = this.taskList.indexOf(endTask);
     if (endIndex < startIndex) {
-      this.selectedEndTask = this.selectedStartTask;
-      this.selectedStartTask = task;
+      this.selectedStartTask = endTask;
+      this.selectedEndTask = startTask;
     } else {
-      this.selectedEndTask = task;
+      this.selectedStartTask = startTask;
+      this.selectedEndTask = endTask;
     }
 
     this.showAllocateTimeButton = true;

@@ -1,3 +1,11 @@
+.activity-bar {
+  user-select: none;
+}
+
+.activity-bar .task-block {
+  cursor: cell;
+}
+
 .task-block {
   display: inline-block;
   position: relative;

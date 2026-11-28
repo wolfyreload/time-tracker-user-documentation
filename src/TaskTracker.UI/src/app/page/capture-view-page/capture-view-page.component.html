@@ -93,7 +93,7 @@
                     ></div>
                 </ng-container>
             </div>
-            <div id="activity-bar">
+            <div id="activity-bar" class="activity-bar">
                 <div class="grid-label">Activity</div>
                 <ng-container *ngFor="let task of taskList">
                     <div
@@ -105,7 +105,8 @@
                         [class.no-activity]="task.applicationName === 'NO ACTIVITY'"
                         [class.idle]="task.windowName?.includes('IDLE')"
                         [class.search-matches]="task.searchMatches"
-                        (mouseenter)="onHoverTaskHandler(task)"
+                        (mousedown)="onActivityMouseDown(task, $event)"
+                        (mouseenter)="onActivityMouseEnter(task)"
                         (click)="onActivityGridClickHandler(task)"
                     ></div>
                 </ng-container>

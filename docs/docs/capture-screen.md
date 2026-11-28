@@ -10,9 +10,10 @@ doing all day.
 ![](img/capture-screen/application-overview.png)
 
 To track time, hover over the **Activity** row until you find where the work
-started and click that block. Then click the block where the activity ended. The
-selected span is highlighted on the Activity row. On-screen guidance under the
-timelines tells you the next step until both ends of the range are selected.
+started and click that block. Then click the block where the activity ended—or
+drag across blocks to select the whole range in one gesture. The selected span
+is highlighted on the Activity row. On-screen guidance under the timelines tells
+you the next step until both ends of the range are selected.
 
 A color legend above the timelines explains block colors (activity, idle,
 allocated, selected, search matches, and so on).
