@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { DialogModule } from '@openng/optimus-ui/dialog';
 import { ReactiveFormsModule } from '@angular/forms';
 import { GlobalConfigurationService } from '../../../modules/client-api/services/global-configuration.service';
@@ -14,6 +14,7 @@ import { MessageServiceWrapper } from '../../services/message-service-wrapper.se
   selector: 'app-global-configuration-edit',
   templateUrl: './global-configuration-edit.component.html',
   styleUrls: ['./global-configuration-edit.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DialogModule,
     ReactiveFormsModule,

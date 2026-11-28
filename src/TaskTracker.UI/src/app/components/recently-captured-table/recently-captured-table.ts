@@ -1,4 +1,11 @@
-import { ChangeDetectorRef, Component, EventEmitter, OnInit, Output } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  OnInit,
+  Output,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { ITable, ITableRowAction, TableWrapperModule } from '@ui-components/table-wrapper';
 import { RecentlyCapturedListModel } from 'src/modules/client-api/models';
 import { CaptureTimeService } from 'src/modules/client-api/services';
@@ -7,6 +14,7 @@ import { CaptureTimeService } from 'src/modules/client-api/services';
   selector: 'app-recently-captured-table',
   templateUrl: './recently-captured-table.html',
   styleUrls: ['./recently-captured-table.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [TableWrapperModule]
 })
 export class RecentlyCapturedTableComponent implements OnInit {

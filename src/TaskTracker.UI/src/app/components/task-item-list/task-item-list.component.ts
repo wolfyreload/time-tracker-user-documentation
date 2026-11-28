@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
 import { ButtonModule } from '@openng/optimus-ui/button';
 import { NgForOf, NgIf } from '@angular/common';
@@ -10,6 +10,7 @@ import { CaptureTaskPreviewComponent } from '../capture-task-preview/capture-tas
   selector: 'app-task-item-list',
   templateUrl: './task-item-list.component.html',
   styleUrls: ['./task-item-list.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [ButtonModule, NgForOf, SharedModule, TableModule, NgIf, CaptureTaskPreviewComponent]
 })
 export class TaskItemListComponent implements OnChanges {

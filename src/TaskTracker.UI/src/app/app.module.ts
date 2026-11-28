@@ -6,7 +6,12 @@ import { AppComponent } from './app.component';
 import { ApiModule } from '../modules/client-api/api.module';
 import { environment } from '../environments/environment';
 import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
-import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import {
+  HTTP_INTERCEPTORS,
+  provideHttpClient,
+  withInterceptorsFromDi,
+  withXhr
+} from '@angular/common/http';
 import { ErrorInterceptor } from './services/error.interceptor';
 import { provideOptimus } from '@openng/optimus-ui/config';
 import Aura from '@openng/optimus-ui-themes/aura';
@@ -30,7 +35,7 @@ export const ERROR_INTERCEPTOR: Provider = {
     ConfirmationService,
     MessageService,
     ERROR_INTERCEPTOR,
-    provideHttpClient(withInterceptorsFromDi()),
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
     provideOptimus({
       theme: {
         preset: Aura,

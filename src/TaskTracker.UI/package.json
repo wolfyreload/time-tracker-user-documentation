@@ -11,13 +11,13 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/cdk": "^21.2.14",
-    "@angular/common": "^21.2.20",
-    "@angular/compiler": "^21.2.20",
-    "@angular/core": "^21.2.20",
-    "@angular/forms": "^21.2.20",
-    "@angular/platform-browser": "^21.2.20",
-    "@angular/router": "^21.2.20",
+    "@angular/cdk": "^22.3.0",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
     "@ng-select/ng-select": "^21.8.2",
     "@openng/icons": "^1.0.0",
     "@openng/optimus-ui": "^1.0.1",
@@ -28,12 +28,13 @@
     "zone.js": "~0.15.0"
   },
   "devDependencies": {
-    "@angular/build": "^21.2.21",
-    "@angular/cli": "~21.2.21",
-    "@angular/compiler-cli": "^21.2.20",
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "~22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
     "baseline-browser-mapping": "^2.11.15",
+    "istanbul-lib-instrument": "^6.0.3",
     "ng-openapi-gen": "^1.0.5",
     "prettier": "3.7.2",
-    "typescript": "~5.9.3"
+    "typescript": "~6.0.3"
   }
 }

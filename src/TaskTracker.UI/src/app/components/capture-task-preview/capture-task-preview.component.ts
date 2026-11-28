@@ -4,7 +4,8 @@ import {
   Input,
   OnChanges,
   OnInit,
-  SimpleChanges
+  SimpleChanges,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
 import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
@@ -19,6 +20,7 @@ import { MenuItem } from '@openng/optimus-ui/api';
   selector: 'app-capture-task-preview-component',
   templateUrl: './capture-task-preview.component.html',
   styleUrls: ['./capture-task-preview.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CardModule, NgIf, DialogModule, DatePipe, ContextMenuModule]
 })
 export class CaptureTaskPreviewComponent implements OnInit, OnChanges {

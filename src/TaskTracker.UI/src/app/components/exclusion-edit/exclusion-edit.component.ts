@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { DialogModule } from '@openng/optimus-ui/dialog';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormWrapperModule, IButtonAction, IControlType, IForm } from '@ui-components/form-wrapper';
@@ -18,6 +18,7 @@ import { MessageServiceWrapper } from '../../services/message-service-wrapper.se
   selector: 'app-exclusion-edit',
   templateUrl: './exclusion-edit.component.html',
   styleUrls: ['./exclusion-edit.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [DialogModule, ReactiveFormsModule, FormWrapperModule, TableWrapperModule, NgIf]
 })
 export class ExclusionEditComponent implements OnInit {

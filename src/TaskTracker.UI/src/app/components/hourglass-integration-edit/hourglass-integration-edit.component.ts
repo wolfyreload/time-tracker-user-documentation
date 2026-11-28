@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { DialogModule } from '@openng/optimus-ui/dialog';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormWrapperModule, IButtonAction, IControlType, IForm } from '@ui-components/form-wrapper';
@@ -12,6 +12,7 @@ import { HourglassIntegrationService } from 'src/modules/client-api/services';
   selector: 'app-hourglass-integration-edit',
   templateUrl: './hourglass-integration-edit.component.html',
   styleUrls: ['./hourglass-integration-edit.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [DialogModule, ReactiveFormsModule, FormWrapperModule, NgIf, ButtonModule]
 })
 export class HourglassIntegrationEditComponent implements OnInit {

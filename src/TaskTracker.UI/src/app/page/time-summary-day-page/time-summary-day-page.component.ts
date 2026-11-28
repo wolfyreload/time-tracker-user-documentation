@@ -1,6 +1,13 @@
 // noinspection JSIgnoredPromiseFromCall
 
-import { Component, Inject, LOCALE_ID, OnInit, ChangeDetectorRef } from '@angular/core';
+import {
+  Component,
+  Inject,
+  LOCALE_ID,
+  OnInit,
+  ChangeDetectorRef,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { formatDate, NgForOf, NgIf } from '@angular/common';
 import { ToolbarModule } from '@openng/optimus-ui/toolbar';
@@ -25,6 +32,7 @@ import { MessageServiceWrapper } from '../../services/message-service-wrapper.se
   selector: 'app-time-summary-day-page',
   templateUrl: './time-summary-day-page.component.html',
   styleUrls: ['./time-summary-day-page.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ToolbarModule,
     DatePickerModule,

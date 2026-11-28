@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CaptureTimeService } from '../../../modules/client-api/services/capture-time.service';
 import { ProjectInformationList } from '../../../modules/client-api/models/project-information-list';
@@ -20,6 +20,7 @@ import { MessageServiceWrapper } from '../../services/message-service-wrapper.se
   selector: 'app-bulk-capture-time',
   templateUrl: './bulk-capture-time.component.html',
   styleUrls: ['./bulk-capture-time.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DialogModule,
     ReactiveFormsModule,

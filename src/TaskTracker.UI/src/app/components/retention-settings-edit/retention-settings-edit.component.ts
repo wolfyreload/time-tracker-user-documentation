@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { DialogModule } from '@openng/optimus-ui/dialog';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RetentionSettingsService } from 'src/modules/client-api/services';
@@ -10,6 +10,7 @@ import { MessageServiceWrapper } from '../../services/message-service-wrapper.se
 @Component({
   selector: 'app-retention-settings-edit',
   templateUrl: './retention-settings-edit.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [DialogModule, ReactiveFormsModule, FormWrapperModule, NgIf]
 })
 export class RetentionSettingsEditComponent implements OnInit {

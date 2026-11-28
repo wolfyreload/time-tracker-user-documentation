@@ -1,4 +1,12 @@
-import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  SimpleChanges,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
 import { CaptureTimeService } from '../../../modules/client-api/services/capture-time.service';
@@ -21,6 +29,7 @@ import { MessageServiceWrapper } from '../../services/message-service-wrapper.se
   selector: 'app-capture-time',
   templateUrl: './capture-time.component.html',
   styleUrls: ['./capture-time.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DialogModule,
     ReactiveFormsModule,

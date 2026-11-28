@@ -1,6 +1,13 @@
 // noinspection JSIgnoredPromiseFromCall
 
-import { Component, Inject, LOCALE_ID, OnInit, ChangeDetectorRef } from '@angular/core';
+import {
+  Component,
+  Inject,
+  LOCALE_ID,
+  OnInit,
+  ChangeDetectorRef,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -29,6 +36,7 @@ import { ButtonModule } from '@openng/optimus-ui/button';
   selector: 'app-capture-view-page-page',
   templateUrl: './capture-view-page.component.html',
   styleUrls: ['./capture-view-page.component.css'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     ToolbarModule,
     DatePickerModule,
