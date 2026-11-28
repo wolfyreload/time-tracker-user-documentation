@@ -1,4 +1,3 @@
-using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
@@ -22,13 +21,6 @@ public partial class App : Application
 
     private void menuOpenUIClick(object? sender, EventArgs e)
     {
-        // Linux WebView has a known caret/focus bug; use the system browser instead.
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-        {
-            UrlHelper.OpenUrl("http://127.0.0.1:8093");
-            return;
-        }
-
         if (_captureWindow is { IsVisible: true })
         {
             _captureWindow.Activate();
