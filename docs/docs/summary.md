@@ -9,6 +9,11 @@ later in the day, the time is combined as one.
 Using the summary screen, you can very easily see how much time you spent on
 completing your tasks for completing your daily timesheets.
 
+When you edit a row, the **Bulk Allocate Time** dialog lets you change the
+client, project, activity, ticket, and description for all matching entries that
+day. Use **Reuse recent** on the left to fill the form from a previous
+allocation.
+
 ## Monthly Summary
 
 If you would like to see which projects you worked on for the entire month.

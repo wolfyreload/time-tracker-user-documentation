@@ -11,10 +11,9 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { CaptureTimeBulkService } from '../../../modules/client-api/services/capture-time-bulk.service';
 import { TimeCaptureBulkUpdateModel } from '../../../modules/client-api/models/time-capture-bulk-update-model';
 import { TimeCaptureBulkItemModel } from '../../../modules/client-api/models/time-capture-bulk-item-model';
-import { RecentlyCapturedTableComponent } from '../recently-captured-table/recently-captured-table';
-import { ITableRowAction } from '@ui-components/table-wrapper';
 import { RecentlyCapturedListModel } from '../../../modules/client-api/models/recently-captured-list-model';
 import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
+import { ReuseRecentCapturesComponent } from '../reuse-recent-captures/reuse-recent-captures.component';
 
 @Component({
   selector: 'app-bulk-capture-time',
@@ -29,7 +28,7 @@ import { MessageServiceWrapper } from '../../services/message-service-wrapper.se
     TextareaModule,
     ToolbarModule,
     NgSelectModule,
-    RecentlyCapturedTableComponent
+    ReuseRecentCapturesComponent
   ]
 })
 export class BulkCaptureTimeComponent {
@@ -42,6 +41,7 @@ export class BulkCaptureTimeComponent {
   clientList: string[] = [];
   projectList: string[] = [];
   activityList: string[] = [];
+  recentRefreshKey: number = 0;
 
   formGroup: FormGroup = new FormGroup<any>({
     clientName: new FormControl('', [Validators.required]),
@@ -115,12 +115,14 @@ export class BulkCaptureTimeComponent {
   }
 
   onSaveClickHandler() {
+    if (this.formGroup.invalid) return;
     let model: TimeCaptureBulkUpdateModel = {
       date: this.selectedDate,
       oldValues: this.formData as any,
       newValues: this.formGroup.value
     };
     this._bulkCaptureTimeService.bulkUpdateTimeCapture({ body: model }).subscribe(() => {
+      this.recentRefreshKey++;
       this.updated.emit();
 
       // Show success toast message
@@ -131,15 +133,26 @@ export class BulkCaptureTimeComponent {
     });
   }
 
+  onClearClickHandler() {
+    this.formGroup.controls['clientName'].setValue('');
+    this.formGroup.controls['projectName'].setValue('');
+    this.formGroup.controls['activityName'].setValue('');
+    this.formGroup.controls['ticketNumber'].setValue('');
+    this.formGroup.controls['taskDescription'].setValue('');
+  }
+
   onHideHandler() {
     this.closed.emit();
   }
 
-  onRecentlyCapturedClickedHandler(event: ITableRowAction<RecentlyCapturedListModel>) {
-    this.formGroup.controls['clientName'].setValue(event.rowData.clientName);
-    this.formGroup.controls['projectName'].setValue(event.rowData.projectName);
-    this.formGroup.controls['activityName'].setValue(event.rowData.activityName);
-    this.formGroup.controls['ticketNumber'].setValue(event.rowData.ticketNumber);
-    this.formGroup.controls['taskDescription'].setValue(event.rowData.taskDescription);
+  onReuseRecentClicked(entry: RecentlyCapturedListModel) {
+    this.formGroup.controls['clientName'].setValue(entry.clientName);
+    this.formGroup.controls['projectName'].setValue(entry.projectName);
+    this.formGroup.controls['activityName'].setValue(entry.activityName);
+    this.formGroup.controls['ticketNumber'].setValue(entry.ticketNumber);
+    this.formGroup.controls['taskDescription'].setValue(entry.taskDescription);
+
+    this.populateProjectList(entry.clientName ?? '');
+    this.populateActivityList(entry.clientName ?? '', entry.projectName ?? '');
   }
 }
