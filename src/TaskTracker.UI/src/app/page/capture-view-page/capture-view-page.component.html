@@ -106,6 +106,7 @@
             label="Allocate Time"
             (onClick)="showCaptureDialog = true"
         ></p-button>
+        <span class="selection-guidance" *ngIf="selectionGuidance">{{ selectionGuidance }}</span>
     </div>
     <div class="floating-preview" *ngIf="hoverTask">
         <app-capture-task-preview-component

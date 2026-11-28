@@ -102,6 +102,15 @@
   border: 1px solid #888;
 }
 
+.selection-guidance {
+  display: inline-block;
+  margin-left: 12px;
+  vertical-align: middle;
+  font-size: 0.9rem;
+  color: #666;
+  white-space: normal;
+}
+
 .timeline-section {
   position: relative;
   width: 99vw;

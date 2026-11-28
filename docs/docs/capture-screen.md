@@ -11,7 +11,8 @@ doing all day.
 
 To track time, hover over the **Activity** row until you find where the work
 started and click that block. Then click the block where the activity ended. The
-selected span is highlighted on the Activity row.
+selected span is highlighted on the Activity row. On-screen guidance under the
+timelines tells you the next step until both ends of the range are selected.
 
 A color legend above the timelines explains block colors (activity, idle,
 allocated, selected, search matches, and so on).
@@ -26,7 +27,9 @@ allocated, selected, search matches, and so on).
     the detailed list of windows in that range.
 
 Now that you have selected the start and end time for the activity, either click
-the **Allocate Time** button or select any area in the Capture line.
+the **Allocate Time** button or select any area in the Capture line. If you
+click the Capture line before selecting a start and end, a short warning reminds
+you to finish the range first.
 
 ![](img/capture-screen/application-overview-capture-line.png)
 

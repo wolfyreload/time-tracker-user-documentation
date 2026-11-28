@@ -31,6 +31,7 @@ import { TaskItemListComponent } from '../../components/task-item-list/task-item
 import { RetentionSettingsEditComponent } from 'src/app/components/retention-settings-edit/retention-settings-edit.component';
 import { HourglassIntegrationEditComponent } from '../../components/hourglass-integration-edit/hourglass-integration-edit.component';
 import { ButtonModule } from '@openng/optimus-ui/button';
+import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 
 @Component({
   selector: 'app-capture-view-page-page',
@@ -86,7 +87,8 @@ export class CaptureViewPageComponent implements OnInit {
     private _captureViewService: CaptureViewService,
     private _activatedRoute: ActivatedRoute,
     private _router: Router,
-    private _cdr: ChangeDetectorRef
+    private _cdr: ChangeDetectorRef,
+    private _messageServiceWrapper: MessageServiceWrapper
   ) {
     this.selectedDate = this._activatedRoute.snapshot.params['date'];
     if (this.selectedDate === undefined) {
@@ -266,6 +268,16 @@ export class CaptureViewPageComponent implements OnInit {
     return this.unallocatedTime !== '0:00';
   }
 
+  get selectionGuidance(): string {
+    if (!this.selectedStartTask && !this.selectedEndTask) {
+      return 'Click a block on the Activity row to set the start, then click another block to set the end.';
+    }
+    if (this.selectedStartTask && !this.selectedEndTask) {
+      return 'Click another Activity block to set the end of the range.';
+    }
+    return '';
+  }
+
   onHoverTaskHandler(task: CaptureViewListModel) {
     this.hoverTask = task;
   }
@@ -441,7 +453,12 @@ export class CaptureViewPageComponent implements OnInit {
     this.formData = task;
     if (this.showAllocateTimeButton) {
       this.showCaptureDialog = true;
+      return;
     }
+
+    this._messageServiceWrapper.AddWarningMessage(
+      'Select a start and end on the Activity row first, then click Captured to allocate.'
+    );
   }
 
   showCaptureContextMenu(event: MouseEvent, task: CaptureViewListModel) {
