@@ -12,18 +12,28 @@
         </p-datepicker>
         <p-button label=">" (onClick)="onForwardClick()"></p-button>
         <p-button label="Today" [disabled]="isToday" (onClick)="onTodayClick()"></p-button>
-
-        <p-button label="-" (onClick)="zoomOut()"></p-button>
-        <p-button label="+" (onClick)="zoomIn()"></p-button>
     </div>
 
-    <div class="p-toolbar-group-right">
+    <div class="p-toolbar-group-center">
         <span class="unallocated-time" [class.unallocated-time--pending]="hasUnallocatedTime">
             Unallocated: {{ unallocatedTime }}
         </span>
-        <p-button label="Administration" (click)="menu.toggle($event)"></p-button>
-        <p-menu #menu [popup]="true" [model]="menuItems"></p-menu>
-        <p-button label="Summary" (onClick)="exportClickEventHandler()"></p-button>
+    </div>
+
+    <div class="p-toolbar-group-right">
+        <p-button
+            icon="pi pi-search-minus"
+            (onClick)="zoomOut()"
+            title="Zoom out"
+            aria-label="Zoom out"
+        ></p-button>
+        <span class="zoom-level" title="Timeline zoom">{{ zoom }}x</span>
+        <p-button
+            icon="pi pi-search-plus"
+            (onClick)="zoomIn()"
+            title="Zoom in"
+            aria-label="Zoom in"
+        ></p-button>
         <input
             pInputText
             class="search-field"
@@ -31,6 +41,9 @@
             [(ngModel)]="searchField"
             (keyup)="onSearchChange()"
         />
+        <p-button label="Summary" (onClick)="exportClickEventHandler()"></p-button>
+        <p-button label="Settings" (click)="menu.toggle($event)"></p-button>
+        <p-menu #menu [popup]="true" [model]="menuItems"></p-menu>
     </div>
 </p-toolbar>
 
