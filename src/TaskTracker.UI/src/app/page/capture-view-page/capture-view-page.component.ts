@@ -7,7 +7,9 @@ import {
   OnInit,
   ChangeDetectorRef,
   ChangeDetectionStrategy,
-  HostListener
+  HostListener,
+  ElementRef,
+  ViewChild
 } from '@angular/core';
 import { CaptureViewService } from '../../../modules/client-api/services/capture-view.service';
 import { CaptureViewListModel } from '../../../modules/client-api/models/capture-view-list-model';
@@ -85,7 +87,10 @@ export class CaptureViewPageComponent implements OnInit {
   private isDraggingRange = false;
   private dragMoved = false;
   private dragAnchorTask: CaptureViewListModel | undefined;
+  private dragHoverTask: CaptureViewListModel | undefined;
   private suppressNextActivityClick = false;
+
+  @ViewChild('activityBar') private activityBar?: ElementRef<HTMLElement>;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
@@ -297,11 +302,24 @@ export class CaptureViewPageComponent implements OnInit {
     this.isDraggingRange = true;
     this.dragMoved = false;
     this.dragAnchorTask = task;
+    this.dragHoverTask = task;
   }
 
   onActivityMouseEnter(task: CaptureViewListModel) {
     this.onHoverTaskHandler(task);
+  }
+
+  @HostListener('document:mousemove', ['$event'])
+  onActivityDragMove(event: MouseEvent) {
     if (!this.isDraggingRange || !this.dragAnchorTask) return;
+
+    const task = this.activityTaskAtClientX(event.clientX);
+    if (!task) return;
+
+    this.hoverTask = task;
+    if (task === this.dragHoverTask) return;
+
+    this.dragHoverTask = task;
     if (task === this.dragAnchorTask && !this.dragMoved) return;
 
     this.dragMoved = true;
@@ -326,7 +344,30 @@ export class CaptureViewPageComponent implements OnInit {
       }, 0);
     }
     this.dragAnchorTask = undefined;
+    this.dragHoverTask = undefined;
     this.dragMoved = false;
+  }
+
+  private activityTaskAtClientX(clientX: number): CaptureViewListModel | undefined {
+    const bar = this.activityBar?.nativeElement;
+    if (!bar) return undefined;
+
+    const blocks = bar.querySelectorAll<HTMLElement>('.task-block');
+    let low = 0;
+    let high = blocks.length - 1;
+    while (low <= high) {
+      const mid = Math.floor((low + high) / 2);
+      const rect = blocks[mid].getBoundingClientRect();
+      if (clientX < rect.left) {
+        high = mid - 1;
+      } else if (clientX >= rect.right) {
+        low = mid + 1;
+      } else {
+        return this.taskList[mid];
+      }
+    }
+
+    return undefined;
   }
 
   onActivityGridClickHandler(task: CaptureViewListModel) {

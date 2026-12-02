@@ -6,6 +6,16 @@
   cursor: cell;
 }
 
+/* Extends the drag/click target into the gap above the scrollbar. */
+.activity-bar .task-block::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 14px;
+}
+
 .task-block {
   display: inline-block;
   position: relative;
@@ -145,8 +155,17 @@
 
 .task-bar-wrapper {
   overflow-x: auto;
+  overflow-y: hidden;
   white-space: nowrap;
   width: 100%;
+  /* Gap so the horizontal scrollbar does not cover the Activity row
+     (including overlay scrollbars that paint over the bottom edge). */
+  padding-bottom: 18px;
+  scrollbar-width: thin;
+}
+
+.task-bar-wrapper::-webkit-scrollbar {
+  height: 10px;
 }
 
 .floating-preview {
