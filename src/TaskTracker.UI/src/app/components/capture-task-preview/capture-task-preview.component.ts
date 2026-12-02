@@ -1,9 +1,12 @@
 import {
   ChangeDetectorRef,
   Component,
+  EventEmitter,
+  HostListener,
   Input,
   OnChanges,
   OnInit,
+  Output,
   SimpleChanges,
   ChangeDetectionStrategy
 } from '@angular/core';
@@ -30,6 +33,8 @@ export class CaptureTaskPreviewComponent implements OnInit, OnChanges {
   @Input() showEndTime: boolean = false;
   @Input() showActivityLength: boolean = false;
   @Input() componentStyle: string = 'half-width';
+  @Input() closable: boolean = false;
+  @Output() closed = new EventEmitter<void>();
   screenshot: string | undefined;
   activityTimeInHours: string = '';
   showImageDialog: boolean = false;
@@ -103,6 +108,22 @@ export class CaptureTaskPreviewComponent implements OnInit, OnChanges {
 
   closeImageDialogHandler() {
     this.showImageDialog = false;
+  }
+
+  onCloseClick(event: Event) {
+    event.preventDefault();
+    event.stopPropagation();
+    this.closed.emit();
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    if (!this.closable) return;
+    if (this.showImageDialog) {
+      this.showImageDialog = false;
+      return;
+    }
+    this.closed.emit();
   }
 
   private deleteScreenshot() {

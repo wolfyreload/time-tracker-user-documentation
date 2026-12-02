@@ -75,8 +75,13 @@
     </span>
 </div>
 
-<div class="timeline-section" (mouseleave)="onHoverLeaveTaskHandler()">
-    <div class="task-bar-wrapper">
+<div class="timeline-section">
+    <div
+        #timelineBars
+        class="task-bar-wrapper"
+        (mouseenter)="onTimelineEnter()"
+        (mouseleave)="onTimelineLeave($event)"
+    >
         <div class="task-bar">
             <div #taskbarWrapper>
                 <div class="grid-label">Captured</div>
@@ -126,7 +131,13 @@
         ></p-button>
         <span class="selection-guidance" *ngIf="selectionGuidance">{{ selectionGuidance }}</span>
     </div>
-    <div class="floating-preview" *ngIf="hoverTask">
+    <div
+        #floatingPreview
+        class="floating-preview"
+        *ngIf="hoverTask"
+        (mouseenter)="onPreviewEnter()"
+        (mouseleave)="onPreviewLeave($event)"
+    >
         <app-capture-task-preview-component
             [header]="'Preview'"
             [task]="hoverTask"
@@ -134,6 +145,8 @@
             [showEndTime]="true"
             [showActivityLength]="true"
             [componentStyle]="'floating'"
+            [closable]="true"
+            (closed)="dismissPreview()"
         >
         </app-capture-task-preview-component>
     </div>

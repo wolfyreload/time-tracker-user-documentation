@@ -5,6 +5,7 @@ import {
   Inject,
   LOCALE_ID,
   OnInit,
+  OnDestroy,
   ChangeDetectorRef,
   ChangeDetectionStrategy,
   HostListener,
@@ -62,7 +63,7 @@ import { MessageServiceWrapper } from '../../services/message-service-wrapper.se
     ButtonModule
   ]
 })
-export class CaptureViewPageComponent implements OnInit {
+export class CaptureViewPageComponent implements OnInit, OnDestroy {
   taskList: Array<CaptureViewListModel> = [];
   selectedTaskList: Array<CaptureViewListModel> = [];
   hoverTask: CaptureViewListModel | undefined;
@@ -84,13 +85,19 @@ export class CaptureViewPageComponent implements OnInit {
   showHourglassIntegrationSettings: boolean = false;
   private readonly AUTO_REFRESH_INTERVAL = 30 * 1000;
   private readonly MIN_SEARCH_LENGTH = 2;
+  private readonly PREVIEW_CLOSE_DELAY_MS = 300;
   private isDraggingRange = false;
   private dragMoved = false;
   private dragAnchorTask: CaptureViewListModel | undefined;
   private dragHoverTask: CaptureViewListModel | undefined;
   private suppressNextActivityClick = false;
+  private previewCloseTimer: ReturnType<typeof setTimeout> | undefined;
+  private previewDismissed = false;
+  private dismissedHoverTask: CaptureViewListModel | undefined;
 
   @ViewChild('activityBar') private activityBar?: ElementRef<HTMLElement>;
+  @ViewChild('timelineBars') private timelineBars?: ElementRef<HTMLElement>;
+  @ViewChild('floatingPreview') private floatingPreview?: ElementRef<HTMLElement>;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
@@ -188,6 +195,10 @@ export class CaptureViewPageComponent implements OnInit {
     interval(this.AUTO_REFRESH_INTERVAL).subscribe(() => {
       this.refreshTasks(this.selectedDate);
     });
+  }
+
+  ngOnDestroy(): void {
+    this.clearPreviewCloseTimer();
   }
 
   calendarChangeEventHandler() {
@@ -289,11 +300,70 @@ export class CaptureViewPageComponent implements OnInit {
   }
 
   onHoverTaskHandler(task: CaptureViewListModel) {
+    this.clearPreviewCloseTimer();
+    if (this.previewDismissed && task === this.dismissedHoverTask) return;
+    this.previewDismissed = false;
+    this.dismissedHoverTask = undefined;
     this.hoverTask = task;
   }
 
-  onHoverLeaveTaskHandler() {
+  onTimelineEnter() {
+    this.clearPreviewCloseTimer();
+  }
+
+  onTimelineLeave(event: MouseEvent) {
+    if (this.isNodeInside(event.relatedTarget, this.floatingPreview)) {
+      this.clearPreviewCloseTimer();
+      return;
+    }
+    this.previewDismissed = false;
+    this.dismissedHoverTask = undefined;
+    if (this.isDraggingRange) return;
+    this.schedulePreviewClose();
+  }
+
+  onPreviewEnter() {
+    this.clearPreviewCloseTimer();
+  }
+
+  onPreviewLeave(event: MouseEvent) {
+    if (this.isNodeInside(event.relatedTarget, this.timelineBars)) {
+      this.clearPreviewCloseTimer();
+      return;
+    }
+    this.schedulePreviewClose();
+  }
+
+  dismissPreview() {
+    this.clearPreviewCloseTimer();
+    this.previewDismissed = true;
+    this.dismissedHoverTask = this.hoverTask;
     this.hoverTask = undefined;
+  }
+
+  private hidePreview() {
+    this.clearPreviewCloseTimer();
+    this.previewDismissed = false;
+    this.dismissedHoverTask = undefined;
+    this.hoverTask = undefined;
+  }
+
+  private schedulePreviewClose() {
+    this.clearPreviewCloseTimer();
+    this.previewCloseTimer = setTimeout(() => {
+      this.previewCloseTimer = undefined;
+      this.hidePreview();
+    }, this.PREVIEW_CLOSE_DELAY_MS);
+  }
+
+  private clearPreviewCloseTimer() {
+    if (this.previewCloseTimer === undefined) return;
+    clearTimeout(this.previewCloseTimer);
+    this.previewCloseTimer = undefined;
+  }
+
+  private isNodeInside(target: EventTarget | null, ref?: ElementRef<HTMLElement>): boolean {
+    return target instanceof Node && !!ref?.nativeElement.contains(target);
   }
 
   onActivityMouseDown(task: CaptureViewListModel, event: MouseEvent) {
@@ -316,7 +386,11 @@ export class CaptureViewPageComponent implements OnInit {
     const task = this.activityTaskAtClientX(event.clientX);
     if (!task) return;
 
-    this.hoverTask = task;
+    if (!(this.previewDismissed && task === this.dismissedHoverTask)) {
+      this.previewDismissed = false;
+      this.dismissedHoverTask = undefined;
+      this.hoverTask = task;
+    }
     if (task === this.dragHoverTask) return;
 
     this.dragHoverTask = task;
@@ -326,9 +400,14 @@ export class CaptureViewPageComponent implements OnInit {
     this.applySelectedRange(this.dragAnchorTask, task);
   }
 
-  @HostListener('document:mouseup')
-  onDocumentMouseUp() {
+  @HostListener('document:mouseup', ['$event'])
+  onDocumentMouseUp(event: MouseEvent) {
+    const wasDragging = this.isDraggingRange;
     this.finishActivityDrag();
+    if (!wasDragging) return;
+    if (this.isNodeInside(event.target, this.timelineBars)) return;
+    if (this.isNodeInside(event.target, this.floatingPreview)) return;
+    this.schedulePreviewClose();
   }
 
   private finishActivityDrag() {

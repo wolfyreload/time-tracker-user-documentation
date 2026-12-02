@@ -1,3 +1,30 @@
+.preview-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.preview-close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  border: 1px solid rgba(127, 127, 127, 0.45);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.preview-close:hover {
+  background: rgba(127, 127, 127, 0.18);
+}
+
 .screenshot {
   width: 99%;
   height: auto;
@@ -14,6 +41,10 @@
 
 .preview-screenshot {
   margin-top: 8px;
+}
+
+:host ::ng-deep .p-card-title {
+  width: 100%;
 }
 
 :host ::ng-deep .p-card {

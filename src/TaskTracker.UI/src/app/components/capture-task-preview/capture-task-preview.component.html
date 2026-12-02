@@ -1,4 +1,19 @@
-<p-card [header]="header" [styleClass]="componentStyle">
+<p-card [styleClass]="componentStyle">
+    <ng-template pTemplate="title">
+        <div class="preview-title">
+            <span>{{ header }}</span>
+            <button
+                *ngIf="closable"
+                type="button"
+                class="preview-close"
+                (click)="onCloseClick($event)"
+                aria-label="Close preview"
+                title="Close preview (Esc)"
+            >
+                <i class="pi pi-times" aria-hidden="true"></i>
+            </button>
+        </div>
+    </ng-template>
     <ng-container *ngIf="task">
         <div class="preview-body">
             <div class="preview-meta">
@@ -32,7 +47,7 @@
     </ng-container>
 </p-card>
 
-<p-dialog [modal]="true" [(visible)]="showImageDialog" [closeOnEscape]="true">
+<p-dialog [modal]="true" [(visible)]="showImageDialog" [closeOnEscape]="!closable">
     <img
         alt="screenshot"
         class="screenshot"
