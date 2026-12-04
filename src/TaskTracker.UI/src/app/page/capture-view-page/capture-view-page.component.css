@@ -24,6 +24,63 @@
   height: 20px;
 }
 
+/* Width is minutes × zoom, so the label follows the block instead of a fixed zoom level. */
+.captured-bar .task-block {
+  container-type: inline-size;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.captured-label {
+  display: none;
+  position: absolute;
+  inset: 0;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+  overflow: hidden;
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  user-select: none;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+
+.captured-label-name {
+  display: none;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.captured-label-duration {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Wide enough for HH:mm, too narrow for a ticket or client name. */
+@container (min-width: 38px) {
+  .captured-label {
+    display: flex;
+  }
+}
+
+/* Wide enough for a ticket or client name beside the duration. The title truncates first. */
+@container (min-width: 96px) {
+  .captured-label {
+    justify-content: space-between;
+  }
+
+  .captured-label-name {
+    display: block;
+    flex: 1 1 auto;
+  }
+}
+
 .task-block:hover {
   border: 1px white solid;
 }

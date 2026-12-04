@@ -83,7 +83,7 @@
         (mouseleave)="onTimelineLeave($event)"
     >
         <div class="task-bar">
-            <div #taskbarWrapper>
+            <div #taskbarWrapper class="captured-bar">
                 <div class="grid-label">Captured</div>
                 <ng-container *ngFor="let task of capturedTime">
                     <div
@@ -95,7 +95,16 @@
                         (mouseenter)="onHoverTaskHandler(task)"
                         (click)="onCapturedClickHandler(task)"
                         (contextmenu)="showCaptureContextMenu($event, task)"
-                    ></div>
+                    >
+                        <span class="captured-label">
+                            <span class="captured-label-name" *ngIf="capturedBlockTitle(task)">{{
+                                capturedBlockTitle(task)
+                            }}</span>
+                            <span class="captured-label-duration">{{
+                                capturedDuration(task)
+                            }}</span>
+                        </span>
+                    </div>
                 </ng-container>
             </div>
             <div #activityBar id="activity-bar" class="activity-bar">

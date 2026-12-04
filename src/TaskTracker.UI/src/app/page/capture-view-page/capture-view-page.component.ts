@@ -325,6 +325,17 @@ export class CaptureViewPageComponent implements OnInit, OnDestroy {
     return DateHelpers.GetDateDifferenceInMinutes(dateStart, dateEnd);
   }
 
+  capturedDuration(task: CaptureViewListModel): string {
+    return CaptureViewPageComponent.formatDurationHhMm(task.timeInMinutes ?? 0);
+  }
+
+  /** Ticket number when the block has one, otherwise the client name. */
+  capturedBlockTitle(task: CaptureViewListModel): string {
+    const ticket = task.ticketNumber?.trim();
+    if (ticket) return ticket;
+    return task.clientName?.trim() ?? '';
+  }
+
   private static formatDurationHhMm(totalMinutes: number): string {
     const minutes = Math.max(0, Math.round(totalMinutes));
     const hoursPart = Math.floor(minutes / 60);
