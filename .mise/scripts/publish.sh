@@ -1,5 +1,9 @@
 ﻿#!/bin/bash
 
+# Publish Linux and Windows packages. Run from the repo root via `mise run publish`.
+Root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "${Root}/src"
+
 BuildStartTime="$(date +%s)"
 
 gitVersion=$(git describe --tags)

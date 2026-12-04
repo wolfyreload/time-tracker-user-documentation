@@ -1,7 +1,7 @@
 ﻿# Build Instructions
 
 * Install the dotnet 6 SDK
-* Build the application with the ```build.sh``` script
+* Build the application with ```mise run publish```
 
 # Deployment Instructions
 

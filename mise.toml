@@ -42,11 +42,8 @@ echo "Build complete!"
 """
 
 [tasks.publish]
-description = "publish application"
-run = """
-cd src
-bash build.sh
-"""
+description = "Publish Linux and Windows release packages and a Debian package"
+run = "bash ./.mise/scripts/publish.sh"
 
 [tasks.backend]
 description = "Start backend development server"
