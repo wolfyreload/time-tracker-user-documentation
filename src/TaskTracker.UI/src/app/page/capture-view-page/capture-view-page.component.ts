@@ -69,7 +69,6 @@ export class CaptureViewPageComponent implements OnInit, OnDestroy {
   hoverTask: CaptureViewListModel | undefined;
   selectedStartTask: CaptureViewListModel | undefined;
   selectedEndTask: CaptureViewListModel | undefined;
-  totalActivityLength: string = '';
   unallocatedTime: string = '0:00';
   selectedDate: string;
   capturedTime: CaptureViewListModel[] = [];
@@ -299,6 +298,40 @@ export class CaptureViewPageComponent implements OnInit, OnDestroy {
     return '';
   }
 
+  /** Length of the current selection as HH:mm, including a single start block. */
+  get selectionDurationLabel(): string {
+    const minutes = this.selectionDurationMinutes;
+    if (minutes === undefined) return '';
+    return CaptureViewPageComponent.formatDurationHhMm(minutes);
+  }
+
+  /** Readout shown beside the timeline while a range is being chosen or is set. */
+  get selectionDurationText(): string {
+    if (!this.selectionDurationLabel) return '';
+    const inProgress = this.isDraggingRange || !this.selectedEndTask;
+    return `${inProgress ? 'Selecting' : 'Selected'} ${this.selectionDurationLabel}`;
+  }
+
+  private get selectionDurationMinutes(): number | undefined {
+    if (!this.selectedStartTask) return undefined;
+
+    const endTask = this.selectedEndTask ?? this.selectedStartTask;
+    const dateStart = new Date(this.selectedStartTask.startTime!);
+    const dateEnd = new Date(endTask.endTime!);
+    if (Number.isNaN(dateStart.getTime()) || Number.isNaN(dateEnd.getTime())) {
+      return this.selectedStartTask.timeInMinutes;
+    }
+
+    return DateHelpers.GetDateDifferenceInMinutes(dateStart, dateEnd);
+  }
+
+  private static formatDurationHhMm(totalMinutes: number): string {
+    const minutes = Math.max(0, Math.round(totalMinutes));
+    const hoursPart = Math.floor(minutes / 60);
+    const minutesPart = minutes % 60;
+    return `${hoursPart.toString().padStart(2, '0')}:${minutesPart.toString().padStart(2, '0')}`;
+  }
+
   onHoverTaskHandler(task: CaptureViewListModel) {
     this.clearPreviewCloseTimer();
     if (this.previewDismissed && task === this.dismissedHoverTask) return;
@@ -462,7 +495,6 @@ export class CaptureViewPageComponent implements OnInit, OnDestroy {
       this.showAllocateTimeButton = false;
       this.selectedTaskList = [];
       this.showSegmentList = false;
-      this.totalActivityLength = '';
       return;
     }
 
@@ -481,7 +513,6 @@ export class CaptureViewPageComponent implements OnInit, OnDestroy {
     }
 
     this.showAllocateTimeButton = true;
-    this.calculateActivityLength();
     this.updateDetailGrid();
   }
 
@@ -507,18 +538,6 @@ export class CaptureViewPageComponent implements OnInit, OnDestroy {
     const low = Math.min(startIndex, endIndex);
     const high = Math.max(startIndex, endIndex);
     return taskIndex > low && taskIndex < high;
-  }
-
-  private calculateActivityLength() {
-    let totalLengthInHours = '';
-    if (this.selectedStartTask !== undefined && this.selectedEndTask !== undefined) {
-      let dateStart = new Date(this.selectedStartTask.startTime!);
-      let dateEnd = new Date(this.selectedEndTask.endTime!);
-
-      let lengthInMinutes = DateHelpers.GetDateDifferenceInMinutes(dateStart, dateEnd);
-      totalLengthInHours = DateHelpers.ConvertMinutesToHoursFormat(lengthInMinutes);
-    }
-    this.totalActivityLength = totalLengthInHours;
   }
 
   private updateDetailGrid() {
@@ -550,7 +569,6 @@ export class CaptureViewPageComponent implements OnInit, OnDestroy {
     this.selectedStartTask = undefined;
     this.selectedEndTask = undefined;
     this.refreshTasks(this.selectedDate);
-    this.totalActivityLength = '';
     this.showCaptureDialog = false;
     this.showAllocateTimeButton = false;
     this.selectedTaskList = [];
@@ -664,6 +682,5 @@ export class CaptureViewPageComponent implements OnInit, OnDestroy {
     this.showAllocateTimeButton = false;
     this.selectedTaskList = [];
     this.showSegmentList = false;
-    this.totalActivityLength = '';
   }
 }

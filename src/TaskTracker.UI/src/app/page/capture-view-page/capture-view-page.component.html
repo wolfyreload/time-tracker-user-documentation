@@ -119,6 +119,9 @@
         </div>
     </div>
     <div class="capture-buttons">
+        <span class="selection-duration" *ngIf="selectionDurationText" aria-live="polite">
+            {{ selectionDurationText }}
+        </span>
         <p-button
             *ngIf="selectedStartTask || selectedEndTask"
             label="Clear Selected Time"
@@ -169,9 +172,7 @@
         [task]="selectedEndTask"
         [showEndTime]="true"
     >
-        <span *ngIf="totalActivityLength !== ''">
-            (Total Activity Length: {{ totalActivityLength }} Hours)
-        </span>
+        <span *ngIf="selectionDurationLabel"> (Duration: {{ selectionDurationLabel }}) </span>
     </app-capture-task-view-component>
 
     <div class="segment-toggle" *ngIf="selectedTaskList.length > 0">
