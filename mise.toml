@@ -19,27 +19,7 @@ python = "3.10.20"
 
 [tasks.build]
 description = "Build the complete project (backend + frontend)"
-run = """
-set -e
-echo "Building TimeTracker backend and frontend..."
-
-# Build backend
-cd src/TaskTracker.API
-dotnet tool restore
-dotnet clean --verbosity quiet
-dotnet restore --verbosity quiet
-echo "Building backend..."
-dotnet build --configuration Release
-
-# Build frontend
-cd ../TaskTracker.UI
-npm install
-echo "Building frontend..."
-npm run build
-
-cd ../..
-echo "Build complete!"
-"""
+run = "bash ./.mise/scripts/build.sh"
 
 [tasks.publish]
 description = "Publish Linux and Windows release packages and a Debian package"
@@ -47,83 +27,28 @@ run = "bash ./.mise/scripts/publish.sh"
 
 [tasks.backend]
 description = "Start backend development server"
-run = """
-set -e
-echo "Starting TimeTracker backend..."
-cd src/TaskTracker.API
-dotnet tool restore
-dotnet run
-"""
+run = "bash ./.mise/scripts/backend.sh"
 
 [tasks.frontend]
 description = "Start frontend development server"
-run = """
-set -e
-echo "Starting TimeTracker frontend..."
-cd src/TaskTracker.UI
-npm install
-npm start
-"""
+run = "bash ./.mise/scripts/frontend.sh"
 
 [tasks.dev]
 description = "Start development servers (backend + frontend)"
 depends = ["backend", "frontend"]
-run = """
-echo "Services started!"
-echo "Backend: http://localhost:5000"
-echo "Frontend: http://localhost:4200"
-echo "Press Ctrl+C to stop"
-"""
+run = "bash ./.mise/scripts/dev.sh"
 
 [tasks.docs]
 description = "Serve documentation locally"
-run = """
-cd docs
-pip install mkdocs mkdocs-material
-mkdocs serve
-"""
+run = "bash ./.mise/scripts/docs.sh"
 
 [tasks.format]
 description = "Format code (C#, TypeScript, and Markdown)"
-run = """
-set -e
-echo "Formatting code..."
-
-# Format C# code
-cd src
-dotnet tool restore
-dotnet csharpier format .
-cd ..
-
-# Format frontend code
-cd src/TaskTracker.UI
-npm install
-npm run format
-cd ../..
-
-# Format documentation
-cd docs
-npm install
-npm run format
-cd ..
-
-echo "Formatting complete!"
-"""
+run = "bash ./.mise/scripts/format.sh"
 
 [tasks.test]
 description = "Run tests"
-run = """
-set -e
-echo "Running tests..."
-
-cd src
-
-# Run .NET tests
-dotnet test
-
-cd ..
-echo "Tests complete!"
-"""
+run = "bash ./.mise/scripts/test.sh"
 
 [tasks.cleanup]
 description = "Discard local modifications and delete untracked/ignored files (asks for confirmation)"
