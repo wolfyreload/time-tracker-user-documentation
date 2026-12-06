@@ -10,6 +10,10 @@ import { BaseService } from '../base-service';
 import { ApiConfiguration } from '../api-configuration';
 import { StrictHttpResponse } from '../strict-http-response';
 
+import { exportTimeSummaryForDayXlsx } from '../fn/time-summary/export-time-summary-for-day-xlsx';
+import { ExportTimeSummaryForDayXlsx$Params } from '../fn/time-summary/export-time-summary-for-day-xlsx';
+import { exportTimeSummaryForMonthXlsx } from '../fn/time-summary/export-time-summary-for-month-xlsx';
+import { ExportTimeSummaryForMonthXlsx$Params } from '../fn/time-summary/export-time-summary-for-month-xlsx';
 import { getTimeSummaryForDay } from '../fn/time-summary/get-time-summary-for-day';
 import { GetTimeSummaryForDay$Params } from '../fn/time-summary/get-time-summary-for-day';
 import { getTimeSummaryForMonth } from '../fn/time-summary/get-time-summary-for-month';
@@ -87,5 +91,68 @@ export class TimeSummaryService extends BaseService {
     return resp.pipe(
       map((r: StrictHttpResponse<TimeSummaryMonthItemModel>): TimeSummaryMonthItemModel => r.body)
     );
+  }
+
+  /** Path part for operation `exportTimeSummaryForDayXlsx()` */
+  static readonly ExportTimeSummaryForDayXlsxPath = '/api/TimeSummary/ExportTimeSummaryForDayXlsx';
+
+  /**
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `exportTimeSummaryForDayXlsx()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  exportTimeSummaryForDayXlsx$Response(
+    params?: ExportTimeSummaryForDayXlsx$Params,
+    context?: HttpContext
+  ): Observable<StrictHttpResponse<Blob>> {
+    const obs = exportTimeSummaryForDayXlsx(this.http, this.rootUrl, params, context);
+    return obs;
+  }
+
+  /**
+   * This method provides access only to the response body.
+   * To access the full response (for headers, for example), `exportTimeSummaryForDayXlsx$Response()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  exportTimeSummaryForDayXlsx(
+    params?: ExportTimeSummaryForDayXlsx$Params,
+    context?: HttpContext
+  ): Observable<Blob> {
+    const resp = this.exportTimeSummaryForDayXlsx$Response(params, context);
+    return resp.pipe(map((r: StrictHttpResponse<Blob>): Blob => r.body));
+  }
+
+  /** Path part for operation `exportTimeSummaryForMonthXlsx()` */
+  static readonly ExportTimeSummaryForMonthXlsxPath =
+    '/api/TimeSummary/ExportTimeSummaryForMonthXlsx';
+
+  /**
+   * This method provides access to the full `HttpResponse`, allowing access to response headers.
+   * To access only the response body, use `exportTimeSummaryForMonthXlsx()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  exportTimeSummaryForMonthXlsx$Response(
+    params?: ExportTimeSummaryForMonthXlsx$Params,
+    context?: HttpContext
+  ): Observable<StrictHttpResponse<Blob>> {
+    const obs = exportTimeSummaryForMonthXlsx(this.http, this.rootUrl, params, context);
+    return obs;
+  }
+
+  /**
+   * This method provides access only to the response body.
+   * To access the full response (for headers, for example), `exportTimeSummaryForMonthXlsx$Response()` instead.
+   *
+   * This method doesn't expect any request body.
+   */
+  exportTimeSummaryForMonthXlsx(
+    params?: ExportTimeSummaryForMonthXlsx$Params,
+    context?: HttpContext
+  ): Observable<Blob> {
+    const resp = this.exportTimeSummaryForMonthXlsx$Response(params, context);
+    return resp.pipe(map((r: StrictHttpResponse<Blob>): Blob => r.body));
   }
 }

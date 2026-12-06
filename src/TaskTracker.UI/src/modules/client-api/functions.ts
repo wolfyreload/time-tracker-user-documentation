@@ -55,6 +55,10 @@ export type { GetTimeSummaryForDay$Params as GetTimeSummaryForDay$Params } from 
 export { getTimeSummaryForDay as getTimeSummaryForDay } from './fn/time-summary/get-time-summary-for-day';
 export type { GetTimeSummaryForMonth$Params as GetTimeSummaryForMonth$Params } from './fn/time-summary/get-time-summary-for-month';
 export { getTimeSummaryForMonth as getTimeSummaryForMonth } from './fn/time-summary/get-time-summary-for-month';
+export type { ExportTimeSummaryForDayXlsx$Params as ExportTimeSummaryForDayXlsx$Params } from './fn/time-summary/export-time-summary-for-day-xlsx';
+export { exportTimeSummaryForDayXlsx as exportTimeSummaryForDayXlsx } from './fn/time-summary/export-time-summary-for-day-xlsx';
+export type { ExportTimeSummaryForMonthXlsx$Params as ExportTimeSummaryForMonthXlsx$Params } from './fn/time-summary/export-time-summary-for-month-xlsx';
+export { exportTimeSummaryForMonthXlsx as exportTimeSummaryForMonthXlsx } from './fn/time-summary/export-time-summary-for-month-xlsx';
 export type { GetVersionNumber$Params as GetVersionNumber$Params } from './fn/version/get-version-number';
 export { getVersionNumber as getVersionNumber } from './fn/version/get-version-number';
 export type { GetBetaEndDate$Params as GetBetaEndDate$Params } from './fn/version/get-beta-end-date';

@@ -1,4 +1,5 @@
-﻿using Dapper;
+﻿using ClosedXML.Excel;
+using Dapper;
 using Microsoft.Data.Sqlite;
 using TaskTracker.Business.Model.TimeSummary;
 
@@ -135,6 +136,118 @@ public class TimeSummaryService
         var model = new TimeSummaryMonthItemModel() { ItemList = returnList };
 
         return model;
+    }
+
+    public byte[] ExportTimeSummaryForDayXlsx(DateTime date)
+    {
+        var summary = GetTimeSummaryForDay(date);
+        return BuildDaySummaryWorkbook(summary.ItemList);
+    }
+
+    public byte[] ExportTimeSummaryForMonthXlsx(DateTime startDate, DateTime endDate)
+    {
+        var summary = GetTimeSummaryForMonth(startDate, endDate);
+        return BuildMonthSummaryWorkbook(summary.ItemList);
+    }
+
+    internal static byte[] BuildDaySummaryWorkbook(IReadOnlyList<TimeSummaryListModel> items)
+    {
+        using var workbook = new XLWorkbook();
+        var worksheet = workbook.Worksheets.Add("Day Summary");
+
+        var headers = new[]
+        {
+            "Start Time",
+            "Client Name",
+            "Project Name",
+            "Activity Name",
+            "Ticket Number",
+            "Description",
+            "Time Taken",
+            "Rounded",
+        };
+
+        for (var col = 0; col < headers.Length; col++)
+        {
+            worksheet.Cell(1, col + 1).Value = headers[col];
+        }
+
+        worksheet.Row(1).Style.Font.Bold = true;
+
+        for (var i = 0; i < items.Count; i++)
+        {
+            var item = items[i];
+            var row = i + 2;
+            worksheet.Cell(row, 1).Value = item.StartTime;
+            worksheet.Cell(row, 2).Value = item.ClientName;
+            worksheet.Cell(row, 3).Value = item.ProjectName;
+            worksheet.Cell(row, 4).Value = item.ActivityName;
+            worksheet.Cell(row, 5).Value = item.TicketNumber;
+            worksheet.Cell(row, 6).Value = item.TaskDescription;
+            worksheet.Cell(row, 7).Value = item.TimeTakenInHoursFormat;
+            worksheet.Cell(row, 8).Value = item.TimeTakenInHoursRoundedFormat;
+        }
+
+        var totalRow = items.Count + 2;
+        var totalMinutes = items.Sum(x => x.TimeTakenInMinutes);
+        var totalMinutesRounded = items.Sum(x => x.TimeTakenInMinutesRounded);
+        worksheet.Cell(totalRow, 6).Value = "Total Hours";
+        worksheet.Cell(totalRow, 6).Style.Font.Bold = true;
+        worksheet.Cell(totalRow, 7).Value = formatAsHoursString(totalMinutes);
+        worksheet.Cell(totalRow, 8).Value = formatAsHoursString(totalMinutesRounded);
+
+        worksheet.Columns().AdjustToContents();
+
+        using var stream = new MemoryStream();
+        workbook.SaveAs(stream);
+        return stream.ToArray();
+    }
+
+    internal static byte[] BuildMonthSummaryWorkbook(IReadOnlyList<TimeSummaryMonthListModel> items)
+    {
+        using var workbook = new XLWorkbook();
+        var worksheet = workbook.Worksheets.Add("Month Summary");
+
+        var headers = new[]
+        {
+            "Client Name",
+            "Project Name",
+            "Activity Name",
+            "Time Taken",
+            "Rounded",
+        };
+
+        for (var col = 0; col < headers.Length; col++)
+        {
+            worksheet.Cell(1, col + 1).Value = headers[col];
+        }
+
+        worksheet.Row(1).Style.Font.Bold = true;
+
+        for (var i = 0; i < items.Count; i++)
+        {
+            var item = items[i];
+            var row = i + 2;
+            worksheet.Cell(row, 1).Value = item.ClientName;
+            worksheet.Cell(row, 2).Value = item.ProjectName;
+            worksheet.Cell(row, 3).Value = item.ActivityName;
+            worksheet.Cell(row, 4).Value = item.TimeTakenInHoursFormat;
+            worksheet.Cell(row, 5).Value = item.TimeTakenInHoursRoundedFormat;
+        }
+
+        var totalRow = items.Count + 2;
+        var totalMinutes = items.Sum(x => x.TimeTakenInMinutes);
+        var totalMinutesRounded = items.Sum(x => x.TimeTakenInMinutesRounded);
+        worksheet.Cell(totalRow, 3).Value = "Total Hours";
+        worksheet.Cell(totalRow, 3).Style.Font.Bold = true;
+        worksheet.Cell(totalRow, 4).Value = formatAsHoursString(totalMinutes);
+        worksheet.Cell(totalRow, 5).Value = formatAsHoursString(totalMinutesRounded);
+
+        worksheet.Columns().AdjustToContents();
+
+        using var stream = new MemoryStream();
+        workbook.SaveAs(stream);
+        return stream.ToArray();
     }
 
     private static int calculateRoundUpMinutes(int timeTakenInMinutes)

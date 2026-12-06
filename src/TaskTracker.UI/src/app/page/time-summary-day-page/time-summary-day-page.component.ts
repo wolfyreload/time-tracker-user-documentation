@@ -24,6 +24,7 @@ import { TimeCaptureBulkItemModel } from '../../../modules/client-api/models/tim
 import { TimeSummaryService } from '../../../modules/client-api/services/time-summary.service';
 import { TimeSummaryListModel } from '../../../modules/client-api/models/time-summary-list-model';
 import { TimeHelpers } from '../../../helpers/time-helpers';
+import { FileDownloadHelpers } from '../../../helpers/file-download-helpers';
 import { ButtonModule } from '@openng/optimus-ui/button';
 import { HourglassIntegrationService } from '../../../modules/client-api/services/hourglass-integration.service';
 import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
@@ -57,6 +58,7 @@ export class TimeSummaryDayPageComponent implements OnInit {
   bulkUpdateData: TimeCaptureBulkItemModel | undefined;
   isHourglassIntegrationEnabled: boolean = false;
   isCapturingHourglassTime: boolean = false;
+  isExportingXlsx: boolean = false;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
@@ -196,6 +198,30 @@ export class TimeSummaryDayPageComponent implements OnInit {
           this._messageServiceWrapper.AddErrorMessage(
             'Failed to capture Hourglass time: ' + error.message
           );
+        }
+      });
+  }
+
+  onExportXlsxClick() {
+    this.isExportingXlsx = true;
+    this._timeSummaryService
+      .exportTimeSummaryForDayXlsx$Response({ date: this.selectedDate })
+      .subscribe({
+        next: (response) => {
+          this.isExportingXlsx = false;
+          const fileName = FileDownloadHelpers.fileNameFromContentDisposition(
+            response.headers.get('content-disposition'),
+            `time-summary-${this.selectedDate}.xlsx`
+          );
+          FileDownloadHelpers.downloadBlob(response.body, fileName);
+          this._cdr.detectChanges();
+        },
+        error: (error) => {
+          this.isExportingXlsx = false;
+          this._messageServiceWrapper.AddErrorMessage(
+            'Failed to export summary: ' + (error.message ?? 'Unknown error')
+          );
+          this._cdr.detectChanges();
         }
       });
   }

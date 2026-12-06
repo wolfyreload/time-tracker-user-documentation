@@ -18,7 +18,9 @@ import { TableModule } from '@openng/optimus-ui/table';
 import { TimeSummaryService } from '../../../modules/client-api/services/time-summary.service';
 import { TimeSummaryListModel } from '../../../modules/client-api/models/time-summary-list-model';
 import { TimeHelpers } from '../../../helpers/time-helpers';
+import { FileDownloadHelpers } from '../../../helpers/file-download-helpers';
 import { ButtonModule } from '@openng/optimus-ui/button';
+import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
 
 @Component({
   selector: 'app-time-summary-month-page',
@@ -43,11 +45,13 @@ export class TimeSummaryMonthPageComponent implements OnInit {
   endDate: string;
   totalHours: string = '';
   totalHoursRoundUp: string = '';
+  isExportingXlsx: boolean = false;
 
   constructor(
     @Inject(LOCALE_ID) private locale: string,
     private _timeSummaryService: TimeSummaryService,
     private _router: Router,
+    private _messageServiceWrapper: MessageServiceWrapper,
     private _cdr: ChangeDetectorRef
   ) {
     this.startDate = formatDate(this.getFirstDayOfMonth(), 'yyyy-MM-dd', this.locale);
@@ -114,5 +118,32 @@ export class TimeSummaryMonthPageComponent implements OnInit {
     let totalMinutesRoundUp = TimeHelpers.GetTotalMinutesRounded(filteredRows);
     this.totalHours = TimeHelpers.MinutesToHoursFormat(totalMinutes);
     this.totalHoursRoundUp = TimeHelpers.MinutesToHoursFormat(totalMinutesRoundUp);
+  }
+
+  onExportXlsxClick() {
+    this.isExportingXlsx = true;
+    this._timeSummaryService
+      .exportTimeSummaryForMonthXlsx$Response({
+        startDate: this.startDate,
+        endDate: this.endDate
+      })
+      .subscribe({
+        next: (response) => {
+          this.isExportingXlsx = false;
+          const fileName = FileDownloadHelpers.fileNameFromContentDisposition(
+            response.headers.get('content-disposition'),
+            `time-summary-${this.startDate}_to_${this.endDate}.xlsx`
+          );
+          FileDownloadHelpers.downloadBlob(response.body, fileName);
+          this._cdr.detectChanges();
+        },
+        error: (error) => {
+          this.isExportingXlsx = false;
+          this._messageServiceWrapper.AddErrorMessage(
+            'Failed to export summary: ' + (error.message ?? 'Unknown error')
+          );
+          this._cdr.detectChanges();
+        }
+      });
   }
 }
