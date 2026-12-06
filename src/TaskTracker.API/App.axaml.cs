@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using TaskTracker.Business.Helpers;
@@ -23,11 +24,12 @@ public partial class App : Application
     {
         if (_captureWindow is { IsVisible: true })
         {
+            _captureWindow.WindowState = WindowState.Maximized;
             _captureWindow.Activate();
             return;
         }
 
-        _captureWindow = new CaptureWindow();
+        _captureWindow = new CaptureWindow { WindowState = WindowState.Maximized };
         _captureWindow.Closed += (_, _) => _captureWindow = null;
         _captureWindow.Show();
     }
