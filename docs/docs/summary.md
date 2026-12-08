@@ -30,5 +30,3 @@ week, month, year, etc.
 
 Use **Export XLSX** on the month summary to download the selected date range as
 an Excel spreadsheet (including totals).
-
-![](img/summary-screen/monthly-summary-start-and-end.png)
