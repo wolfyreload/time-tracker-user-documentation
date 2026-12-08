@@ -44,11 +44,12 @@ export class BulkCaptureTimeComponent {
   recentRefreshKey: number = 0;
 
   formGroup: FormGroup = new FormGroup<any>({
-    clientName: new FormControl('', [Validators.required]),
-    projectName: new FormControl('', [Validators.required]),
-    activityName: new FormControl('', [Validators.required]),
+    // Blank values are allowed so allocated time can be cleared via Clear + Save.
+    clientName: new FormControl('', [Validators.nullValidator]),
+    projectName: new FormControl('', [Validators.nullValidator]),
+    activityName: new FormControl('', [Validators.nullValidator]),
     ticketNumber: new FormControl('', [Validators.nullValidator]),
-    taskDescription: new FormControl('', [Validators.required])
+    taskDescription: new FormControl('', [Validators.nullValidator])
   });
   private projectInformation: ProjectInformationList[] = [];
 
