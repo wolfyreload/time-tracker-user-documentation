@@ -47,7 +47,6 @@ When you are finished, click the **Save** button.
 Now that you have allocated your time, it will appear in blue on the capture
 line.
 
-
 !!! Tip
 
     You can record additional time to any time you have previously recorded by
