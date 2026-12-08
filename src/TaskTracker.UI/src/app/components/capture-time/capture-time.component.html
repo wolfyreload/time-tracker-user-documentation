@@ -21,12 +21,14 @@
         </div>
 
         <div class="allocate-layout">
-            <app-reuse-recent-captures
-                class="allocate-recent"
-                [active]="showDialog"
-                [refreshKey]="recentRefreshKey"
-                (entrySelected)="onReuseRecentClicked($event)"
-            ></app-reuse-recent-captures>
+            <div class="allocate-recent-col">
+                <app-reuse-recent-captures
+                    class="allocate-recent"
+                    [active]="showDialog"
+                    [refreshKey]="recentRefreshKey"
+                    (entrySelected)="onReuseRecentClicked($event)"
+                ></app-reuse-recent-captures>
+            </div>
 
             <div class="capture-time-container">
                 <h5>Task Information</h5>

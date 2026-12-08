@@ -45,15 +45,22 @@
 
 .allocate-layout {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 20px;
   margin-bottom: 8px;
 }
 
-.allocate-recent {
+.allocate-recent-col {
   flex: 0 0 42%;
   max-width: 42%;
-  max-height: 420px;
+  position: relative;
+}
+
+.allocate-recent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
 }
 
