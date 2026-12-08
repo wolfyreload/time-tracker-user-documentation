@@ -17,6 +17,8 @@ tool.
     minutes (default 10). This prevents 5 minute tasks from being lost
 -   Round By Minutes - Divide the rounded up minutes by this value (default 15)
     to ensure more consisted time captured
+-   Theme - Choose **System**, **Light**, or **Dark**. System follows your OS
+    appearance setting.
 
 Remember to select the **Save** button for your changes to take effect.
 

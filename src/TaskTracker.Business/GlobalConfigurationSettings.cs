@@ -17,8 +17,16 @@ public static class GlobalConfigurationSettings
     public static DateTime BetaEndDate { get; set; }
     public static int RoundUpMinutes { get; set; }
     public static int RoundByMinutes { get; set; }
+    public static string Theme { get; set; } = "System";
     public static string MacAddress { get; set; } = "";
     public static string TimeZoneName { get; set; } = "";
+
+    private static readonly HashSet<string> AllowedThemes = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "System",
+        "Light",
+        "Dark",
+    };
 
     public static void Load(string connectionString)
     {
@@ -47,6 +55,7 @@ public static class GlobalConfigurationSettings
             IsAutoStartEnabled = GetSettingInt(settingList, "IsAutoStartEnabled", 0) == 1;
             RoundUpMinutes = GetSettingInt(settingList, "RoundUpMinutes", 10);
             RoundByMinutes = GetSettingInt(settingList, "RoundByMinutes", 15);
+            Theme = NormalizeTheme(GetSettingString(settingList, "Theme", "System"));
         }
         catch (SqliteException ex)
         {
@@ -56,6 +65,7 @@ public static class GlobalConfigurationSettings
             IdleTimeThresholdSeconds = 300;
             RoundUpMinutes = 15;
             RoundByMinutes = 10;
+            Theme = "System";
         }
     }
 
@@ -75,6 +85,29 @@ public static class GlobalConfigurationSettings
         return defaultValue;
     }
 
+    public static string GetSettingString(
+        IEnumerable<GlobalConfigurationDatabaseModel> settingList,
+        string settingName,
+        string defaultValue
+    )
+    {
+        var setting = settingList.FirstOrDefault(s => s.ConfigurationName == settingName);
+        return string.IsNullOrWhiteSpace(setting?.ConfigurationValue)
+            ? defaultValue
+            : setting.ConfigurationValue;
+    }
+
+    public static string NormalizeTheme(string? theme)
+    {
+        if (string.IsNullOrWhiteSpace(theme))
+            return "System";
+
+        var match = AllowedThemes.FirstOrDefault(t =>
+            t.Equals(theme.Trim(), StringComparison.OrdinalIgnoreCase)
+        );
+        return match ?? "System";
+    }
+
     public static void SaveSettings(TrackerDBContext dbContext)
     {
         updateSetting(dbContext, "ScreenPollIntervalInSeconds", ScreenPollIntervalInSeconds);
@@ -83,6 +116,7 @@ public static class GlobalConfigurationSettings
         updateSetting(dbContext, "IsAutoStartEnabled", IsAutoStartEnabled ? 1 : 0);
         updateSetting(dbContext, "RoundUpMinutes", RoundUpMinutes);
         updateSetting(dbContext, "RoundByMinutes", RoundByMinutes);
+        updateSetting(dbContext, "Theme", NormalizeTheme(Theme));
         dbContext.SaveChanges();
     }
 
@@ -90,6 +124,15 @@ public static class GlobalConfigurationSettings
         TrackerDBContext dbContext,
         string settingName,
         int newSettingValue
+    )
+    {
+        updateSetting(dbContext, settingName, newSettingValue.ToString());
+    }
+
+    private static void updateSetting(
+        TrackerDBContext dbContext,
+        string settingName,
+        string newSettingValue
     )
     {
         var dbSetting = dbContext.GlobalConfiguration.FirstOrDefault(s =>
@@ -100,6 +143,6 @@ public static class GlobalConfigurationSettings
             dbSetting = new GlobalConfigurationDatabaseModel() { ConfigurationName = settingName };
             dbContext.GlobalConfiguration.Add(dbSetting);
         }
-        dbSetting.ConfigurationValue = newSettingValue.ToString();
+        dbSetting.ConfigurationValue = newSettingValue;
     }
 }

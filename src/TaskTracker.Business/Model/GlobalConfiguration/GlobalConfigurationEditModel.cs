@@ -8,4 +8,5 @@ public class GlobalConfigurationEditModel
     public bool IsAutoStartEnabled { get; set; }
     public int RoundUpMinutes { get; set; }
     public int RoundByMinutes { get; set; }
+    public string Theme { get; set; } = "System";
 }

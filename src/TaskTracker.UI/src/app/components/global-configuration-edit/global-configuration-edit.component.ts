@@ -9,6 +9,7 @@ import { GlobalConfigurationEditModel } from '../../../modules/client-api/models
 import { FormWrapperModule, IButtonAction, IControlType, IForm } from '@ui-components/form-wrapper';
 import { NgIf } from '@angular/common';
 import { MessageServiceWrapper } from '../../services/message-service-wrapper.service';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
   selector: 'app-global-configuration-edit',
@@ -60,6 +61,12 @@ export class GlobalConfigurationEditComponent implements OnInit {
         name: 'roundByMinutes',
         title: 'Round By Minutes',
         fieldType: 'number'
+      },
+      {
+        name: 'theme',
+        title: 'Theme',
+        controlType: IControlType.dropdown,
+        lookupData: [{ name: 'System' }, { name: 'Light' }, { name: 'Dark' }]
       }
     ],
     buttonList: [{ name: 'Save' }]
@@ -68,12 +75,16 @@ export class GlobalConfigurationEditComponent implements OnInit {
 
   constructor(
     private _globalConfigurationService: GlobalConfigurationService,
-    private _messageServiceWrapper: MessageServiceWrapper
+    private _messageServiceWrapper: MessageServiceWrapper,
+    private _themeService: ThemeService
   ) {}
 
   ngOnInit(): void {
     this._globalConfigurationService.getGlobalConfigurationSettings().subscribe((settings) => {
-      this.formData = settings;
+      this.formData = {
+        ...settings,
+        theme: this._themeService.normalizeTheme(settings.theme)
+      };
     });
   }
 
@@ -82,9 +93,13 @@ export class GlobalConfigurationEditComponent implements OnInit {
   }
 
   onFormActionClickedHandler(event: IButtonAction<GlobalConfigurationEditModel>) {
-    let model = event.formData;
+    let model = {
+      ...event.formData,
+      theme: this._themeService.normalizeTheme(event.formData.theme)
+    };
     this._globalConfigurationService.updateGlobalConfigurationSettings({ body: model }).subscribe({
       next: () => {
+        this._themeService.applyTheme(model.theme);
         this._messageServiceWrapper.AddSuccessMessage('Global settings saved successfully');
         this.onClosedEvent.emit();
       },

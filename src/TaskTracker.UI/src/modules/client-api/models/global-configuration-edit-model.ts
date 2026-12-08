@@ -8,4 +8,5 @@ export interface GlobalConfigurationEditModel {
   roundByMinutes?: number;
   roundUpMinutes?: number;
   screenPollIntervalInMinutes?: number;
+  theme?: string;
 }

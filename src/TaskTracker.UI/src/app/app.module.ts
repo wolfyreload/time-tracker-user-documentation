@@ -40,7 +40,7 @@ export const ERROR_INTERCEPTOR: Provider = {
       theme: {
         preset: Aura,
         options: {
-          darkModeSelector: true
+          darkModeSelector: '.app-dark'
         }
       }
     })

@@ -11,16 +11,30 @@ p-toggleswitch {
 }
 
 input:read-only {
-  background-color: #181616;
+  background-color: #f8f9fa;
   cursor: pointer;
 }
 
-:host ::ng-deep .ng-select-disabled .ng-select-container {
-  background-color: #181616 !important;
+:host-context(.app-dark) input:read-only {
+  background-color: #181616;
 }
 
 :host ::ng-deep .ng-select .ng-select-container {
+  background-color: #ffffff;
+  color: #212529;
+  border: 1px solid #ced4da;
+}
+
+:host ::ng-deep .ng-select-disabled .ng-select-container {
+  background-color: #f8f9fa !important;
+}
+
+:host-context(.app-dark) ::ng-deep .ng-select .ng-select-container {
   background-color: #17212f;
   color: white;
   border: 1px solid #304562;
+}
+
+:host-context(.app-dark) ::ng-deep .ng-select-disabled .ng-select-container {
+  background-color: #181616 !important;
 }

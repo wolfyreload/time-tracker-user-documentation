@@ -25,6 +25,7 @@ public class GlobalConfigurationService
             IsAutoStartEnabled = GlobalConfigurationSettings.IsAutoStartEnabled,
             RoundUpMinutes = GlobalConfigurationSettings.RoundUpMinutes,
             RoundByMinutes = GlobalConfigurationSettings.RoundByMinutes,
+            Theme = GlobalConfigurationSettings.Theme,
         };
 
         return model;
@@ -40,6 +41,7 @@ public class GlobalConfigurationService
         GlobalConfigurationSettings.IsAutoStartEnabled = model.IsAutoStartEnabled;
         GlobalConfigurationSettings.RoundUpMinutes = model.RoundUpMinutes;
         GlobalConfigurationSettings.RoundByMinutes = model.RoundByMinutes;
+        GlobalConfigurationSettings.Theme = GlobalConfigurationSettings.NormalizeTheme(model.Theme);
         AutoStartHelper.SetAutoStart(model.IsAutoStartEnabled);
         GlobalConfigurationSettings.SaveSettings(_dbContext);
     }
