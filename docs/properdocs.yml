@@ -9,9 +9,9 @@ repo_url: 'https://github.com/wolfyreload/time-tracker-user-documentation'
 
 docs_dir: 'docs'
 
-# https://squidfunk.github.io/mkdocs-material/
+# https://jaywhj.github.io/mkdocs-materialx/
 theme:
-  name: 'material'
+  name: 'materialx'
   language: en
   include_sidebar: true
   #favicon: assets/img/icon.png
@@ -26,7 +26,7 @@ theme:
     prev: 'Previous'
     next: 'Next'
 
-copyright: "Copyright &copy; 2023 Wolfyreload"
+copyright: "Copyright &copy; 2026 Wolfyreload"
 
 extra_css:
   - css/extra.css
