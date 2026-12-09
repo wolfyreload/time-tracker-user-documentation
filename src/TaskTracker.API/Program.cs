@@ -15,6 +15,12 @@ public static class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        if (!SingleInstanceHelper.TryClaimInstance())
+        {
+            SingleInstanceHelper.ActivateRunningInstance();
+            return;
+        }
+
         if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == null)
             Environment.SetEnvironmentVariable("ASPNETCORE_ENVIRONMENT", "Production");
 

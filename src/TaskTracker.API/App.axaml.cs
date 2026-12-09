@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using Avalonia.Threading;
 using TaskTracker.Business.Helpers;
 
 namespace TaskTracker.API;
@@ -17,10 +18,16 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        SingleInstanceHelper.ListenForActivation(() => Dispatcher.UIThread.Post(ShowCaptureWindow));
         base.OnFrameworkInitializationCompleted();
     }
 
     private void menuOpenUIClick(object? sender, EventArgs e)
+    {
+        ShowCaptureWindow();
+    }
+
+    private void ShowCaptureWindow()
     {
         if (_captureWindow is { IsVisible: true })
         {
