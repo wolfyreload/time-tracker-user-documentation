@@ -3,7 +3,7 @@
 Highlights of the most recent Time Tracker versions. Versions marked
 **upcoming** are still in development and haven't been released yet.
 
-## 1.9.3
+## 1.9.3 (2026-12-09)
 
 **Improvements**
 
