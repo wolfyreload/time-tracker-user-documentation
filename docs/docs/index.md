@@ -17,8 +17,30 @@ most of the day, then **Time Tracker** is the answer all of the above questions.
 
 ## Installing Time Tracker
 
-There currently isn't an installer for the tool. Take the
-**TimeTracker.Windows.1.4.2.zip** and extract it anywhere on your computer.
+### Using the installer (recommended)
+
+Download **TimeTracker.Windows.x.y.z.Setup.exe** and run it. The installer
+doesn't need administrator rights. It installs Time Tracker for your user
+account only and adds a **Time Tracker** shortcut to the Start Menu (and
+optionally to your Desktop).
+
+Tick **Launch Time Tracker** on the last page of the installer, or start it
+later from the Start Menu shortcut.
+
+!!! Tip
+
+    To upgrade, run the installer for the new version. Your tracked time,
+    settings and screenshots are kept.
+
+!!! Note
+
+    Windows SmartScreen may warn that the installer is from an unknown
+    publisher. Click **More info** and then **Run anyway** to continue.
+
+### Using the .zip file (portable)
+
+Take the **TimeTracker.Windows.x.y.z.zip** and extract it anywhere on your
+computer.
 
 Start the application by running the **TimeTrackerService.bat** file.
 
@@ -27,6 +49,8 @@ Start the application by running the **TimeTrackerService.bat** file.
 !!! Warning
 
     You cannot run this application without extracting it from the .zip file
+
+### After installing
 
 By default, the application isn't set to auto start. You can turn on this
 functionality in [Global Settings](global-settings.md) (the Auto Start

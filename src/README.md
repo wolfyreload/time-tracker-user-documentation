@@ -1,7 +1,9 @@
 ﻿# Build Instructions
 
 * Install the dotnet 6 SDK
-* Build the application with ```mise run publish```
+* Install NSIS to build the Windows installer: ```sudo apt install nsis```
+* Build the application with ```mise run publish```. The Windows installer is written to
+  **Assets/TimeTracker.Windows.x.y.z.Setup.exe** next to the .zip, .tar.gz and .deb packages
 
 # Deployment Instructions
 

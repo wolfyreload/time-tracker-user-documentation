@@ -1,6 +1,6 @@
 ﻿#!/bin/bash
 
-# Publish Linux and Windows packages. Run from the repo root via `mise run publish`.
+# Publish Linux and Windows packages (including the NSIS Windows installer). Run from the repo root via `mise run publish`.
 Root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "${Root}/src"
 
@@ -96,6 +96,25 @@ make_windows_zip () {
   popd || exit
 }
 
+require_makensis () {
+  if ! command -v makensis > /dev/null; then
+    echo "makensis not found. Install NSIS to build the Windows installer: sudo apt install nsis" >&2
+    exit 1
+  fi
+}
+
+make_windows_installer () {
+  echo "making windows installer"
+  numericVersion="$(echo "${gitVersion}" | grep -oE '^[0-9]+\.[0-9]+\.[0-9]+' || echo "0.0.0").0"
+  makensis -V2 \
+    -DVERSION="${gitVersion}" \
+    -DNUMVERSION="${numericVersion}" \
+    -DSRCDIR="$(pwd)/Release/Windows" \
+    -DICON="$(pwd)/TaskTracker.UI/src/assets/favicon.ico" \
+    -DOUTFILE="$(pwd)/Assets/TimeTracker.Windows.${gitVersion}.Setup.exe" \
+    ./installer/TimeTracker.nsi
+}
+
 make_deb () {
     echo "making deb file"
     cp deb-control-source ./deb/time-tracker/DEBIAN/control -f
@@ -107,11 +126,13 @@ make_deb () {
     popd || exit
 }
 
+require_makensis
 build_frontend
 build_api
 write_version
 make_linux_zip
 make_windows_zip
+make_windows_installer
 make_deb
 
 BuildDuration=$[ $(date +%s) - ${BuildStartTime} ]

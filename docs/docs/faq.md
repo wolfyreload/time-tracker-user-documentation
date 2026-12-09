@@ -32,6 +32,17 @@ functionality in future
 
 ## How to remove Time Tracker from my computer?
 
+### If you used the installer
+
+Open **Settings** > **Apps** > **Installed apps**, find **Time Tracker** and
+select **Uninstall**. The uninstaller closes Time Tracker and removes the
+application, its shortcuts and the auto start shortcut.
+
+Your tracked time, settings and screenshots are kept unless you tick **Delete my
+tracked time, settings and screenshots** in the uninstaller.
+
+### If you used the .zip file
+
 Find the Time Tracker tray icon
 
 ![](./img/tray-icon.png)

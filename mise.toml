@@ -22,7 +22,7 @@ description = "Build the complete project (backend + frontend)"
 run = "bash ./.mise/scripts/build.sh"
 
 [tasks.publish]
-description = "Publish Linux and Windows release packages and a Debian package"
+description = "Publish Linux and Windows release packages, a Windows installer and a Debian package"
 run = "bash ./.mise/scripts/publish.sh"
 
 [tasks.backend]
