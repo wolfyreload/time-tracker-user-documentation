@@ -1,6 +1,6 @@
 site_name: Time Tracker User Documentation
 site_description: Time Tracker User Documentation
-site_author: Michael van Antwerpen
+site_author: Wolfyreload
 site_url: https://wolfyreload.github.io/time-tracker-user-documentation
 dev_addr: 127.0.0.1:8000
 
@@ -26,7 +26,7 @@ theme:
     prev: 'Previous'
     next: 'Next'
 
-copyright: "Copyright &copy; 2023 Michael van Antwerpen"
+copyright: "Copyright &copy; 2023 Wolfyreload"
 
 extra_css:
   - css/extra.css
