@@ -1,5 +1,7 @@
 using Avalonia.Controls;
+using Avalonia.Platform;
 using Avalonia.Threading;
+using TaskTracker.Business;
 
 namespace TaskTracker.API;
 
@@ -12,6 +14,24 @@ public partial class CaptureWindow : Window
     public CaptureWindow()
     {
         InitializeComponent();
+    }
+
+    private void WebView_EnvironmentRequested(
+        object? sender,
+        WebViewEnvironmentRequestedEventArgs e
+    )
+    {
+        // WebView2 defaults to a data folder next to the exe, which is read-only under Program Files
+        if (
+            e is WindowsWebView2EnvironmentRequestedEventArgs webView2Args
+            && GlobalConfigurationSettings.UserDataPath != null
+        )
+        {
+            webView2Args.UserDataFolder = Path.Combine(
+                GlobalConfigurationSettings.UserDataPath,
+                "WebView2"
+            );
+        }
     }
 
     private void WebView_NavigationCompleted(object? sender, WebViewNavigationCompletedEventArgs e)

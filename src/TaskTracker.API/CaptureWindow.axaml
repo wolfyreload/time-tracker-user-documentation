@@ -7,5 +7,6 @@
         Icon="icon.png">
     <NativeWebView x:Name="WebView"
                    Source="http://127.0.0.1:8093/capture"
+                   EnvironmentRequested="WebView_EnvironmentRequested"
                    NavigationCompleted="WebView_NavigationCompleted" />
 </Window>
