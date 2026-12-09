@@ -1,0 +1,26 @@
+---
+description: Keep the release notes highlights up to date while completing tasks
+alwaysApply: true
+---
+
+# Update Release Notes Highlights
+
+After finishing a task that changes user-visible behaviour (a feature, an improvement or a fix), add or update a concise bullet in `docs/docs/release-notes.md`.
+
+- Write the bullet from the user's point of view, under **Improvements** or **Fixes**.
+- Skip purely internal changes: formatting, refactors, build scripts, tooling, cursor rules, and package upgrades with no visible effect.
+- Don't add a duplicate bullet if the task only refines something already listed; update the existing bullet instead.
+
+## Choosing the version
+
+Releases are built from git tags (see `.mise/scripts/publish.sh`).
+
+1. Run `git describe --tags --abbrev=0` to get the latest built version.
+2. If the top section of the release notes is newer than that tag, it hasn't been built yet: add the bullet there.
+3. If the top section matches the latest tag, that version has already been built. Create a new top section `## <next patch version> (upcoming)` (for example `1.9.2` becomes `1.9.3`) and add the bullet there.
+
+## Maintaining the page
+
+- Released versions use the heading `## <version> (<release date YYYY-MM-DD>)`, taken from the tag date.
+- Only replace `(upcoming)` with the release date once that version has been tagged.
+- Keep at most 10 versions on the page, counting upcoming ones. When adding a new section would go over 10, remove the oldest section.
