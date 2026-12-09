@@ -110,7 +110,7 @@ make_windows_installer () {
     -DVERSION="${gitVersion}" \
     -DNUMVERSION="${numericVersion}" \
     -DSRCDIR="$(pwd)/Release/Windows" \
-    -DICON="$(pwd)/TaskTracker.UI/src/assets/favicon.ico" \
+    -DICON="$(pwd)/TaskTracker.API/icon.ico" \
     -DOUTFILE="$(pwd)/Assets/TimeTracker.Windows.${gitVersion}.Setup.exe" \
     ./installer/TimeTracker.nsi
 }

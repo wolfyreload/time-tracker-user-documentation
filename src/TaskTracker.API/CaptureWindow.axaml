@@ -4,7 +4,7 @@
         Title="Capture Time"
         Width="1200"
         Height="800"
-        Icon="icon.png">
+        Icon="icon.ico">
     <NativeWebView x:Name="WebView"
                    Source="http://127.0.0.1:8093/capture"
                    EnvironmentRequested="WebView_EnvironmentRequested"

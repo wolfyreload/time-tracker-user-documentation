@@ -8,6 +8,7 @@
     <AssemblyName>TimeTrackerService</AssemblyName>
     <Version>1.9.3</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -52,5 +53,6 @@
 
   <ItemGroup>
     <AvaloniaResource Include="icon.png" />
+    <AvaloniaResource Include="icon.ico" />
   </ItemGroup>
 </Project>
