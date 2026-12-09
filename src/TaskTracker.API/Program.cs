@@ -30,13 +30,10 @@ public static class Program
         var applicationDirectoryPath = AppContext.BaseDirectory;
         Directory.SetCurrentDirectory(applicationDirectoryPath!);
 
-        var isOpenBrowser =
+        // The argument keeps its old name because existing auto start shortcuts pass it to start silently
+        App.IsShowCaptureWindowOnStartup =
             Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Production"
             && !args.Contains("--SkipLaunchBrowser");
-        if (isOpenBrowser)
-        {
-            UrlHelper.OpenUrl("http://127.0.0.1:8093");
-        }
 
         // We want to be able to install the application to program files on windows
         // So we need the data for the application to be stored in c:\Users\UserName\AppData\Local\TimeTracker on windows

@@ -11,6 +11,8 @@ public partial class App : Application
 {
     private CaptureWindow? _captureWindow;
 
+    public static bool IsShowCaptureWindowOnStartup { get; set; }
+
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -19,6 +21,11 @@ public partial class App : Application
     public override void OnFrameworkInitializationCompleted()
     {
         SingleInstanceHelper.ListenForActivation(() => Dispatcher.UIThread.Post(ShowCaptureWindow));
+        if (IsShowCaptureWindowOnStartup)
+        {
+            Dispatcher.UIThread.Post(ShowCaptureWindow);
+        }
+
         base.OnFrameworkInitializationCompleted();
     }
 

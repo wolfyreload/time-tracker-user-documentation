@@ -43,8 +43,8 @@ The version number comes from `git describe --tags`. The unpacked builds are lef
 
 ## Running the application
 
-* Production builds serve the application on <http://127.0.0.1:8093>, open it in the browser on start up and show a
-  tray icon. Left-click the tray icon or choose **Capture Time** to open the capture window
+* Production builds serve the application on <http://127.0.0.1:8093>, open the capture window on start up and show a
+  tray icon. Left-click the tray icon or choose **Capture Time** to open the capture window again
 * Only one instance runs per user. Launching the application again opens the capture window of the running instance
 * User data (database, logs and screenshots) is stored in `%LOCALAPPDATA%\TimeTracker` on Windows and
   `~/.local/share/TimeTracker` on Linux, unless the application is started with `--Portable`
@@ -56,5 +56,5 @@ Command line options for `TimeTrackerService`:
 | Option                      | Effect                                                                    |
 |-----------------------------|---------------------------------------------------------------------------|
 | `--Portable`                | Stores user data next to the application instead of in the user profile  |
-| `--SkipLaunchBrowser`       | Doesn't open the browser on start up                                      |
+| `--SkipLaunchBrowser`       | Doesn't open the capture window on start up (used by auto start)         |
 | `--UpdateAutoStartShortcut` | Refreshes the auto start shortcut if auto start is enabled                |
