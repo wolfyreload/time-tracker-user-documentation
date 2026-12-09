@@ -90,6 +90,7 @@ export class CaptureViewPageComponent implements OnInit, OnDestroy {
   private dragAnchorTask: CaptureViewListModel | undefined;
   private dragHoverTask: CaptureViewListModel | undefined;
   private suppressNextActivityClick = false;
+  private refreshPendingAfterDrag = false;
   private previewCloseTimer: ReturnType<typeof setTimeout> | undefined;
   private previewDismissed = false;
   private dismissedHoverTask: CaptureViewListModel | undefined;
@@ -210,10 +211,21 @@ export class CaptureViewPageComponent implements OnInit, OnDestroy {
   }
 
   refreshTasks(date: string) {
+    // Replacing taskList mid-drag orphans dragAnchorTask, so defer until mouseup.
+    if (this.isDraggingRange) {
+      this.refreshPendingAfterDrag = true;
+      return;
+    }
+
     let startTaskID = this.selectedStartTask?.timeCaptureID;
     let endTaskID = this.selectedEndTask?.timeCaptureID;
 
     this._captureViewService.getCaptureList({ date }).subscribe((list) => {
+      if (this.isDraggingRange) {
+        this.refreshPendingAfterDrag = true;
+        return;
+      }
+
       this.taskList = list;
 
       this.calculateCapturedTimeGrid(list);
@@ -469,6 +481,11 @@ export class CaptureViewPageComponent implements OnInit, OnDestroy {
     this.dragAnchorTask = undefined;
     this.dragHoverTask = undefined;
     this.dragMoved = false;
+
+    if (this.refreshPendingAfterDrag) {
+      this.refreshPendingAfterDrag = false;
+      this.refreshTasks(this.selectedDate);
+    }
   }
 
   private activityTaskAtClientX(clientX: number): CaptureViewListModel | undefined {
