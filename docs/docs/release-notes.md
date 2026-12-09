@@ -3,16 +3,26 @@
 Highlights of the most recent Time Tracker versions. Versions marked
 **upcoming** are still in development and haven't been released yet.
 
-## 1.9.3 (2026-12-09)
+## 1.9.4 (2026-12-09)
 
 **Improvements**
 
+-   New Windows installer that adds Start Menu and Desktop shortcuts and an
+    uninstaller, without needing administrator rights
+-   Time Tracker opens its own capture window on start up instead of a web
+    browser
+-   Only one copy of Time Tracker runs at a time. Launching it again opens the
+    capture window of the copy that is already running
+-   Updated the README files included with the Windows and Linux downloads
 -   New theme selector to choose the application's look
 -   Clearer markers when selecting an activity range on the capture screen
 -   Updated documentation screenshots
 
 **Fixes**
 
+-   Opening the capture window no longer crashes Time Tracker on Windows when it
+    is installed
+-   The capture window shows the Time Tracker icon in the Windows taskbar
 -   Reuse chips are coloured correctly in dark mode
 -   Scrollbars work again on the recent captures list
 -   The capture screen no longer refreshes while you are drag-selecting a range
@@ -59,12 +69,6 @@ Highlights of the most recent Time Tracker versions. Versions marked
 
 -   Capture time inside the application's own window instead of a web browser
 
-## 1.8.1 (2026-09-14)
-
-**Improvements**
-
--   Beta end date extended to 2026-12-31
-
 ## 1.8.0 (2026-08-18)
 
 **Improvements**
@@ -85,13 +89,3 @@ Highlights of the most recent Time Tracker versions. Versions marked
 -   Activity dropdown filtering in the capture form
 -   Support for X11 on Linux
 -   Security patch for the bundled SQLite library
-
-## 1.7.8 (2026-04-27)
-
-**Improvements**
-
--   Beta end date extended to 2026-08-31
-
-**Fixes**
-
--   The date picker on the Monthly Summary no longer gets cut off
